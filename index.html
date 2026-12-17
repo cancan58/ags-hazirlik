@@ -172,9 +172,9 @@ details.map{background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding
 .modes{display:flex;gap:10px;flex-wrap:wrap}
 .bk{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;margin-top:16px;align-items:start}
 #exam:has(.bk){max-width:1080px}
-.pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .2s}
 .pages::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;scroll-snap-align:start;background:#fff;color:#111;border-radius:6px;box-shadow:var(--sh);padding:26px 28px 18px;min-height:72vh;display:flex;flex-direction:column;font:15.5px/1.55 "Noto Serif",Georgia,serif}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:#fff;color:#111;border-radius:6px;border:1px solid light-dark(#e3e3e8,#000);padding:26px 28px 18px;min-height:min(72vh,760px);display:flex;flex-direction:column;font:15.5px/1.55 "Noto Serif",Georgia,serif}
 .phd{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:16px;font:600 13px Inter,sans-serif}
 .cols{column-count:2;column-gap:30px;column-rule:1px solid #bbb;column-fill:balance}
 .cols .bq{break-inside:avoid;margin-bottom:20px}
@@ -188,18 +188,28 @@ details.map{background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding
 .cover h2{font:800 34px Outfit,sans-serif}.cover table{margin:6px auto;border-collapse:collapse;font:14px Inter,sans-serif}.cover td{border:1px solid #111;padding:6px 14px}
 .cover .warn{border:2px solid #111;padding:14px;text-align:start;font-size:14px;max-width:520px;margin:0 auto}
 .pnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.optik{position:sticky;top:132px;background:#fff9e6;color:#111;border-radius:6px;box-shadow:var(--sh);padding:12px 10px;max-height:calc(100vh - 150px);overflow:auto}
-.optik h3{font:700 14px Inter,sans-serif;text-align:center;margin:0 0 4px}.optik .os{font:600 12px Inter,sans-serif;color:#b3122e;margin:10px 0 4px;text-align:center}
-.orow{display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:1px 0}
+.optik{position:sticky;top:150px;background:#fff9e6;color:#111;border-radius:6px;box-shadow:var(--sh);max-height:calc(100vh - 166px);overflow:auto;overscroll-behavior:contain}
+.ohd{position:sticky;top:0;z-index:1;background:#fff9e6;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 12px 8px;border-bottom:1px solid #ecdcae}
+.ohd h3{margin:0}.ohd small{font:500 12px Inter,sans-serif;color:#6b5d36}
+.obody{padding:0 10px 14px}
+.ox{display:none;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;font-size:22px;line-height:1}
+.oback{display:none}
+.optik h3{font:700 14px Inter,sans-serif}.optik .os{font:600 12px Inter,sans-serif;color:#b3122e;margin:10px 0 4px;text-align:center}
+.orow{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:2px 0;scroll-margin:70px}
 .orow b{font:600 12px Inter,sans-serif;text-align:end;padding-right:4px}
 .orow button{aspect-ratio:1;width:100%;max-width:32px;justify-self:center;border-radius:50%;border:1.5px solid #b3122e;background:#fff;color:#b3122e;font:600 11px Inter,sans-serif;padding:0}
 .orow button.f{background:#111;border-color:#111;color:#111}
+.orow button:active{transform:scale(.92)}
 .orow.cur{background:#ffe9a8;border-radius:6px}
 .okbtn{display:none}
 @media(max-width:560px){.ebar .btn{padding:8px 12px;min-height:40px;font-size:14px}#pgn{display:none}}
 @media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}.cols{column-count:1}.page{padding:20px 18px 14px;min-height:60vh}
-.optik{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;max-height:62vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding:14px 14px 24px}
-.optik.open{display:block}.okbtn{display:inline-flex}}
+.optik{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:21;max-height:70vh;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom)}
+.optik.open{display:block}.okbtn{display:inline-flex}.ox{display:grid;place-items:center}
+.oback.open{display:block;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.ohd{padding:10px 14px 10px;border-radius:18px 18px 0 0}.ohd::before{content:"";position:absolute;left:50%;top:5px;width:40px;height:4px;border-radius:2px;background:#d8c88f;transform:translateX(-50%)}
+.orow{grid-template-columns:30px repeat(5,minmax(0,1fr));padding:3px 0}.orow button{max-width:38px}
+body.lock{overflow:hidden}}
 .sec{font-size:13px;color:var(--mut);margin-bottom:8px}
 .stem{font-size:17px}.stem ul{margin:8px 0;padding-left:20px}
 .shared{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15px}
@@ -460,7 +470,7 @@ function view(){clearInterval(tick);const el=$('exam');
  const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
  up();tick=setInterval(up,1000)}
 function ask(){const b=N-Object.keys(ex.ans).length;$('cf').innerHTML=`<div class="dlg"><b>Sınavı bitirmek istiyor musun?</b><p style="margin:6px 0 12px">${b?b+' soru boş.':'Bütün sorular işaretli.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ac" id="yes">Bitir</button><button class="btn o" id="no">Devam et</button></div></div>`;$('yes').onclick=finish;$('no').onclick=()=>$('cf').innerHTML='';scrollTo(0,0)}
-function finish(){clearInterval(tick);ex.done=true;ex.t1=Math.min(Date.now(),ex.t0+LIM);const[r,t]=score();
+function finish(){clearInterval(tick);document.body.classList.remove('lock');ex.done=true;ex.t1=Math.min(Date.now(),ex.t0+LIM);const[r,t]=score();
  const n={};Object.keys(SEC).forEach(k=>n[k]=Math.round(r[k].n*100)/100);
  let dl=S.get('ags_denemeler',[]);dl=dl.filter(x=>x.id!=='site1');const d=new Date();
  dl.push({id:'site1',date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,name:'Site denemesi 1',n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);
@@ -478,31 +488,51 @@ function result(){const[r,t]=score();const dur=Math.round((ex.t1-ex.t0)/60000);
  document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;result()})}
 
 /* Kitapçık görünümü */
-const PAGES=(()=>{const pg=[["cover"]];let cur=null,last=null;Q.forEach((q,i)=>{const nsec=!last||Q[last][0]!==q[0];const grp=last!=null&&q[5]&&q[5]===Q[last][5];if(nsec||(!grp&&cur.length>=4)){cur=[];pg.push(cur)}cur.push(i);last=i});return pg})();
+const PER=matchMedia('(max-width:860px)').matches?2:4;
+const PAGES=(()=>{const pg=[["cover"]];let cur=null,last=null;Q.forEach((q,i)=>{const nsec=!last||Q[last][0]!==q[0];const grp=last!=null&&q[5]&&q[5]===Q[last][5];if(nsec||(!grp&&cur.length>=PER)){cur=[];pg.push(cur)}cur.push(i);last=i});return pg})();
 const pageOf=i=>PAGES.findIndex(p=>p.includes(i));
 function pageHTML(p,n){if(p[0]==="cover")return `<div class="page"><div class="phd"><span>AGS Hazırlık 2027</span><span>Deneme 1</span></div><div class="cover"><h2>AKADEMİ GİRİŞ SINAVI<br>DENEME 1</h2><div>Soru sayısı: 80 · Süre: 110 dakika</div><table>${Object.values(SEC).map(([n,q])=>`<tr><td style="text-align:start">${n}</td><td>${q} soru</td></tr>`).join('')}</table><div class="warn"><b>Adayın dikkatine</b><br>Cevaplarınızı sağdaki (telefonda "Cevap kâğıdı" düğmesindeki) optik forma işaretleyiniz. Kitapçığa yapılan işaretlemeler değerlendirilmez. 4 yanlış cevap 1 doğru cevabı götürür. Sayfayı çevirmek için kaydırınız veya oklara basınız.</div></div><div class="pft">Diğer sayfaya geçiniz.</div></div>`;
  let h='',prevStem=null;const s0=Q[p[0]][0];const first=p[0]===Q.findIndex(q=>q[0]===s0);
  if(first)h+=`<div class="sech">${SEC[s0][0].toLocaleUpperCase('tr')} TESTİ · ${SEC[s0][1]} soru</div>`;
  p.forEach(i=>{const q=Q[i];if(q[5]&&q[5]!==prevStem){h+=`<div class="bs">${q[5]}</div>`;prevStem=q[5]}h+=`<div class="bq"><b>${i+1}.</b> ${q[1]}<ol>${q[2].map((o,j)=>`<li>${L[j]}) ${o}</li>`).join('')}</ol></div>`});
  return `<div class="page"><div class="phd"><span>AGS Deneme 1</span><span>${SEC[s0][0]}</span></div><div class="cols">${h}</div><div class="pft">${n===PAGES.length-1?'Test bitti. Cevaplarınızı kontrol ediniz.':'Diğer sayfaya geçiniz.'} · ${n}</div></div>`}
-function optikHTML(){let h='<h3>CEVAP KÂĞIDI</h3>',ps=null;Q.forEach((q,i)=>{if(q[0]!==ps){h+=`<div class="os">${SEC[q[0]][0]}</div>`;ps=q[0]}h+=`<div class="orow" data-r="${i}"><b>${i+1}</b>${L.split('').map((l,j)=>`<button data-q="${i}" data-o="${j}" class="${ex.ans[i]===j?'f':''}" aria-label="${i+1}. soru ${l}">${l}</button>`).join('')}</div>`});return h}
+function optikHTML(){let h='',ps=null;Q.forEach((q,i)=>{if(q[0]!==ps){h+=`<div class="os">${SEC[q[0]][0]}</div>`;ps=q[0]}h+=`<div class="orow" data-r="${i}"><b>${i+1}</b>${L.split('').map((l,j)=>`<button type="button" data-q="${i}" data-o="${j}" class="${ex.ans[i]===j?'f':''}" aria-label="${i+1}. soru ${l} şıkkı" aria-pressed="${ex.ans[i]===j}">${l}</button>`).join('')}</div>`});return h}
+let bookKey=null;
 function book(){const el=$('exam');const n=PAGES.length;
  el.innerHTML=`<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small" id="pgn"></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end"><button class="btn o okbtn" id="okb">Optik form</button><button class="btn o" id="sw">Klasik</button><button class="btn o" id="fin">Bitir</button></span></div><div id="cf"></div>
  <div class="bk"><div><div class="pages" id="pages" tabindex="0" aria-label="Kitapçık sayfaları">${PAGES.map(pageHTML).join('')}</div>
  <div class="pnav"><button class="btn o" id="pp">Önceki sayfa</button><span class="small" id="pc"></span><button class="btn" id="pn">Sonraki sayfa</button></div></div>
- <div class="optik" id="optik">${optikHTML()}<div style="text-align:center;margin-top:10px"><button class="btn o okbtn" id="okc">Kapat</button></div></div></div>`;
- const pages=$('pages');
- const go=k=>{k=Math.max(0,Math.min(n-1,k));pages.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
- const mark=()=>{const k=Math.round(pages.scrollLeft/pages.clientWidth);if(k!==ex.pg){ex.pg=k;save()}$('pgn').textContent=`Sayfa ${k+1} / ${n}`;$('pc').textContent=`${Object.keys(ex.ans).length}/${N} işaretli`;$('pp').disabled=k===0;$('pn').textContent=k===n-1?'Bitir':'Sonraki sayfa';
-  document.querySelectorAll('.orow.cur').forEach(r=>r.classList.remove('cur'));if(PAGES[k][0]!=='cover')PAGES[k].forEach(i=>document.querySelector(`.orow[data-r="${i}"]`)?.classList.add('cur'))};
- let st;pages.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,80)});
- $('pp').onclick=()=>go(ex.pg-1);$('pn').onclick=()=>ex.pg===n-1?ask():go(ex.pg+1);
- pages.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(ex.pg+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(ex.pg-1)}});
- $('optik').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('f',ex.ans[i]===+x.dataset.o));mark()});
- $('okb').onclick=()=>$('optik').classList.add('open');$('okc').onclick=()=>$('optik').classList.remove('open');
- $('sw').onclick=()=>{ex.mode='';const p=PAGES[ex.pg];ex.i=p&&p[0]!=='cover'?p[0]:0;save();view()};$('fin').onclick=ask;
- requestAnimationFrame(()=>{pages.scrollLeft=(ex.pg||0)*pages.clientWidth;mark()});
- const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
+ <div class="oback" id="oback"></div>
+ <div class="optik" id="optik" role="dialog" aria-label="Optik cevap formu"><div class="ohd"><div><h3>CEVAP KÂĞIDI</h3><small id="ocnt"></small></div><button type="button" class="ox" id="okc" aria-label="Optik formu kapat">×</button></div><div class="obody" id="obody">${optikHTML()}</div></div></div>`;
+ const pages=$('pages'),optik=$('optik'),pc=[...pages.children];
+ let k=Math.max(0,Math.min(n-1,ex.pg||0));
+ const fit=()=>{pages.style.height=pc[k].offsetHeight+'px'};
+ const ro=new ResizeObserver(()=>{fit();pages.scrollLeft=k*pages.clientWidth});ro.observe(pages);
+ const cnt=()=>{const c=Object.keys(ex.ans).length;$('pc').textContent=`${c}/${N} işaretli`;$('ocnt').textContent=`${c}/${N} işaretli`};
+ const mark=()=>{$('pgn').textContent=`Sayfa ${k+1} / ${n}`;$('pp').disabled=k===0;$('pn').textContent=k===n-1?'Bitir':'Sonraki sayfa';cnt();
+  optik.querySelectorAll('.orow.cur').forEach(r=>r.classList.remove('cur'));
+  const rows=PAGES[k][0]==='cover'?[]:PAGES[k].map(i=>optik.querySelector(`.orow[data-r="${i}"]`));rows.forEach(r=>r.classList.add('cur'));
+  if(rows[0]){const ob=optik;ob.scrollTo({top:Math.max(0,rows[0].offsetTop-96),behavior:'smooth'})}
+  fit();if(ex.pg!==k){ex.pg=k;save()}};
+ let busy=0;const go=j=>{j=Math.max(0,Math.min(n-1,j));if(j===k)return;k=j;busy=Date.now();pages.scrollTo({left:k*pages.clientWidth,behavior:'smooth'});mark()};
+ let st;pages.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=pages.clientWidth,j=Math.round(pages.scrollLeft/w);if(Date.now()-busy>800&&Math.abs(pages.scrollLeft-j*w)<3&&j!==k){k=Math.max(0,Math.min(n-1,j));mark()}},90)},{passive:true});
+ $('pp').onclick=()=>go(k-1);$('pn').onclick=()=>{if(k===n-1)return ask();go(k+1);const off=el.querySelector('.ebar').getBoundingClientRect().bottom+10,y=el.querySelector('.bk').getBoundingClientRect().top;if(y<off)scrollBy({top:y-off,behavior:'smooth'})};
+ const open=()=>{optik.classList.add('open');$('oback').classList.add('open');document.body.classList.add('lock');mark()};
+ const close=()=>{optik.classList.remove('open');$('oback').classList.remove('open');document.body.classList.remove('lock')};
+ $('okb').onclick=open;$('okc').onclick=close;$('oback').onclick=close;
+ /* Aşağı kaydırarak kapatma */
+ let y0=null;const hd=optik.querySelector('.ohd');
+ hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ hd.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>50)close();y0=null},{passive:true});
+ $('obody').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();
+  b.parentElement.querySelectorAll('button').forEach(x=>{const on=ex.ans[i]===+x.dataset.o;x.classList.toggle('f',on);x.setAttribute('aria-pressed',on)});cnt()});
+ if(bookKey)removeEventListener('keydown',bookKey);
+ bookKey=e=>{if(!$('pages')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){e.preventDefault();go(k+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(k-1)}};
+ addEventListener('keydown',bookKey);
+ $('sw').onclick=()=>{close();ro.disconnect();ex.mode='';const p=PAGES[k];ex.i=p&&p[0]!=='cover'?p[0]:0;save();view()};
+ $('fin').onclick=()=>{close();ask()};
+ requestAnimationFrame(()=>{pages.scrollLeft=k*pages.clientWidth;mark()});
+ const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0){close();ro.disconnect();return finish()}const m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s2).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
  up();tick=setInterval(up,1000)}
 view();
 
