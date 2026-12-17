@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGS 2027 çalışma planı</title>
-<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında iki adet 80 soruluk süreli deneme (orta ve zor; klasik ya da iki sütunlu kitapçık ve optik form görünümünde) ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
+<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında iki adet 80 soruluk süreli deneme, karışık deneme, mini test, yanlış defteri, konu karnesi, rozetler ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--page:light-dark(#f3f4f6,#0e0e11);--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#16161a,#ededf0);--mut:light-dark(#6b6b74,#9d9da6);--line:light-dark(#e6e7eb,#2a2a30);--soft:light-dark(#f6f6f8,#222228);--acc:light-dark(#c8102e,#ff4d63);--red:#c8102e;--redd:#9e0b23;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c8102e,#ff6b7d);--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
@@ -19,6 +19,84 @@ button,input{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{ou
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font-weight:600;min-height:44px}
 .btn.ac{background:var(--acc);color:#fff}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Deneme araçları */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#exam .ebar{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}
+.eb1{display:flex;align-items:center;gap:10px}
+.eb1 .timer{margin-right:2px}.eb1 #pgn{flex:1}.eb1 #fin{margin-left:auto}
+.chip{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.chip:empty{display:none}.chip.over{background:var(--acc);color:#fff}
+.eb2{display:flex;gap:6px;flex-wrap:wrap}
+.tb{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;min-height:38px;font:600 14px Inter,sans-serif}
+.tb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.qtop .sec{margin:0}
+.optw{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch}
+.x2{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:12px;font-size:16px;min-height:48px}
+.optw.el .opt .ot{text-decoration:line-through;color:var(--mut)}.optw.el .opt .l{opacity:.45}
+.hint{margin:12px 0 0}@media(max-width:700px){.hint{display:none}}
+.grid button.f{box-shadow:inset 0 -4px 0 #f59e0b}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:40;box-shadow:var(--sh)}
+body.focus nav.site,body.focus .pagehead,body.focus footer,body.focus .back{display:none!important}
+body.focus .ebar{top:0}body.focus main section{padding-top:12px}
+@media(min-width:861px){body.focus .optik{top:96px;max-height:calc(100vh - 112px)}}
+/* Kitapçık ekleri */
+.bfl{float:right;margin:0 0 4px 8px;width:34px;height:34px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#999;display:grid;place-items:center;padding:0}
+.bfl.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.bq li{cursor:pointer;border-radius:4px}.bq li:hover{background:#f4f4f6}
+.bq li.el{text-decoration:line-through;color:#9a9a9a}
+.orow.fl b{color:#c26a00}.orow.fl{box-shadow:inset 3px 0 0 #f59e0b}
+/* Liste ve pratik */
+.xsec{margin:30px 0 12px}
+.qz{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:24px;margin-top:14px}
+.qz .opt.ok{border-color:var(--ok);background:light-dark(#ecfdf3,#0f2a1b)}.qz .opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.qz .opt.no{border-color:var(--bad);background:light-dark(#fff1f2,#2a1014)}.qz .opt.no .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.qz .opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--soft)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:42px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg button[disabled]{opacity:.4}
+.src{font-size:13px;color:var(--mut);margin-bottom:8px}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);box-shadow:var(--sh);border-radius:14px;padding:10px 16px;position:sticky;top:62px;z-index:4}
+@media(max-width:720px){.qbar{top:0}}
+.pbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}.pbar i{display:block;height:100%;background:var(--acc)}
+/* Sonuç analizi */
+.rnav{display:flex;gap:6px;overflow-x:auto;margin:6px 0 18px}.rnav a{flex:none;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.rsec{margin-top:30px;scroll-margin-top:150px}.rsec>h3{margin-bottom:10px}
+.pct{background:var(--soft);border-radius:14px;padding:14px 16px;margin:4px 0 8px}.pct b{color:var(--acc)}
+.kr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 74px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kr .kb{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.kr .kb i{display:block;height:100%;background:var(--ok)}
+.kr.weak .kb i{background:var(--acc)}.kr.weak span:first-child{font-weight:600}
+.kr .kn{text-align:end;color:var(--mut)}
+.weakbox{border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.tr2{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.tr2 .b{position:relative;height:16px;background:var(--soft);border-radius:4px}.tr2 .b i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink)}
+.tr2 .b i.over{background:var(--acc)}.tr2 .b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.slow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.slow a{color:var(--ink);font-weight:700}
+.rv .tm{color:var(--mut);font-size:13px}
+/* Defter kartı */
+.fc{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:24px;margin-top:14px}
+.fc .opts li{list-style:none;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.fc .opts{padding:0;margin:14px 0 0}.fc li.ok{border-color:var(--ok);background:light-dark(#ecfdf3,#0f2a1b);font-weight:600}
+/* Rozetler */
+@media(max-width:560px){.tb .lg{display:none}}
+details.lock{margin-top:12px}details.lock summary{cursor:pointer;font-weight:600;padding:8px 0}
+.streak{display:flex;align-items:baseline;gap:10px}.streak b{font:800 44px/1 Outfit,sans-serif;color:var(--acc)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bdg{border-radius:14px;padding:12px;background:var(--soft);font-size:13px;color:var(--mut)}
+.bdg b{display:block;font:700 15px Outfit,sans-serif;color:var(--mut)}
+.bdg.got{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#6b4e00,#f5d27a)}.bdg.got b{color:var(--ink)}
+.bdg .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;background:light-dark(#e4e4e8,#33333a);color:#fff}
+.bdg.got .ic{background:#f59e0b}
+em.wk{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:99px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.wkban{background:var(--bg);border-left:4px solid var(--acc);border-radius:12px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+<style>
+#exam .ebar #pgn{display:inline!important;font-size:13px}
+#exam .grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}#exam .grid button{min-height:44px}
+@media(max-width:560px){#exam .eb1{gap:8px}#exam .eb1 .timer{font-size:20px}}
 </style>
 </head>
 <body>
@@ -111,6 +189,7 @@ details.wk.done .tt{text-decoration:line-through;color:var(--mut)}
     <div class="eyebrow" id="tWeek"></div>
     <h2 id="tTitle">Bugün</h2>
     <ul id="tList"></ul>
+    <p class="small" id="seriTxt" style="margin:12px 0 0"></p>
    </div>
    <div class="card">
     <div class="eyebrow">Önemli tarihler</div>
@@ -154,7 +233,7 @@ details.wk.done .tt{text-decoration:line-through;color:var(--mut)}
   <p>ÖSYM'nin resmî AGS konu dağılımı. Anlatımı bitirip en az 100 soru çözdüğün konuyu işaretle.</p>
   <div class="prog"><div class="bar"><i id="pBar"></i></div><b id="pTxt">%0</b></div>
  </div></div>
- <div class="w"><div id="areas"></div></div>
+ <div class="w"><div id="wkb"></div><div id="areas"></div></div>
 </section>
 
 <style>
@@ -259,8 +338,8 @@ input[type=number],input[type=date],input[type=text]{width:100%;padding:10px;bor
 @media(max-width:560px){.hr{grid-template-columns:88px minmax(0,1fr) 84px}}
 </style>
 <section id="netler">
- <div class="pagehead"><div class="w"><h2>Netlerim</h2><p>Sitedeki deneme otomatik kaydedilir. Dışarıda çözdüğün denemeleri de buraya ekle.</p></div></div>
- <div class="w"><div class="ngrid">
+ <div class="pagehead"><div class="w"><h2>Netlerim</h2><p>Sitedeki denemeler otomatik kaydedilir. Dışarıda çözdüğün denemeleri de buraya ekle.</p></div></div>
+ <div class="w"><div class="card" id="rozet" style="margin-bottom:18px"></div><div class="ngrid">
  <div class="card">
  <h3>Son durum ve hedef</h3>
  <p class="small" style="margin:4px 0 0">Gri: 2026 ortalaması · kırmızı: son denemen · siyah çizgi: hedef</p>
@@ -359,26 +438,25 @@ const K=[["Sözel yetenek","15 soru",["Sözcükte anlam","Cümlede anlam","Anlat
 ["Eğitim bilimleri ve TMES","30 soru",["Eğitimin tarihi, felsefi, toplumsal, ekonomik ve politik temelleri","Öğretim yöntem ve teknikleri","Sınıf yönetimi","Program okuryazarlığı","Ölçme ve değerlendirme","Öğrenme psikolojisi","Gelişim psikolojisi","Rehberlik","Eğitim ve öğretim teknolojileri","Türk Millî Eğitim Sisteminin genel yapısı","Türkiye Yüzyılı Maarif Modeli"]],
 ["Mevzuat","8 soru",["Anayasa ve insan hakları hukuku","1739 Millî Eğitim Temel Kanunu","222 İlköğretim ve Eğitim Kanunu","7528 Öğretmenlik Mesleği Kanunu"]]];
 let kd=S.get('ags_topics',{});const tot=K.reduce((s,a)=>s+a[2].length,0);
-function drawK(){let all=0;$('areas').innerHTML=K.map(([n,q,l],ai)=>{const c=l.filter((_,i)=>kd[ai+'-'+i]).length;all+=c;return `<div class="area"><header><h3>${n}</h3><span class="small">${q} · ${c}/${l.length}</span></header>${l.map((t,i)=>{const k=ai+'-'+i;return `<label class="${kd[k]?'d':''}"><input type="checkbox" data-k="${k}"${kd[k]?' checked':''}><span>${t}</span></label>`}).join('')}</div>`}).join('');const p=Math.round(all/tot*100);$('pTxt').textContent='%'+p;$('pBar').style.width=p+'%'}
+function drawK(){let all=0;const W8=S.get('ags_weak',null),wk=W8&&W8.keys||[];$('wkb').innerHTML=wk.length?`<div class="wkban"><span><b>${esc(W8.from)}</b> sonucuna göre en zayıf konuların aşağıda "Denemede zayıf" etiketiyle gösteriliyor. Tekrarında bu konulara öncelik ver.</span><button class="btn o" id="wkx">Uyarıyı kaldır</button></div>`:'';if(wk.length)$('wkx').onclick=()=>{S.set('ags_weak',null);drawK()};$('areas').innerHTML=K.map(([n,q,l],ai)=>{const c=l.filter((_,i)=>kd[ai+'-'+i]).length;all+=c;return `<div class="area"><header><h3>${n}</h3><span class="small">${q} · ${c}/${l.length}</span></header>${l.map((t,i)=>{const k=ai+'-'+i;return `<label class="${kd[k]?'d':''}"><input type="checkbox" data-k="${k}"${kd[k]?' checked':''}><span>${t}${wk.includes(k)?'<em class="wk">Denemede zayıf</em>':''}</span></label>`}).join('')}</div>`}).join('');const p=Math.round(all/tot*100);$('pTxt').textContent='%'+p;$('pBar').style.width=p+'%'}
 drawK();
 $('areas').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;kd[k]=e.target.checked;S.set('ags_topics',kd);drawK()});
 
-/* ---------- Deneme sınavı ---------- */
 const SEC={sz:["Sözel yetenek",15,8.3,12],sy:["Sayısal yetenek",15,3.4,9],ta:["Tarih",6,2.7,4.5],co:["Türkiye coğrafyası",6,2.2,4.5],eb:["Eğitim bilimleri ve TMES",30,11.2,22],mv:["Mevzuat",8,2.5,6.5]};
 const P1=`12. ve 13. soruları aşağıdaki bilgilere göre cevaplayınız.<br>Ada, Burak, Cem, Deniz ve Ece adlı beş öğretmen adayı, Pazartesiden Cumaya kadar her gün yalnızca biri olmak üzere okulda nöbet tutacaktır.<ul><li>Cem, Çarşamba günü nöbet tutar.</li><li>Ada, Burak'tan önceki bir günde nöbet tutar.</li><li>Deniz, Ece'den hemen sonraki gün nöbet tutar.</li><li>Burak, Cuma günü nöbet tutmaz.</li></ul>`;
 const P2=`14. ve 15. soruları aşağıdaki bilgilere göre cevaplayınız.<br>K, L, M ve N adlı dört öğrencinin bir sınavdan aldıkları puanlar birbirinden farklıdır.<ul><li>K, L'den yüksek puan almıştır.</li><li>M, en yüksek puanı almıştır.</li><li>N, L'den düşük puan almıştır.</li></ul>`;
 const P3=`26. - 28. soruları aşağıdaki tabloya göre cevaplayınız.<br>Bir ortaokuldaki sınıf düzeylerine göre kız ve erkek öğrenci sayıları:<table><tr><th>Sınıf</th><th>Kız</th><th>Erkek</th></tr><tr><td>5</td><td>40</td><td>35</td></tr><tr><td>6</td><td>30</td><td>45</td></tr><tr><td>7</td><td>50</td><td>40</td></tr><tr><td>8</td><td>45</td><td>55</td></tr></table>`;
 const Q1=[
-["sz","Aşağıdaki cümlelerin hangisinde <b>soğuk</b> sözcüğü mecaz anlamda kullanılmıştır?",["Sabah erkenden soğuk suyla yüzünü yıkadı.","Yaşlı adam bize soğuk bir selam verip uzaklaştı.","Bu yıl soğuk havalar erken başladı.","Buzdolabındaki soğuk içecekleri masaya koydu.","Rüzgâr gece boyunca soğuk esti."],1,"\"Soğuk selam\" ilgisiz, mesafeli anlamında; sıcaklıkla ilgili değil, mecazdır."],
+["sz","Aşağıdaki cümlelerin hangisinde <b>soğuk</b> sözcüğü mecaz anlamda kullanılmıştır?",["Sabah erkenden soğuk suyla yüzünü yıkadı.","Rüzgâr gece boyunca soğuk esti.","Bu yıl soğuk havalar erken başladı.","Buzdolabındaki soğuk içecekleri masaya koydu.","Yaşlı adam bize soğuk bir selam verip uzaklaştı."],4,"\"Soğuk selam\" ilgisiz, mesafeli anlamında; sıcaklıkla ilgili değil, mecazdır."],
 ["sz","Aşağıdaki cümlelerin hangisinde deyim <b>kullanılmamıştır</b>?",["Sınav sonucunu duyunca küplere bindi.","Bu işi bitirmek için hepimiz kolları sıvadık.","Toplantıda sonunda ağzından baklayı çıkardı.","Kitabın son bölümünü dün gece okudu.","Yeni öğretmen kısa sürede herkesin gönlünü kazandı."],3,"\"Küplere binmek, kolları sıvamak, baklayı ağzından çıkarmak, gönlünü kazanmak\" deyimdir; D'deki sözler gerçek anlamdadır."],
 ["sz","Aşağıdaki cümlelerin hangisinde <b>neden-sonuç</b> ilişkisi vardır?",["Kitabı okuyup arkadaşına verdi.","Ankara'ya gitmek üzere sabah yola çıktı.","Akşam olunca sokak lambaları yandı.","Ders bitmeden kimse sınıftan çıkmadı.","Yoğun yağış nedeniyle maç ertelendi."],4,"Maçın ertelenmesinin nedeni yağıştır. B'de amaç, C'de zaman ilişkisi vardır."],
-["sz","Aşağıdaki cümlelerin hangisinde <b>öznel</b> bir yargı vardır?",["Türkiye'nin en uzun akarsuyu Kızılırmak'tır.","Yazarın sade üslubu, okuru yormadan derinleştiriyor.","Roman ilk kez 1950 yılında yayımlandı.","Kütüphane hafta sonları kapalıdır.","Sınav 110 dakika sürecektir."],1,"Üslubun okuru \"yormadan derinleştirdiği\" kişisel bir değerlendirmedir; diğerleri doğrulanabilir bilgilerdir."],
+["sz","Aşağıdaki cümlelerin hangisinde <b>öznel</b> bir yargı vardır?",["Türkiye'nin en uzun akarsuyu Kızılırmak'tır.","Sınav 110 dakika sürecektir.","Roman ilk kez 1950 yılında yayımlandı.","Kütüphane hafta sonları kapalıdır.","Yazarın sade üslubu, okuru yormadan derinleştiriyor."],4,"Üslubun okuru \"yormadan derinleştirdiği\" kişisel bir değerlendirmedir; diğerleri doğrulanabilir bilgilerdir."],
 ["sz","Kitap okumayı bir yarışa dönüştürenler, yıl sonunda bitirdikleri kitapların sayısıyla övünür. Oysa bir metinden geriye kalan, okunan sayfa sayısı değil, okurun zihninde açılan yeni kapılardır. Hızla tüketilen bir roman çoğu zaman birkaç hafta içinde unutulur; üzerinde durulan, kenarına notlar alınan bir kitap ise yıllar sonra bile insanın düşüncelerine yön verebilir.<br><br>Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",["Okuma alışkanlığı küçük yaşta kazanılmalıdır.","Roman, diğer türlere göre daha kolay unutulur.","Okumada önemli olan okunan kitap sayısı değil, okunanın insanda bıraktığı izdir.","Kitapların kenarına not almak okuma hızını artırır.","Her yıl belli sayıda kitap okumak bir hedef olmalıdır."],2,"Parça, nicelik yerine okunanın kalıcı etkisini öne çıkarıyor."],
 ["sz","İyi bir öğretmen, öğrencisinin sorusuna hemen cevap vermek yerine ona yeni bir soru sorar. Böylece öğrenci, bildiklerini yeniden düşünmek ve aralarında bağ kurmak zorunda kalır. Kendi çabasıyla ulaşılan bir cevap, hazır verilen bir bilgiden çok daha kalıcıdır. Üstelik bu süreçte öğrenci, yalnızca o sorunun değil, benzer soruların da nasıl çözüleceğini öğrenir.<br><br>Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",["Öğrencinin cevaba kendi düşünme süreciyle ulaşması daha kalıcı ve etkili bir öğrenme sağlar.","Öğretmenler öğrencilerin sorularını hiç cevaplamamalıdır.","Öğrenciler sınıfta daha çok soru sormalıdır.","Hazır verilen bilgi hiçbir zaman kalıcı olmaz.","Benzer soruların çözümü ezberle kolaylaşır."],0,"Parçanın tamamı, öğrencinin cevabı kendisinin bulmasının değerini anlatıyor. B ve D aşırı genellemedir."],
 ["sz","Arılar, polen taşıyarak bitkilerin döllenmesine katkı sağlar. Dünyadaki tarım ürünlerinin önemli bir kısmı bu tozlaşmaya bağlıdır. Son yıllarda tarım ilaçlarının yaygın kullanımı ve yaşam alanlarının daralması, arı popülasyonlarında ciddi azalmalara yol açmıştır. Uzmanlar, bu durumun ilerleyen yıllarda gıda üretimini olumsuz etkileyebileceği uyarısında bulunuyor.<br><br>Bu parçada aşağıdakilerin hangisine <b>değinilmemiştir</b>?",["Arıların bitkilerin döllenmesindeki rolüne","Arı popülasyonlarının azalma nedenlerine","Tarım ürünlerinin tozlaşmaya bağımlılığına","Arıların bal üretimindeki verimine","Arıların azalmasının gıda üretimine olası etkisine"],3,"Parçada bal üretiminden hiç söz edilmiyor."],
 ["sz","Köyün girişindeki yaşlı çınarın gövdesi, üç kişinin kol kola girse saramayacağı kadar kalındı. Dalları meydanın üzerine bir şemsiye gibi açılır, yazın kavurucu sıcağında altında oturanlara serin bir gölge sunardı. Yaprakları rüzgârda kıpırdadıkça yere düşen ışık lekeleri de oynaşır dururdu.<br><br>Bu parçanın anlatımında aşağıdakilerden hangisi ağır basmaktadır?",["Öyküleme","Tartışma","Betimleme","Açıklama","Karşılaştırma"],2,"Çınar, görsel ayrıntılarla zihinde canlandırılıyor: betimleme."],
 ["sz","(I) Uyku, öğrenilen bilgilerin kalıcı hâle gelmesinde önemli bir rol oynar. (II) Gün içinde edinilen bilgiler, uyku sırasında beyinde yeniden düzenlenir. (III) Bu nedenle sınavdan önceki gece uykusuz kalmak, çalışılan konuların hatırlanmasını güçleştirebilir. (IV) Kahve, dünyada en çok tüketilen içeceklerden biridir. (V) Uzmanlar, düzenli uykunun en az düzenli çalışma kadar önemli olduğunu vurgular.<br><br>Bu parçadaki numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?",["I","II","III","IV","V"],3,"Parça uyku ve öğrenme ilişkisini anlatıyor; IV. cümle konudan kopuyor."],
-["sz","Bir dili öğrenmek yalnızca kelime ve dil bilgisi kurallarını ezberlemek değildir. ---- Bu yüzden dil öğrenenlere, o dili konuşan toplumun filmlerini izlemeleri, şarkılarını dinlemeleri ve edebiyatını okumaları önerilir.<br><br>Bu parçada boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",["Dil öğrenmek için yurt dışına gitmek şarttır.","Dil, onu konuşan toplumun kültürüyle iç içe geçmiş canlı bir yapıdır.","Kelime ezberlemek dil öğreniminin en etkili yoludur.","Dil bilgisi kuralları her dilde birbirine benzer.","Yetişkinlerin yeni bir dil öğrenmesi çocuklara göre daha zordur."],1,"Sonraki cümledeki film, şarkı ve edebiyat önerisi; dilin kültürle bağına dayanıyor."],
+["sz","Bir dili öğrenmek yalnızca kelime ve dil bilgisi kurallarını ezberlemek değildir. ---- Bu yüzden dil öğrenenlere, o dili konuşan toplumun filmlerini izlemeleri, şarkılarını dinlemeleri ve edebiyatını okumaları önerilir.<br><br>Bu parçada boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",["Dil, onu konuşan toplumun kültürüyle iç içe geçmiş canlı bir yapıdır.","Dil öğrenmek için yurt dışına gitmek şarttır.","Kelime ezberlemek dil öğreniminin en etkili yoludur.","Dil bilgisi kuralları her dilde birbirine benzer.","Yetişkinlerin yeni bir dil öğrenmesi çocuklara göre daha zordur."],0,"Sonraki cümledeki film, şarkı ve edebiyat önerisi; dilin kültürle bağına dayanıyor."],
 ["sz","Teknoloji derslerde amaç değil araç olmalıdır. Etkileşimli bir tahta ya da bir uygulama, öğretmenin iyi kurgulanmış bir etkinliğine hizmet ettiğinde öğrenmeyi zenginleştirir; ancak yalnızca dikkat çekmek için kullanıldığında öğrenciler kısa süre sonra ilgisini yitirir.<br><br>Bu parçadan aşağıdakilerden hangisi çıkarılabilir?",["Etkileşimli tahtalar her derste kullanılmalıdır.","Öğrenciler teknolojiye karşı ilgisizdir.","Teknoloji kullanılan derslerde öğretmene gerek kalmaz.","Dikkat çekmek, öğrenmenin tek koşuludur.","Teknolojinin öğrenmeye katkısı, nasıl kullanıldığına bağlıdır."],4,"Aynı araç iyi kurguda öğrenmeyi zenginleştiriyor, kötü kullanımda ilgiyi düşürüyor."],
 ["sz","Buna göre Perşembe günü kim nöbet tutar?",["Ada","Burak","Cem","Deniz","Ece"],4,"Cem 3. gün. Ece-Deniz ardışık: (1,2) olursa Ada 4, Burak 5 olur ama Burak Cuma tutamaz. Öyleyse Ece 4, Deniz 5; Ada 1, Burak 2.",P1],
 ["sz","Buna göre aşağıdakilerden hangisi kesinlikle doğrudur?",["Burak Salı günü nöbet tutar.","Ada Çarşamba günü nöbet tutar.","Deniz Pazartesi günü nöbet tutar.","Ece Cuma günü nöbet tutar.","Cem, Burak'tan önce nöbet tutar."],0,"Tek yerleşim: Pzt Ada, Sal Burak, Çar Cem, Per Ece, Cum Deniz.",P1],
@@ -398,12 +476,12 @@ const Q1=[
 ["sy","Kız öğrenci sayısının erkek öğrenci sayısından fazla olduğu sınıf düzeylerindeki toplam öğrenci sayısı kaçtır?",["150","155","160","165","175"],3,"Yalnızca 5. sınıf (75) ve 7. sınıf (90): 165.",P3],
 ["sy","8. sınıflardaki erkek öğrencilerin, okuldaki tüm erkek öğrencilere oranı yaklaşık yüzde kaçtır?",["%25","%28","%31","%35","%40"],2,"55 / 175 ≈ 0,314 → yaklaşık %31.",P3],
 ["sy","2, 5, 11, 23, 47, ?<br><br>Yukarıdaki sayı dizisinde soru işareti yerine hangi sayı gelmelidir?",["89","93","94","95","96"],3,"Her terim bir öncekinin 2 katının 1 fazlası: 47 · 2 + 1 = 95."],
-["sy","Bugün günlerden Salı olduğuna göre, bugünden 100 gün sonra hangi gün olur?",["Pazartesi","Çarşamba","Perşembe","Cuma","Cumartesi"],2,"100 = 14 · 7 + 2. Salı'dan 2 gün sonrası Perşembe."],
-["ta","\"Türk\" adını resmî devlet adı olarak kullanan ilk Türk devleti aşağıdakilerden hangisidir?",["Asya Hun Devleti","Göktürk Devleti","Uygur Devleti","Karahanlı Devleti","Avar Devleti"],1,"Türk adı ilk kez Göktürklerde devlet adı olarak kullanıldı."],
-["ta","İslamiyet'i resmî din olarak kabul eden ilk Türk devleti aşağıdakilerden hangisidir?",["Gazneliler","Karahanlılar","Büyük Selçuklular","Uygurlar","Hazarlar"],1,"Karahanlılar, Satuk Buğra Han döneminde İslamiyet'i resmî din olarak kabul etti."],
+["sy","Bugün günlerden Salı olduğuna göre, bugünden 100 gün sonra hangi gün olur?",["Pazartesi","Çarşamba","Cumartesi","Cuma","Perşembe"],4,"100 = 14 · 7 + 2. Salı'dan 2 gün sonrası Perşembe."],
+["ta","\"Türk\" adını resmî devlet adı olarak kullanan ilk Türk devleti aşağıdakilerden hangisidir?",["Göktürk Devleti","Asya Hun Devleti","Uygur Devleti","Karahanlı Devleti","Avar Devleti"],0,"Türk adı ilk kez Göktürklerde devlet adı olarak kullanıldı."],
+["ta","İslamiyet'i resmî din olarak kabul eden ilk Türk devleti aşağıdakilerden hangisidir?",["Gazneliler","Hazarlar","Büyük Selçuklular","Uygurlar","Karahanlılar"],4,"Karahanlılar, Satuk Buğra Han döneminde İslamiyet'i resmî din olarak kabul etti."],
 ["ta","Osmanlı Devleti'nde Lale Devri aşağıdaki olaylardan hangisiyle sona ermiştir?",["Kabakçı Mustafa İsyanı","Patrona Halil İsyanı","Vaka-i Hayriye","Celali İsyanları","31 Mart Olayı"],1,"Lale Devri 1730'da Patrona Halil İsyanı ile sona erdi."],
-["ta","Kapitülasyonlar aşağıdaki antlaşmalardan hangisiyle tamamen kaldırılmıştır?",["Mudanya Ateşkes Antlaşması","Sevr Antlaşması","Lozan Barış Antlaşması","Ankara Antlaşması","Montrö Boğazlar Sözleşmesi"],2,"Kapitülasyonlar 1923 Lozan Barış Antlaşması ile kaldırıldı."],
-["ta","Devletin, özel girişimin yetersiz kaldığı alanlarda ekonomik hayata düzenleyici ve yatırımcı olarak katılmasını öngören Atatürk ilkesi aşağıdakilerden hangisidir?",["Halkçılık","Devletçilik","Laiklik","Milliyetçilik","Cumhuriyetçilik"],1,"Bu tanım devletçilik ilkesine aittir."],
+["ta","Kapitülasyonlar aşağıdaki antlaşmalardan hangisiyle tamamen kaldırılmıştır?",["Lozan Barış Antlaşması","Sevr Antlaşması","Mudanya Ateşkes Antlaşması","Ankara Antlaşması","Montrö Boğazlar Sözleşmesi"],0,"Kapitülasyonlar 1923 Lozan Barış Antlaşması ile kaldırıldı."],
+["ta","Devletin, özel girişimin yetersiz kaldığı alanlarda ekonomik hayata düzenleyici ve yatırımcı olarak katılmasını öngören Atatürk ilkesi aşağıdakilerden hangisidir?",["Halkçılık","Cumhuriyetçilik","Laiklik","Milliyetçilik","Devletçilik"],4,"Bu tanım devletçilik ilkesine aittir."],
 ["ta","Türkiye, Kuzey Atlantik Antlaşması Örgütüne (NATO) hangi yıl üye olmuştur?",["1945","1949","1952","1955","1960"],2,"Türkiye 1952'de NATO'ya üye oldu."],
 ["co","Türkiye'de yıllık ortalama yağış miktarının en az olduğu yer aşağıdakilerden hangisidir?",["Rize çevresi","Tuz Gölü çevresi","Antalya çevresi","Erzurum çevresi","Edirne çevresi"],1,"Dağlarla çevrili, kapalı havza özelliğindeki Tuz Gölü çevresi Türkiye'nin en az yağış alan yeridir."],
 ["co","Karadeniz Bölgesi'nde dağların kıyıya paralel uzanması aşağıdakilerden hangisine neden olmuştur?",["Kıyı ile iç kesimler arasında iklim farkının belirginleşmesine","Kıyılarda yazların kurak geçmesine","Turunçgil tarımının yaygınlaşmasına","Kıyılarda kış turizminin gelişmesine","Nüfusun tamamen iç kesimlerde toplanmasına"],0,"Dağlar nemli denizel etkiyi kıyıda tutar; iç kesimler daha karasaldır."],
@@ -412,22 +490,22 @@ const Q1=[
 ["co","Türkiye'de çay tarımının en yoğun yapıldığı il aşağıdakilerden hangisidir?",["Trabzon","Ordu","Giresun","Artvin","Rize"],4,"Çay üretiminde Rize ilk sıradadır."],
 ["co","Türkiye'de jeotermal enerji potansiyelinin en yüksek olduğu bölge aşağıdakilerden hangisidir?",["Ege","Doğu Anadolu","Karadeniz","Güneydoğu Anadolu","Akdeniz"],0,"Fay hatlarının yoğun olduğu Ege'de (Denizli, Aydın) jeotermal potansiyel en yüksektir."],
 ["eb","Bir çocuk, aynı miktardaki suyun geniş bardaktan uzun ve ince bir bardağa aktarıldığını görünce \"Bu bardakta daha çok su var.\" diyor.<br><br>Piaget'ye göre bu çocuk büyük olasılıkla hangi gelişim dönemindedir?",["Duyusal-motor","İşlem öncesi","Somut işlemler","Soyut işlemler","Özerkliğe karşı utanç"],1,"Korunum kavramı henüz kazanılmamış: işlem öncesi dönem. E seçeneği Erikson'a ait."],
-["eb","16 yaşındaki Selin, girdiği her arkadaş grubunda farklı bir tarza bürünüyor, gelecekte ne olmak istediğini ve neye inandığını sık sık sorguluyor.<br><br>Selin'in yaşadığı durum Erikson'un hangi evresiyle açıklanabilir?",["Güvene karşı güvensizlik","Girişimciliğe karşı suçluluk","Kimlik kazanmaya karşı rol karmaşası","Yakınlığa karşı yalnızlık","Başarıya karşı aşağılık duygusu"],2,"Ergenlikteki kimlik arayışı: kimlik kazanmaya karşı rol karmaşası."],
+["eb","16 yaşındaki Selin, girdiği her arkadaş grubunda farklı bir tarza bürünüyor, gelecekte ne olmak istediğini ve neye inandığını sık sık sorguluyor.<br><br>Selin'in yaşadığı durum Erikson'un hangi evresiyle açıklanabilir?",["Kimlik kazanmaya karşı rol karmaşası","Girişimciliğe karşı suçluluk","Güvene karşı güvensizlik","Yakınlığa karşı yalnızlık","Başarıya karşı aşağılık duygusu"],0,"Ergenlikteki kimlik arayışı: kimlik kazanmaya karşı rol karmaşası."],
 ["eb","Bir öğrenci \"Kopya çekmem, çünkü öğretmen yakalarsa ceza verir.\" diyor.<br><br>Kohlberg'e göre bu öğrencinin ahlaki yargısı hangi yönelimi yansıtır?",["Ceza ve itaat yönelimi","İyi çocuk yönelimi","Kanun ve düzen yönelimi","Sosyal sözleşme yönelimi","Evrensel ahlak ilkeleri yönelimi"],0,"Davranışı belirleyen cezadan kaçınmak: gelenek öncesi düzeyde ceza ve itaat."],
-["eb","Bir öğretmen, öğrencisinin tek başına çözemediği ama yardımla çözebildiği problemlerde başta ayrıntılı ipuçları veriyor, öğrenci ilerledikçe desteğini giderek azaltıyor.<br><br>Öğretmenin bu uygulaması aşağıdaki kavramlardan hangisiyle açıklanır?",["Yakınsak düşünme","İskele kurma","Özümleme","Şekillendirme","Kalıcılık"],1,"Vygotsky'nin yakınsal gelişim alanında desteğin kademeli çekilmesi: iskele kurma."],
+["eb","Bir öğretmen, öğrencisinin tek başına çözemediği ama yardımla çözebildiği problemlerde başta ayrıntılı ipuçları veriyor, öğrenci ilerledikçe desteğini giderek azaltıyor.<br><br>Öğretmenin bu uygulaması aşağıdaki kavramlardan hangisiyle açıklanır?",["Yakınsak düşünme","Şekillendirme","Özümleme","İskele kurma","Kalıcılık"],3,"Vygotsky'nin yakınsal gelişim alanında desteğin kademeli çekilmesi: iskele kurma."],
 ["eb","Ödevini zamanında teslim eden öğrencilerin o haftaki ek ödevi kaldırılıyor. Bunun ardından öğrencilerin ödevlerini zamanında teslim etme davranışı artıyor.<br><br>Bu durumda aşağıdakilerden hangisi kullanılmıştır?",["Olumlu pekiştirme","Olumsuz pekiştirme","Birinci tür (verici) ceza","İkinci tür (alıcı) ceza","Sönme"],1,"Hoşa gitmeyen bir uyarıcı (ek ödev) ortadan kaldırılarak davranış artırılıyor: olumsuz pekiştirme."],
 ["eb","Matematik dersinde arkadaşlarının önünde azarlanan bir öğrenci, sonraki haftalarda matematik dersi başlayınca yoğun kaygı hissetmeye başlıyor.<br><br>Klasik koşullanma açısından bu durumda koşullu uyarıcı hangisidir?",["Azarlanma","Matematik dersi","Azarlanınca hissedilen utanç","Ders sırasında duyulan kaygı","Sınıf arkadaşları"],1,"Azarlanma koşulsuz uyarıcı, kaygı koşullu tepkidir; nötrken kaygı uyandırır hâle gelen matematik dersidir."],
 ["eb","Ağabeyinin kitap okuduğu için ailesi tarafından övüldüğünü gören Efe, kendisi de kitap okumaya başlıyor.<br><br>Efe'nin davranışı aşağıdakilerden hangisiyle açıklanır?",["Olumsuz pekiştirme","Genelleme","Ayırt etme","Dolaylı pekiştirme","Sönme"],3,"Modelin ödüllendirildiğini görerek davranışın artması: dolaylı (vicarious) pekiştirme."],
 ["eb","Bir öğrenci 05324182790 numarasını \"0532 418 27 90\" biçiminde gruplara ayırarak daha kolay aklında tutuyor.<br><br>Öğrencinin kullandığı strateji aşağıdakilerden hangisidir?",["Unutma","Ket vurma","Seçici algı","Bozulma","Öbekleme (gruplama)"],4,"Kısa süreli belleğin sınırlı kapasitesini artırmak için bilgiyi gruplamak: öbekleme."],
 ["eb","Bir öğretmen, farklı canlı örneklerini öğrencilere inceletiyor ve bu örneklerden yola çıkarak \"memeli\" kavramının özelliklerini öğrencilerin kendilerinin bulmasını istiyor.<br><br>Öğretmenin kullandığı öğretim stratejisi hangisidir?",["Sunuş yoluyla öğretim","Buluş yoluyla öğretim","Tam öğrenme","Programlı öğretim","Düz anlatım"],1,"Örneklerden genellemeye (tümevarım), öğrencinin keşfiyle: Bruner'in buluş yoluyla öğretimi."],
-["eb","Altı şapkalı düşünme tekniğinin uygulandığı bir derste bir öğrenci \"Bu fikrin bütçesi çok yüksek, ayrıca okulda bunu yapacak yer de yok; bence işe yaramaz.\" diyor.<br><br>Bu öğrencinin taktığı şapkanın rengi hangisidir?",["Beyaz","Kırmızı","Siyah","Sarı","Yeşil"],2,"Riskleri, olumsuzlukları ve eksikleri dile getirmek siyah şapkanın işlevidir."],
-["eb","Sınıf iki gruba ayrılıyor. Gruplar belirlenen bir konunun lehinde ve aleyhinde kanıtlar sunarak tartışıyor, bir jüri de hangi grubun daha ikna edici olduğuna karar veriyor.<br><br>Kullanılan teknik aşağıdakilerden hangisidir?",["Panel","Münazara","Forum","Sempozyum","Beyin fırtınası"],1,"Karşıt iki grup ve jüri: münazara."],
+["eb","Altı şapkalı düşünme tekniğinin uygulandığı bir derste bir öğrenci \"Bu fikrin bütçesi çok yüksek, ayrıca okulda bunu yapacak yer de yok; bence işe yaramaz.\" diyor.<br><br>Bu öğrencinin taktığı şapkanın rengi hangisidir?",["Beyaz","Kırmızı","Yeşil","Sarı","Siyah"],4,"Riskleri, olumsuzlukları ve eksikleri dile getirmek siyah şapkanın işlevidir."],
+["eb","Sınıf iki gruba ayrılıyor. Gruplar belirlenen bir konunun lehinde ve aleyhinde kanıtlar sunarak tartışıyor, bir jüri de hangi grubun daha ikna edici olduğuna karar veriyor.<br><br>Kullanılan teknik aşağıdakilerden hangisidir?",["Münazara","Panel","Forum","Sempozyum","Beyin fırtınası"],0,"Karşıt iki grup ve jüri: münazara."],
 ["eb","Öğrenciler yeni konuyu evde öğretmenin hazırladığı kısa videolardan izliyor; sınıf saatleri ise problem çözme, tartışma ve uygulamaya ayrılıyor.<br><br>Bu uygulama aşağıdakilerden hangisidir?",["Ters yüz edilmiş sınıf","Programlı öğretim","Mikro öğretim","Sunuş yoluyla öğretim","Bireysel çalışma"],0,"Konu anlatımının eve, uygulamanın sınıfa taşınması: ters yüz edilmiş sınıf."],
 ["eb","Edgar Dale'in yaşantı konisine göre aşağıdakilerden hangisi en somut yaşantıyı sağlar?",["Sözel semboller","Görsel semboller","Gösteri","Doğrudan, amaçlı yaşantılar","Filmler"],3,"Koninin tabanında, en somut basamakta doğrudan amaçlı yaşantılar yer alır."],
-["eb","Bir eğitim programının öğeleri arasında \"Nasıl öğretelim?\" sorusunun cevabını veren öğe aşağıdakilerden hangisidir?",["Hedef","İçerik","Eğitim durumları (öğrenme-öğretme süreci)","Sınama durumları (değerlendirme)","Değerler"],2,"Hedef: niçin? İçerik: ne? Eğitim durumları: nasıl? Sınama durumları: ne kadar?"],
-["eb","Türkiye Yüzyılı Maarif Modeli'nde değerler eğitimi aşağıdaki çerçevelerden hangisi ile ele alınmıştır?",["Bilgi-Beceri-Tutum","Erdem-Değer-Eylem","Hedef-İçerik-Süreç","Planla-Uygula-Değerlendir","Gözle-Düşün-Uygula"],1,"Modelde değerler, Erdem-Değer-Eylem çerçevesiyle yapılandırılmıştır."],
+["eb","Bir eğitim programının öğeleri arasında \"Nasıl öğretelim?\" sorusunun cevabını veren öğe aşağıdakilerden hangisidir?",["Hedef","İçerik","Sınama durumları (değerlendirme)","Eğitim durumları (öğrenme-öğretme süreci)","Değerler"],3,"Hedef: niçin? İçerik: ne? Eğitim durumları: nasıl? Sınama durumları: ne kadar?"],
+["eb","Türkiye Yüzyılı Maarif Modeli'nde değerler eğitimi aşağıdaki çerçevelerden hangisi ile ele alınmıştır?",["Bilgi-Beceri-Tutum","Gözle-Düşün-Uygula","Hedef-İçerik-Süreç","Planla-Uygula-Değerlendir","Erdem-Değer-Eylem"],4,"Modelde değerler, Erdem-Değer-Eylem çerçevesiyle yapılandırılmıştır."],
 ["eb","Aynı konunun ilkokuldan liseye kadar her sınıf düzeyinde, öncekinin üzerine eklenerek giderek derinleşen biçimde ele alındığı program tasarımı aşağıdakilerden hangisidir?",["Doğrusal program","Sarmal program","Modüler program","Çekirdek program","Geniş alan programı"],1,"Konuların artan karmaşıklıkla yeniden ele alınması: sarmal (Bruner)."],
-["eb","Bir termometreyle ölçülen hava sıcaklığı hangi ölçek türüne örnektir?",["Sınıflama ölçeği","Sıralama ölçeği","Eşit aralıklı ölçek","Oranlı ölçek","Norm ölçeği"],2,"Aralıklar eşit ama 0 °C sıcaklığın yokluğu değil (mutlak sıfır yok): eşit aralıklı ölçek."],
+["eb","Bir termometreyle ölçülen hava sıcaklığı hangi ölçek türüne örnektir?",["Eşit aralıklı ölçek","Sıralama ölçeği","Sınıflama ölçeği","Oranlı ölçek","Norm ölçeği"],0,"Aralıklar eşit ama 0 °C sıcaklığın yokluğu değil (mutlak sıfır yok): eşit aralıklı ölçek."],
 ["eb","Bir test, aynı öğrenci grubuna iki hafta arayla iki kez uygulanıyor ve iki uygulamadan elde edilen puanlar arasındaki korelasyon hesaplanıyor.<br><br>Bu işlemle hangi tür güvenirlik belirlenir?",["Test-tekrar test güvenirliği","Eşdeğer formlar güvenirliği","İki yarı güvenirliği","Kapsam geçerliği","Puanlayıcı güvenirliği"],0,"Aynı test, aynı gruba, zaman aralığıyla: test-tekrar test (kararlılık)."],
 ["eb","40 kişilik bir sınıfta bir test maddesini 30 öğrenci doğru cevaplamıştır.<br><br>Bu maddenin güçlük indeksi (p) kaçtır?",["0,25","0,40","0,50","0,75","0,80"],3,"p = doğru cevaplayan / toplam = 30 / 40 = 0,75 (kolay madde)."],
 ["eb","Bir öğretmen, ünite işlenirken kısa testler uygulayarak öğrencilerin hangi kazanımlarda eksik kaldığını belirliyor ve buna göre hemen dönüt ve ek çalışma veriyor.<br><br>Bu değerlendirme türü aşağıdakilerden hangisidir?",["Tanılayıcı değerlendirme","Biçimlendirici (izleme) değerlendirme","Düzey belirleyici (sonuç) değerlendirme","Norm dayanaklı değerlendirme","Öz değerlendirme"],1,"Süreç içinde eksik belirleme ve dönüt: biçimlendirici değerlendirme."],
@@ -535,123 +613,326 @@ const Q2=[
 ["mv","1739 sayılı Kanun'a göre \"Okullarda kız ve erkek öğrencilerin birlikte eğitim görmesi esastır.\" hükmü hangi ilkeyle ilgilidir?",["Genellik ve eşitlik","Karma eğitim","Fırsat ve imkân eşitliği","Demokrasi eğitimi","Okul ile ailenin iş birliği"],1,"Karma eğitim ilkesi. Kanun, eğitimin türü ve imkânlara göre bazı okulların yalnız kız ya da erkek öğrencilere ayrılabileceğini de belirtir."],
 ["mv","7528 sayılı Öğretmenlik Mesleği Kanunu'na göre öğretmen adaylarının hazırlık eğitimi aldıkları kurum aşağıdakilerden hangisidir?",["Hizmet İçi Eğitim Enstitüsü","Millî Eğitim Akademisi","Talim ve Terbiye Kurulu","Yükseköğretim Kurulu","Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü"],1,"7528 ile adaylar hazırlık eğitimini Millî Eğitim Akademisi'nde alır; AGS bu akademiye giriş sınavıdır."]
 ];
-const QS={1:Q1,2:Q2},XN={1:["Deneme 1","Orta düzey · gerçek sınava yakın zorluk"],2:["Deneme 2","Zor · uzun paragraflar, çok adımlı problemler, ince kavram ayrımları"]};
-const LIM=110*60*1000,L="ABCDE";
-let EXID=0,Q=Q1,N=80,ex=null,PAGES=[];
-const save=()=>S.set('ags_exam'+EXID,ex);
-function sel(id){EXID=id;S.set('ags_cur',id);if(!id)return;Q=QS[id];N=Q.length;PAGES=buildPages();ex=S.get('ags_exam'+id,null)}
-function netOf(id){const e=S.get('ags_exam'+id,null);if(!e||!e.done)return null;let t=0;QS[id].forEach((q,i)=>{const a=e.ans[i];if(a==null)return;t+=a===q[3]?1:-0.25});return t}
-function list(){const el=$('exam');el.innerHTML=`<div class="xl">${Object.keys(QS).map(id=>{const e=S.get('ags_exam'+id,null),n=netOf(id);const st=!e?'Henüz çözülmedi':e.done?`Sonuç: <b>${f(n)}</b> net`:'Devam ediyor';const bt=!e?'Başla':e.done?'Sonucu gör':'Devam et';return `<div class="xc"><div class="xh"><h3>${XN[id][0]}</h3><span class="tag${id==2?' hard':''}">${id==2?'Zor':'Orta'}</span></div><p class="mut" style="margin:6px 0 10px">${XN[id][1]}</p><div class="small" style="margin-bottom:14px">80 soru · 110 dakika · ${st}</div><button class="btn ${e&&!e.done?'ac':''}" data-x="${id}">${bt}</button></div>`}).join('')}</div>`;
- el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{sel(+b.dataset.x);view();scrollTo(0,0)})}
-const backBtn=()=>`<button class="back" id="b0">← Tüm denemeler</button>`;
-function bindBack(){const b=$('b0');if(b)b.onclick=()=>{clearInterval(tick);document.body.classList.remove('lock');sel(0);view();scrollTo(0,0)}}
-let tick=null;
-function score(){const r={};Object.keys(SEC).forEach(k=>r[k]={d:0,y:0,b:0});Q.forEach((q,i)=>{const a=ex.ans[i];const s=r[q[0]];if(a==null)s.b++;else if(a===q[3])s.d++;else s.y++});let t=0;Object.values(r).forEach(s=>{s.n=s.d-s.y/4;t+=s.n});return[r,t]}
-function view(){clearInterval(tick);const el=$('exam');
- if(!EXID)return list();
- if(!ex){el.innerHTML=`${backBtn()}<div class="intro"><h2>${XN[EXID][0]}</h2><p class="mut" style="margin:0">${XN[EXID][1]}. Gerçek AGS'nin bölüm ve soru dağılımıyla hazırlanmış özgün sorular.</p><div class="facts"><div><b>80</b><span class="small">soru</span></div><div><b>110</b><span class="small">dakika</span></div><div><b>4 : 1</b><span class="small">yanlış doğruyu götürür</span></div></div><ul class="rules"><li>Sözel 15 · Sayısal 15 · Tarih 6 · Coğrafya 6 · Eğitim bilimleri 30 · Mevzuat 8</li><li>Süre başladıktan sonra sayfayı kapatsan da işler; geri döndüğünde kaldığın yerden devam edersin.</li><li>İşaretlediğin şıkka tekrar dokunursan boş bırakılır.</li><li>Bitirince netlerin ve her sorunun açıklaması gelir.</li></ul><div class="modes"><button class="btn ac" id="go">Sınavı başlat</button><button class="btn o" id="gob">Kitapçık görünümüyle başlat</button></div><p class="small" style="margin:10px 0 0">Kitapçık görünümünde sorular iki sütunlu sayfalarda durur, cevaplar ayrı optik forma işaretlenir. Sınav sırasında iki görünüm arasında geçebilirsin.</p></div>`;$('go').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,pg:0,done:false};save();view()};$('gob').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,pg:0,done:false,mode:'kitap'};save();view()};bindBack();return}
- if(ex.done)return result();
- if(ex.mode==='kitap')return book();
- const i=ex.i,q=Q[i],sec=SEC[q[0]][0];
- el.innerHTML=`${backBtn()}<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small">${i+1} / ${N}</span><span style="display:flex;gap:6px"><button class="btn o" id="sw">Kitapçık</button><button class="btn o" id="fin">Bitir</button></span></div>
- <div id="cf"></div>
- <div class="qcard"><div class="sec">${sec}</div>${q[5]?`<div class="shared">${q[5]}</div>`:''}<div class="stem"><b>${i+1}.</b> ${q[1]}</div>
- <div class="opts">${q[2].map((o,j)=>`<button class="opt${ex.ans[i]===j?' sel':''}" data-o="${j}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join('')}</div>
- <div class="enav"><button class="btn o" id="prv"${i===0?' disabled':''}>Önceki</button><button class="btn" id="nxt">${i===N-1?'Bitir':'Sonraki'}</button></div></div>
- <details class="map"><summary>Cevap kâğıdı · ${Object.keys(ex.ans).length}/${N} işaretli</summary><div class="grid">${Q.map((_,j)=>`<button data-j="${j}" class="${ex.ans[j]!=null?'a':''}${j===i?' c':''}">${j+1}</button>`).join('')}</div></details>`;
- el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();view()});
- $('prv').onclick=()=>{ex.i--;save();view()};
- $('nxt').onclick=()=>{if(i===N-1)return ask();ex.i++;save();view()};
- bindBack();$('fin').onclick=ask;
- $('sw').onclick=()=>{ex.mode='kitap';ex.pg=pageOf(i);save();view()};
- el.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;save();view()});
- const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
- up();tick=setInterval(up,1000)}
-function ask(){const b=N-Object.keys(ex.ans).length;$('cf').innerHTML=`<div class="dlg"><b>Sınavı bitirmek istiyor musun?</b><p style="margin:6px 0 12px">${b?b+' soru boş.':'Bütün sorular işaretli.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ac" id="yes">Bitir</button><button class="btn o" id="no">Devam et</button></div></div>`;$('yes').onclick=finish;$('no').onclick=()=>$('cf').innerHTML='';scrollTo(0,0)}
-function finish(){clearInterval(tick);document.body.classList.remove('lock');ex.done=true;ex.t1=Math.min(Date.now(),ex.t0+LIM);const[r,t]=score();
- const n={};Object.keys(SEC).forEach(k=>n[k]=Math.round(r[k].n*100)/100);
- let dl=S.get('ags_denemeler',[]);dl=dl.filter(x=>x.id!=='site'+EXID);const d=new Date();
- dl.push({id:'site'+EXID,date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,name:'Site denemesi '+EXID,n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);
- save();drawN();scrollTo(0,0);view()}
-let flt='all';
-function result(){const[r,t]=score();const dur=Math.round((ex.t1-ex.t0)/60000);
- const rows=Object.entries(SEC).map(([k,[n,q,avg]])=>`<tr><td>${n}</td><td>${r[k].d}</td><td>${r[k].y}</td><td>${r[k].b}</td><td><b>${f(r[k].n)}</b></td><td>${f(avg)}</td></tr>`).join('');
- const list=Q.map((q,i)=>{const a=ex.ans[i];const st=a==null?'b':a===q[3]?'d':'y';if(flt==='wrong'&&st==='d')return'';return `<div class="rv"><div class="sec">${i+1}. soru · ${SEC[q[0]][0]}</div>${q[5]?`<div class="shared">${q[5]}</div>`:''}<div class="stem">${q[1]}</div><div class="k">${st==='d'?`<span class="ok">Doğru</span> · ${L[a]}) ${q[2][a]}`:`${st==='y'?`<span class="no">Yanlış</span> · Senin cevabın: ${L[a]})`:'<span class="mut">Boş</span>'} · Doğru cevap: <b>${L[q[3]]}) ${q[2][q[3]]}</b>`}</div><div class="exp">${q[4]}</div></div>`}).join('');
- $('exam').innerHTML=`${backBtn()}<div class="res"><h2>${XN[EXID][0]} sonucu</h2><div class="big"><div><b>${f(t)}</b><span class="small">toplam net / 80</span></div><div><b>30,3</b><span class="small">2026 ortalaması</span></div><div><b>${dur} dk</b><span class="small">süre</span></div></div>
- <div class="scroll"><table class="t"><tr><th>Bölüm</th><th>D</th><th>Y</th><th>B</th><th>Net</th><th>2026 ort.</th></tr>${rows}</table></div>
- <p class="small">Sonuç Netlerim sekmesine kaydedildi. 2026 ortalaması gerçek sınavdandır; bu denemenin zorluğu birebir aynı olmayabilir.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn o" href="#netler" style="text-decoration:none;display:inline-grid;place-items:center">Netlerime git</a><button class="btn o" id="again">Yeniden çöz</button></div>
- <div class="flt"><button data-f="all" class="${flt==='all'?'on':''}">Tüm sorular</button><button data-f="wrong" class="${flt==='wrong'?'on':''}">Yanlış ve boşlar</button></div>${list||'<p class="mut">Yanlış ya da boş sorun yok.</p>'}</div>`;
- $('again').onclick=()=>{ex=null;save();view();scrollTo(0,0)};bindBack();
- document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;result()})}
+/* Konu etiketleri: "alan-konu" (Konular listesindeki sıra) */
+const T1="0-0 0-0 0-1 0-1 0-3 0-3 0-3 0-2 0-3 0-3 0-3 0-4 0-4 0-4 0-4 1-1 1-1 1-1 1-0 1-2 1-3 1-3 1-3 1-3 1-2 1-4 1-4 1-4 1-5 1-5 2-0 2-0 2-1 2-2 2-2 2-3 3-0 3-0 3-0 3-1 3-1 3-1 4-6 4-6 4-6 4-6 4-5 4-5 4-5 4-5 4-1 4-1 4-1 4-8 4-8 4-3 4-10 4-3 4-4 4-4 4-4 4-4 4-4 4-7 4-7 4-7 4-0 4-0 4-0 4-9 4-1 4-1 5-1 5-1 5-1 5-0 5-0 5-0 5-0 5-3".split(' ');
+const T2="0-0 0-1 0-1 0-1 0-3 0-3 0-3 0-3 0-2 0-3 0-4 0-4 0-4 0-4 0-4 1-1 1-1 1-1 1-0 1-2 1-3 1-3 1-3 1-3 1-3 1-0 1-4 1-4 1-4 1-5 2-0 2-0 2-1 2-2 2-2 2-3 3-0 3-0 3-1 3-1 3-1 3-0 4-6 4-6 4-6 4-6 4-6 4-6 4-5 4-5 4-5 4-5 4-5 4-5 4-1 4-1 4-3 4-3 4-10 4-4 4-4 4-4 4-4 4-4 4-7 4-7 4-0 4-0 4-0 4-0 4-9 4-2 5-0 5-0 5-0 5-0 5-1 5-1 5-1 5-3".split(' ');
 
-/* Kitapçık görünümü */
-const PER=matchMedia('(max-width:860px)').matches?2:4;
-function buildPages(){const pg=[["cover"]];let cur=null,last=null;Q.forEach((q,i)=>{const nsec=last==null||Q[last][0]!==q[0];const grp=last!=null&&q[5]&&q[5]===Q[last][5];if(nsec||(!grp&&(cur.length>=PER||(q[5]&&cur.length>0)))){cur=[];pg.push(cur)}cur.push(i);last=i});return pg}
-const pageOf=i=>PAGES.findIndex(p=>p.includes(i));
-function pageHTML(p,n){if(p[0]==="cover")return `<div class="page"><div class="phd"><span>AGS Hazırlık 2027</span><span>${XN[EXID][0]}</span></div><div class="cover"><h2>AKADEMİ GİRİŞ SINAVI<br>${XN[EXID][0].toLocaleUpperCase('tr')}</h2><div>Soru sayısı: 80 · Süre: 110 dakika</div><table>${Object.values(SEC).map(([n,q])=>`<tr><td style="text-align:start">${n}</td><td>${q} soru</td></tr>`).join('')}</table><div class="warn"><b>Adayın dikkatine</b><br>Cevaplarınızı sağdaki (telefonda "Cevap kâğıdı" düğmesindeki) optik forma işaretleyiniz. Kitapçığa yapılan işaretlemeler değerlendirilmez. 4 yanlış cevap 1 doğru cevabı götürür. Sayfayı çevirmek için kaydırınız veya oklara basınız.</div></div><div class="pft">Diğer sayfaya geçiniz.</div></div>`;
- let h='',prevStem=null;const s0=Q[p[0]][0];const first=p[0]===Q.findIndex(q=>q[0]===s0);
- if(first)h+=`<div class="sech">${SEC[s0][0].toLocaleUpperCase('tr')} TESTİ · ${SEC[s0][1]} soru</div>`;
- p.forEach(i=>{const q=Q[i];if(q[5]&&q[5]!==prevStem){h+=`<div class="bs">${q[5]}</div>`;prevStem=q[5]}h+=`<div class="bq"><b>${i+1}.</b> ${q[1]}<ol>${q[2].map((o,j)=>`<li>${L[j]}) ${o}</li>`).join('')}</ol></div>`});
- return `<div class="page"><div class="phd"><span>AGS ${XN[EXID][0]}</span><span>${SEC[s0][0]}</span></div><div class="cols">${h}</div><div class="pft">${n===PAGES.length-1?'Test bitti. Cevaplarınızı kontrol ediniz.':'Diğer sayfaya geçiniz.'} · ${n}</div></div>`}
-function optikHTML(){let h='',ps=null;Q.forEach((q,i)=>{if(q[0]!==ps){h+=`<div class="os">${SEC[q[0]][0]}</div>`;ps=q[0]}h+=`<div class="orow" data-r="${i}"><b>${i+1}</b>${L.split('').map((l,j)=>`<button type="button" data-q="${i}" data-o="${j}" class="${ex.ans[i]===j?'f':''}" aria-label="${i+1}. soru ${l} şıkkı" aria-pressed="${ex.ans[i]===j}">${l}</button>`).join('')}</div>`});return h}
-let bookKey=null;
-function book(){const el=$('exam');const n=PAGES.length;
- el.innerHTML=`${backBtn()}<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small" id="pgn"></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end"><button class="btn o okbtn" id="okb">Optik form</button><button class="btn o" id="sw">Klasik</button><button class="btn o" id="fin">Bitir</button></span></div><div id="cf"></div>
- <div class="bk"><div><div class="pages" id="pages" tabindex="0" aria-label="Kitapçık sayfaları">${PAGES.map(pageHTML).join('')}</div>
+/* Deneme 1 cevap anahtarı dengelendi: eski kayıtların taşınması için [soru, eski şık, yeni şık] */
+const MIG1=[[0,1,4],[3,1,4],[9,1,0],[29,2,4],[30,1,0],[31,1,4],[33,2,0],[34,1,4],[43,2,0],[45,1,3],[51,2,4],[52,1,0],[55,2,3],[56,1,4],[58,2,0]];
+
+
+/* ================= Deneme motoru ================= */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=ms=>{const s=Math.round(ms/1000);return s<60?`${s} sn`:`${Math.floor(s/60)} dk ${pad(s%60)} sn`};
+
+/* Etkinlik günü kaydı (seri için) */
+{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(/^ags_(exam|topics|weeks|denemeler|defter|quiz|learned|minis)/.test(k)){const d=ymd(new Date()),a=S.get('ags_days',[]);if(a[a.length-1]!==d){a.push(d);_set('ags_days',a.slice(-400))}}}}
+
+const REC={sz:20,sy:24,ta:7,co:7,eb:40,mv:10},SH={sz:'Sözel',sy:'Sayısal',ta:'Tarih',co:'Coğrafya',eb:'Eğitim bil.',mv:'Mevzuat'};
+const TOPIC=k=>{const[a,t]=k.split('-').map(Number);return K[a][2][t]};
+const POOL={};[[1,Q1,T1],[2,Q2,T2]].forEach(([x,QQ,TT])=>{POOL[x]=QQ.map((q,i)=>({s:q[0],stem:q[1],o:q[2],a:q[3],e:q[4],p:q[5]||'',t:TT[i],x,i}))});
+const ALL=[...POOL[1],...POOL[2]];
+const qkey=q=>q.x+'-'+q.i;
+const XN={'1':["Deneme 1","Orta düzey · gerçek sınava yakın zorluk","Orta"],'2':["Deneme 2","Zor · uzun paragraflar, çok adımlı problemler, ince kavram ayrımları","Zor"],'k':["Karışık deneme","160 soruluk havuzdan, gerçek bölüm dağılımıyla her seferinde yeni bir deneme","Karışık"]};
+const LIM=110*60*1000,L="ABCDE";
+const FLAG=`<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 15V1.5M3.5 2.2h8.5l-2 3 2 3H3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+let VIEW='list',EXID='',Q=[],N=80,ex=null,PAGES=[],tick=null,lastT=0,mapOpen=false,rfilter='all',bookKeyClose=null;
+const exKey=id=>'ags_exam'+id;
+const save=()=>{if(EXID&&ex)S.set(exKey(EXID),ex)};
+const norm=e=>{if(!e)return e;e.ans=e.ans||{};e.flag=e.flag||{};e.elim=e.elim||{};e.ts=e.ts||{};e.leaves=e.leaves||0;e.i=e.i||0;e.pg=e.pg||0;return e};
+const buildQ=(id,e)=>id==='k'?(e&&e.items||[]).map(([x,i])=>POOL[x][i]):POOL[id];
+function migrate(id,e){if(!e||e.v>=2)return e;const remap=(pos,x,i)=>{const m=x===1&&MIG1.find(z=>z[0]===i);if(!m)return;const sw=v=>v===m[1]?m[2]:v===m[2]?m[1]:v;if(e.ans[pos]!=null)e.ans[pos]=sw(e.ans[pos]);if(e.elim&&e.elim[pos])e.elim[pos]=e.elim[pos].map(sw)};
+ if(id==='1')POOL[1].forEach((_,i)=>remap(i,1,i));else if(id==='k')(e.items||[]).forEach(([x,i],pos)=>remap(pos,x,i));else if(id==='quiz')(e.keys||[]).forEach((k,pos)=>{const[x,i]=k.split('-').map(Number);remap(pos,x,i)});e.v=2;S.set(id==='quiz'?'ags_quiz':exKey(id),e);return e}
+function sel(id){id=id?String(id):'';EXID=id;S.set('ags_cur',id);if(!id){VIEW='list';return}VIEW='exam';ex=migrate(id,norm(S.get(exKey(id),null)));Q=buildQ(id,ex);N=Q.length;PAGES=ex?buildPages():[]}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* Ortak metin numaraları sıraya göre yeniden yazılır */
+const PRE=/^\d+\.\s*(?:-|ve)\s*\d+\.\s*soruları aşağıdaki (bilgilere|tabloya) göre cevaplayınız\.(?:<br>)?/;
+function stemAt(list,i){const p=list[i].p;let a=i,b=i;while(a>0&&list[a-1].p===p)a--;while(b<list.length-1&&list[b+1].p===p)b++;
+ const lab=a===b?`${a+1}. soruyu`:b-a===1?`${a+1}. ve ${b+1}. soruları`:`${a+1}. - ${b+1}. soruları`;
+ return p.replace(PRE,(m,w)=>`${lab} aşağıdaki ${w} göre cevaplayınız.<br>`)}
+const stemOne=q=>q.p.replace(PRE,(m,w)=>`Soruyu aşağıdaki ${w} göre cevaplayınız.<br>`);
+
+function score(list,e){const r={};Object.keys(SEC).forEach(k=>r[k]={d:0,y:0,b:0});list.forEach((q,i)=>{const a=e.ans[i],s=r[q.s];if(a==null)s.b++;else if(a===q.a)s.d++;else s.y++});let t=0;Object.values(r).forEach(s=>{s.n=s.d-s.y/4;t+=s.n});return[r,t]}
+function netOf(id){const e=norm(S.get(exKey(id),null));if(!e||!e.done)return null;return score(buildQ(id,e),e)[1]}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))}
+const PCT=t=>Math.min(99,Math.max(1,Math.round(50*(1+erf((t-30.3)/12.5/Math.SQRT2)))));
+
+/* Yanlış defteri */
+const getD=()=>S.get('ags_defter',[]);
+function addDefter(qs){if(!qs.length)return;const d=getD();qs.forEach(q=>{const k=qkey(q),e=d.find(z=>z.k===k);if(e)e.w++;else d.push({k,w:1,d:ymd(new Date())})});S.set('ags_defter',d)}
+function dropDefter(q){S.set('ags_defter',getD().filter(z=>z.k!==qkey(q)));S.set('ags_learned',S.get('ags_learned',0)+1)}
+const fromKey=k=>{const[x,i]=k.split('-').map(Number);return POOL[x]&&POOL[x][i]};
+
+/* Süre takibi */
+function accrue(){const now=Date.now();const d=lastT?Math.min(now-lastT,5000):0;lastT=now;if(!d||document.hidden||!ex||ex.done)return;
+ const qs=ex.mode==='kitap'?(PAGES[ex.pg]&&PAGES[ex.pg][0]!=='cover'?PAGES[ex.pg]:[]):[ex.i];qs.forEach(i=>ex.ts[i]=(ex.ts[i]||0)+d/qs.length)}
+function curSec(){if(ex.mode==='kitap'){const p=PAGES[ex.pg];return p&&p[0]!=='cover'?Q[p[0]].s:null}return Q[ex.i]&&Q[ex.i].s}
+function chip(){const c=$('chip');if(!c)return;const s=curSec();if(!s){c.textContent='';return}let ms=0;Q.forEach((q,i)=>{if(q.s===s)ms+=ex.ts[i]||0});const m=Math.floor(ms/60000);c.textContent=`${SH[s]} ${m}/${REC[s]} dk`;c.classList.toggle('over',m>=REC[s]);c.title=`Bu bölüme harcanan süre / önerilen süre`}
+function startTimer(){clearInterval(tick);lastT=0;const up=()=>{if(!ex||ex.done){clearInterval(tick);return}accrue();const r=LIM-(Date.now()-ex.t0);if(r<=0){finish();return}
+ const t=$('tm');if(t){t.textContent=`${Math.floor(r/60000)}:${pad(Math.floor(r/1000)%60)}`;t.classList.toggle('low',r<600000)}chip();save()};up();tick=setInterval(up,1000)}
+let unloading=false;addEventListener('beforeunload',()=>{unloading=true});addEventListener('pagehide',()=>{unloading=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!unloading&&VIEW==='exam'&&ex&&!ex.done&&ex.focus&&$('tm')&&$('deneme').classList.contains('on')){ex.leaves++;save()}});
+function setFocus(on){document.body.classList.toggle('focus',!!on);if(ex&&!ex.done){ex.focus=!!on;save()}
+ try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+
+/* ---------- Görünüm yönlendirici ---------- */
+const backBtn=()=>`<button class="back" id="b0">← Tüm denemeler</button>`;
+function bindBack(){const b=$('b0');if(b)b.onclick=()=>{clearInterval(tick);closeOptik();setFocus(false);sel('');view();scrollTo(0,0)}}
+function view(){clearInterval(tick);if(VIEW==='quiz')return quiz();if(VIEW==='defter')return defter();if(VIEW==='mini')return miniSetup();
+ if(VIEW==='list'||!EXID)return list();if(!ex)return intro();if(ex.done){document.body.classList.remove('focus');return result()}
+ document.body.classList.toggle('focus',!!ex.focus);return ex.mode==='kitap'?book():classic()}
+
+/* ---------- Liste ---------- */
+function list(){document.body.classList.remove('focus');const el=$('exam');const dc=getD().length;
+ el.innerHTML=`<div class="xl">${Object.keys(XN).map(id=>{const e=S.get(exKey(id),null),n=netOf(id);const st=!e?(id==='k'?'Her başlatışta yeni sorular':'Henüz çözülmedi'):e.done?`Son sonuç: <b>${f(n)}</b> net`:'Devam ediyor';const bt=!e?'Başla':e.done?'Sonucu gör':'Devam et';
+  return `<div class="xc"><div class="xh"><h3>${XN[id][0]}</h3><span class="tag${id==='2'?' hard':''}">${XN[id][2]}</span></div><p class="mut" style="margin:6px 0 10px">${XN[id][1]}</p><div class="small" style="margin-bottom:14px">80 soru · 110 dakika · ${st}</div><button class="btn ${e&&!e.done?'ac':''}" data-x="${id}">${bt}</button></div>`}).join('')}</div>
+ <h2 class="xsec">Pratik</h2>
+ <div class="xl">
+  <div class="xc"><div class="xh"><h3>Mini test</h3><span class="tag">Kısa</span></div><p class="mut" style="margin:6px 0 14px">Bir bölümden ya da tüm bölümlerden karışık 5, 10 veya 20 soruluk süreli test. En az gördüğün sorular önce gelir.</p><button class="btn" id="gm">Mini test oluştur</button></div>
+  <div class="xc"><div class="xh"><h3>Yanlış defteri</h3><span class="tag${dc?' hard':''}">${dc} soru</span></div><p class="mut" style="margin:6px 0 14px">Denemelerde ve mini testlerde yanlış ya da boş bıraktığın sorular burada birikir. Kartlarla tekrar et veya akıllı tekrarla yeniden çöz; doğru yaptığın soru defterden düşer.</p><div class="row"><button class="btn" id="gd"${dc?'':' disabled'}>Defteri aç</button><button class="btn o" id="gt"${dc?'':' disabled'}>Akıllı tekrar</button></div></div>
+ </div>`;
+ el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{sel(b.dataset.x);view();scrollTo(0,0)});
+ $('gm').onclick=()=>{VIEW='mini';view();scrollTo(0,0)};
+ $('gd').onclick=()=>{VIEW='defter';DK=0;DSEC='';view();scrollTo(0,0)};
+ $('gt').onclick=()=>startQuiz('tekrar',shuffle(getD().map(z=>z.k)),0)}
+
+/* ---------- Giriş ---------- */
+function intro(){const el=$('exam');const k=EXID==='k';
+ el.innerHTML=`${backBtn()}<div class="intro"><h2>${XN[EXID][0]}</h2><p class="mut" style="margin:0">${XN[EXID][1]}.${k?'':' Gerçek AGS\'nin bölüm ve soru dağılımıyla hazırlanmış özgün sorular.'}</p><div class="facts"><div><b>80</b><span class="small">soru</span></div><div><b>110</b><span class="small">dakika</span></div><div><b>4 : 1</b><span class="small">yanlış doğruyu götürür</span></div></div>
+ <ul class="rules"><li>Sözel 15 · Sayısal 15 · Tarih 6 · Coğrafya 6 · Eğitim bilimleri 30 · Mevzuat 8</li><li>Emin olmadığın soruyu <b>sonra dön</b> diye işaretle; sınav sonunda bu sorulara tek dokunuşla dönersin.</li><li>Yanlış olduğunu bildiğin şıkların üstünü çizerek ele.</li><li>Üstte bulunduğun bölüme harcadığın süre görünür; önerilen süreyi aşınca kırmızıya döner.</li><li>Sayfayı kapatsan da süre işler; döndüğünde kaldığın yerden devam edersin.</li></ul>
+ <label class="chk" style="color:var(--ink);margin:-4px 0 14px"><input type="checkbox" id="fmc"> Sınav modunda başlat: tam ekran, menüler gizli, sayfadan çıkışlar sayılır</label>
+ <div class="modes"><button class="btn ac" id="go">${k?'Yeni karışık deneme oluştur':'Sınavı başlat'}</button><button class="btn o" id="gob">Kitapçık görünümüyle başlat</button></div><p class="small" style="margin:10px 0 0">Kitapçık görünümünde sorular iki sütunlu sayfalarda durur, cevaplar ayrı optik forma işaretlenir. Sınav sırasında iki görünüm arasında geçebilirsin.</p></div>`;
+ const go=mode=>{const fm=$('fmc').checked;const e={v:2,t0:Date.now(),ans:{},flag:{},elim:{},ts:{},leaves:0,i:0,pg:0,done:false,mode,focus:fm};if(k)e.items=buildMixed();ex=e;Q=buildQ(EXID,ex);N=Q.length;PAGES=buildPages();save();if(fm)setFocus(true);view();scrollTo(0,0)};
+ $('go').onclick=()=>go('');$('gob').onclick=()=>go('kitap');bindBack()}
+
+function buildMixed(){const items=[];for(const s of Object.keys(SEC)){const need=SEC[s][1],units=[];
+ for(const x of [1,2]){let g=null;POOL[x].forEach(q=>{if(q.s!==s)return;if(q.p){if(g&&g.p===q.p){g.list.push(q);return}g={p:q.p,list:[q]};units.push(g)}else{g=null;units.push({p:'',list:[q]})}})}
+ shuffle(units);const pick=[];let c=0,gr=0;for(const u of units){if(u.p&&gr>=2)continue;if(c+u.list.length<=need){pick.push(u);c+=u.list.length;if(u.p)gr++}if(c===need)break}
+ [...pick.filter(u=>!u.p),...pick.filter(u=>u.p)].forEach(u=>u.list.forEach(q=>items.push([q.x,q.i])))}return items}
+
+/* ---------- Ortak sınav çubuğu ---------- */
+function ebar(extra){const fl=Object.keys(ex.flag).length;return `<div class="ebar"><div class="eb1"><span class="timer" id="tm">--:--</span><span class="chip" id="chip"></span><span class="small" id="pgn"></span><button class="btn ac" id="fin">Bitir</button></div>
+ <div class="eb2">${extra||''}<button class="tb" id="sw">${ex.mode==='kitap'?'Klasik<span class="lg"> görünüm</span>':'Kitapçık<span class="lg"> görünümü</span>'}</button><button class="tb${ex.focus?' on':''}" id="fm" aria-pressed="${!!ex.focus}">Sınav modu</button><button class="tb" id="fl" title="Sıradaki işaretli soruya git">${FLAG}<span class="lg"> İşaretli:</span> <b id="flc">${fl}</b></button></div></div><div id="cf"></div>`}
+function bindBar(){bindBack();$('fin').onclick=()=>{closeOptik();ask()};$('fm').onclick=()=>{setFocus(!ex.focus);view()};$('fl').onclick=()=>nextFlag(false);$('sw').onclick=switchMode}
+function switchMode(){closeOptik();if(ex.mode==='kitap'){const p=PAGES[ex.pg];ex.i=p&&p[0]!=='cover'?p[0]:0;ex.mode=''}else{ex.mode='kitap';ex.pg=pageOf(ex.i)}save();view()}
+function nextFlag(fromStart){const fl=Object.keys(ex.flag).map(Number).sort((a,b)=>a-b);if(!fl.length){toast('İşaretli soru yok');return}
+ const cur=fromStart?-1:(ex.mode==='kitap'?(PAGES[ex.pg][0]==='cover'?-1:Math.max(...PAGES[ex.pg])):ex.i);const nx=fl.find(i=>i>cur);const t=nx==null?fl[0]:nx;
+ if(ex.mode==='kitap'){ex.pg=pageOf(t);save();view()}else{ex.i=t;save();view()}scrollTo(0,0)}
+function ask(){const b=N-Object.keys(ex.ans).length,fl=Object.keys(ex.flag).length;
+ $('cf').innerHTML=`<div class="dlg"><b>Sınavı bitirmek istiyor musun?</b><p style="margin:6px 0 12px">${b?b+' soru boş.':'Bütün sorular işaretli.'}${fl?` ${fl} soruyu "sonra dön" diye işaretledin.`:''}</p><div class="row"><button class="btn ac" id="yes">Bitir</button>${fl?'<button class="btn o" id="gofl">İşaretlilere dön</button>':''}<button class="btn o" id="no">Devam et</button></div></div>`;
+ $('yes').onclick=finish;$('no').onclick=()=>$('cf').innerHTML='';if(fl)$('gofl').onclick=()=>nextFlag(true);scrollTo(0,0)}
+
+/* ---------- Klasik görünüm ---------- */
+function classic(){const el=$('exam'),i=ex.i,q=Q[i],elim=ex.elim[i]||[];
+ el.innerHTML=backBtn()+ebar()+`<div class="qcard"><div class="qtop"><span class="sec">${SEC[q.s][0]} · ${esc(TOPIC(q.t))}</span><button class="tb${ex.flag[i]?' on':''}" id="qf" aria-pressed="${!!ex.flag[i]}">${FLAG} ${ex.flag[i]?'İşaretlendi':'Sonra dön'}</button></div>
+ ${q.p?`<div class="shared">${stemAt(Q,i)}</div>`:''}<div class="stem"><b>${i+1}.</b> ${q.stem}</div>
+ <div class="opts">${q.o.map((o,j)=>{const x=elim.includes(j);return `<div class="optw${x?' el':''}"><button class="opt${ex.ans[i]===j?' sel':''}" data-o="${j}"><span class="l">${L[j]}</span><span class="ot">${o}</span></button><button class="x2" data-x="${j}" aria-label="${L[j]} şıkkını ${x?'geri al':'ele'}" title="${x?'Geri al':'Şıkkı ele'}">${x?'↺':'✕'}</button></div>`}).join('')}</div>
+ <p class="small hint">✕ ile şıkkı ele. Klavyede A–E ile işaretle, ← → ile gezin, F ile işaretle.</p>
+ <div class="enav"><button class="btn o" id="prv"${i===0?' disabled':''}>Önceki</button><button class="btn" id="nxt">${i===N-1?'Bitir':'Sonraki'}</button></div></div>
+ <details class="map"${mapOpen?' open':''}><summary>Cevap kâğıdı · ${Object.keys(ex.ans).length}/${N} işaretli</summary><div class="grid">${Q.map((_,j)=>`<button data-j="${j}" class="${ex.ans[j]!=null?'a':''}${j===i?' c':''}${ex.flag[j]?' f':''}" aria-label="${j+1}. soru">${j+1}</button>`).join('')}</div><p class="small" style="margin:8px 0 0">Turuncu çizgi: sonra dönmek için işaretlenen sorular.</p></details>`;
+ $('pgn').textContent=`${i+1} / ${N}`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+ el.querySelectorAll('.x2').forEach(b=>b.onclick=()=>{const j=+b.dataset.x,a=ex.elim[i]||[];ex.elim[i]=a.includes(j)?a.filter(z=>z!==j):[...a,j];if(!ex.elim[i].length)delete ex.elim[i];save();classic()});
+ $('qf').onclick=()=>{toggleFlag(i);classic()};
+ $('prv').onclick=()=>move(-1);$('nxt').onclick=()=>{if(i===N-1)return ask();move(1)};
+ el.querySelector('details.map').addEventListener('toggle',e=>mapOpen=e.target.open);
+ el.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;save();classic()});
+ bindBar();startTimer()}
+function pick(j){const i=ex.i;if(ex.ans[i]===j)delete ex.ans[i];else ex.ans[i]=j;save();classic()}
+function move(d){const j=ex.i+d;if(j<0||j>=N)return;ex.i=j;save();classic();const c=document.querySelector('.qcard');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})}
+function toggleFlag(i){if(ex.flag[i])delete ex.flag[i];else ex.flag[i]=1;save();const c=$('flc');if(c)c.textContent=Object.keys(ex.flag).length}
+
+/* ---------- Kitapçık görünümü ---------- */
+function buildPages(){const PER=matchMedia('(max-width:860px)').matches?2:4;const pg=[["cover"]];let cur=null,last=null;
+ Q.forEach((q,i)=>{const nsec=last==null||Q[last].s!==q.s;const grp=last!=null&&q.p&&q.p===Q[last].p;if(nsec||(!grp&&(cur.length>=PER||(q.p&&cur.length>0)))){cur=[];pg.push(cur)}cur.push(i);last=i});return pg}
+const pageOf=i=>Math.max(0,PAGES.findIndex(p=>p.includes(i)));
+function pageHTML(p,n){const nm=XN[EXID][0];if(p[0]==="cover")return `<div class="page"><div class="phd"><span>AGS Hazırlık 2027</span><span>${nm}</span></div><div class="cover"><h2>AKADEMİ GİRİŞ SINAVI<br>${nm.toLocaleUpperCase('tr')}</h2><div>Soru sayısı: ${N} · Süre: 110 dakika</div><table>${Object.values(SEC).map(([s,c])=>`<tr><td style="text-align:start">${s}</td><td>${c} soru</td></tr>`).join('')}</table><div class="warn"><b>Adayın dikkatine</b><br>Cevaplarınızı optik forma işaretleyiniz; kitapçığa yapılan işaretlemeler değerlendirilmez. 4 yanlış cevap 1 doğru cevabı götürür.<br><br>Kitapçıktaki bir şıkka dokunarak üstünü çizebilir (eleme), soru numarasının yanındaki bayrakla soruyu sonra dönmek için işaretleyebilirsiniz.</div></div><div class="pft">Diğer sayfaya geçiniz.</div></div>`;
+ let h='',prev=null;const s0=Q[p[0]].s;if(p[0]===Q.findIndex(q=>q.s===s0))h+=`<div class="sech">${SEC[s0][0].toLocaleUpperCase('tr')} TESTİ · ${SEC[s0][1]} soru</div>`;
+ p.forEach(i=>{const q=Q[i],el=ex.elim[i]||[];if(q.p&&q.p!==prev){h+=`<div class="bs">${stemAt(Q,i)}</div>`;prev=q.p}
+  h+=`<div class="bq"><button type="button" class="bfl${ex.flag[i]?' on':''}" data-fq="${i}" aria-label="${i+1}. soruyu sonra dönmek için işaretle" aria-pressed="${!!ex.flag[i]}">${FLAG}</button><b>${i+1}.</b> ${q.stem}<ol>${q.o.map((o,j)=>`<li data-eq="${i}" data-ej="${j}" class="${el.includes(j)?'el':''}">${L[j]}) ${o}</li>`).join('')}</ol></div>`});
+ return `<div class="page"><div class="phd"><span>AGS ${nm}</span><span>${SEC[s0][0]}</span></div><div class="cols">${h}</div><div class="pft">${n===PAGES.length-1?'Test bitti. Cevaplarınızı kontrol ediniz.':'Diğer sayfaya geçiniz.'} · ${n+1}</div></div>`}
+function optikHTML(){let h='',ps=null;Q.forEach((q,i)=>{if(q.s!==ps){h+=`<div class="os">${SEC[q.s][0]}</div>`;ps=q.s}h+=`<div class="orow${ex.flag[i]?' fl':''}" data-r="${i}"><b>${i+1}</b>${L.split('').map((l,j)=>`<button type="button" data-q="${i}" data-o="${j}" class="${ex.ans[i]===j?'f':''}" aria-label="${i+1}. soru ${l} şıkkı" aria-pressed="${ex.ans[i]===j}">${l}</button>`).join('')}</div>`});return h}
+function closeOptik(){if(!$('optik'))window.__pos=null;const o=$('optik');if(o){o.classList.remove('open');$('oback').classList.remove('open')}document.body.classList.remove('lock')}
+let BK=null;
+function book(){const el=$('exam'),n=PAGES.length;
+ el.innerHTML=backBtn()+ebar('<button class="tb okbtn" id="okb">Optik form</button>')+`<div class="bk"><div><div class="pages" id="pages" tabindex="0" aria-label="Kitapçık sayfaları">${PAGES.map(pageHTML).join('')}</div>
  <div class="pnav"><button class="btn o" id="pp">Önceki sayfa</button><span class="small" id="pc"></span><button class="btn" id="pn">Sonraki sayfa</button></div></div>
- <div class="oback" id="oback"></div>
- <div class="optik" id="optik" role="dialog" aria-label="Optik cevap formu"><div class="ohd"><div><h3>CEVAP KÂĞIDI</h3><small id="ocnt"></small></div><button type="button" class="ox" id="okc" aria-label="Optik formu kapat">×</button></div><div class="obody" id="obody">${optikHTML()}</div></div></div>`;
+ <div class="oback" id="oback"></div><div class="optik" id="optik" role="dialog" aria-label="Optik cevap formu"><div class="ohd"><div><h3>CEVAP KÂĞIDI</h3><small id="ocnt"></small></div><button type="button" class="ox" id="okc" aria-label="Optik formu kapat">×</button></div><div class="obody" id="obody">${optikHTML()}</div></div></div>`;
  const pages=$('pages'),optik=$('optik'),pc=[...pages.children];
- let k=Math.max(0,Math.min(n-1,ex.pg||0));
- const fit=()=>{pages.style.height=pc[k].offsetHeight+'px'};
+ const pos=()=>{if(!matchMedia('(min-width:861px)').matches){optik.style.top='';optik.style.maxHeight='';return}const eb=el.querySelector('.ebar'),bk=el.querySelector('.bk');if(!eb||!bk)return;const top=(document.body.classList.contains('focus')?0:62)+eb.offsetHeight+12;optik.style.top=top+'px';const room=Math.min(innerHeight-top-16,bk.getBoundingClientRect().bottom-top);optik.style.maxHeight=Math.max(160,room)+'px'};pos();if(!window.__opos){window.__opos=1;addEventListener('resize',()=>window.__pos&&window.__pos(),{passive:true});addEventListener('scroll',()=>window.__pos&&window.__pos(),{passive:true})}window.__pos=pos;let k=Math.max(0,Math.min(n-1,ex.pg||0)),busy=0;
+ const fit=()=>{if(pc[k])pages.style.height=pc[k].offsetHeight+'px'};
  const ro=new ResizeObserver(()=>{fit();pages.scrollLeft=k*pages.clientWidth});ro.observe(pages);
  const cnt=()=>{const c=Object.keys(ex.ans).length;$('pc').textContent=`${c}/${N} işaretli`;$('ocnt').textContent=`${c}/${N} işaretli`};
- const mark=()=>{$('pgn').textContent=`Sayfa ${k+1} / ${n}`;$('pp').disabled=k===0;$('pn').textContent=k===n-1?'Bitir':'Sonraki sayfa';cnt();
-  optik.querySelectorAll('.orow.cur').forEach(r=>r.classList.remove('cur'));
-  const rows=PAGES[k][0]==='cover'?[]:PAGES[k].map(i=>optik.querySelector(`.orow[data-r="${i}"]`));rows.forEach(r=>r.classList.add('cur'));
-  if(rows[0]){const ob=optik;ob.scrollTo({top:Math.max(0,rows[0].offsetTop-96),behavior:'smooth'})}
-  fit();if(ex.pg!==k){ex.pg=k;save()}};
- let busy=0;const go=j=>{j=Math.max(0,Math.min(n-1,j));if(j===k)return;k=j;busy=Date.now();pages.scrollTo({left:k*pages.clientWidth,behavior:'smooth'});mark()};
+ const mark=()=>{$('pgn').textContent=`Sayfa ${k+1}/${n}`;$('pp').disabled=k===0;$('pn').textContent=k===n-1?'Bitir':'Sonraki sayfa';cnt();
+  optik.querySelectorAll('.orow.cur').forEach(r=>r.classList.remove('cur'));const rows=PAGES[k][0]==='cover'?[]:PAGES[k].map(i=>optik.querySelector(`.orow[data-r="${i}"]`));rows.forEach(r=>r.classList.add('cur'));
+  if(rows[0])optik.scrollTo({top:Math.max(0,rows[0].offsetTop-96),behavior:'smooth'});fit();pos();if(ex.pg!==k){ex.pg=k;save()}chip()};
+ const go=j=>{j=Math.max(0,Math.min(n-1,j));if(j===k)return;k=j;busy=Date.now();pages.scrollTo({left:k*pages.clientWidth,behavior:'smooth'});mark()};
  let st;pages.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=pages.clientWidth,j=Math.round(pages.scrollLeft/w);if(Date.now()-busy>800&&Math.abs(pages.scrollLeft-j*w)<3&&j!==k){k=Math.max(0,Math.min(n-1,j));mark()}},90)},{passive:true});
- $('pp').onclick=()=>go(k-1);$('pn').onclick=()=>{if(k===n-1)return ask();go(k+1);const off=el.querySelector('.ebar').getBoundingClientRect().bottom+10,y=el.querySelector('.bk').getBoundingClientRect().top;if(y<off)scrollBy({top:y-off,behavior:'smooth'})};
+ $('pp').onclick=()=>go(k-1);
+ $('pn').onclick=()=>{if(k===n-1)return ask();go(k+1);const off=el.querySelector('.ebar').getBoundingClientRect().bottom+10,y=el.querySelector('.bk').getBoundingClientRect().top;if(y<off)scrollBy({top:y-off,behavior:'smooth'})};
  const open=()=>{optik.classList.add('open');$('oback').classList.add('open');document.body.classList.add('lock');mark()};
- const close=()=>{optik.classList.remove('open');$('oback').classList.remove('open');document.body.classList.remove('lock')};
- $('okb').onclick=open;$('okc').onclick=close;$('oback').onclick=close;
- /* Aşağı kaydırarak kapatma */
- let y0=null;const hd=optik.querySelector('.ohd');
- hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
- hd.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>50)close();y0=null},{passive:true});
+ $('okb').onclick=open;$('okc').onclick=closeOptik;$('oback').onclick=closeOptik;
+ let y0=null;const hd=optik.querySelector('.ohd');hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});hd.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>50)closeOptik();y0=null},{passive:true});
  $('obody').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();
   b.parentElement.querySelectorAll('button').forEach(x=>{const on=ex.ans[i]===+x.dataset.o;x.classList.toggle('f',on);x.setAttribute('aria-pressed',on)});cnt()});
- if(bookKey)removeEventListener('keydown',bookKey);
- bookKey=e=>{if(!$('pages')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){e.preventDefault();go(k+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(k-1)}};
- addEventListener('keydown',bookKey);
- $('sw').onclick=()=>{close();ro.disconnect();ex.mode='';const p=PAGES[k];ex.i=p&&p[0]!=='cover'?p[0]:0;save();view()};
- $('fin').onclick=()=>{close();ask()};bindBack();
- requestAnimationFrame(()=>{pages.scrollLeft=k*pages.clientWidth;mark()});
- const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0){close();ro.disconnect();return finish()}const m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s2).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
- up();tick=setInterval(up,1000)}
-{const c=+S.get('ags_cur',0)||0;const e1=S.get('ags_exam1',null);if(c)sel(c);else if(e1&&!e1.done)sel(1)}
-view();
+ pages.addEventListener('click',e=>{const fb=e.target.closest('.bfl');if(fb){const i=+fb.dataset.fq;toggleFlag(i);const on=!!ex.flag[i];fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);optik.querySelector(`.orow[data-r="${i}"]`).classList.toggle('fl',on);return}
+  const li=e.target.closest('li[data-eq]');if(li){const i=+li.dataset.eq,j=+li.dataset.ej,a=ex.elim[i]||[];ex.elim[i]=a.includes(j)?a.filter(z=>z!==j):[...a,j];if(!ex.elim[i].length)delete ex.elim[i];li.classList.toggle('el');save()}});
+ BK={go:d=>go(k+d)};
+ bindBar();requestAnimationFrame(()=>{pages.scrollLeft=k*pages.clientWidth;mark()});startTimer()}
+
+/* Klavye */
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||''))return;if(!$('deneme').classList.contains('on'))return;
+ if(e.key==='Escape'){closeOptik();return}
+ if(VIEW==='exam'&&ex&&!ex.done&&$('tm')){if(ex.mode==='kitap'){if(e.key==='ArrowRight'){e.preventDefault();BK&&BK.go(1)}if(e.key==='ArrowLeft'){e.preventDefault();BK&&BK.go(-1)}return}
+  const k=e.key.toLowerCase(),ix='abcde'.indexOf(k);if(ix>=0&&!e.metaKey&&!e.ctrlKey){pick(ix);return}if(k==='f'){toggleFlag(ex.i);classic();return}if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+ if(VIEW==='quiz'&&QZ&&!QZ.done){const ix='abcde'.indexOf(e.key.toLowerCase());if(ix>=0)qpick(ix)}});
+
+/* ---------- Bitiş ---------- */
+function finish(){clearInterval(tick);accrue();closeOptik();setFocus(false);if(!ex||ex.done)return;ex.done=true;ex.t1=Math.min(Date.now(),ex.t0+LIM);const[r,t]=score(Q,ex);
+ const n={};Object.keys(SEC).forEach(k=>n[k]=Math.round(r[k].n*100)/100);
+ const lid=EXID==='k'?'sitek'+ex.t0:'site'+EXID;const dl=S.get('ags_denemeler',[]).filter(x=>x.id!==lid);
+ dl.push({id:lid,date:ymd(new Date()),name:EXID==='k'?'Karışık deneme':'Site denemesi '+EXID,n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);
+ {const dn=S.get('ags_done',[]);if(!dn.includes(EXID))S.set('ags_done',[...dn,EXID])}
+ if(EXID==='k')S.set('ags_mixcount',S.get('ags_mixcount',0)+1);
+ addDefter(Q.filter((q,i)=>ex.ans[i]!==q.a));
+ S.set('ags_weak',{keys:karne(Q,ex).filter(x=>x.weak).map(x=>x.k),from:XN[EXID][0]});
+ save();drawN();drawBadges();drawK();rfilter='all';scrollTo(0,0);view()}
+function karne(list,e){const m={};list.forEach((q,i)=>{const z=m[q.t]||(m[q.t]={k:q.t,d:0,y:0,b:0,n:0});z.n++;const a=e.ans[i];if(a==null)z.b++;else if(a===q.a)z.d++;else z.y++});
+ const arr=Object.values(m).map(z=>({...z,p:z.d/z.n})).sort((a,b)=>a.p-b.p||b.n-a.n);arr.filter(z=>z.p<1).slice(0,3).forEach(z=>z.weak=true);return arr}
+
+/* ---------- Sonuç ---------- */
+function result(){const[r,t]=score(Q,ex);const dur=ex.t1-ex.t0;const kr=karne(Q,ex);const wrong=Q.map((q,i)=>i).filter(i=>ex.ans[i]!==Q[i].a);const fl=Object.keys(ex.flag).length;
+ const rows=Object.entries(SEC).map(([k,[n,q,avg]])=>`<tr><td>${n}</td><td>${r[k].d}</td><td>${r[k].y}</td><td>${r[k].b}</td><td><b>${f(r[k].n)}</b></td><td>${f(avg)}</td></tr>`).join('');
+ const secMs={};Q.forEach((q,i)=>secMs[q.s]=(secMs[q.s]||0)+(ex.ts[i]||0));const maxM=Math.max(...Object.keys(SEC).map(s=>Math.max(secMs[s]||0,REC[s]*60000)));
+ const slow=Q.map((q,i)=>({i,ms:ex.ts[i]||0})).filter(z=>z.ms>=1000).sort((a,b)=>b.ms-a.ms).slice(0,5);
+ const st=i=>ex.ans[i]==null?'b':ex.ans[i]===Q[i].a?'d':'y';const STN={d:'<span class="ok">Doğru</span>',y:'<span class="no">Yanlış</span>',b:'<span class="mut">Boş</span>'};
+ const listH=Q.map((q,i)=>{const s=st(i);if(rfilter==='wrong'&&s==='d')return'';if(rfilter==='flag'&&!ex.flag[i])return'';const a=ex.ans[i];
+  return `<div class="rv" id="rv${i}"><div class="sec">${i+1}. soru · ${SEC[q.s][0]} · ${esc(TOPIC(q.t))}${ex.flag[i]?' · işaretli':''}${ex.ts[i]?` · <span class="tm">${mmss(ex.ts[i])}</span>`:''}</div>${q.p?`<div class="shared">${stemAt(Q,i)}</div>`:''}<div class="stem">${q.stem}</div><div class="k">${s==='d'?`${STN.d} · ${L[a]}) ${q.o[a]}`:`${s==='y'?`${STN.y} · Senin cevabın: ${L[a]})`:STN.b} · Doğru cevap: <b>${L[q.a]}) ${q.o[q.a]}</b>`}</div><div class="exp">${q.e}</div></div>`}).join('');
+ $('exam').innerHTML=`${backBtn()}<div class="res"><h2>${XN[EXID][0]} sonucu</h2>
+ <div class="rnav"><a href="#rs-ozet">Özet</a><a href="#rs-karne">Konu karnesi</a><a href="#rs-sure">Süre analizi</a><a href="#rs-soru">Sorular</a></div>
+ <div class="rsec" id="rs-ozet" style="margin-top:0"><div class="big"><div><b>${f(t)}</b><span class="small">toplam net / ${N}</span></div><div><b>30,3</b><span class="small">2026 ortalaması</span></div><div><b>${Math.round(dur/60000)} dk</b><span class="small">süre</span></div></div>
+ <div class="pct">Tahmini yüzdelik dilim: <b>%${PCT(t)}</b>. Yani 2026 adaylarının yaklaşık yüzde ${PCT(t)} kadarı bu netin altında kaldı. <span class="small">Kaba tahmindir: ÖSYM'nin açıkladığı ortalama (30,3) ve bölüm sapmalarından türetilmiş normal dağılım varsayımına dayanır, resmî sıralama değildir. Bu denemenin zorluğu gerçek sınavdan farklı olabilir.</span></div>
+ ${ex.leaves?`<p class="small">Sınav sırasında sayfadan <b>${ex.leaves}</b> kez ayrıldın.${ex.leaves?' Gerçek sınavda dikkat dağınıklığına dikkat.':''}</p>`:''}
+ <div class="scroll"><table class="t"><tr><th>Bölüm</th><th>D</th><th>Y</th><th>B</th><th>Net</th><th>2026 ort.</th></tr>${rows}</table></div>
+ <div class="row" style="margin-top:16px"><button class="btn ac" id="rt"${wrong.length?'':' disabled'}>Yanlış ve boşları tekrar çöz (${wrong.length})</button><button class="btn o" id="again">${EXID==='k'?'Yeni karışık deneme':'Yeniden çöz'}</button><a class="btn o" href="#netler" style="text-decoration:none;display:inline-grid;place-items:center">Netlerim</a></div>
+ <p class="small">Yanlış ve boş bıraktığın ${wrong.length} soru yanlış defterine eklendi. Sonuç Netlerim sekmesine kaydedildi.</p></div>
+ <div class="rsec" id="rs-karne"><h3>Konu karnesi</h3>
+ ${kr.some(z=>z.weak)?`<div class="weakbox"><b>En zayıf konuların:</b> ${kr.filter(z=>z.weak).map(z=>esc(TOPIC(z.k))).join(', ')}.<div class="row" style="margin-top:10px"><a class="btn" href="#konular" style="text-decoration:none;display:inline-grid;place-items:center">Konular sekmesinde gör</a><button class="btn o" id="wkmini">Bu konulardan mini test</button></div></div>`:'<p class="mut">Bütün konularda tam isabet!</p>'}
+ ${kr.map(z=>`<div class="kr${z.weak?' weak':''}"><span>${esc(TOPIC(z.k))}</span><div class="kb"><i style="width:${Math.round(z.p*100)}%"></i></div><span class="kn">${z.d}/${z.n} doğru</span></div>`).join('')}</div>
+ <div class="rsec" id="rs-sure"><h3>Süre analizi</h3><p class="small" style="margin-top:0">Siyah çubuk harcadığın süre, kırmızı çizgi önerilen süre. Önerilen süreyi aşan bölüm kırmızı görünür.</p>
+ ${Object.keys(SEC).map(s=>{const m=secMs[s]||0,over=m>REC[s]*60000;return `<div class="tr2"><span>${SH[s]}</span><div class="b"><i class="${over?'over':''}" style="width:${m/maxM*100}%"></i><em style="left:${REC[s]*60000/maxM*100}%"></em></div><span class="small" style="text-align:end">${Math.round(m/60000)} / ${REC[s]} dk</span></div>`}).join('')}
+ ${slow.length?`<h3 style="margin:18px 0 6px;font-size:16px">En çok vakit aldığın sorular</h3>${slow.map(z=>`<div class="slow"><a href="#rv${z.i}">${z.i+1}.</a><span>${SH[Q[z.i].s]} · ${esc(TOPIC(Q[z.i].t))}</span><span>${mmss(z.ms)} · ${STN[st(z.i)]}</span></div>`).join('')}`:''}</div>
+ <div class="rsec" id="rs-soru"><h3>Sorular ve açıklamalar</h3><div class="flt"><button data-f="all" class="${rfilter==='all'?'on':''}">Tümü</button><button data-f="wrong" class="${rfilter==='wrong'?'on':''}">Yanlış ve boşlar</button><button data-f="flag" class="${rfilter==='flag'?'on':''}"${fl?'':' disabled'}>İşaretlediklerim (${fl})</button></div>${listH||'<p class="mut">Bu filtrede soru yok.</p>'}</div></div>`;
+ $('again').onclick=()=>{ex=null;S.set(exKey(EXID),null);view();scrollTo(0,0)};
+ $('rt').onclick=()=>startQuiz('tekrar',wrong.map(i=>qkey(Q[i])),0);
+ const wm=$('wkmini');if(wm)wm.onclick=()=>{const ks=kr.filter(z=>z.weak).map(z=>z.k);const pool=ALL.filter(q=>ks.includes(q.t));startQuiz('mini',pickLeastSeen(pool,Math.min(10,pool.length)).map(qkey),Math.min(10,pool.length),'Zayıf konular')};
+ document.querySelectorAll('.res .flt button').forEach(b=>b.onclick=()=>{rfilter=b.dataset.f;result();$('rs-soru').scrollIntoView()});
+ document.querySelectorAll('.res a[href^="#r"]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+ bindBack()}
+
+/* ---------- Mini test ve akıllı tekrar ---------- */
+let QZ=S.get('ags_quiz',null);if(QZ){QZ.elim={};QZ=migrate('quiz',QZ)}
+const saveQZ=()=>S.set('ags_quiz',QZ);
+function pickLeastSeen(pool,n){const seen=S.get('ags_seen',{});return shuffle([...pool]).sort((a,b)=>(seen[qkey(a)]||0)-(seen[qkey(b)]||0)).slice(0,n)}
+function startQuiz(type,keys,mins,label){if(!keys.length){toast('Soru yok');return}QZ={v:2,type,keys,ans:{},k:0,t0:Date.now(),lim:mins?mins*60000:0,done:false,label:label||'',res:{}};saveQZ();clearInterval(tick);setFocus(false);VIEW='quiz';view();scrollTo(0,0)}
+let MS={s:'eb',n:10};
+function miniSetup(){const el=$('exam');const cnt=s=>s==='all'?ALL.length:ALL.filter(q=>q.s===s).length;
+ el.innerHTML=`<button class="back" id="mb">← Tüm denemeler</button><div class="intro"><h2>Mini test</h2><p class="mut" style="margin:0 0 6px">Bir bölüm seç, soru sayısını belirle. Süre soru başına 1 dakika: gerçek sınav temposundan biraz hızlı, baskı altında çözme alıştırması.</p>
+ <h3 style="font-size:16px;margin-top:16px">Bölüm</h3><div class="seg" id="msec">${[['all','Karışık'],...Object.entries(SEC).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button data-s="${k}" class="${MS.s===k?'on':''}">${n.replace(' ve TMES','')} <span class="small">(${cnt(k)})</span></button>`).join('')}</div>
+ <h3 style="font-size:16px">Soru sayısı</h3><div class="seg" id="mcnt">${[5,10,20].map(n=>`<button data-n="${n}" class="${MS.n===n?'on':''}"${cnt(MS.s)<n?' disabled':''}>${n} soru · ${n} dk</button>`).join('')}</div>
+ <button class="btn ac" id="mgo">Başlat</button><p class="small" style="margin:10px 0 0">Daha önce az gördüğün sorular önce gelir. Yanlışların yanlış defterine eklenir.</p></div>`;
+ $('mb').onclick=()=>{VIEW='list';view()};
+ $('msec').onclick=e=>{const b=e.target.closest('button');if(!b)return;MS.s=b.dataset.s;if(cnt(MS.s)<MS.n)MS.n=cnt(MS.s)>=10?10:5;miniSetup()};
+ $('mcnt').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;MS.n=+b.dataset.n;miniSetup()};
+ $('mgo').onclick=()=>{const pool=MS.s==='all'?ALL:ALL.filter(q=>q.s===MS.s);startQuiz('mini',pickLeastSeen(pool,MS.n).map(qkey),MS.n,MS.s==='all'?'Karışık':SEC[MS.s][0])}}
+function quiz(){const el=$('exam');if(!QZ){VIEW='list';return list()}if(QZ.done)return quizResult();
+ const keys=QZ.keys,n=keys.length,k=Math.min(QZ.k,n-1),q=fromKey(keys[k]);if(!q){QZ.done=true;saveQZ();return quizResult()}
+ const mini=QZ.type==='mini',a=QZ.ans[k],shown=!mini&&a!=null;
+ el.innerHTML=`<div class="qbar"><div><b>${mini?'Mini test':'Akıllı tekrar'}</b>${QZ.label?` · <span class="mut">${esc(QZ.label)}</span>`:''}<div class="small">${k+1} / ${n}</div></div><div class="row">${QZ.lim?'<span class="timer" id="qtm">--:--</span>':''}<button class="btn o" id="qend">${mini?'Bitir':'Bitir'}</button></div></div><div class="pbar"><i style="width:${(k)/n*100}%"></i></div>
+ <div class="qz"><div class="src">${SEC[q.s][0]} · ${esc(TOPIC(q.t))} · Deneme ${q.x}, ${q.i+1}. soru</div>${q.p?`<div class="shared">${stemOne(q)}</div>`:''}<div class="stem">${q.stem}</div>
+ <div class="opts">${q.o.map((o,j)=>{let c='';if(shown){if(j===q.a)c=' ok';else if(j===a)c=' no'}else if(a===j)c=' sel';return `<button class="opt${c}" data-o="${j}"${shown?' disabled':''}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ ${shown?`<div class="fb">${a===q.a?'<b class="ok">Doğru!</b> Bu soru yanlış defterinden çıkarıldı.':'<b class="no">Yanlış.</b> Soru defterde kalmaya devam ediyor.'}<div style="margin-top:6px">${q.e}</div></div>`:''}
+ <div class="enav">${mini?`<button class="btn o" id="qp"${k===0?' disabled':''}>Önceki</button>`:'<span></span>'}<button class="btn" id="qn"${!mini&&!shown?' disabled':''}>${k===n-1?'Sonucu gör':'Sonraki'}</button></div></div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qpick(+b.dataset.o));
+ $('qn').onclick=()=>{if(k===n-1){endQuiz();return}QZ.k=k+1;saveQZ();quiz();scrollTo(0,0)};
+ const qp=$('qp');if(qp)qp.onclick=()=>{QZ.k=k-1;saveQZ();quiz()};
+ $('qend').onclick=()=>{if(mini&&Object.keys(QZ.ans).length<n&&!$('qcf')){const d=document.createElement('div');d.id='qcf';d.className='dlg';d.innerHTML=`<b>Testi bitirmek istiyor musun?</b> ${n-Object.keys(QZ.ans).length} soru boş.<div class="row" style="margin-top:10px"><button class="btn ac" id="qy">Bitir</button><button class="btn o" id="qno">Devam et</button></div>`;el.querySelector('.qz').before(d);$('qy').onclick=endQuiz;$('qno').onclick=()=>d.remove();return}endQuiz()};
+ if(QZ.lim){clearInterval(tick);const up=()=>{const r=QZ.lim-(Date.now()-QZ.t0);if(r<=0){endQuiz();return}const t=$('qtm');if(t){t.textContent=`${Math.floor(r/60000)}:${pad(Math.floor(r/1000)%60)}`;t.classList.toggle('low',r<60000)}};up();tick=setInterval(up,1000)}}
+function qpick(j){const k=QZ.k,q=fromKey(QZ.keys[k]);if(!q)return;if(QZ.type==='mini'){if(QZ.ans[k]===j)delete QZ.ans[k];else QZ.ans[k]=j;saveQZ();quiz();return}
+ if(QZ.ans[k]!=null)return;QZ.ans[k]=j;const ok=j===q.a;QZ.res[k]=ok;if(ok)dropDefter(q);else addDefter([q]);saveQZ();quiz()}
+function endQuiz(){clearInterval(tick);if(!QZ||QZ.done)return;QZ.done=true;QZ.t1=Date.now();const seen=S.get('ags_seen',{});QZ.keys.forEach((k,i)=>{if(QZ.type==='mini'||QZ.ans[i]!=null)seen[k]=(seen[k]||0)+1});S.set('ags_seen',seen);
+ if(QZ.type==='mini'){addDefter(QZ.keys.map((k,i)=>({q:fromKey(k),i})).filter(z=>z.q&&QZ.ans[z.i]!==z.q.a).map(z=>z.q));S.set('ags_minis',S.get('ags_minis',0)+1)}
+ saveQZ();drawBadges();quiz();scrollTo(0,0)}
+function quizResult(){const el=$('exam'),mini=QZ.type==='mini',keys=QZ.keys;let d=0,y=0,b=0;keys.forEach((k,i)=>{const q=fromKey(k),a=QZ.ans[i];if(!q)return;if(a==null)b++;else if(a===q.a)d++;else y++});
+ const left=getD().length;
+ el.innerHTML=`<div class="res"><h2>${mini?'Mini test sonucu':'Akıllı tekrar bitti'}</h2>${QZ.label?`<p class="mut" style="margin:4px 0 0">${esc(QZ.label)}</p>`:''}
+ <div class="big"><div><b>${d}</b><span class="small">doğru</span></div><div><b>${y}</b><span class="small">yanlış</span></div><div><b>${b}</b><span class="small">${mini?'boş':'kalan'}</span></div>${mini?`<div><b>${f(d-y/4)}</b><span class="small">net</span></div>`:''}</div>
+ <p class="small">${mini?'Yanlış ve boşların yanlış defterine eklendi.':`Doğru yaptığın ${d} soru defterden çıkarıldı.`} Defterde şu an ${left} soru var.</p>
+ <div class="row"><button class="btn ac" id="qa">${mini?'Yeni mini test':left?'Defterdekileri tekrar çöz':'Listeye dön'}</button><button class="btn o" id="ql">Tüm denemeler</button></div>
+ ${mini?`<div class="rsec"><h3>Sorular ve açıklamalar</h3>${keys.map((k,i)=>{const q=fromKey(k);if(!q)return'';const a=QZ.ans[i],s=a==null?'b':a===q.a?'d':'y';return `<div class="rv"><div class="sec">${i+1}. soru · ${SEC[q.s][0]} · ${esc(TOPIC(q.t))}</div>${q.p?`<div class="shared">${stemOne(q)}</div>`:''}<div class="stem">${q.stem}</div><div class="k">${s==='d'?`<span class="ok">Doğru</span> · ${L[a]}) ${q.o[a]}`:`${s==='y'?`<span class="no">Yanlış</span> · Senin cevabın: ${L[a]})`:'<span class="mut">Boş</span>'} · Doğru cevap: <b>${L[q.a]}) ${q.o[q.a]}</b>`}</div><div class="exp">${q.e}</div></div>`}).join('')}</div>`:''}</div>`;
+ $('ql').onclick=()=>{QZ=null;S.set('ags_quiz',null);VIEW='list';view()};
+ $('qa').onclick=()=>{const was=QZ.type;QZ=null;S.set('ags_quiz',null);if(was==='mini'){VIEW='mini';view()}else if(getD().length)startQuiz('tekrar',shuffle(getD().map(z=>z.k)),0);else{VIEW='list';view()}}}
+
+/* ---------- Yanlış defteri (kartlar) ---------- */
+let DK=0,DSEC='',DSHOW=false;
+function defter(){const el=$('exam');const all=getD().filter(z=>fromKey(z.k));const items=DSEC?all.filter(z=>fromKey(z.k).s===DSEC):all;
+ const secs=[...new Set(all.map(z=>fromKey(z.k).s))];
+ if(!all.length){el.innerHTML=`<button class="back" id="db">← Tüm denemeler</button><div class="intro"><h2>Yanlış defteri</h2><p class="mut">Defterin boş. Deneme ya da mini test çözdükçe yanlış ve boş bıraktığın sorular buraya eklenir.</p></div>`;$('db').onclick=()=>{VIEW='list';view()};return}
+ if(DK>=items.length)DK=0;const z=items[DK],q=fromKey(z.k);
+ el.innerHTML=`<button class="back" id="db">← Tüm denemeler</button><div class="qbar"><div><b>Yanlış defteri</b><div class="small">${items.length?DK+1:0} / ${items.length} kart</div></div><button class="btn ac" id="dt">Akıllı tekrar</button></div>
+ <div class="seg" style="margin-top:14px"><button data-s="" class="${DSEC?'':'on'}">Tümü (${all.length})</button>${secs.map(s=>`<button data-s="${s}" class="${DSEC===s?'on':''}">${SH[s]} (${all.filter(y=>fromKey(y.k).s===s).length})</button>`).join('')}</div>
+ <div class="fc"><div class="src">${SEC[q.s][0]} · ${esc(TOPIC(q.t))} · Deneme ${q.x}, ${q.i+1}. soru · ${z.w} kez yanlış/boş</div>${q.p?`<div class="shared">${stemOne(q)}</div>`:''}<div class="stem">${q.stem}</div>
+ <ol class="opts">${q.o.map((o,j)=>`<li class="${DSHOW&&j===q.a?'ok':''}">${L[j]}) ${o}</li>`).join('')}</ol>
+ ${DSHOW?`<div class="exp">${q.e}</div><div class="row" style="margin-top:14px"><button class="btn" id="dl">Öğrendim, defterden çıkar</button><button class="btn o" id="dr">Tekrar göster</button></div>`:`<div class="row" style="margin-top:14px"><button class="btn" id="ds">Cevabı göster</button><button class="btn o" id="dn">Atla</button></div>`}</div>`;
+ $('db').onclick=()=>{VIEW='list';view()};$('dt').onclick=()=>startQuiz('tekrar',shuffle(items.map(y=>y.k)),0,DSEC?SEC[DSEC][0]:'');
+ el.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSEC=b.dataset.s;DK=0;DSHOW=false;defter()};
+ const nx=()=>{DSHOW=false;DK=(DK+1)%Math.max(1,items.length);defter()};
+ if(DSHOW){$('dl').onclick=()=>{dropDefter(q);DSHOW=false;drawBadges();defter()};$('dr').onclick=()=>{const d=getD(),ix=d.findIndex(y=>y.k===z.k);if(ix>=0){d.push(d.splice(ix,1)[0]);S.set('ags_defter',d)}DSHOW=false;defter()}}
+ else{$('ds').onclick=()=>{DSHOW=true;defter()};$('dn').onclick=nx}}
+
+/* ---------- Konular: zayıf konu bağlantısı ---------- */
+addEventListener('hashchange',()=>{const inD=location.hash==='#deneme';document.body.classList.toggle('focus',inD&&VIEW==='exam'&&!!ex&&!ex.done&&!!ex.focus);if(!inD)closeOptik();if(location.hash==='#konular')drawK();if(location.hash==='#netler'){drawN();drawBadges()}if(location.hash==='#deneme'&&VIEW==='list')list()});
 
 /* ---------- Netlerim ---------- */
 const DA=Object.entries(SEC);
-$('dg').innerHTML='<span class="h">Bölüm</span><span class="h">Doğru</span><span class="h">Yanlış</span>'+DA.map(([k,[n,q]])=>`<span>${n.split(' ')[0]} <span class="small">/${q}</span></span><input type="number" inputmode="numeric" min="0" max="${q}" id="d_${k}" aria-label="${n} doğru"><input type="number" inputmode="numeric" min="0" max="${q}" id="y_${k}" aria-label="${n} yanlış">`).join('');
-const pad=n=>String(n).padStart(2,'0');
-$('dDate').value=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+$('dg').innerHTML='<span class="h">Bölüm</span><span class="h">Doğru</span><span class="h">Yanlış</span>'+DA.map(([k,[n,q]])=>`<span>${SH[k]} <span class="small">/${q}</span></span><input type="number" inputmode="numeric" min="0" max="${q}" id="d_${k}" aria-label="${n} doğru"><input type="number" inputmode="numeric" min="0" max="${q}" id="y_${k}" aria-label="${n} yanlış">`).join('');
+$('dDate').value=ymd(today);
 const num=id=>Math.max(0,+$(id).value||0);
 const live=()=>{const t=DA.reduce((s,[k])=>s+num('d_'+k)-num('y_'+k)/4,0);$('live').textContent='Net: '+f(t)};
 $('nf').addEventListener('input',live);
 const dm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
 function drawN(){const dl=S.get('ags_denemeler',[]);const s=[...dl].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);const last=s[s.length-1];
- $('hedef').innerHTML=DA.map(([k,[n,q,avg,h]])=>{const m=last?Math.max(0,last.n[k]):null;return `<div class="hr"><span>${n.split(' ')[0]}</span><div class="trk"><i class="a" style="width:${avg/q*100}%"></i>${m!=null?`<i class="m" style="width:${m/q*100}%"></i>`:''}<i class="h" style="left:${h/q*100}%"></i></div><span class="small" style="text-align:end">${m!=null?'<b style="color:var(--ink)">'+f(m)+'</b> · ':''}hedef ${f(h)}</span></div>`}).join('');
+ $('hedef').innerHTML=DA.map(([k,[n,q,avg,h]])=>{const m=last?Math.max(0,last.n[k]):null;return `<div class="hr"><span>${SH[k]}</span><div class="trk"><i class="a" style="width:${avg/q*100}%"></i>${m!=null?`<i class="m" style="width:${m/q*100}%"></i>`:''}<i class="h" style="left:${h/q*100}%"></i></div><span class="small" style="text-align:end">${m!=null?'<b style="color:var(--ink)">'+f(m)+'</b> · ':''}hedef ${f(h)}</span></div>`}).join('');
  $('empty').hidden=dl.length>0;
  $('trend').innerHTML=s.slice(-10).map(x=>`<div class="tr"><span>${esc(dm(x.date))} ${esc((x.name||'').slice(0,10))}</span><div class="b"><i style="width:${Math.max(0,x.t)/80*100}%"></i></div><b>${esc(f(x.t))}</b></div>`).join('');
  $('tbl').innerHTML=dl.length?'<tr><th>Deneme</th>'+DA.map(([,[n]])=>`<th>${n.slice(0,3)}</th>`).join('')+'<th>Net</th><th></th></tr>'+s.slice().reverse().map(x=>`<tr><td>${esc(dm(x.date))} ${esc(x.name||'')}</td>${DA.map(([k])=>`<td>${esc(f(x.n[k]))}</td>`).join('')}<td><b>${esc(f(x.t))}</b></td><td><button class="x" data-id="${esc(x.id)}" aria-label="Sil">×</button></td></tr>`).join(''):''}
-drawN();
-$('nf').addEventListener('submit',e=>{e.preventDefault();const n={};let t=0;DA.forEach(([k])=>{n[k]=Math.round((num('d_'+k)-num('y_'+k)/4)*100)/100;t+=n[k]});const dl=S.get('ags_denemeler',[]);dl.push({id:Date.now()+'',date:$('dDate').value||'',name:$('dName').value.slice(0,40),n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);DA.forEach(([k])=>{$('d_'+k).value='';$('y_'+k).value=''});$('dName').value='';live();drawN()});
-$('tbl').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;S.set('ags_denemeler',S.get('ags_denemeler',[]).filter(x=>x.id!==id));drawN()});
+$('nf').addEventListener('submit',e=>{e.preventDefault();const bad=DA.filter(([k,[,q]])=>num('d_'+k)+num('y_'+k)>q);if(bad.length){$('live').textContent=`${bad.map(([k])=>SH[k]).join(', ')}: doğru + yanlış, soru sayısını geçemez`;$('live').style.color='var(--acc)';return}$('live').style.color='';const n={};let t=0;DA.forEach(([k])=>{n[k]=Math.round((num('d_'+k)-num('y_'+k)/4)*100)/100;t+=n[k]});const dl=S.get('ags_denemeler',[]);dl.push({id:Date.now()+'',date:$('dDate').value||'',name:$('dName').value.slice(0,40),n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);DA.forEach(([k])=>{$('d_'+k).value='';$('y_'+k).value=''});$('dName').value='';live();drawN();drawBadges()});
+$('tbl').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;S.set('ags_denemeler',S.get('ags_denemeler',[]).filter(x=>x.id!==id));drawN();drawBadges()});
+
+/* ---------- Seri ve rozetler ---------- */
+function streaks(){const a=new Set(S.get('ags_days',[]));const d=new Date();d.setHours(0,0,0,0);if(!a.has(ymd(d)))d.setDate(d.getDate()-1);let cur=0;while(a.has(ymd(d))){cur++;d.setDate(d.getDate()-1)}
+ const sorted=[...a].sort();let best=0,run=0,prev=null;sorted.forEach(s=>{const t=new Date(s+'T00:00:00');run=prev&&Math.round((t-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=t});return[cur,best,a.has(ymd(today))]}
+const exDone=id=>{const e=S.get(exKey(id),null);return!!(e&&e.done)||S.get('ags_done',[]).includes(id)};
+const maxNet=()=>Math.max(0,...S.get('ags_denemeler',[]).map(x=>x.t||0));
+const topicPct=()=>{const t=S.get('ags_topics',{});return Object.values(t).filter(Boolean).length/K.reduce((s,a)=>s+a[2].length,0)*100};
+const BD=[["İlk deneme","Bir denemeyi bitir",()=>exDone('1')||exDone('2')||S.get('ags_mixcount',0)>0],["Zorlu yol","Deneme 2'yi bitir",()=>exDone('2')],["Karışık","Bir karışık deneme bitir",()=>S.get('ags_mixcount',0)>0],
+ ["40 net","Bir denemede 40 net yap",()=>maxNet()>=40],["50 net","Bir denemede 50 net yap",()=>maxNet()>=50],["60 net","Bir denemede 60 net yap",()=>maxNet()>=60],
+ ["3 gün seri","3 gün üst üste çalış",()=>streaks()[1]>=3],["7 gün seri","7 gün üst üste çalış",()=>streaks()[1]>=7],["30 gün seri","30 gün üst üste çalış",()=>streaks()[1]>=30],
+ ["Defter avcısı","Defterden 20 soru öğren",()=>S.get('ags_learned',0)>=20],["Mini maratoncu","10 mini test çöz",()=>S.get('ags_minis',0)>=10],["Yarı yol","Konuların yarısını bitir",()=>topicPct()>=50],["Konular tamam","Bütün konuları bitir",()=>topicPct()>=100]];
+const STAR=`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="currentColor"/></svg>`;
+function drawBadges(){const[cur,best,todayOk]=streaks();const got=BD.filter(b=>S.get('ags_badges',[]).includes(b[0])||b[2]()).length;
+ $('rozet').innerHTML=`<div class="streak"><b>${cur}</b><span>günlük seri</span></div><p class="small" style="margin:4px 0 0">${todayOk?'Bugün çalıştın, seri devam ediyor.':cur?'Bugün henüz çalışmadın; seriyi korumak için bir konu işaretle ya da bir test çöz.':'Bir konu işaretleyerek ya da test çözerek seriye başla.'} En uzun seri: ${best} gün · Rozetler: ${got}/${BD.length}</p>
+ ${(()=>{const earned=S.get('ags_badges',[]);const c=b=>`<div class="bdg${b.g?' got':''}"><span class="ic">${STAR}</span><b>${b[0]}</b>${b[1]}</div>`;const all=BD.map(b=>Object.assign([...b],{g:earned.includes(b[0])||b[2]()}));const nw=all.filter(b=>b.g&&!earned.includes(b[0])).map(b=>b[0]);if(nw.length)S.set('ags_badges',[...earned,...nw]);const g=all.filter(b=>b.g),l=all.filter(b=>!b.g);return (g.length?`<div class="badges">${g.map(c).join('')}</div>`:'')+(l.length?`<details class="lock"${g.length?'':' open'}><summary>Kazanılacak rozetler (${l.length})</summary><div class="badges">${l.map(c).join('')}</div></details>`:'')})()}`;
+ const s=$('seriTxt');if(s)s.textContent=cur?`Çalışma serisi: ${cur} gün${todayOk?'':' (bugün henüz çalışmadın)'}`:''}
+
+/* ---------- Başlangıç ---------- */
+drawN();drawBadges();
+{const c=S.get('ags_cur','');const e1=S.get('ags_exam1',null);if(QZ&&!QZ.done)VIEW='quiz';else if(c)sel(c);else if(e1&&!e1.done)sel('1')}
+view();
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
