@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGS 2027 çalışma planı</title>
-<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında 80 soruluk süreli deneme ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında 80 soruluk süreli deneme (klasik ya da iki sütunlu kitapçık ve optik form görünümünde) ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--page:light-dark(#f3f4f6,#0e0e11);--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#16161a,#ededf0);--mut:light-dark(#6b6b74,#9d9da6);--line:light-dark(#e6e7eb,#2a2a30);--soft:light-dark(#f6f6f8,#222228);--acc:light-dark(#c8102e,#ff4d63);--red:#c8102e;--redd:#9e0b23;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c8102e,#ff6b7d);--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -169,6 +169,37 @@ details.wk.done .tt{text-decoration:line-through;color:var(--mut)}
 .qcard{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:24px;margin-top:16px}
 details.map{background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding:6px 18px 14px}
 .res{background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:26px}
+.modes{display:flex;gap:10px;flex-wrap:wrap}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;margin-top:16px;align-items:start}
+#exam:has(.bk){max-width:1080px}
+.pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;background:#fff;color:#111;border-radius:6px;box-shadow:var(--sh);padding:26px 28px 18px;min-height:72vh;display:flex;flex-direction:column;font:15.5px/1.55 "Noto Serif",Georgia,serif}
+.phd{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:16px;font:600 13px Inter,sans-serif}
+.cols{column-count:2;column-gap:30px;column-rule:1px solid #bbb;column-fill:balance}
+.cols .bq{break-inside:avoid;margin-bottom:20px}
+.cols .bs{break-inside:avoid;margin-bottom:12px;padding:10px 12px;border:1px solid #999;font-size:14.5px}
+.cols .bs table{border-collapse:collapse;margin-top:6px}.cols .bs td,.cols .bs th{border:1px solid #999;padding:3px 10px;text-align:center}
+.cols .bs ul,.bq ul{margin:6px 0;padding-left:18px}
+.bq ol{list-style:none;margin:8px 0 0;padding:0}.bq li{margin:3px 0;padding-left:26px;text-indent:-26px}
+.sech{column-span:all;text-align:center;border:2px solid #111;padding:8px;margin-bottom:18px;font:700 15px Inter,sans-serif}
+.pft{margin-top:auto;text-align:end;font:italic 13px "Noto Serif",serif;margin-top:10px;border-top:1px solid #111;padding-top:6px}
+.cover{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cover h2{font:800 34px Outfit,sans-serif}.cover table{margin:6px auto;border-collapse:collapse;font:14px Inter,sans-serif}.cover td{border:1px solid #111;padding:6px 14px}
+.cover .warn{border:2px solid #111;padding:14px;text-align:start;font-size:14px;max-width:520px;margin:0 auto}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.optik{position:sticky;top:132px;background:#fff9e6;color:#111;border-radius:6px;box-shadow:var(--sh);padding:12px 10px;max-height:calc(100vh - 150px);overflow:auto}
+.optik h3{font:700 14px Inter,sans-serif;text-align:center;margin:0 0 4px}.optik .os{font:600 12px Inter,sans-serif;color:#b3122e;margin:10px 0 4px;text-align:center}
+.orow{display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:1px 0}
+.orow b{font:600 12px Inter,sans-serif;text-align:end;padding-right:4px}
+.orow button{aspect-ratio:1;width:100%;max-width:32px;justify-self:center;border-radius:50%;border:1.5px solid #b3122e;background:#fff;color:#b3122e;font:600 11px Inter,sans-serif;padding:0}
+.orow button.f{background:#111;border-color:#111;color:#111}
+.orow.cur{background:#ffe9a8;border-radius:6px}
+.okbtn{display:none}
+@media(max-width:560px){.ebar .btn{padding:8px 12px;min-height:40px;font-size:14px}#pgn{display:none}}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}.cols{column-count:1}.page{padding:20px 18px 14px;min-height:60vh}
+.optik{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;max-height:62vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding:14px 14px 24px}
+.optik.open{display:block}.okbtn{display:inline-flex}}
 .sec{font-size:13px;color:var(--mut);margin-bottom:8px}
 .stem{font-size:17px}.stem ul{margin:8px 0;padding-left:20px}
 .shared{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15px}
@@ -410,10 +441,11 @@ const save=()=>S.set('ags_exam1',ex);
 let tick=null;
 function score(){const r={};Object.keys(SEC).forEach(k=>r[k]={d:0,y:0,b:0});Q.forEach((q,i)=>{const a=ex.ans[i];const s=r[q[0]];if(a==null)s.b++;else if(a===q[3])s.d++;else s.y++});let t=0;Object.values(r).forEach(s=>{s.n=s.d-s.y/4;t+=s.n});return[r,t]}
 function view(){clearInterval(tick);const el=$('exam');
- if(!ex){el.innerHTML=`<div class="intro"><h2>Deneme sınavı 1</h2><p class="mut" style="margin:0">Gerçek AGS'nin bölüm ve soru dağılımıyla hazırlanmış özgün sorular.</p><div class="facts"><div><b>80</b><span class="small">soru</span></div><div><b>110</b><span class="small">dakika</span></div><div><b>4 : 1</b><span class="small">yanlış doğruyu götürür</span></div></div><ul class="rules"><li>Sözel 15 · Sayısal 15 · Tarih 6 · Coğrafya 6 · Eğitim bilimleri 30 · Mevzuat 8</li><li>Süre başladıktan sonra sayfayı kapatsan da işler; geri döndüğünde kaldığın yerden devam edersin.</li><li>İşaretlediğin şıkka tekrar dokunursan boş bırakılır.</li><li>Bitirince netlerin ve her sorunun açıklaması gelir.</li></ul><button class="btn ac" id="go">Sınavı başlat</button></div>`;$('go').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,done:false};save();view()};return}
+ if(!ex){el.innerHTML=`<div class="intro"><h2>Deneme sınavı 1</h2><p class="mut" style="margin:0">Gerçek AGS'nin bölüm ve soru dağılımıyla hazırlanmış özgün sorular.</p><div class="facts"><div><b>80</b><span class="small">soru</span></div><div><b>110</b><span class="small">dakika</span></div><div><b>4 : 1</b><span class="small">yanlış doğruyu götürür</span></div></div><ul class="rules"><li>Sözel 15 · Sayısal 15 · Tarih 6 · Coğrafya 6 · Eğitim bilimleri 30 · Mevzuat 8</li><li>Süre başladıktan sonra sayfayı kapatsan da işler; geri döndüğünde kaldığın yerden devam edersin.</li><li>İşaretlediğin şıkka tekrar dokunursan boş bırakılır.</li><li>Bitirince netlerin ve her sorunun açıklaması gelir.</li></ul><div class="modes"><button class="btn ac" id="go">Sınavı başlat</button><button class="btn o" id="gob">Kitapçık görünümüyle başlat</button></div><p class="small" style="margin:10px 0 0">Kitapçık görünümünde sorular iki sütunlu sayfalarda durur, cevaplar ayrı optik forma işaretlenir. Sınav sırasında iki görünüm arasında geçebilirsin.</p></div>`;$('go').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,pg:0,done:false};save();view()};$('gob').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,pg:0,done:false,mode:'kitap'};save();view()};return}
  if(ex.done)return result();
+ if(ex.mode==='kitap')return book();
  const i=ex.i,q=Q[i],sec=SEC[q[0]][0];
- el.innerHTML=`<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small">${i+1} / ${N}</span><button class="btn o" id="fin">Bitir</button></div>
+ el.innerHTML=`<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small">${i+1} / ${N}</span><span style="display:flex;gap:6px"><button class="btn o" id="sw">Kitapçık</button><button class="btn o" id="fin">Bitir</button></span></div>
  <div id="cf"></div>
  <div class="qcard"><div class="sec">${sec}</div>${q[5]?`<div class="shared">${q[5]}</div>`:''}<div class="stem"><b>${i+1}.</b> ${q[1]}</div>
  <div class="opts">${q[2].map((o,j)=>`<button class="opt${ex.ans[i]===j?' sel':''}" data-o="${j}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join('')}</div>
@@ -423,6 +455,7 @@ function view(){clearInterval(tick);const el=$('exam');
  $('prv').onclick=()=>{ex.i--;save();view()};
  $('nxt').onclick=()=>{if(i===N-1)return ask();ex.i++;save();view()};
  $('fin').onclick=ask;
+ $('sw').onclick=()=>{ex.mode='kitap';ex.pg=pageOf(i);save();view()};
  el.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;save();view()});
  const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
  up();tick=setInterval(up,1000)}
@@ -443,6 +476,34 @@ function result(){const[r,t]=score();const dur=Math.round((ex.t1-ex.t0)/60000);
  <div class="flt"><button data-f="all" class="${flt==='all'?'on':''}">Tüm sorular</button><button data-f="wrong" class="${flt==='wrong'?'on':''}">Yanlış ve boşlar</button></div>${list||'<p class="mut">Yanlış ya da boş sorun yok.</p>'}</div>`;
  $('again').onclick=()=>{ex=null;save();view();scrollTo(0,0)};
  document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;result()})}
+
+/* Kitapçık görünümü */
+const PAGES=(()=>{const pg=[["cover"]];let cur=null,last=null;Q.forEach((q,i)=>{const nsec=!last||Q[last][0]!==q[0];const grp=last!=null&&q[5]&&q[5]===Q[last][5];if(nsec||(!grp&&cur.length>=4)){cur=[];pg.push(cur)}cur.push(i);last=i});return pg})();
+const pageOf=i=>PAGES.findIndex(p=>p.includes(i));
+function pageHTML(p,n){if(p[0]==="cover")return `<div class="page"><div class="phd"><span>AGS Hazırlık 2027</span><span>Deneme 1</span></div><div class="cover"><h2>AKADEMİ GİRİŞ SINAVI<br>DENEME 1</h2><div>Soru sayısı: 80 · Süre: 110 dakika</div><table>${Object.values(SEC).map(([n,q])=>`<tr><td style="text-align:start">${n}</td><td>${q} soru</td></tr>`).join('')}</table><div class="warn"><b>Adayın dikkatine</b><br>Cevaplarınızı sağdaki (telefonda "Cevap kâğıdı" düğmesindeki) optik forma işaretleyiniz. Kitapçığa yapılan işaretlemeler değerlendirilmez. 4 yanlış cevap 1 doğru cevabı götürür. Sayfayı çevirmek için kaydırınız veya oklara basınız.</div></div><div class="pft">Diğer sayfaya geçiniz.</div></div>`;
+ let h='',prevStem=null;const s0=Q[p[0]][0];const first=p[0]===Q.findIndex(q=>q[0]===s0);
+ if(first)h+=`<div class="sech">${SEC[s0][0].toLocaleUpperCase('tr')} TESTİ · ${SEC[s0][1]} soru</div>`;
+ p.forEach(i=>{const q=Q[i];if(q[5]&&q[5]!==prevStem){h+=`<div class="bs">${q[5]}</div>`;prevStem=q[5]}h+=`<div class="bq"><b>${i+1}.</b> ${q[1]}<ol>${q[2].map((o,j)=>`<li>${L[j]}) ${o}</li>`).join('')}</ol></div>`});
+ return `<div class="page"><div class="phd"><span>AGS Deneme 1</span><span>${SEC[s0][0]}</span></div><div class="cols">${h}</div><div class="pft">${n===PAGES.length-1?'Test bitti. Cevaplarınızı kontrol ediniz.':'Diğer sayfaya geçiniz.'} · ${n}</div></div>`}
+function optikHTML(){let h='<h3>CEVAP KÂĞIDI</h3>',ps=null;Q.forEach((q,i)=>{if(q[0]!==ps){h+=`<div class="os">${SEC[q[0]][0]}</div>`;ps=q[0]}h+=`<div class="orow" data-r="${i}"><b>${i+1}</b>${L.split('').map((l,j)=>`<button data-q="${i}" data-o="${j}" class="${ex.ans[i]===j?'f':''}" aria-label="${i+1}. soru ${l}">${l}</button>`).join('')}</div>`});return h}
+function book(){const el=$('exam');const n=PAGES.length;
+ el.innerHTML=`<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small" id="pgn"></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end"><button class="btn o okbtn" id="okb">Optik form</button><button class="btn o" id="sw">Klasik</button><button class="btn o" id="fin">Bitir</button></span></div><div id="cf"></div>
+ <div class="bk"><div><div class="pages" id="pages" tabindex="0" aria-label="Kitapçık sayfaları">${PAGES.map(pageHTML).join('')}</div>
+ <div class="pnav"><button class="btn o" id="pp">Önceki sayfa</button><span class="small" id="pc"></span><button class="btn" id="pn">Sonraki sayfa</button></div></div>
+ <div class="optik" id="optik">${optikHTML()}<div style="text-align:center;margin-top:10px"><button class="btn o okbtn" id="okc">Kapat</button></div></div></div>`;
+ const pages=$('pages');
+ const go=k=>{k=Math.max(0,Math.min(n-1,k));pages.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+ const mark=()=>{const k=Math.round(pages.scrollLeft/pages.clientWidth);if(k!==ex.pg){ex.pg=k;save()}$('pgn').textContent=`Sayfa ${k+1} / ${n}`;$('pc').textContent=`${Object.keys(ex.ans).length}/${N} işaretli`;$('pp').disabled=k===0;$('pn').textContent=k===n-1?'Bitir':'Sonraki sayfa';
+  document.querySelectorAll('.orow.cur').forEach(r=>r.classList.remove('cur'));if(PAGES[k][0]!=='cover')PAGES[k].forEach(i=>document.querySelector(`.orow[data-r="${i}"]`)?.classList.add('cur'))};
+ let st;pages.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,80)});
+ $('pp').onclick=()=>go(ex.pg-1);$('pn').onclick=()=>ex.pg===n-1?ask():go(ex.pg+1);
+ pages.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(ex.pg+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(ex.pg-1)}});
+ $('optik').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('f',ex.ans[i]===+x.dataset.o));mark()});
+ $('okb').onclick=()=>$('optik').classList.add('open');$('okc').onclick=()=>$('optik').classList.remove('open');
+ $('sw').onclick=()=>{ex.mode='';const p=PAGES[ex.pg];ex.i=p&&p[0]!=='cover'?p[0]:0;save();view()};$('fin').onclick=ask;
+ requestAnimationFrame(()=>{pages.scrollLeft=(ex.pg||0)*pages.clientWidth;mark()});
+ const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
+ up();tick=setInterval(up,1000)}
 view();
 
 /* ---------- Netlerim ---------- */
