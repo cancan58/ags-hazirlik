@@ -274,13 +274,18 @@ main section{display:none;padding:0 0 64px}main section.on{display:block}
 <main>
 <style>
 .hero{background:var(--red);color:#fff;padding:40px 0 110px;position:relative;overflow:hidden}
-.seal{position:absolute;top:18px;right:max(14px,calc((100vw - 1080px)/2 + 14px));width:156px;height:156px;z-index:2;transform:rotate(-8deg);filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));transition:transform .4s}
+.seal{position:absolute;top:18px;right:max(14px,calc((100vw - 1080px)/2 + 14px));width:176px;height:176px;z-index:2;transform:rotate(-8deg);filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));transition:transform .4s}
 .seal:hover{transform:rotate(0) scale(1.04)}
 .seal svg{width:100%;height:100%;display:block}
 .seal .ring{transform-origin:100px 100px;animation:sealspin 40s linear infinite}
 @keyframes sealspin{to{transform:rotate(360deg)}}
 .hero .w{position:relative}
-@media(max-width:760px){.seal{width:104px;height:104px;top:12px}.hero{padding-top:118px}}
+@media(max-width:760px){.seal{width:116px;height:116px;top:12px}.hero{padding-top:130px}}
+.pagehead .w{position:relative;padding-right:170px}
+.pagehead .seal.sclone{top:50%;right:18px;width:132px;height:132px;transform:translateY(-50%) rotate(-8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))}
+.pagehead .seal.sclone:hover{transform:translateY(-50%) rotate(0) scale(1.04)}
+@media(max-width:760px){.pagehead .w{padding-right:104px}.pagehead .seal.sclone{width:88px;height:88px;right:12px}}
+body.focus .seal.sclone{display:none}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
 .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.02}
 .hero p{color:#ffe3e7;font-size:18px;margin:14px 0 22px;max-width:42ch}
@@ -1935,6 +1940,13 @@ function openModal(){if(modal)return;const pre=S.get('ags_name','');
 const skipAt=S.get('ags_user_skip',null);
 if(!getU()&&(!skipAt||Date.now()-Number(skipAt)>3*864e5))setTimeout(openModal,400);
 })()}catch(e){try{console.warn('sync',e)}catch(x){}}
+
+/* Mührü diğer sayfaların başlıklarına da koy */
+{const orig=document.querySelector('#plan .seal');
+ let n=0;const place=()=>{if(!orig)return;document.querySelectorAll('.seal.sclone').forEach(x=>x.remove());
+  document.querySelectorAll('section:not(#plan) .pagehead .w').forEach(w=>{const c=orig.cloneNode(true);c.classList.add('sclone');const sx='_'+(++n);c.querySelectorAll('[id]').forEach(x=>{x.id=x.id+sx});c.querySelectorAll('*').forEach(x=>{for(const at of ['fill','stroke','href','xlink:href']){const v=x.getAttribute(at);if(v&&(v.startsWith('url(#')||v.startsWith('#')&&at.includes('href')))x.setAttribute(at,v.replace(/#([A-Za-z0-9_-]+)/,(m,i)=>'#'+i+sx))}});c.removeAttribute('id');w.appendChild(c)})};
+ place();
+ if(orig&&window.MutationObserver){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(place,200)}).observe(orig,{subtree:true,characterData:true,childList:true})}}
 
 }
 </script>
