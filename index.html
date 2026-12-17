@@ -6,7 +6,7 @@
 <title>AGS 2027 çalışma planı</title>
 <meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında iki adet 80 soruluk süreli deneme, karışık deneme, mini test, yanlış defteri, konu karnesi, kavram ayırıcı kartlar, vaka avcısı, eşleştirme ve hızlı tur oyunları, arkadaşa meydan okuma linki, canlı düello, rozetler ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Dancing+Script:wght@700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>window.SITE_CFG={v:1};
+<script>window.SITE_CFG=Object.assign({v:1},window.SITE_CFG||{});
 (function(){try{
 var FH=['Outfit','Poppins','Montserrat','Playfair Display','Nunito','Lora','Raleway'],FB=['Inter','Nunito','Lato','Source Sans 3','Roboto','Open Sans'],SERIF={'Playfair Display':1,'Lora':1};
 var q=/[?&]duzenle(=|&|$)/.test(location.search),ed=q;
@@ -225,6 +225,28 @@ body.edtxt [data-e]:hover,body.edtxt [data-e]:focus{outline:2px dashed #f5b82e;o
 .edsave{border-radius:18px 18px 0 0}
 .edfab{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+</style>
+<style>
+.usm{position:fixed;inset:0;z-index:50;background:rgba(10,10,14,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.usm[hidden]{display:none}
+.usb{background:var(--bg);color:var(--ink);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:26px 22px 20px;width:100%;max-width:420px;font:15px/1.5 var(--fb);border-top:5px solid var(--acc)}
+.usb h2{margin:0 0 8px;font:800 26px var(--fh)}
+.usb label{display:block;font-weight:600;margin:14px 0 6px}
+.usb input[type=text],.ucard input[type=text]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:16px var(--fb);box-sizing:border-box}
+.usb input:focus-visible,.usb button:focus-visible,.ucard input:focus-visible,.ucard button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.usnote{font-size:13.5px;color:var(--mut);margin:12px 0 0;background:var(--soft);padding:10px 12px;border-radius:10px}
+.userr{color:var(--bad);font-size:13.5px;min-height:20px;margin:6px 0 0}
+.usact{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.usact .btn{flex:1;min-width:140px}
+.usskip{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 10px;font:14px var(--fb);cursor:pointer}
+.ucard{display:flex;flex-direction:column;gap:6px}
+.ucard .ur{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ucard .ur b{font-size:17px}
+.ucard .lnk{background:none;border:0;color:var(--acc);font:600 14px var(--fb);min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.ucard form{display:flex;gap:8px;flex-wrap:wrap}
+.ucard form input{flex:1;min-width:160px;width:auto}
+.ucard .small{margin:0}
+.ucard .ur .lnk{margin-left:-6px}
 </style>
 <style>:root{--fh:Outfit,Inter,sans-serif;--fb:Inter,system-ui,sans-serif}</style></head>
 <body>
@@ -498,7 +520,7 @@ input[type=number],input[type=date],input[type=text]{width:100%;padding:10px;bor
 </section>
 <section id="netler">
  <div class="pagehead"><div class="w"><h2 data-e="netler_h">Netlerim</h2><p data-e="netler_p">Sitedeki denemeler otomatik kaydedilir. Dışarıda çözdüğün denemeleri de buraya ekle.</p></div></div>
- <div class="w"><div class="card" id="rozet" style="margin-bottom:18px"></div><div class="ngrid">
+ <div class="w"><div class="card" id="usercard" style="margin-bottom:18px"></div><div class="card" id="rozet" style="margin-bottom:18px"></div><div class="ngrid">
  <div class="card">
  <h3>Son durum ve hedef</h3>
  <p class="small" style="margin:4px 0 0">Gri: 2026 ortalaması · kırmızı: son denemen · siyah çizgi: hedef</p>
@@ -1844,6 +1866,75 @@ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.clos
 /* ilk uygulama */
 applyAll(cur);syncUndo();
 })()}catch(e){try{console.warn('editor',e)}catch(x){}}
+
+
+/* ---------- Kullanıcı adı ve ilerleme eşitleme ---------- */
+try{(()=>{
+const URLS=()=>(window.SITE_CFG&&window.SITE_CFG.sync)||'';
+const KEYRE=/^ags_(denemeler|topics|weak|tf_best|case_stats|duels|duel_wins|minis|learned|pairs_done|match_best|days|defter|badges|exam\d|examk)/;
+const getU=()=>{const u=S.get('ags_user',null);return u&&u.name&&u.uid?u:null};
+const newId=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return 'u'+Math.random().toString(36).slice(2)+Date.now().toString(36)};
+const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim();
+function saveName(name){const u=getU();S.set('ags_user',{name,uid:u?u.uid:newId()});if(!S.get('ags_name',''))S.set('ags_name',name.slice(0,20));S.set('ags_user_skip',null)}
+
+/* özet */
+function summary(){
+ const days=S.get('ags_days',[]),st=streaks(),tp=S.get('ags_topics',{});
+ const total=K.reduce((s,a)=>s+a[2].length,0),done=Object.keys(tp).filter(k=>tp[k]).length;
+ const wk=S.get('ags_weak',{keys:[]}),weak=((wk&&wk.keys)||[]).map(k=>{try{return TOPIC(k)}catch(e){return ''}}).filter(Boolean);
+ const dl=S.get('ags_denemeler',[]),last=dl[dl.length-1]||null,mx=dl.length?Math.max(...dl.map(x=>x.t||0)):0;
+ const cs=S.get('ags_case_stats',{n:0,ok:0});
+ const earned=new Set(S.get('ags_badges',[]));BD.forEach(b=>{try{if(b[2]())earned.add(b[0])}catch(e){}});
+ return{lastSeen:new Date().toISOString(),studiedToday:!!st[2]||days.includes(ymd(new Date())),streak:st[0],bestStreak:st[1],topicsDone:done,topicPct:total?Math.round(done/total*100):0,weak:weak,
+  examCount:dl.length,lastNet:last?last.t:null,bestNet:dl.length?mx:null,lastExam:last?((last.name||'')+' ('+(last.date||'')+')'):'',
+  tfBest:S.get('ags_tf_best',0)||0,casePct:cs&&cs.n?Math.round(cs.ok/cs.n*100):0,pairs:S.get('ags_pairs_done',[]).length,minis:S.get('ags_minis',0)||0,
+  duels:S.get('ags_duels',0)||0,duelWins:S.get('ags_duel_wins',0)||0,defter:getD().length,learned:S.get('ags_learned',0)||0,badges:[...earned]}}
+function payload(){const u=getU();if(!u)return null;
+ return{v:1,user:u.name,uid:u.uid,sent:new Date().toISOString(),summary:summary(),exams:S.get('ags_denemeler',[]).map(x=>({id:x.id,date:x.date,name:x.name,t:x.t,n:x.n}))}}
+
+/* gönderim */
+let lastSend=0,timer=null,timerAt=0,lastExamCount=S.get('ags_denemeler',[]).length;
+function send(beacon){try{const url=URLS();if(!url)return;const p=payload();if(!p)return;const body=JSON.stringify(p);lastSend=Date.now();S.set('ags_sync_last',new Date().toISOString());
+ if(beacon&&navigator.sendBeacon){navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}));return}
+ fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:body.length<60000}).catch(e=>console.warn('sync',e));
+ }catch(e){console.warn('sync',e)}finally{drawCard(true)}}
+function schedule(delay,minGap){try{if(!URLS()||!getU())return;const now=Date.now();const at=Math.max(now+delay,lastSend+minGap);
+ if(timer){if(timerAt<=at)return;clearTimeout(timer)}timerAt=at;timer=setTimeout(()=>{timer=null;timerAt=0;send(false)},at-now)}catch(e){console.warn('sync',e)}}
+{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);try{
+ if(k==='ags_denemeler'){const n=Array.isArray(v)?v.length:0;if(n>lastExamCount){lastExamCount=n;schedule(0,10000);return}lastExamCount=n}
+ if(KEYRE.test(k))schedule(8000,60000)}catch(e){}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&URLS()&&getU())send(true)});
+setTimeout(()=>send(false),3000);
+
+/* kullanıcı kartı */
+function fmtT(iso){try{return new Date(iso).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}}
+let editing=false;
+function drawCard(keep){const c=$('usercard');if(!c)return;if(keep&&editing)return;const u=getU();c.className='card ucard';
+ const syn=URLS()?(S.get('ags_sync_last','')?'Son eşitleme: '+fmtT(S.get('ags_sync_last','')):'Henüz eşitlenmedi'):'Eşitleme kapalı';
+ if(!u){c.innerHTML=`<div class="ur"><span>Kullanıcı adın yok.</span><button class="lnk" id="uset" type="button">Ad belirle</button></div><p class="small">${syn}</p>`;$('uset').onclick=()=>openModal();return}
+ if(editing){c.innerHTML=`<form id="uf"><label class="small" for="uin" style="width:100%">Kullanıcı adın</label><input type="text" id="uin" maxlength="30" autocomplete="off" value="${esc(u.name)}"><button class="btn ac" type="submit">Kaydet</button><button class="btn o" type="button" id="ucn">Vazgeç</button></form><p class="userr" id="uer" role="alert"></p><p class="small">${syn}</p>`;
+  const i=$('uin');i.focus();i.select();$('ucn').onclick=()=>{editing=false;drawCard()};
+  $('uf').onsubmit=e=>{e.preventDefault();const n=cleanName(i.value);if(n.length<2||n.length>30){$('uer').textContent='Ad 2 ile 30 karakter arasında olmalı.';return}saveName(n);editing=false;drawCard();toast('Ad güncellendi');schedule(1000,10000)};return}
+ c.innerHTML=`<div class="ur"><span>Kullanıcı adın: <b>${esc(u.name)}</b></span><button class="lnk" id="uch" type="button">Değiştir</button></div><p class="small">${syn}</p>`;
+ $('uch').onclick=()=>{editing=true;drawCard()}}
+drawCard();
+
+/* modal */
+let modal=null;
+function openModal(){if(modal)return;const pre=S.get('ags_name','');
+ modal=document.createElement('div');modal.className='usm';
+ modal.innerHTML=`<div class="usb" role="dialog" aria-modal="true" aria-labelledby="ust"><h2 id="ust">Hoş geldin!</h2><form id="usf" novalidate><label for="usn">Kullanıcı adın</label><input type="text" id="usn" maxlength="30" autocomplete="off" value="${esc(pre)}" aria-describedby="usnote userr"><p class="userr" id="userr" role="alert"></p><p class="usnote" id="usnote">Çalışma ilerlemen (deneme netleri, konular, seri, oyun skorları) siteyi hazırlayan Can ile paylaşılır. Şifre yok; sadece bu adı kullan.</p><div class="usact"><button class="btn ac" type="submit">Başla</button><button class="usskip" type="button" id="usk">Şimdilik geç</button></div></form></div>`;
+ document.body.appendChild(modal);const inp=modal.querySelector('#usn');setTimeout(()=>inp.focus(),30);
+ const close=()=>{if(modal){modal.remove();modal=null;document.removeEventListener('keydown',kd,true)}};
+ const skip=()=>{S.set('ags_user_skip',Date.now());close();drawCard()};
+ function kd(e){if(e.key==='Escape'){e.preventDefault();skip()}else if(e.key==='Tab'){const f=[...modal.querySelectorAll('input,button')];const a=document.activeElement,i=f.indexOf(a);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}}
+ document.addEventListener('keydown',kd,true);
+ modal.querySelector('#usk').onclick=skip;
+ modal.querySelector('#usf').onsubmit=e=>{e.preventDefault();const n=cleanName(inp.value);if(n.length<2||n.length>30){modal.querySelector('#userr').textContent=n.length<2?'Ad en az 2 karakter olmalı.':'Ad en fazla 30 karakter olabilir.';inp.focus();return}
+  saveName(n);close();drawCard();toast('Hoş geldin, '+n+'!');schedule(1500,10000)}}
+const skipAt=S.get('ags_user_skip',null);
+if(!getU()&&(!skipAt||Date.now()-Number(skipAt)>3*864e5))setTimeout(openModal,400);
+})()}catch(e){try{console.warn('sync',e)}catch(x){}}
 
 }
 </script>
