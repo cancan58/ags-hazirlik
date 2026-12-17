@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGS 2027 çalışma planı</title>
+<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında 80 soruluk süreli deneme ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f3f4f6,#0e0e11);--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#16161a,#ededf0);--mut:light-dark(#6b6b74,#9d9da6);--line:light-dark(#e6e7eb,#2a2a30);--soft:light-dark(#f6f6f8,#222228);--acc:light-dark(#c8102e,#ff4d63);--red:#c8102e;--redd:#9e0b23;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c8102e,#ff6b7d);--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;font-weight:700}h2{font-size:clamp(24px,4vw,30px);margin-bottom:6px}h3{font-size:19px}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+.card{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:22px}
+button,input{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}.scroll{overflow-x:auto}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font-weight:600;min-height:44px}
+.btn.ac{background:var(--acc);color:#fff}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.site{position:sticky;top:0;z-index:6;background:var(--red);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+nav.site .w{display:flex;align-items:center;gap:18px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Outfit,sans-serif;color:#fff;text-decoration:none;flex:none}
+.logo i{width:38px;height:34px;border-radius:10px;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:12px}
+.links{display:flex;gap:2px;overflow-x:auto;flex:1}
+.links a{flex:none;padding:9px 14px;border-radius:99px;color:#ffe3e7;text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{background:rgba(255,255,255,.12)}.links a.on{background:#fff;color:var(--red)}
+.pill{flex:none;background:var(--redd);border-radius:99px;padding:7px 14px;font-size:14px;white-space:nowrap}.pill b{font-size:16px}
+@media(max-width:720px){nav.site .w{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:8px}.links{order:3;flex-basis:100%}.pill{margin-left:auto}}
+main section{display:none;padding:0 0 64px}main section.on{display:block}
+.pagehead{background:var(--bg);border-bottom:1px solid var(--line);padding:34px 0 28px;margin-bottom:28px}
+.pagehead p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+</style>
+<nav class="site" aria-label="Site menüsü"><div class="w">
+ <a class="logo" href="#plan"><i>AGS</i>Hazırlık 2027</a>
+ <div class="links"><a href="#plan" data-t="plan">Ana sayfa</a><a href="#konular" data-t="konular">Konular</a><a href="#deneme" data-t="deneme">Deneme sınavı</a><a href="#netler" data-t="netler">Netlerim</a></div>
+ <span class="pill"><b id="days">–</b> gün kaldı</span>
+</div></nav>
+
+<main>
+<style>
+.hero{background:var(--red);color:#fff;padding:40px 0 110px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.02}
+.hero p{color:#ffe3e7;font-size:18px;margin:14px 0 22px;max-width:42ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta a{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.hero .cta a:first-child{background:#fff;color:var(--red)}.hero .cta a:last-child{color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.hero svg{width:100%;height:auto;max-height:300px}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:190px}}
+.lift{margin-top:-80px;position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.lift{grid-template-columns:minmax(0,1fr)}}
+.today ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.today li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.today li b{color:var(--acc);font-size:14px}
+.eyebrow{font-size:14px;color:var(--acc);font-weight:600}
+.dates{display:grid;gap:10px;margin-top:12px}
+.dates div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.dates .d{background:var(--soft);border-radius:12px;text-align:center;padding:6px 0;font:700 20px/1.1 Outfit,sans-serif}.dates .d small{display:block;font:500 11px Inter,sans-serif;color:var(--mut)}
+.sh{margin:48px 0 14px;display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.ph{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.ph span{padding:6px 12px;border-radius:99px;background:var(--bg);box-shadow:var(--sh)}.ph i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#weeks{display:grid;gap:10px}
+details.wk{background:var(--bg);border-radius:14px;box-shadow:var(--sh)}
+details.wk.now{outline:2px solid var(--acc)}
+details.wk summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+details.wk summary::-webkit-details-marker{display:none}
+.num{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font:700 17px Outfit,sans-serif}
+details.wk.now .num{background:var(--acc);color:#fff}details.wk.done .num{background:var(--ok);color:#fff}
+details.wk.done .tt{text-decoration:line-through;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.wb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;padding:0 16px 16px}
+.wb div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}.wb b{display:block;font-weight:600;color:var(--acc);font-size:13px}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.routine .card{font-size:15px;border-top:4px solid var(--acc)}
+.routine ul{margin:8px 0 0;padding-left:18px}.routine li{margin:3px 0}
+</style>
+<section id="plan" class="on">
+ <div class="hero"><div class="w">
+  <div>
+   <h1>Akademi Giriş Sınavına adım adım hazırlan</h1>
+   <p>20 haftalık program, resmî konu listesi, gerçek sınav formatında deneme ve net takibi tek yerde.</p>
+   <div class="cta"><a href="#deneme">Denemeyi çöz</a><a href="#konular">Konulara bak</a></div>
+  </div>
+  <svg viewBox="0 0 360 260" role="img" aria-label="Sınav kâğıdı, kalem ve kitaplar">
+   <ellipse cx="190" cy="238" rx="150" ry="14" fill="#000" opacity=".15"/>
+   <rect x="20" y="186" width="150" height="26" rx="4" fill="#ffc93c"/><rect x="28" y="160" width="136" height="26" rx="4" fill="#fff" opacity=".9"/><rect x="14" y="212" width="164" height="26" rx="4" fill="#7a0718"/>
+   <rect x="34" y="166" width="70" height="4" rx="2" fill="#c8102e" opacity=".5"/><rect x="30" y="219" width="80" height="4" rx="2" fill="#fff" opacity=".4"/>
+   <g transform="rotate(-6 250 120)"><rect x="170" y="20" width="160" height="210" rx="10" fill="#fff"/>
+    <rect x="188" y="40" width="80" height="8" rx="4" fill="#c8102e"/><rect x="188" y="56" width="120" height="5" rx="2.5" fill="#ddd"/>
+    <g fill="none" stroke="#c9c9cf" stroke-width="2">
+     <circle cx="200" cy="90" r="8"/><circle cx="224" cy="90" r="8"/><circle cx="248" cy="90" r="8"/><circle cx="272" cy="90" r="8"/><circle cx="296" cy="90" r="8"/>
+     <circle cx="200" cy="120" r="8"/><circle cx="224" cy="120" r="8"/><circle cx="248" cy="120" r="8"/><circle cx="272" cy="120" r="8"/><circle cx="296" cy="120" r="8"/>
+     <circle cx="200" cy="150" r="8"/><circle cx="224" cy="150" r="8"/><circle cx="248" cy="150" r="8"/><circle cx="272" cy="150" r="8"/><circle cx="296" cy="150" r="8"/>
+     <circle cx="200" cy="180" r="8"/><circle cx="224" cy="180" r="8"/><circle cx="248" cy="180" r="8"/><circle cx="272" cy="180" r="8"/><circle cx="296" cy="180" r="8"/></g>
+    <g fill="#16161a"><circle cx="224" cy="90" r="8"/><circle cx="272" cy="120" r="8"/><circle cx="200" cy="150" r="8"/><circle cx="248" cy="180" r="8"/></g>
+   </g>
+   <g transform="rotate(38 300 70)"><rect x="292" y="-10" width="16" height="130" rx="3" fill="#ffc93c"/><rect x="292" y="-10" width="16" height="16" rx="3" fill="#f49ab0"/><rect x="292" y="6" width="16" height="6" fill="#bbb"/><path d="M292 120 L300 142 L308 120 Z" fill="#f3d3a4"/><path d="M297 134 L300 142 L303 134 Z" fill="#16161a"/></g>
+  </svg>
+ </div></div>
+ <div class="w">
+  <div class="lift">
+   <div class="card today">
+    <div class="eyebrow" id="tWeek"></div>
+    <h2 id="tTitle">Bugün</h2>
+    <ul id="tList"></ul>
+   </div>
+   <div class="card">
+    <div class="eyebrow">Önemli tarihler</div>
+    <h2>2027 takvimi</h2>
+    <div class="dates">
+     <div><span class="d">19<small>Mart</small></span><span>Başvurular başlar (29 Mart'a kadar)</span></div>
+     <div><span class="d">6<small>Nisan</small></span><span>Geç başvuru günü</span></div>
+     <div><span class="d">8<small>Mayıs</small></span><span><b>AGS</b> · Cumartesi</span></div>
+     <div><span class="d">9<small>Mayıs</small></span><span>ÖABT · Pazar</span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="sh"><div><h2>20 haftalık program</h2><span class="mut">Önce konular, sonra soru, en son deneme.</span></div>
+  <div class="ph"><span><i style="background:var(--acc)"></i>1–9 Konu</span><span><i style="background:#f59e0b"></i>10–16 Soru</span><span><i style="background:var(--ink)"></i>17–20 Deneme</span></div></div>
+  <div id="weeks"></div>
+
+  <div class="sh"><h2>Günlük düzen</h2></div>
+  <div class="routine">
+   <div class="card"><h3>Hafta içi</h3><span class="mut">~5,5 saat</span><ul><li>Eğitim bilimleri 90 dk</li><li>Sayısal 45 dk, 20 soru</li><li>Sözel 30 dk, 20 paragraf</li><li>Tarih/coğrafya veya mevzuat 40 dk</li><li>ÖABT 60 dk</li></ul></div>
+   <div class="card"><h3>Cumartesi</h3><span class="mut">Deneme günü</span><ul><li>Sabah 80 soru, 110 dk</li><li>Yanlış ve boş analizi</li><li>Eksik konuya 60 dk</li></ul></div>
+   <div class="card"><h3>Pazar</h3><span class="mut">Tekrar ve dinlenme</span><ul><li>Haftanın konuları 2 saat</li><li>Mevzuat okuması 30 dk</li><li>Gerisi dinlenme</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:14px;margin-top:18px;max-width:520px}
+.prog b{font:700 26px Outfit,sans-serif;color:var(--acc)}
+.bar{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+#areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.area{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:18px 20px}
+.area header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.area label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.area label input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.area label.d span{color:var(--mut);text-decoration:line-through}
+</style>
+<section id="konular">
+ <div class="pagehead"><div class="w">
+  <h2>Konular</h2>
+  <p>ÖSYM'nin resmî AGS konu dağılımı. Anlatımı bitirip en az 100 soru çözdüğün konuyu işaretle.</p>
+  <div class="prog"><div class="bar"><i id="pBar"></i></div><b id="pTxt">%0</b></div>
+ </div></div>
+ <div class="w"><div id="areas"></div></div>
+</section>
+
+<style>
+#exam{max-width:820px;margin:0 auto}
+.intro{background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:28px;border-top:6px solid var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.facts div{background:var(--soft);border-radius:14px;padding:14px;text-align:center}.facts b{display:block;font:800 30px/1.1 Outfit,sans-serif;color:var(--acc)}
+.rules{margin:0 0 22px;padding-left:18px}.rules li{margin:5px 0}
+.ebar{position:sticky;top:62px;z-index:4;background:var(--bg);box-shadow:var(--sh);border-radius:0 0 14px 14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:720px){nav.site{position:static}.ebar{top:0}}
+.timer{font:700 22px Outfit,sans-serif;font-variant-numeric:tabular-nums}.timer.low{color:var(--acc)}
+.qcard{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:24px;margin-top:16px}
+details.map{background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding:6px 18px 14px}
+.res{background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:26px}
+.sec{font-size:13px;color:var(--mut);margin-bottom:8px}
+.stem{font-size:17px}.stem ul{margin:8px 0;padding-left:20px}
+.shared{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.shared table{border-collapse:collapse;margin-top:8px}.shared td,.shared th{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:start;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+.opt .l{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font-weight:600;font-size:14px}
+.opt.sel{border-color:var(--ink)}.opt.sel .l{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.enav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details.map{margin-top:16px}
+details.map summary{cursor:pointer;font-weight:600;padding:8px 0}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:8px}
+.grid button{min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font-size:13px;padding:0}
+.grid button.a{background:var(--ink);color:var(--bg)}.grid button.c{outline:2px solid var(--acc)}
+.dlg{background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}
+.res .big{display:flex;gap:30px;flex-wrap:wrap;margin:16px 0}.res .big b{display:block;font-size:40px;line-height:1.1}
+table.t{border-collapse:collapse;width:100%;font-size:15px}.t th,.t td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:end}.t th:first-child,.t td:first-child{text-align:start}.t th{font-size:13px;color:var(--mut);font-weight:600}
+.rv{border-top:1px solid var(--line);padding:16px 0}
+.rv .k{font-size:14px;margin-top:8px}.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.exp{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}.flt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px}.flt button.on{background:var(--ink);color:var(--bg)}
+</style>
+<section id="deneme">
+ <div class="pagehead"><div class="w"><h2>Deneme sınavı</h2><p>Gerçek sınavın süresi, soru sayısı ve puanlamasıyla çöz; bitince her sorunun açıklamasını gör.</p></div></div>
+ <div class="w"><div id="exam"></div></div>
+</section>
+
+<style>
+.ngrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.ngrid{grid-template-columns:minmax(0,1fr)}}
+.nf{background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:22px}
+.dg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.dg .h{font-size:13px;color:var(--mut)}
+input[type=number],input[type=date],input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.tr .b{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.tr .b i{display:block;height:100%;background:var(--acc)}
+.hr{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.trk{position:relative;height:20px;background:var(--soft);border-radius:4px}
+.trk i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.trk .a{background:light-dark(#d4d4d8,#3f3f46)}.trk .m{top:5px;bottom:5px;background:var(--acc)}.trk .h{width:2px!important;left:auto;background:var(--ink)}
+.x{background:none;border:0;color:var(--mut);min-width:40px;min-height:40px;font-size:18px}
+@media(max-width:560px){.hr{grid-template-columns:88px minmax(0,1fr) 84px}}
+</style>
+<section id="netler">
+ <div class="pagehead"><div class="w"><h2>Netlerim</h2><p>Sitedeki deneme otomatik kaydedilir. Dışarıda çözdüğün denemeleri de buraya ekle.</p></div></div>
+ <div class="w"><div class="ngrid">
+ <div class="card">
+ <h3>Son durum ve hedef</h3>
+ <p class="small" style="margin:4px 0 0">Gri: 2026 ortalaması · kırmızı: son denemen · siyah çizgi: hedef</p>
+ <div id="hedef"></div>
+ <p class="small">2026 ortalamaları ÖSYM'nin açıkladığı sayılardan; hedefler bu plan için önerilmiştir.</p>
+ </div>
+
+ <form class="nf" id="nf">
+  <h3 style="margin-bottom:10px">Deneme ekle</h3>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px">
+   <label class="small">Tarih<input type="date" id="dDate"></label>
+   <label class="small">Ad<input type="text" id="dName" placeholder="Yayın / no"></label>
+  </div>
+  <div class="dg" id="dg"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap"><b id="live">Net: 0</b><button class="btn" type="submit">Kaydet</button></div>
+ </form>
+
+ </div>
+ <div class="card" style="margin-top:18px">
+ <h3>Gidişat</h3>
+ <div id="trend" style="margin:8px 0 18px"></div>
+ <div class="scroll"><table class="t" id="tbl"></table></div>
+ <p class="small" id="empty">Henüz deneme yok.</p>
+ </div>
+</div></section>
+</main>
+
+<style>footer{background:#16161a;color:#b9b9c2;padding:30px 0 44px;font-size:14px;line-height:1.9}footer a{color:#fff}footer b{color:#fff;font:700 18px Outfit,sans-serif;display:block;margin-bottom:6px}</style>
+<footer><div class="w">
+ <b>AGS Hazırlık 2027</b>
+ <a href="https://dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/konudagilimi08012026.pdf">Resmî konu dağılımı</a> · <a href="https://www.osym.gov.tr/SinavGrubu/Menu/1136">ÖSYM AGS duyuruları</a> · <a href="https://ais.osym.gov.tr">Başvuru (AİS)</a><br>
+ İlerleme yalnızca bu tarayıcıda saklanır. 2027 tarihlerini kılavuz çıkınca osym.gov.tr'den doğrula.
+</div></footer>
+
+<script>
+{
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const f=n=>(Math.round(n*100)/100).toLocaleString('tr-TR');
+const today=new Date();today.setHours(0,0,0,0);
+const exam=new Date(2027,4,8),start=new Date(2026,11,21),DAY=864e5;
+$('days').textContent=Math.max(0,Math.round((exam-today)/DAY));
+
+/* Sekmeler */
+const tabs=['plan','konular','deneme','netler'];
+function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'plan';tabs.forEach(x=>{$(x).classList.toggle('on',x===t)});document.querySelectorAll('nav.site .links a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+/* Program */
+const W=[
+["Gelişim psikolojisi I: temel kavramlar, Piaget","Sözcükte anlam","Sayı kümeleri, temel kavramlar","Osmanlı öncesi Türk devletleri","Anayasa: temel ilkeler, temel haklar"],
+["Gelişim II: Erikson, Freud, Kohlberg, Vygotsky","Cümlede anlam I","Bölünebilme, EBOB-EKOK","Türkiye: konum, yer şekilleri","Anayasa: eğitim hakkı, insan hakları"],
+["Öğrenme I: klasik ve edimsel koşullanma, sosyal öğrenme","Cümlede anlam II","Rasyonel ve ondalık sayılar","Osmanlı: kuruluş ve yükselme","1739: amaçlar ve temel ilkeler"],
+["Öğrenme II: bilişsel kuramlar, bilgi işleme","Paragraf: ana düşünce","Üslü ve köklü sayılar","İklim, bitki örtüsü, sular","1739: sistemin yapısı, öğretmenlik"],
+["Öğretim ilke, strateji ve yöntemleri","Paragraf: yardımcı düşünce","Oran-orantı, denklemler","Osmanlı: XVII–XIX. yy, ıslahatlar","222 İlköğretim ve Eğitim Kanunu"],
+["Öğretim teknikleri + eğitim teknolojileri","Anlatımın oluşması","Sayı, kesir, yaş problemleri","Nüfus ve yerleşme","7528: akademi, kariyer"],
+["Sınıf yönetimi","Sözel mantık I","Yüzde, kâr-zarar, karışım","I. Dünya Savaşı, Kurtuluş Savaşı","7528: görev, disiplin"],
+["Program okuryazarlığı + Maarif Modeli","Sözel mantık II","Hız, işçi, havuz","Lozan · tarım ve hayvancılık","4 kanun tekrar + soru"],
+["Ölçme ve değerlendirme I","Karma paragraf","Grafik ve tablo","Atatürk ilkeleri · maden, enerji, sanayi","Anayasa soru · ilk deneme"],
+["Ölçme II: istatistik, madde analizi","Paragraf hız","Muhakeme I: sıralama, tablolama","II. Dünya Savaşı · ulaşım, turizm","Anayasa + insan hakları soru · deneme"],
+["Rehberlik ve psikolojik danışma","Sözel mantık soru","Muhakeme II: örüntü, şekil","Soğuk Savaş · korunan alanlar","1739 + 222 soru · deneme"],
+["Eğitimin temelleri: tarih, felsefe, toplum, ekonomi","Karma Türkçe","Problem karması","Tarih tekrar","7528 soru · deneme"],
+["Türk Millî Eğitim Sistemi","Sözcük/cümle tekrar","Temel matematik tekrar","Coğrafya tekrar","Madde okuması · başvuru 19 Mart'ta açılır"],
+["Tekrar: gelişim + öğrenme","Paragraf hız","Grafik + muhakeme","Karışık soru","Karışık soru · son başvuru 29 Mart"],
+["Tekrar: yöntem, teknoloji, sınıf yönetimi","Karma Türkçe","Zayıf problem türü","Yanlış defteri","Karışık soru · 2 deneme"],
+["Tekrar: program, Maarif Modeli, ölçme, rehberlik","Karma Türkçe","Zayıf problem türü","Yanlış defteri","Anayasa + 7528 · geç başvuru 6 Nisan"],
+["Çıkmış sorular + eski KPSS eğitim bilimleri","Günde 20 paragraf","Günde 15 soru","Yanlış defteri","3 deneme + analiz"],
+["En zayıf 2 konuya kamp","Günde 20 paragraf","Zayıf alana kamp","Hızlı tekrar","3 deneme"],
+["Bütün özetler","Günde 20 paragraf","Günde 15 soru","Hızlı tekrar","3 deneme, sınav saatinde"],
+["Sadece özet ve yanlış defteri","Hafif","Hafif","Hafif","Pazartesi son deneme · 8 Mayıs AGS"]];
+const LB=["Eğitim bilimleri","Sözel","Sayısal","Tarih / coğrafya","Mevzuat / deneme"];
+const fmt=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const wD=i=>{const a=new Date(start);a.setDate(a.getDate()+i*7);const b=new Date(a);b.setDate(b.getDate()+6);if(i===19)b.setTime(exam.getTime());return[a,b]};
+let cur=today<start?-1:Math.min(19,Math.floor((today-start)/DAY/7));
+let wd=S.get('ags_weeks',{});
+function drawW(){$('weeks').innerHTML=W.map((w,i)=>{const[a,b]=wD(i);return `<details class="wk${i===cur?' now':''}${wd[i]?' done':''}"${i===cur?' open':''}><summary><span class="num">${i+1}</span><span><span class="tt">${esc(w[0].split(':')[0].split('+')[0])}</span><span class="small" style="display:block">${fmt(a)} – ${fmt(b)}${i===cur?' · bu hafta':''}</span></span><label class="chk" onclick="event.stopPropagation()"><input type="checkbox" data-w="${i}"${wd[i]?' checked':''}>Bitti</label></summary><div class="wb">${w.map((t,j)=>`<div><b>${LB[j]}</b><span>${esc(t)}</span></div>`).join('')}<div><b>ÖABT</b><span>Branş konuları, günde 1 saat</span></div></div></details>`}).join('')}
+drawW();
+$('weeks').addEventListener('change',e=>{const i=e.target.dataset.w;if(i==null)return;wd[i]=e.target.checked;S.set('ags_weeks',wd);drawW()});
+
+/* Bugün */
+const dow=new Date().getDay();
+let items;
+if(cur<0){$('tWeek').textContent='Program 21 Aralık Pazartesi başlıyor';$('tTitle').textContent='Başlamadan önce';items=[["Kaynak","Konu anlatımı + 2 farklı soru bankası"],["Deneme","Deneme sekmesindeki sınavı çöz: başlangıç seviyeni gör"],["Düzen","Çalışma saatlerini ve yerini sabitle"]]}
+else{const w=W[cur],[a,b]=wD(cur);$('tWeek').textContent=`Hafta ${cur+1} · ${fmt(a)} – ${fmt(b)}`;
+ if(dow===6){$('tTitle').textContent='Bugün deneme günü';items=[["Sabah","80 soru, 110 dakika"],["Öğle","Yanlış ve boşları analiz et"],["Akşam","Eksik konuya 60 dk"]]}
+ else if(dow===0){$('tTitle').textContent='Bugün tekrar günü';items=[["2 saat","Haftanın konularını tekrar et"],["30 dk","Mevzuat madde okuması"],["Sonra","Dinlen"]]}
+ else{$('tTitle').textContent='Bugünün planı';items=[["90 dk",w[0]],["45 dk","Sayısal: "+w[2]],["30 dk","Sözel: "+w[1]],["40 dk",dow%2?"Tarih/coğrafya: "+w[3]:"Mevzuat: "+w[4]],["60 dk","ÖABT"]]}}
+$('tList').innerHTML=items.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+
+/* Konular */
+const K=[["Sözel yetenek","15 soru",["Sözcükte anlam","Cümlede anlam","Anlatımın oluşması","Paragrafta anlam","Sözel mantık"]],
+["Sayısal yetenek","15 soru",["Temel matematik: sayılar, bölünebilme, EBOB-EKOK","Rasyonel, üslü ve köklü sayılar","Oran-orantı, denklemler","Problemler","Grafik ve tablo yorumlama","Mantıksal muhakeme"]],
+["Tarih","6 soru",["Osmanlı öncesi Türk devletleri","Osmanlı tarihi","Atatürk ilkeleri ve inkılap tarihi","Çağdaş Türk ve dünya tarihi"]],
+["Türkiye coğrafyası","6 soru",["Fiziki coğrafya","Beşerî ve ekonomik coğrafya"]],
+["Eğitim bilimleri ve TMES","30 soru",["Eğitimin tarihi, felsefi, toplumsal, ekonomik ve politik temelleri","Öğretim yöntem ve teknikleri","Sınıf yönetimi","Program okuryazarlığı","Ölçme ve değerlendirme","Öğrenme psikolojisi","Gelişim psikolojisi","Rehberlik","Eğitim ve öğretim teknolojileri","Türk Millî Eğitim Sisteminin genel yapısı","Türkiye Yüzyılı Maarif Modeli"]],
+["Mevzuat","8 soru",["Anayasa ve insan hakları hukuku","1739 Millî Eğitim Temel Kanunu","222 İlköğretim ve Eğitim Kanunu","7528 Öğretmenlik Mesleği Kanunu"]]];
+let kd=S.get('ags_topics',{});const tot=K.reduce((s,a)=>s+a[2].length,0);
+function drawK(){let all=0;$('areas').innerHTML=K.map(([n,q,l],ai)=>{const c=l.filter((_,i)=>kd[ai+'-'+i]).length;all+=c;return `<div class="area"><header><h3>${n}</h3><span class="small">${q} · ${c}/${l.length}</span></header>${l.map((t,i)=>{const k=ai+'-'+i;return `<label class="${kd[k]?'d':''}"><input type="checkbox" data-k="${k}"${kd[k]?' checked':''}><span>${t}</span></label>`}).join('')}</div>`}).join('');const p=Math.round(all/tot*100);$('pTxt').textContent='%'+p;$('pBar').style.width=p+'%'}
+drawK();
+$('areas').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;kd[k]=e.target.checked;S.set('ags_topics',kd);drawK()});
+
+/* ---------- Deneme sınavı ---------- */
+const SEC={sz:["Sözel yetenek",15,8.3,12],sy:["Sayısal yetenek",15,3.4,9],ta:["Tarih",6,2.7,4.5],co:["Türkiye coğrafyası",6,2.2,4.5],eb:["Eğitim bilimleri ve TMES",30,11.2,22],mv:["Mevzuat",8,2.5,6.5]};
+const P1=`12. ve 13. soruları aşağıdaki bilgilere göre cevaplayınız.<br>Ada, Burak, Cem, Deniz ve Ece adlı beş öğretmen adayı, Pazartesiden Cumaya kadar her gün yalnızca biri olmak üzere okulda nöbet tutacaktır.<ul><li>Cem, Çarşamba günü nöbet tutar.</li><li>Ada, Burak'tan önceki bir günde nöbet tutar.</li><li>Deniz, Ece'den hemen sonraki gün nöbet tutar.</li><li>Burak, Cuma günü nöbet tutmaz.</li></ul>`;
+const P2=`14. ve 15. soruları aşağıdaki bilgilere göre cevaplayınız.<br>K, L, M ve N adlı dört öğrencinin bir sınavdan aldıkları puanlar birbirinden farklıdır.<ul><li>K, L'den yüksek puan almıştır.</li><li>M, en yüksek puanı almıştır.</li><li>N, L'den düşük puan almıştır.</li></ul>`;
+const P3=`26. - 28. soruları aşağıdaki tabloya göre cevaplayınız.<br>Bir ortaokuldaki sınıf düzeylerine göre kız ve erkek öğrenci sayıları:<table><tr><th>Sınıf</th><th>Kız</th><th>Erkek</th></tr><tr><td>5</td><td>40</td><td>35</td></tr><tr><td>6</td><td>30</td><td>45</td></tr><tr><td>7</td><td>50</td><td>40</td></tr><tr><td>8</td><td>45</td><td>55</td></tr></table>`;
+const Q=[
+["sz","Aşağıdaki cümlelerin hangisinde <b>soğuk</b> sözcüğü mecaz anlamda kullanılmıştır?",["Sabah erkenden soğuk suyla yüzünü yıkadı.","Yaşlı adam bize soğuk bir selam verip uzaklaştı.","Bu yıl soğuk havalar erken başladı.","Buzdolabındaki soğuk içecekleri masaya koydu.","Rüzgâr gece boyunca soğuk esti."],1,"\"Soğuk selam\" ilgisiz, mesafeli anlamında; sıcaklıkla ilgili değil, mecazdır."],
+["sz","Aşağıdaki cümlelerin hangisinde deyim <b>kullanılmamıştır</b>?",["Sınav sonucunu duyunca küplere bindi.","Bu işi bitirmek için hepimiz kolları sıvadık.","Toplantıda sonunda ağzından baklayı çıkardı.","Kitabın son bölümünü dün gece okudu.","Yeni öğretmen kısa sürede herkesin gönlünü kazandı."],3,"\"Küplere binmek, kolları sıvamak, baklayı ağzından çıkarmak, gönlünü kazanmak\" deyimdir; D'deki sözler gerçek anlamdadır."],
+["sz","Aşağıdaki cümlelerin hangisinde <b>neden-sonuç</b> ilişkisi vardır?",["Kitabı okuyup arkadaşına verdi.","Ankara'ya gitmek üzere sabah yola çıktı.","Akşam olunca sokak lambaları yandı.","Ders bitmeden kimse sınıftan çıkmadı.","Yoğun yağış nedeniyle maç ertelendi."],4,"Maçın ertelenmesinin nedeni yağıştır. B'de amaç, C'de zaman ilişkisi vardır."],
+["sz","Aşağıdaki cümlelerin hangisinde <b>öznel</b> bir yargı vardır?",["Türkiye'nin en uzun akarsuyu Kızılırmak'tır.","Yazarın sade üslubu, okuru yormadan derinleştiriyor.","Roman ilk kez 1950 yılında yayımlandı.","Kütüphane hafta sonları kapalıdır.","Sınav 110 dakika sürecektir."],1,"Üslubun okuru \"yormadan derinleştirdiği\" kişisel bir değerlendirmedir; diğerleri doğrulanabilir bilgilerdir."],
+["sz","Kitap okumayı bir yarışa dönüştürenler, yıl sonunda bitirdikleri kitapların sayısıyla övünür. Oysa bir metinden geriye kalan, okunan sayfa sayısı değil, okurun zihninde açılan yeni kapılardır. Hızla tüketilen bir roman çoğu zaman birkaç hafta içinde unutulur; üzerinde durulan, kenarına notlar alınan bir kitap ise yıllar sonra bile insanın düşüncelerine yön verebilir.<br><br>Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",["Okuma alışkanlığı küçük yaşta kazanılmalıdır.","Roman, diğer türlere göre daha kolay unutulur.","Okumada önemli olan okunan kitap sayısı değil, okunanın insanda bıraktığı izdir.","Kitapların kenarına not almak okuma hızını artırır.","Her yıl belli sayıda kitap okumak bir hedef olmalıdır."],2,"Parça, nicelik yerine okunanın kalıcı etkisini öne çıkarıyor."],
+["sz","İyi bir öğretmen, öğrencisinin sorusuna hemen cevap vermek yerine ona yeni bir soru sorar. Böylece öğrenci, bildiklerini yeniden düşünmek ve aralarında bağ kurmak zorunda kalır. Kendi çabasıyla ulaşılan bir cevap, hazır verilen bir bilgiden çok daha kalıcıdır. Üstelik bu süreçte öğrenci, yalnızca o sorunun değil, benzer soruların da nasıl çözüleceğini öğrenir.<br><br>Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",["Öğrencinin cevaba kendi düşünme süreciyle ulaşması daha kalıcı ve etkili bir öğrenme sağlar.","Öğretmenler öğrencilerin sorularını hiç cevaplamamalıdır.","Öğrenciler sınıfta daha çok soru sormalıdır.","Hazır verilen bilgi hiçbir zaman kalıcı olmaz.","Benzer soruların çözümü ezberle kolaylaşır."],0,"Parçanın tamamı, öğrencinin cevabı kendisinin bulmasının değerini anlatıyor. B ve D aşırı genellemedir."],
+["sz","Arılar, polen taşıyarak bitkilerin döllenmesine katkı sağlar. Dünyadaki tarım ürünlerinin önemli bir kısmı bu tozlaşmaya bağlıdır. Son yıllarda tarım ilaçlarının yaygın kullanımı ve yaşam alanlarının daralması, arı popülasyonlarında ciddi azalmalara yol açmıştır. Uzmanlar, bu durumun ilerleyen yıllarda gıda üretimini olumsuz etkileyebileceği uyarısında bulunuyor.<br><br>Bu parçada aşağıdakilerin hangisine <b>değinilmemiştir</b>?",["Arıların bitkilerin döllenmesindeki rolüne","Arı popülasyonlarının azalma nedenlerine","Tarım ürünlerinin tozlaşmaya bağımlılığına","Arıların bal üretimindeki verimine","Arıların azalmasının gıda üretimine olası etkisine"],3,"Parçada bal üretiminden hiç söz edilmiyor."],
+["sz","Köyün girişindeki yaşlı çınarın gövdesi, üç kişinin kol kola girse saramayacağı kadar kalındı. Dalları meydanın üzerine bir şemsiye gibi açılır, yazın kavurucu sıcağında altında oturanlara serin bir gölge sunardı. Yaprakları rüzgârda kıpırdadıkça yere düşen ışık lekeleri de oynaşır dururdu.<br><br>Bu parçanın anlatımında aşağıdakilerden hangisi ağır basmaktadır?",["Öyküleme","Tartışma","Betimleme","Açıklama","Karşılaştırma"],2,"Çınar, görsel ayrıntılarla zihinde canlandırılıyor: betimleme."],
+["sz","(I) Uyku, öğrenilen bilgilerin kalıcı hâle gelmesinde önemli bir rol oynar. (II) Gün içinde edinilen bilgiler, uyku sırasında beyinde yeniden düzenlenir. (III) Bu nedenle sınavdan önceki gece uykusuz kalmak, çalışılan konuların hatırlanmasını güçleştirebilir. (IV) Kahve, dünyada en çok tüketilen içeceklerden biridir. (V) Uzmanlar, düzenli uykunun en az düzenli çalışma kadar önemli olduğunu vurgular.<br><br>Bu parçadaki numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?",["I","II","III","IV","V"],3,"Parça uyku ve öğrenme ilişkisini anlatıyor; IV. cümle konudan kopuyor."],
+["sz","Bir dili öğrenmek yalnızca kelime ve dil bilgisi kurallarını ezberlemek değildir. ---- Bu yüzden dil öğrenenlere, o dili konuşan toplumun filmlerini izlemeleri, şarkılarını dinlemeleri ve edebiyatını okumaları önerilir.<br><br>Bu parçada boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",["Dil öğrenmek için yurt dışına gitmek şarttır.","Dil, onu konuşan toplumun kültürüyle iç içe geçmiş canlı bir yapıdır.","Kelime ezberlemek dil öğreniminin en etkili yoludur.","Dil bilgisi kuralları her dilde birbirine benzer.","Yetişkinlerin yeni bir dil öğrenmesi çocuklara göre daha zordur."],1,"Sonraki cümledeki film, şarkı ve edebiyat önerisi; dilin kültürle bağına dayanıyor."],
+["sz","Teknoloji derslerde amaç değil araç olmalıdır. Etkileşimli bir tahta ya da bir uygulama, öğretmenin iyi kurgulanmış bir etkinliğine hizmet ettiğinde öğrenmeyi zenginleştirir; ancak yalnızca dikkat çekmek için kullanıldığında öğrenciler kısa süre sonra ilgisini yitirir.<br><br>Bu parçadan aşağıdakilerden hangisi çıkarılabilir?",["Etkileşimli tahtalar her derste kullanılmalıdır.","Öğrenciler teknolojiye karşı ilgisizdir.","Teknoloji kullanılan derslerde öğretmene gerek kalmaz.","Dikkat çekmek, öğrenmenin tek koşuludur.","Teknolojinin öğrenmeye katkısı, nasıl kullanıldığına bağlıdır."],4,"Aynı araç iyi kurguda öğrenmeyi zenginleştiriyor, kötü kullanımda ilgiyi düşürüyor."],
+["sz","Buna göre Perşembe günü kim nöbet tutar?",["Ada","Burak","Cem","Deniz","Ece"],4,"Cem 3. gün. Ece-Deniz ardışık: (1,2) olursa Ada 4, Burak 5 olur ama Burak Cuma tutamaz. Öyleyse Ece 4, Deniz 5; Ada 1, Burak 2.",P1],
+["sz","Buna göre aşağıdakilerden hangisi kesinlikle doğrudur?",["Burak Salı günü nöbet tutar.","Ada Çarşamba günü nöbet tutar.","Deniz Pazartesi günü nöbet tutar.","Ece Cuma günü nöbet tutar.","Cem, Burak'tan önce nöbet tutar."],0,"Tek yerleşim: Pzt Ada, Sal Burak, Çar Cem, Per Ece, Cum Deniz.",P1],
+["sz","Buna göre en düşük puanı kim almıştır?",["K","L","M","N","Belirlenemez"],3,"Sıralama M > K > L > N biçiminde kesinleşir.",P2],
+["sz","Buna göre aşağıdakilerden hangisi kesinlikle <b>yanlıştır</b>?",["K, N'den yüksek puan almıştır.","M, L'den yüksek puan almıştır.","L, K'den yüksek puan almıştır.","N, M'den düşük puan almıştır.","K, en yüksek ikinci puanı almıştır."],2,"Verilen bilgiye göre K, L'den yüksektir.",P2],
+["sy","(2/3 + 1/6) ÷ 5/12 işleminin sonucu kaçtır?",["1","3/2","2","5/2","3"],2,"2/3 + 1/6 = 5/6. 5/6 · 12/5 = 2."],
+["sy","0,36 ÷ 0,04 + 1,2 ÷ 0,3 işleminin sonucu kaçtır?",["11","12","13","14","15"],2,"0,36 ÷ 0,04 = 9 ve 1,2 ÷ 0,3 = 4; toplam 13."],
+["sy","(2⁵ · 4³) ÷ 8³ işleminin sonucu kaçtır?",["2","4","8","16","32"],1,"2⁵ · 2⁶ = 2¹¹; 8³ = 2⁹; 2¹¹ ÷ 2⁹ = 4."],
+["sy","Bir öğretmen 48 kalem ve 60 silgiyi, hiç artmayacak ve her öğrenciye eşit sayıda kalem ve eşit sayıda silgi düşecek şekilde dağıtacaktır.<br><br>Buna göre öğretmen bu malzemeleri en fazla kaç öğrenciye dağıtabilir?",["6","8","10","12","15"],3,"EBOB(48, 60) = 12. Her öğrenci 4 kalem, 5 silgi alır."],
+["sy","Bir sınıftaki kız öğrenci sayısının erkek öğrenci sayısına oranı 4/5'tir. Sınıf mevcudu 36 olduğuna göre sınıfta kaç kız öğrenci vardır?",["12","14","16","18","20"],2,"4k + 5k = 36 → k = 4; kız = 16."],
+["sy","Etiket fiyatı 400 TL olan bir kitabın fiyatı önce %20 artırılıyor, ardından yeni fiyat üzerinden %25 indirim yapılıyor.<br><br>Buna göre kitabın son fiyatı kaç TL'dir?",["340","350","360","380","400"],2,"400 · 1,2 = 480; 480 · 0,75 = 360."],
+["sy","Bir annenin bugünkü yaşı kızının yaşının 3 katıdır. 12 yıl sonra annenin yaşı kızının yaşının 2 katı olacaktır.<br><br>Buna göre annenin bugünkü yaşı kaçtır?",["30","33","36","39","42"],2,"3x + 12 = 2(x + 12) → x = 12; anne 36."],
+["sy","Bir işi Ali tek başına 6 günde, Banu tek başına 12 günde bitirebilmektedir.<br><br>İkisi birlikte çalışırsa bu işi kaç günde bitirirler?",["3","4","5","6","8"],1,"1/6 + 1/12 = 1/4 → 4 gün."],
+["sy","Bir araç 240 km'lik yolu saatte 80 km hızla gidip saatte 60 km hızla geri dönüyor.<br><br>Aracın gidiş-dönüş için harcadığı toplam süre kaç saattir?",["5","6","7","8","9"],2,"240/80 = 3 saat, 240/60 = 4 saat; toplam 7."],
+["sy","x + 2y = 11<br>3x − y = 5<br><br>olduğuna göre x · y çarpımı kaçtır?",["8","10","12","14","15"],2,"y = 3x − 5 → x + 6x − 10 = 11 → x = 3, y = 4; çarpım 12."],
+["sy","Okuldaki toplam öğrenci sayısı kaçtır?",["320","330","340","350","360"],2,"Kızlar 165, erkekler 175; toplam 340.",P3],
+["sy","Kız öğrenci sayısının erkek öğrenci sayısından fazla olduğu sınıf düzeylerindeki toplam öğrenci sayısı kaçtır?",["150","155","160","165","175"],3,"Yalnızca 5. sınıf (75) ve 7. sınıf (90): 165.",P3],
+["sy","8. sınıflardaki erkek öğrencilerin, okuldaki tüm erkek öğrencilere oranı yaklaşık yüzde kaçtır?",["%25","%28","%31","%35","%40"],2,"55 / 175 ≈ 0,314 → yaklaşık %31.",P3],
+["sy","2, 5, 11, 23, 47, ?<br><br>Yukarıdaki sayı dizisinde soru işareti yerine hangi sayı gelmelidir?",["89","93","94","95","96"],3,"Her terim bir öncekinin 2 katının 1 fazlası: 47 · 2 + 1 = 95."],
+["sy","Bugün günlerden Salı olduğuna göre, bugünden 100 gün sonra hangi gün olur?",["Pazartesi","Çarşamba","Perşembe","Cuma","Cumartesi"],2,"100 = 14 · 7 + 2. Salı'dan 2 gün sonrası Perşembe."],
+["ta","\"Türk\" adını resmî devlet adı olarak kullanan ilk Türk devleti aşağıdakilerden hangisidir?",["Asya Hun Devleti","Göktürk Devleti","Uygur Devleti","Karahanlı Devleti","Avar Devleti"],1,"Türk adı ilk kez Göktürklerde devlet adı olarak kullanıldı."],
+["ta","İslamiyet'i resmî din olarak kabul eden ilk Türk devleti aşağıdakilerden hangisidir?",["Gazneliler","Karahanlılar","Büyük Selçuklular","Uygurlar","Hazarlar"],1,"Karahanlılar, Satuk Buğra Han döneminde İslamiyet'i resmî din olarak kabul etti."],
+["ta","Osmanlı Devleti'nde Lale Devri aşağıdaki olaylardan hangisiyle sona ermiştir?",["Kabakçı Mustafa İsyanı","Patrona Halil İsyanı","Vaka-i Hayriye","Celali İsyanları","31 Mart Olayı"],1,"Lale Devri 1730'da Patrona Halil İsyanı ile sona erdi."],
+["ta","Kapitülasyonlar aşağıdaki antlaşmalardan hangisiyle tamamen kaldırılmıştır?",["Mudanya Ateşkes Antlaşması","Sevr Antlaşması","Lozan Barış Antlaşması","Ankara Antlaşması","Montrö Boğazlar Sözleşmesi"],2,"Kapitülasyonlar 1923 Lozan Barış Antlaşması ile kaldırıldı."],
+["ta","Devletin, özel girişimin yetersiz kaldığı alanlarda ekonomik hayata düzenleyici ve yatırımcı olarak katılmasını öngören Atatürk ilkesi aşağıdakilerden hangisidir?",["Halkçılık","Devletçilik","Laiklik","Milliyetçilik","Cumhuriyetçilik"],1,"Bu tanım devletçilik ilkesine aittir."],
+["ta","Türkiye, Kuzey Atlantik Antlaşması Örgütüne (NATO) hangi yıl üye olmuştur?",["1945","1949","1952","1955","1960"],2,"Türkiye 1952'de NATO'ya üye oldu."],
+["co","Türkiye'de yıllık ortalama yağış miktarının en az olduğu yer aşağıdakilerden hangisidir?",["Rize çevresi","Tuz Gölü çevresi","Antalya çevresi","Erzurum çevresi","Edirne çevresi"],1,"Dağlarla çevrili, kapalı havza özelliğindeki Tuz Gölü çevresi Türkiye'nin en az yağış alan yeridir."],
+["co","Karadeniz Bölgesi'nde dağların kıyıya paralel uzanması aşağıdakilerden hangisine neden olmuştur?",["Kıyı ile iç kesimler arasında iklim farkının belirginleşmesine","Kıyılarda yazların kurak geçmesine","Turunçgil tarımının yaygınlaşmasına","Kıyılarda kış turizminin gelişmesine","Nüfusun tamamen iç kesimlerde toplanmasına"],0,"Dağlar nemli denizel etkiyi kıyıda tutar; iç kesimler daha karasaldır."],
+["co","Türkiye'nin de taraf olduğu Ramsar Sözleşmesi aşağıdaki alanlardan hangisinin korunmasını amaçlar?",["Millî parklar","Sulak alanlar","Orman alanları","Tarihî kent merkezleri","Maden sahaları"],1,"Ramsar Sözleşmesi uluslararası öneme sahip sulak alanları korur."],
+["co","Türkiye'de nüfus yoğunluğunun en fazla olduğu coğrafi bölge aşağıdakilerden hangisidir?",["Ege","İç Anadolu","Akdeniz","Marmara","Karadeniz"],3,"Sanayi, ticaret ve ulaşım olanakları Marmara'yı en yoğun bölge yapar."],
+["co","Türkiye'de çay tarımının en yoğun yapıldığı il aşağıdakilerden hangisidir?",["Trabzon","Ordu","Giresun","Artvin","Rize"],4,"Çay üretiminde Rize ilk sıradadır."],
+["co","Türkiye'de jeotermal enerji potansiyelinin en yüksek olduğu bölge aşağıdakilerden hangisidir?",["Ege","Doğu Anadolu","Karadeniz","Güneydoğu Anadolu","Akdeniz"],0,"Fay hatlarının yoğun olduğu Ege'de (Denizli, Aydın) jeotermal potansiyel en yüksektir."],
+["eb","Bir çocuk, aynı miktardaki suyun geniş bardaktan uzun ve ince bir bardağa aktarıldığını görünce \"Bu bardakta daha çok su var.\" diyor.<br><br>Piaget'ye göre bu çocuk büyük olasılıkla hangi gelişim dönemindedir?",["Duyusal-motor","İşlem öncesi","Somut işlemler","Soyut işlemler","Özerkliğe karşı utanç"],1,"Korunum kavramı henüz kazanılmamış: işlem öncesi dönem. E seçeneği Erikson'a ait."],
+["eb","16 yaşındaki Selin, girdiği her arkadaş grubunda farklı bir tarza bürünüyor, gelecekte ne olmak istediğini ve neye inandığını sık sık sorguluyor.<br><br>Selin'in yaşadığı durum Erikson'un hangi evresiyle açıklanabilir?",["Güvene karşı güvensizlik","Girişimciliğe karşı suçluluk","Kimlik kazanmaya karşı rol karmaşası","Yakınlığa karşı yalnızlık","Başarıya karşı aşağılık duygusu"],2,"Ergenlikteki kimlik arayışı: kimlik kazanmaya karşı rol karmaşası."],
+["eb","Bir öğrenci \"Kopya çekmem, çünkü öğretmen yakalarsa ceza verir.\" diyor.<br><br>Kohlberg'e göre bu öğrencinin ahlaki yargısı hangi yönelimi yansıtır?",["Ceza ve itaat yönelimi","İyi çocuk yönelimi","Kanun ve düzen yönelimi","Sosyal sözleşme yönelimi","Evrensel ahlak ilkeleri yönelimi"],0,"Davranışı belirleyen cezadan kaçınmak: gelenek öncesi düzeyde ceza ve itaat."],
+["eb","Bir öğretmen, öğrencisinin tek başına çözemediği ama yardımla çözebildiği problemlerde başta ayrıntılı ipuçları veriyor, öğrenci ilerledikçe desteğini giderek azaltıyor.<br><br>Öğretmenin bu uygulaması aşağıdaki kavramlardan hangisiyle açıklanır?",["Yakınsak düşünme","İskele kurma","Özümleme","Şekillendirme","Kalıcılık"],1,"Vygotsky'nin yakınsal gelişim alanında desteğin kademeli çekilmesi: iskele kurma."],
+["eb","Ödevini zamanında teslim eden öğrencilerin o haftaki ek ödevi kaldırılıyor. Bunun ardından öğrencilerin ödevlerini zamanında teslim etme davranışı artıyor.<br><br>Bu durumda aşağıdakilerden hangisi kullanılmıştır?",["Olumlu pekiştirme","Olumsuz pekiştirme","Birinci tür (verici) ceza","İkinci tür (alıcı) ceza","Sönme"],1,"Hoşa gitmeyen bir uyarıcı (ek ödev) ortadan kaldırılarak davranış artırılıyor: olumsuz pekiştirme."],
+["eb","Matematik dersinde arkadaşlarının önünde azarlanan bir öğrenci, sonraki haftalarda matematik dersi başlayınca yoğun kaygı hissetmeye başlıyor.<br><br>Klasik koşullanma açısından bu durumda koşullu uyarıcı hangisidir?",["Azarlanma","Matematik dersi","Azarlanınca hissedilen utanç","Ders sırasında duyulan kaygı","Sınıf arkadaşları"],1,"Azarlanma koşulsuz uyarıcı, kaygı koşullu tepkidir; nötrken kaygı uyandırır hâle gelen matematik dersidir."],
+["eb","Ağabeyinin kitap okuduğu için ailesi tarafından övüldüğünü gören Efe, kendisi de kitap okumaya başlıyor.<br><br>Efe'nin davranışı aşağıdakilerden hangisiyle açıklanır?",["Olumsuz pekiştirme","Genelleme","Ayırt etme","Dolaylı pekiştirme","Sönme"],3,"Modelin ödüllendirildiğini görerek davranışın artması: dolaylı (vicarious) pekiştirme."],
+["eb","Bir öğrenci 05324182790 numarasını \"0532 418 27 90\" biçiminde gruplara ayırarak daha kolay aklında tutuyor.<br><br>Öğrencinin kullandığı strateji aşağıdakilerden hangisidir?",["Unutma","Ket vurma","Seçici algı","Bozulma","Öbekleme (gruplama)"],4,"Kısa süreli belleğin sınırlı kapasitesini artırmak için bilgiyi gruplamak: öbekleme."],
+["eb","Bir öğretmen, farklı canlı örneklerini öğrencilere inceletiyor ve bu örneklerden yola çıkarak \"memeli\" kavramının özelliklerini öğrencilerin kendilerinin bulmasını istiyor.<br><br>Öğretmenin kullandığı öğretim stratejisi hangisidir?",["Sunuş yoluyla öğretim","Buluş yoluyla öğretim","Tam öğrenme","Programlı öğretim","Düz anlatım"],1,"Örneklerden genellemeye (tümevarım), öğrencinin keşfiyle: Bruner'in buluş yoluyla öğretimi."],
+["eb","Altı şapkalı düşünme tekniğinin uygulandığı bir derste bir öğrenci \"Bu fikrin bütçesi çok yüksek, ayrıca okulda bunu yapacak yer de yok; bence işe yaramaz.\" diyor.<br><br>Bu öğrencinin taktığı şapkanın rengi hangisidir?",["Beyaz","Kırmızı","Siyah","Sarı","Yeşil"],2,"Riskleri, olumsuzlukları ve eksikleri dile getirmek siyah şapkanın işlevidir."],
+["eb","Sınıf iki gruba ayrılıyor. Gruplar belirlenen bir konunun lehinde ve aleyhinde kanıtlar sunarak tartışıyor, bir jüri de hangi grubun daha ikna edici olduğuna karar veriyor.<br><br>Kullanılan teknik aşağıdakilerden hangisidir?",["Panel","Münazara","Forum","Sempozyum","Beyin fırtınası"],1,"Karşıt iki grup ve jüri: münazara."],
+["eb","Öğrenciler yeni konuyu evde öğretmenin hazırladığı kısa videolardan izliyor; sınıf saatleri ise problem çözme, tartışma ve uygulamaya ayrılıyor.<br><br>Bu uygulama aşağıdakilerden hangisidir?",["Ters yüz edilmiş sınıf","Programlı öğretim","Mikro öğretim","Sunuş yoluyla öğretim","Bireysel çalışma"],0,"Konu anlatımının eve, uygulamanın sınıfa taşınması: ters yüz edilmiş sınıf."],
+["eb","Edgar Dale'in yaşantı konisine göre aşağıdakilerden hangisi en somut yaşantıyı sağlar?",["Sözel semboller","Görsel semboller","Gösteri","Doğrudan, amaçlı yaşantılar","Filmler"],3,"Koninin tabanında, en somut basamakta doğrudan amaçlı yaşantılar yer alır."],
+["eb","Bir eğitim programının öğeleri arasında \"Nasıl öğretelim?\" sorusunun cevabını veren öğe aşağıdakilerden hangisidir?",["Hedef","İçerik","Eğitim durumları (öğrenme-öğretme süreci)","Sınama durumları (değerlendirme)","Değerler"],2,"Hedef: niçin? İçerik: ne? Eğitim durumları: nasıl? Sınama durumları: ne kadar?"],
+["eb","Türkiye Yüzyılı Maarif Modeli'nde değerler eğitimi aşağıdaki çerçevelerden hangisi ile ele alınmıştır?",["Bilgi-Beceri-Tutum","Erdem-Değer-Eylem","Hedef-İçerik-Süreç","Planla-Uygula-Değerlendir","Gözle-Düşün-Uygula"],1,"Modelde değerler, Erdem-Değer-Eylem çerçevesiyle yapılandırılmıştır."],
+["eb","Aynı konunun ilkokuldan liseye kadar her sınıf düzeyinde, öncekinin üzerine eklenerek giderek derinleşen biçimde ele alındığı program tasarımı aşağıdakilerden hangisidir?",["Doğrusal program","Sarmal program","Modüler program","Çekirdek program","Geniş alan programı"],1,"Konuların artan karmaşıklıkla yeniden ele alınması: sarmal (Bruner)."],
+["eb","Bir termometreyle ölçülen hava sıcaklığı hangi ölçek türüne örnektir?",["Sınıflama ölçeği","Sıralama ölçeği","Eşit aralıklı ölçek","Oranlı ölçek","Norm ölçeği"],2,"Aralıklar eşit ama 0 °C sıcaklığın yokluğu değil (mutlak sıfır yok): eşit aralıklı ölçek."],
+["eb","Bir test, aynı öğrenci grubuna iki hafta arayla iki kez uygulanıyor ve iki uygulamadan elde edilen puanlar arasındaki korelasyon hesaplanıyor.<br><br>Bu işlemle hangi tür güvenirlik belirlenir?",["Test-tekrar test güvenirliği","Eşdeğer formlar güvenirliği","İki yarı güvenirliği","Kapsam geçerliği","Puanlayıcı güvenirliği"],0,"Aynı test, aynı gruba, zaman aralığıyla: test-tekrar test (kararlılık)."],
+["eb","40 kişilik bir sınıfta bir test maddesini 30 öğrenci doğru cevaplamıştır.<br><br>Bu maddenin güçlük indeksi (p) kaçtır?",["0,25","0,40","0,50","0,75","0,80"],3,"p = doğru cevaplayan / toplam = 30 / 40 = 0,75 (kolay madde)."],
+["eb","Bir öğretmen, ünite işlenirken kısa testler uygulayarak öğrencilerin hangi kazanımlarda eksik kaldığını belirliyor ve buna göre hemen dönüt ve ek çalışma veriyor.<br><br>Bu değerlendirme türü aşağıdakilerden hangisidir?",["Tanılayıcı değerlendirme","Biçimlendirici (izleme) değerlendirme","Düzey belirleyici (sonuç) değerlendirme","Norm dayanaklı değerlendirme","Öz değerlendirme"],1,"Süreç içinde eksik belirleme ve dönüt: biçimlendirici değerlendirme."],
+["eb","Beş öğrencinin bir sınavdan aldığı puanlar şöyledir: 50, 55, 60, 90, 95<br><br>Bu dağılımın aritmetik ortalaması ile ortancası (medyan) arasındaki fark kaçtır?",["0","5","10","15","20"],2,"Ortalama 350 / 5 = 70; ortanca 60; fark 10."],
+["eb","Okul psikolojik danışmanı, okula yeni başlayan 9. sınıf öğrencilerine okulun kurallarını, imkânlarını ve birimlerini tanıtan bir program düzenliyor.<br><br>Bu çalışma hangi rehberlik hizmetine örnektir?",["Oryantasyon","Yöneltme ve yerleştirme","Müşavirlik (konsültasyon)","İzleme","Bireyi tanıma"],0,"Yeni bir ortama uyum sağlatma: oryantasyon."],
+["eb","Bir sınıf öğretmeni, sınıfında uyum sorunu yaşayan bir öğrenciye nasıl yaklaşması gerektiği konusunda okul psikolojik danışmanından görüş alıyor.<br><br>Bu durum hangi rehberlik hizmetine örnektir?",["Oryantasyon","İzleme","Müşavirlik (konsültasyon)","Yöneltme ve yerleştirme","Bireyi tanıma"],2,"Öğrenciye dolaylı yardım için uzmanın üçüncü kişiye danışmanlık vermesi: müşavirlik."],
+["eb","Öğretmen, öğrencilere \"Grup çalışmasında en çok kimlerle çalışmak istersin?\" sorusunu sorarak sınıf içindeki ilişkileri ve yalnız kalan öğrencileri belirlemeye çalışıyor.<br><br>Kullanılan teknik aşağıdakilerden hangisidir?",["Anekdot","Sosyometri","Otobiyografi","Gözlem","Görüşme"],1,"Grup içi tercih ve ilişkileri ortaya koyan teknik: sosyometri."],
+["eb","Bilginin deneyimle kazanıldığını, okulun hayata hazırlık değil hayatın kendisi olduğunu savunan ve problem çözmeyi öğrenmenin merkezine koyan eğitim felsefesi aşağıdakilerden hangisidir?",["Daimicilik","Esasicilik","İlerlemecilik","Yeniden kurmacılık","Varoluşçuluk"],2,"Dewey'in öncülük ettiği ilerlemecilik."],
+["eb","Bireyin içinde doğduğu toplumun kültürünü, büyük ölçüde kendiliğinden ve farkında olmadan kazanması sürecine ne ad verilir?",["Kültürlenme","Kültürleme","Kültürel gecikme","Kültürel yayılma","Kültür değişmesi"],1,"Kendi kültürünü edinme kültürleme; başka bir kültürle etkileşimle değişme kültürlenmedir."],
+["eb","Ülkedeki bütün eğitim ve öğretim kurumlarını Maarif Vekâletine bağlayarak öğretim birliğini sağlayan 1924 tarihli kanun aşağıdakilerden hangisidir?",["Maarif Teşkilatı Hakkında Kanun","Tevhid-i Tedrisat Kanunu","Millî Eğitim Temel Kanunu","Köy Enstitüleri Kanunu","İlköğretim ve Eğitim Kanunu"],1,"3 Mart 1924 tarihli Tevhid-i Tedrisat Kanunu."],
+["eb","1739 sayılı Millî Eğitim Temel Kanunu'na göre Türk millî eğitim sistemi hangi iki ana bölümden oluşur?",["Resmî ve özel eğitim","Temel ve orta eğitim","Okul öncesi ve ilköğretim","Örgün eğitim ve yaygın eğitim","Genel ve mesleki eğitim"],3,"Sistem örgün eğitim ve yaygın eğitim olmak üzere iki ana bölümdür."],
+["eb","Bir öğretmen kesirleri anlatırken önce gerçek pizza dilimleri ve kâğıt modeller kullanıyor, ardından sembollerle işlem yapmaya geçiyor.<br><br>Öğretmen hangi öğretim ilkesine uygun davranmıştır?",["Yakından uzağa","Somuttan soyuta","Hayatilik","Tasarruf","Aktüalite"],1,"Somut nesnelerden sembollere geçiş: somuttan soyuta."],
+["eb","Öğrenciler, okullarındaki su israfını azaltmaya yönelik gerçek bir problem üzerinde birkaç hafta boyunca araştırma yapıyor, çözüm önerisi geliştiriyor ve sonunda bir ürün sunuyor.<br><br>Bu süreçte kullanılan yöntem hangisidir?",["Gösterip yaptırma","Örnek olay","Soru-cevap","Drama","Proje tabanlı öğrenme"],4,"Uzun süreli, gerçek bir problem ve sonunda ürün: proje tabanlı öğrenme."],
+["mv","1739 sayılı Millî Eğitim Temel Kanunu'na göre öğretmenlik mesleği aşağıdakilerden hangisi gibi tanımlanmıştır?",["Kamu hizmeti niteliği taşımayan serbest bir meslek","Yalnızca öğretim görevlerini kapsayan bir memuriyet","Yerel yönetimlerin eğitim görevlerini yürüten bir meslek","Devletin eğitim, öğretim ve bununla ilgili yönetim görevlerini üzerine alan özel bir ihtisas mesleği","Geçici süreli sözleşmeye dayanan bir kamu görevi"],3,"Kanun öğretmenliği özel bir ihtisas mesleği olarak tanımlar."],
+["mv","Bireylerin ilgi, yetenek ve kabiliyetleri ölçüsünde ve doğrultusunda çeşitli programlara veya okullara yönlendirilmesi, 1739 sayılı Kanun'daki hangi temel ilkeyle ilgilidir?",["Genellik ve eşitlik","Yöneltme","Süreklilik","Planlılık","Bilimsellik"],1,"Tanım yöneltme ilkesine aittir."],
+["mv","Maddi imkânlardan yoksun başarılı öğrencilerin en yüksek eğitim kademelerine kadar öğrenim görmelerini sağlamak amacıyla parasız yatılılık, burs ve kredi gibi yardımlar yapılması, 1739 sayılı Kanun'daki hangi temel ilkeyle ilgilidir?",["Genellik ve eşitlik","Süreklilik","Planlılık","Bilimsellik","Fırsat ve imkân eşitliği"],4,"Bu düzenleme fırsat ve imkân eşitliği ilkesinde yer alır."],
+["mv","Anayasa'nın eğitim ve öğrenim hakkını düzenleyen 42. maddesine göre aşağıdakilerden hangisi doğrudur?",["Yükseköğretim bütün vatandaşlar için zorunludur.","Eğitim hakkının kapsamı yönetmelikle belirlenir.","İlköğretim, kız ve erkek bütün vatandaşlar için zorunludur ve Devlet okullarında parasızdır.","Eğitim ve öğretim, Devletin gözetim ve denetimi dışında da yapılabilir.","Özel okullar, Devlet okullarının seviyesine uymak zorunda değildir."],2,"Madde 42: ilköğretim zorunlu ve Devlet okullarında parasız; eğitim Devletin gözetim ve denetimi altında; kapsam kanunla belirlenir."],
+["mv","Anayasa'nın 42. maddesine göre, Türkçeden başka hiçbir dil, eğitim ve öğretim kurumlarında Türk vatandaşlarına ---- olarak okutulamaz ve öğretilemez.<br><br>Boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",["ana dilleri","yabancı dil","seçmeli ders","ikinci dil","resmî dil"],0,"Madde metni: \"ana dilleri olarak okutulamaz ve öğretilemez.\""],
+["mv","Anayasa'nın 2. maddesinde sayılan Cumhuriyetin nitelikleri arasında aşağıdakilerden hangisi <b>yoktur</b>?",["Demokratik","Laik","Sosyal","Hukuk Devleti","Federal yapı"],4,"Madde 2: demokratik, laik ve sosyal bir hukuk Devleti. Türkiye üniter bir devlettir."],
+["mv","İnsan Hakları Evrensel Beyannamesi hangi kuruluş tarafından ve hangi yılda kabul edilmiştir?",["Avrupa Konseyi – 1950","Birleşmiş Milletler – 1948","Milletler Cemiyeti – 1920","Avrupa Birliği – 1993","UNESCO – 1945"],1,"BM Genel Kurulu, 10 Aralık 1948. Avrupa İnsan Hakları Sözleşmesi ise 1950, Avrupa Konseyi."],
+["mv","7528 sayılı Öğretmenlik Mesleği Kanunu'na göre öğretmenlik kariyer basamakları aşağıdakilerin hangisinde doğru sıralanmıştır?",["Öğretmen – Uzman öğretmen – Başöğretmen","Aday öğretmen – Öğretmen – Uzman öğretmen","Öğretmen – Başöğretmen – Uzman öğretmen","Stajyer öğretmen – Öğretmen – Başöğretmen","Öğretmen – Usta öğretmen – Uzman öğretmen"],0,"Kariyer basamakları: öğretmen, uzman öğretmen, başöğretmen."]
+];
+const N=Q.length,LIM=110*60*1000,L="ABCDE";
+let ex=S.get('ags_exam1',null);
+const save=()=>S.set('ags_exam1',ex);
+let tick=null;
+function score(){const r={};Object.keys(SEC).forEach(k=>r[k]={d:0,y:0,b:0});Q.forEach((q,i)=>{const a=ex.ans[i];const s=r[q[0]];if(a==null)s.b++;else if(a===q[3])s.d++;else s.y++});let t=0;Object.values(r).forEach(s=>{s.n=s.d-s.y/4;t+=s.n});return[r,t]}
+function view(){clearInterval(tick);const el=$('exam');
+ if(!ex){el.innerHTML=`<div class="intro"><h2>Deneme sınavı 1</h2><p class="mut" style="margin:0">Gerçek AGS'nin bölüm ve soru dağılımıyla hazırlanmış özgün sorular.</p><div class="facts"><div><b>80</b><span class="small">soru</span></div><div><b>110</b><span class="small">dakika</span></div><div><b>4 : 1</b><span class="small">yanlış doğruyu götürür</span></div></div><ul class="rules"><li>Sözel 15 · Sayısal 15 · Tarih 6 · Coğrafya 6 · Eğitim bilimleri 30 · Mevzuat 8</li><li>Süre başladıktan sonra sayfayı kapatsan da işler; geri döndüğünde kaldığın yerden devam edersin.</li><li>İşaretlediğin şıkka tekrar dokunursan boş bırakılır.</li><li>Bitirince netlerin ve her sorunun açıklaması gelir.</li></ul><button class="btn ac" id="go">Sınavı başlat</button></div>`;$('go').onclick=()=>{ex={t0:Date.now(),ans:{},i:0,done:false};save();view()};return}
+ if(ex.done)return result();
+ const i=ex.i,q=Q[i],sec=SEC[q[0]][0];
+ el.innerHTML=`<div class="ebar"><span class="timer" id="tm">--:--</span><span class="small">${i+1} / ${N}</span><button class="btn o" id="fin">Bitir</button></div>
+ <div id="cf"></div>
+ <div class="qcard"><div class="sec">${sec}</div>${q[5]?`<div class="shared">${q[5]}</div>`:''}<div class="stem"><b>${i+1}.</b> ${q[1]}</div>
+ <div class="opts">${q[2].map((o,j)=>`<button class="opt${ex.ans[i]===j?' sel':''}" data-o="${j}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join('')}</div>
+ <div class="enav"><button class="btn o" id="prv"${i===0?' disabled':''}>Önceki</button><button class="btn" id="nxt">${i===N-1?'Bitir':'Sonraki'}</button></div></div>
+ <details class="map"><summary>Cevap kâğıdı · ${Object.keys(ex.ans).length}/${N} işaretli</summary><div class="grid">${Q.map((_,j)=>`<button data-j="${j}" class="${ex.ans[j]!=null?'a':''}${j===i?' c':''}">${j+1}</button>`).join('')}</div></details>`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(ex.ans[i]===o)delete ex.ans[i];else ex.ans[i]=o;save();view()});
+ $('prv').onclick=()=>{ex.i--;save();view()};
+ $('nxt').onclick=()=>{if(i===N-1)return ask();ex.i++;save();view()};
+ $('fin').onclick=ask;
+ el.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;save();view()});
+ const up=()=>{const r=LIM-(Date.now()-ex.t0);if(r<=0)return finish();const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;const t=$('tm');if(t){t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',r<600000)}};
+ up();tick=setInterval(up,1000)}
+function ask(){const b=N-Object.keys(ex.ans).length;$('cf').innerHTML=`<div class="dlg"><b>Sınavı bitirmek istiyor musun?</b><p style="margin:6px 0 12px">${b?b+' soru boş.':'Bütün sorular işaretli.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ac" id="yes">Bitir</button><button class="btn o" id="no">Devam et</button></div></div>`;$('yes').onclick=finish;$('no').onclick=()=>$('cf').innerHTML='';scrollTo(0,0)}
+function finish(){clearInterval(tick);ex.done=true;ex.t1=Math.min(Date.now(),ex.t0+LIM);const[r,t]=score();
+ const n={};Object.keys(SEC).forEach(k=>n[k]=Math.round(r[k].n*100)/100);
+ let dl=S.get('ags_denemeler',[]);dl=dl.filter(x=>x.id!=='site1');const d=new Date();
+ dl.push({id:'site1',date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,name:'Site denemesi 1',n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);
+ save();drawN();scrollTo(0,0);view()}
+let flt='all';
+function result(){const[r,t]=score();const dur=Math.round((ex.t1-ex.t0)/60000);
+ const rows=Object.entries(SEC).map(([k,[n,q,avg]])=>`<tr><td>${n}</td><td>${r[k].d}</td><td>${r[k].y}</td><td>${r[k].b}</td><td><b>${f(r[k].n)}</b></td><td>${f(avg)}</td></tr>`).join('');
+ const list=Q.map((q,i)=>{const a=ex.ans[i];const st=a==null?'b':a===q[3]?'d':'y';if(flt==='wrong'&&st==='d')return'';return `<div class="rv"><div class="sec">${i+1}. soru · ${SEC[q[0]][0]}</div>${q[5]?`<div class="shared">${q[5]}</div>`:''}<div class="stem">${q[1]}</div><div class="k">${st==='d'?`<span class="ok">Doğru</span> · ${L[a]}) ${q[2][a]}`:`${st==='y'?`<span class="no">Yanlış</span> · Senin cevabın: ${L[a]})`:'<span class="mut">Boş</span>'} · Doğru cevap: <b>${L[q[3]]}) ${q[2][q[3]]}</b>`}</div><div class="exp">${q[4]}</div></div>`}).join('');
+ $('exam').innerHTML=`<div class="res"><h2>Deneme 1 sonucu</h2><div class="big"><div><b>${f(t)}</b><span class="small">toplam net / 80</span></div><div><b>30,3</b><span class="small">2026 ortalaması</span></div><div><b>${dur} dk</b><span class="small">süre</span></div></div>
+ <div class="scroll"><table class="t"><tr><th>Bölüm</th><th>D</th><th>Y</th><th>B</th><th>Net</th><th>2026 ort.</th></tr>${rows}</table></div>
+ <p class="small">Sonuç Netlerim sekmesine kaydedildi. 2026 ortalaması gerçek sınavdandır; bu denemenin zorluğu birebir aynı olmayabilir.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn o" href="#netler" style="text-decoration:none;display:inline-grid;place-items:center">Netlerime git</a><button class="btn o" id="again">Yeniden çöz</button></div>
+ <div class="flt"><button data-f="all" class="${flt==='all'?'on':''}">Tüm sorular</button><button data-f="wrong" class="${flt==='wrong'?'on':''}">Yanlış ve boşlar</button></div>${list||'<p class="mut">Yanlış ya da boş sorun yok.</p>'}</div>`;
+ $('again').onclick=()=>{ex=null;save();view();scrollTo(0,0)};
+ document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;result()})}
+view();
+
+/* ---------- Netlerim ---------- */
+const DA=Object.entries(SEC);
+$('dg').innerHTML='<span class="h">Bölüm</span><span class="h">Doğru</span><span class="h">Yanlış</span>'+DA.map(([k,[n,q]])=>`<span>${n.split(' ')[0]} <span class="small">/${q}</span></span><input type="number" inputmode="numeric" min="0" max="${q}" id="d_${k}" aria-label="${n} doğru"><input type="number" inputmode="numeric" min="0" max="${q}" id="y_${k}" aria-label="${n} yanlış">`).join('');
+const pad=n=>String(n).padStart(2,'0');
+$('dDate').value=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+const num=id=>Math.max(0,+$(id).value||0);
+const live=()=>{const t=DA.reduce((s,[k])=>s+num('d_'+k)-num('y_'+k)/4,0);$('live').textContent='Net: '+f(t)};
+$('nf').addEventListener('input',live);
+const dm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
+function drawN(){const dl=S.get('ags_denemeler',[]);const s=[...dl].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);const last=s[s.length-1];
+ $('hedef').innerHTML=DA.map(([k,[n,q,avg,h]])=>{const m=last?Math.max(0,last.n[k]):null;return `<div class="hr"><span>${n.split(' ')[0]}</span><div class="trk"><i class="a" style="width:${avg/q*100}%"></i>${m!=null?`<i class="m" style="width:${m/q*100}%"></i>`:''}<i class="h" style="left:${h/q*100}%"></i></div><span class="small" style="text-align:end">${m!=null?'<b style="color:var(--ink)">'+f(m)+'</b> · ':''}hedef ${f(h)}</span></div>`}).join('');
+ $('empty').hidden=dl.length>0;
+ $('trend').innerHTML=s.slice(-10).map(x=>`<div class="tr"><span>${esc(dm(x.date))} ${esc((x.name||'').slice(0,10))}</span><div class="b"><i style="width:${Math.max(0,x.t)/80*100}%"></i></div><b>${esc(f(x.t))}</b></div>`).join('');
+ $('tbl').innerHTML=dl.length?'<tr><th>Deneme</th>'+DA.map(([,[n]])=>`<th>${n.slice(0,3)}</th>`).join('')+'<th>Net</th><th></th></tr>'+s.slice().reverse().map(x=>`<tr><td>${esc(dm(x.date))} ${esc(x.name||'')}</td>${DA.map(([k])=>`<td>${esc(f(x.n[k]))}</td>`).join('')}<td><b>${esc(f(x.t))}</b></td><td><button class="x" data-id="${esc(x.id)}" aria-label="Sil">×</button></td></tr>`).join(''):''}
+drawN();
+$('nf').addEventListener('submit',e=>{e.preventDefault();const n={};let t=0;DA.forEach(([k])=>{n[k]=Math.round((num('d_'+k)-num('y_'+k)/4)*100)/100;t+=n[k]});const dl=S.get('ags_denemeler',[]);dl.push({id:Date.now()+'',date:$('dDate').value||'',name:$('dName').value.slice(0,40),n,t:Math.round(t*100)/100});S.set('ags_denemeler',dl);DA.forEach(([k])=>{$('d_'+k).value='';$('y_'+k).value=''});$('dName').value='';live();drawN()});
+$('tbl').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;S.set('ags_denemeler',S.get('ags_denemeler',[]).filter(x=>x.id!==id));drawN()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
