@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGS 2027 çalışma planı</title>
-<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında iki adet 80 soruluk süreli deneme, karışık deneme, mini test, yanlış defteri, konu karnesi, rozetler ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
+<meta name="claude:search" content="8 Mayıs 2027 Akademi Giriş Sınavı (MEB-AGS) için sade bir hazırlık sitesi. 20 haftalık program, konu takip listesi, gerçek sınav formatında iki adet 80 soruluk süreli deneme, karışık deneme, mini test, yanlış defteri, konu karnesi, kavram ayırıcı kartlar, vaka avcısı, eşleştirme ve hızlı tur oyunları, arkadaşa meydan okuma linki, canlı düello, rozetler ve net takibi içerir. Kırmızı kahraman alanı, sınav kâğıdı çizimi ve beyaz kartlarla bir hazırlık web sitesi; KPSS öğretmenlik deneme sınavı ve çalışma planına benzer.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--page:light-dark(#f3f4f6,#0e0e11);--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#16161a,#ededf0);--mut:light-dark(#6b6b74,#9d9da6);--line:light-dark(#e6e7eb,#2a2a30);--soft:light-dark(#f6f6f8,#222228);--acc:light-dark(#c8102e,#ff4d63);--red:#c8102e;--redd:#9e0b23;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c8102e,#ff6b7d);--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
@@ -98,6 +98,47 @@ em.wk{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var
 #exam .grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}#exam .grid button{min-height:44px}
 @media(max-width:560px){#exam .eb1{gap:8px}#exam .eb1 .timer{font-size:20px}}
 </style>
+<style>
+.gp{margin:6px 0 14px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.pc{text-align:start;background:var(--bg);color:var(--ink);border:0;border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.pc b{font:700 17px Outfit,sans-serif}.pc i{font-style:normal;color:var(--mut);font-size:13px}
+.pc.done{box-shadow:inset 0 0 0 2px var(--ok),var(--sh)}
+.pv{margin-top:14px}
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pcols{grid-template-columns:minmax(0,1fr)}}
+.pcol{background:var(--bg);border-radius:16px;box-shadow:var(--sh);padding:18px;border-top:6px solid var(--acc)}.pcol.pb{border-top-color:#2563eb}
+.pcol h3{margin-bottom:6px}.pcol p{margin:0 0 10px}
+.cue{background:var(--soft);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:600}.cue .small{display:block;font-weight:500}
+.tip{background:light-dark(#fff8e1,#2e2507);border-radius:14px;padding:12px 16px;margin-top:12px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.ab .opt{grid-template-columns:minmax(0,1fr);text-align:center;font-weight:600;justify-items:center;min-height:56px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.mgrid>div{display:grid;gap:8px;align-content:start}
+.mb{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:56px;text-align:start;font:500 15px Inter,sans-serif;box-shadow:var(--sh)}
+.mb.sel{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mb.ok{background:light-dark(#ecfdf3,#0f2a1b);border-color:var(--ok);color:var(--mut)}
+.mb.no{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tfc .stem.tfs{font-size:20px;font-weight:600;min-height:90px}
+.tfc.gok{box-shadow:inset 0 0 0 3px var(--ok),var(--sh)}.tfc.gno{box-shadow:inset 0 0 0 3px var(--bad),var(--sh)}
+.tfb .opt{min-height:64px;font-size:18px}
+.share{display:grid;gap:10px;margin:12px 0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:16px 0}
+.vs>div{background:var(--soft);border-radius:16px;padding:16px;text-align:center;display:grid;gap:2px}
+.vs>div b{font:800 40px/1.1 Outfit,sans-serif}.vs>div.w{background:light-dark(#fff4d6,#3a2c05);box-shadow:inset 0 0 0 2px #f59e0b}
+.vs>i{font-style:normal;font-weight:700;color:var(--mut)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.dgrid>div{background:var(--soft);border-radius:14px;padding:16px}.dgrid h3{font-size:17px}
+@media(max-width:640px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.code{background:var(--soft);border-radius:16px;padding:16px;text-align:center;margin:10px 0}.code b{display:block;font:800 40px/1.1 Outfit,sans-serif;letter-spacing:.12em}
+.dboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.dp{background:var(--bg);border-radius:14px;box-shadow:var(--sh);padding:10px 14px;display:grid;gap:2px}
+.dp b{font:800 28px/1.1 Outfit,sans-serif}.dp span{font-size:13px;color:var(--mut)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:var(--soft);border:1px solid var(--line)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}.dots i.no{background:var(--bad);border-color:var(--bad)}
+#oyna .qbar{margin-top:4px}
+</style>
 </head>
 <body>
 
@@ -117,7 +158,7 @@ main section{display:none;padding:0 0 64px}main section.on{display:block}
 </style>
 <nav class="site" aria-label="Site menüsü"><div class="w">
  <a class="logo" href="#plan"><i>AGS</i>Hazırlık 2027</a>
- <div class="links"><a href="#plan" data-t="plan">Ana sayfa</a><a href="#konular" data-t="konular">Konular</a><a href="#deneme" data-t="deneme">Deneme sınavı</a><a href="#netler" data-t="netler">Netlerim</a></div>
+ <div class="links"><a href="#plan" data-t="plan">Ana sayfa</a><a href="#konular" data-t="konular">Konular</a><a href="#deneme" data-t="deneme">Deneme sınavı</a><a href="#oyna" data-t="oyna">Oyna</a><a href="#netler" data-t="netler">Netlerim</a></div>
  <span class="pill"><b id="days">–</b> gün kaldı</span>
 </div></nav>
 
@@ -337,6 +378,10 @@ input[type=number],input[type=date],input[type=text]{width:100%;padding:10px;bor
 .x{background:none;border:0;color:var(--mut);min-width:40px;min-height:40px;font-size:18px}
 @media(max-width:560px){.hr{grid-template-columns:88px minmax(0,1fr) 84px}}
 </style>
+<section id="oyna">
+ <div class="pagehead"><div class="w"><h2>Öğren ve oyna</h2><p>Kısa, aktif çalışma: kavramları ayırt et, vakaları çöz, eşleştir, hızlı tur at. Arkadaşına meydan oku ya da canlı düello yap.</p></div></div>
+ <div class="w"><div id="game"></div></div>
+</section>
 <section id="netler">
  <div class="pagehead"><div class="w"><h2>Netlerim</h2><p>Sitedeki denemeler otomatik kaydedilir. Dışarıda çözdüğün denemeleri de buraya ekle.</p></div></div>
  <div class="w"><div class="card" id="rozet" style="margin-bottom:18px"></div><div class="ngrid">
@@ -385,7 +430,7 @@ const exam=new Date(2027,4,8),start=new Date(2026,11,21),DAY=864e5;
 $('days').textContent=Math.max(0,Math.round((exam-today)/DAY));
 
 /* Sekmeler */
-const tabs=['plan','konular','deneme','netler'];
+const tabs=['plan','konular','deneme','oyna','netler'];
 function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'plan';tabs.forEach(x=>{$(x).classList.toggle('on',x===t)});document.querySelectorAll('nav.site .links a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
@@ -620,6 +665,385 @@ const T2="0-0 0-1 0-1 0-1 0-3 0-3 0-3 0-3 0-2 0-3 0-4 0-4 0-4 0-4 0-4 1-1 1-1 1-
 /* Deneme 1 cevap anahtarı dengelendi: eski kayıtların taşınması için [soru, eski şık, yeni şık] */
 const MIG1=[[0,1,4],[3,1,4],[9,1,0],[29,2,4],[30,1,0],[31,1,4],[33,2,0],[34,1,4],[43,2,0],[45,1,3],[51,2,4],[52,1,0],[55,2,3],[56,1,4],[58,2,0]];
 
+const PAIRS = [
+  { id:"p1", area:"eb", topic:"4-5",
+    a:{ name:"Olumsuz pekiştirme", def:"Hoşa gitmeyen bir uyaranın ortamdan çıkarılmasıyla davranışın tekrarlanma olasılığının <b>artırılmasıdır</b>.", cue:"Hoş olmayan şey kalkar, davranış artar.", ex:"Ödevlerini düzenli teslim eden öğrencinin cuma günkü ek ödevinin kaldırılması." },
+    b:{ name:"Birinci tür (olumlu) ceza", def:"Davranışın ardından hoşa gitmeyen bir uyaranın ortama eklenmesiyle davranışın <b>azaltılmasıdır</b>.", cue:"Hoş olmayan şey eklenir, davranış azalır.", ex:"Derste gürültü yapan öğrenciye fazladan ödev verilmesi." },
+    tip:"Pekiştirme her zaman davranışı artırır, ceza her zaman azaltır; 'olumsuz' kelimesi yalnızca bir şeyin ortamdan çıkarıldığını gösterir.",
+    q:[
+      { s:"Sessiz kalan sınıfın o günkü sözlü yoklaması iptal ediliyor; sınıf sonraki derslerde de sessiz kalıyor.", ans:"a", why:"Hoşa gitmeyen sözlü yoklama kaldırılmış ve sessiz kalma davranışı artmıştır." },
+      { s:"Ödevini yapmayan öğrenciye ödevin üç katını yazma görevi veriliyor.", ans:"b", why:"Hoşa gitmeyen bir görev eklenerek ödev yapmama davranışı azaltılmak istenmiştir." },
+      { s:"Emniyet kemeri takılınca arabadaki uyarı sesinin susması, sürücünün kemer takma davranışını artırıyor.", ans:"a", why:"Rahatsız edici ses ortadan kalkmakta ve kemer takma davranışı güçlenmektedir." }
+    ] },
+  { id:"p2", area:"eb", topic:"4-5",
+    a:{ name:"Birinci tür ceza", def:"İstenmeyen davranışın ardından bireyin hoşlanmadığı bir uyaranın verilmesidir.", cue:"Hoşa gitmeyen bir şey verilir.", ex:"Geç kalan öğrenciye sınıfı temizleme görevi verilmesi." },
+    b:{ name:"İkinci tür ceza", def:"İstenmeyen davranışın ardından bireyin hoşlandığı bir uyaranın ya da ayrıcalığın elinden alınmasıdır.", cue:"Hoşa giden bir şey geri alınır.", ex:"Arkadaşına vuran öğrencinin teneffüse çıkma hakkının elinden alınması." },
+    tip:"İki ceza türü de davranışı azaltmayı amaçlar; birincisinde hoş olmayan bir şey eklenir, ikincisinde hoşa giden bir şey alınır.",
+    q:[
+      { s:"Sınıfta kavga eden öğrenci o hafta okul takımının maçına alınmıyor.", ans:"b", why:"Öğrencinin hoşlandığı maça katılma hakkı elinden alınmıştır." },
+      { s:"Derse geç kalan öğrenciye ek ödev veriliyor.", ans:"a", why:"Öğrencinin hoşlanmadığı ek ödev ortama eklenmiştir." },
+      { s:"Arkadaşıyla alay eden öğrencinin bilgisayar kullanma süresi kısaltılıyor.", ans:"b", why:"Hoşa giden bir ayrıcalık azaltılarak geri alınmıştır." }
+    ] },
+  { id:"p3", area:"eb", topic:"4-5",
+    a:{ name:"İleriye ket vurma", def:"<b>Önceden</b> öğrenilen bilginin, sonradan öğrenilen bilginin hatırlanmasını engellemesidir.", cue:"Eski bilgi yeniyi bozar.", ex:"Yeni şifresini girmeye çalışan kişinin sürekli eski şifresini yazması." },
+    b:{ name:"Geriye ket vurma", def:"<b>Sonradan</b> öğrenilen bilginin, önceden öğrenilen bilginin hatırlanmasını engellemesidir.", cue:"Yeni bilgi eskiyi bozar.", ex:"Yeni telefon numarasını ezberleyen kişinin eski numarasını hatırlayamaması." },
+    tip:"Engelleyen bilgi eskiyse ileriye, yeniyse geriye ket vurma vardır; ok her zaman engelleyen bilgiden engellenene doğru düşünülür.",
+    q:[
+      { s:"Yeni adresini öğrenen kişi, eski evinin adresini soranlara cevap veremiyor.", ans:"b", why:"Sonradan öğrenilen adres, önceki adresin hatırlanmasını engellemiştir." },
+      { s:"Önce İngilizce öğrenen öğrenci, yeni öğrendiği Almanca kelimeleri yazarken İngilizce yazımı kullanıyor.", ans:"a", why:"Önceden öğrenilen İngilizce, sonradan öğrenilen Almancanın hatırlanmasını bozmuştur." },
+      { s:"Okul değiştiren öğrenci, yeni okul numarası sorulduğunda yıllarca kullandığı eski okul numarasını söylüyor.", ans:"a", why:"Önceden öğrenilen eski numara, yeni numaranın hatırlanmasını engellemektedir." }
+    ] },
+  { id:"p4", area:"eb", topic:"4-6",
+    a:{ name:"Özümleme", def:"Yeni karşılaşılan bilginin, var olan şemaya değiştirilmeden yerleştirilmesidir (Piaget).", cue:"Yeni bilgi eski kalıba sokulur.", ex:"Bütün dört ayaklılara 'hav hav' diyen çocuğun kediye de 'hav hav' demesi." },
+    b:{ name:"Uyma", def:"Var olan şema yeni bilgiyi açıklamaya yetmediğinde şemanın değiştirilmesi ya da yeni bir şema oluşturulmasıdır (Piaget).", cue:"Kalıp değişir ya da yeni kalıp kurulur.", ex:"Çocuğun kedinin miyavladığını fark edip ona ayrı bir ad vermesi." },
+    tip:"Şema aynı kalıyorsa özümleme, şema değişiyor veya yeni şema oluşuyorsa uyma vardır.",
+    q:[
+      { s:"Uçan her şeye 'kuş' diyen çocuk, gökyüzündeki uçağı da 'kuş' olarak adlandırıyor.", ans:"a", why:"Uçak, değişmeden var olan 'kuş' şemasına yerleştirilmiştir." },
+      { s:"Çocuk, ineğin havlamadığını ve çok daha büyük olduğunu fark ederek onu köpekten ayrı bir hayvan olarak adlandırmaya başlıyor.", ans:"b", why:"Var olan şema yetersiz kalmış ve yeni bir şema oluşturulmuştur." },
+      { s:"Her yuvarlak nesneye 'top' diyen çocuk, portakala da 'top' diyor.", ans:"a", why:"Portakal mevcut 'top' şemasına dahil edilmiştir." }
+    ] },
+  { id:"p5", area:"eb", topic:"4-5",
+    a:{ name:"Klasik koşullanma", def:"Nötr bir uyarıcının, doğal tepki doğuran koşulsuz bir uyarıcıyla eşleştirilmesi sonucu aynı tepkiyi tek başına doğurmasıdır (Pavlov).", cue:"Uyarıcı önce gelir; istemsiz, refleksif tepki.", ex:"İğne olduğu hastanenin kokusunu alınca çocuğun kalbinin hızlanması." },
+    b:{ name:"Edimsel koşullanma", def:"Davranışın sıklığının, davranışın ardından gelen sonuçlara (pekiştireç ya da ceza) göre değişmesidir (Skinner).", cue:"Davranış önce gelir; sonucu belirleyicidir.", ex:"Derse katıldıkça artı alan öğrencinin daha sık parmak kaldırması." },
+    tip:"Tepki istemsizse ve uyarıcılar eşleştiriliyorsa klasik, istemli davranış sonuçlarına göre artıp azalıyorsa edimsel koşullanmadır.",
+    q:[
+      { s:"Ağladığında ilgi gördüğünü fark eden çocuk daha sık ağlamaya başlıyor.", ans:"b", why:"Davranışın ardından gelen ilgi davranışı pekiştirmiştir." },
+      { s:"Dişçide matkap sesiyle acı yaşayan kişi, yalnızca matkap sesini duyunca bile geriliyor.", ans:"a", why:"Matkap sesi acıyla eşleşerek istemsiz bir gerginlik tepkisi doğurmaktadır." },
+      { s:"Ödevini zamanında yapınca sevdiği oyunu oynamasına izin verilen çocuk, ödevlerini zamanında yapmaya başlıyor.", ans:"b", why:"İstemli davranış, ardından gelen hoşa giden sonuçla artmıştır." }
+    ] },
+  { id:"p6", area:"eb", topic:"4-1",
+    a:{ name:"Sunuş yoluyla öğretim", def:"Ausubel'in önerdiği, bilginin öğretmen tarafından düzenli biçimde ve genelden özele (tümdengelim) sunulduğu öğretmen merkezli stratejidir.", cue:"Ön örgütleyici, genelden özele, anlamlı alımlama.", ex:"Öğretmenin önce kuralı açıklayıp ardından örneklerle pekiştirmesi." },
+    b:{ name:"Buluş yoluyla öğretim", def:"Bruner'in önerdiği, öğrencinin örneklerden yola çıkarak kavram ve ilkeleri kendisinin keşfettiği, özelden genele (tümevarım) ilerleyen stratejidir.", cue:"Örneklerden kurala, keşif, tümevarım.", ex:"Öğretmenin farklı üçgen örnekleri verip öğrencilerin iç açılar toplamını kendilerinin bulmasını istemesi." },
+    tip:"Kural önce veriliyorsa sunuş, öğrenci kurala örneklerden kendisi ulaşıyorsa buluş yoluyla öğretim söz konusudur.",
+    q:[
+      { s:"Öğretmen derse konunun ana kavramlarını gösteren bir şema ile başlıyor ve ayrıntılara ondan sonra geçiyor.", ans:"a", why:"Ön örgütleyici kullanılıp genelden özele ilerlenmiştir." },
+      { s:"Öğretmen birçok fiil örneği yazıp öğrencilerden bu kelimelerin ortak özelliğini bularak tanım yapmalarını istiyor.", ans:"b", why:"Öğrenciler örneklerden genel kurala kendileri ulaşmaktadır." },
+      { s:"Öğretmen önce mıknatısların aynı kutuplarının birbirini ittiği ilkesini açıklıyor, ardından bunu gösteren örnekler sunuyor.", ans:"a", why:"İlke önce verilmiş, örnekler sonra gelmiştir." }
+    ] },
+  { id:"p7", area:"eb", topic:"4-1",
+    a:{ name:"Panel", def:"Konusunda bilgili birkaç kişinin, bir başkanın yönetiminde, dinleyiciler önünde sohbet havasında karşılıklı tartıştığı tekniktir.", cue:"Sohbet havası, konuşmacılar birbirleriyle tartışır.", ex:"Üç uzmanın masa etrafında, birbirlerinin görüşlerine karşılık vererek okul güvenliğini tartışması." },
+    b:{ name:"Sempozyum", def:"Bir konunun farklı yönlerinin, uzman konuşmacılar tarafından önceden hazırlanmış sunumlarla sırayla ve birbirinden bağımsız olarak ele alındığı tekniktir.", cue:"Hazırlanmış sunumlar, sırayla, birbirini tartışmaz.", ex:"Konuşmacıların su kirliliğinin sağlık, ekonomi ve tarım boyutlarını sırayla sunması." },
+    tip:"Konuşmacılar birbirleriyle karşılıklı tartışıyorsa panel, her biri kendi bölümünü sırayla sunuyorsa sempozyum vardır.",
+    q:[
+      { s:"Her konuşmacı kendisine ayrılan sürede hazırladığı bildiriyi okuyor; diğerleri araya girmiyor ve sorular sonda dinleyicilerden alınıyor.", ans:"b", why:"Sunumlar önceden hazırlanmış ve konuşmacılar arasında tartışma yoktur." },
+      { s:"Başkanın yönettiği oturumda konuşmacılar birbirlerinin görüşlerine itiraz edip soru sorabiliyor.", ans:"a", why:"Konuşmacılar arasında sohbet havasında karşılıklı tartışma vardır." },
+      { s:"Oturumda bağımlılık konusu bir psikolog, bir hekim ve bir hukukçu tarafından kendi alanlarına göre sırayla sunuluyor.", ans:"b", why:"Konunun farklı boyutları ayrı ayrı ve sırayla sunulmaktadır." }
+    ] },
+  { id:"p8", area:"eb", topic:"4-1",
+    a:{ name:"Beyin fırtınası", def:"Bir soruna yönelik olabildiğince çok fikrin, eleştiri yapılmadan ve serbestçe üretildiği tekniktir; fikirler değerlendirmeye sonra alınır.", cue:"Eleştiri yok, nicelik önemli.", ex:"Öğrencilerin okul bahçesinin nasıl kullanılabileceğine dair aklına gelen her fikrin tahtaya yazılması." },
+    b:{ name:"Vızıltı grupları", def:"Kalabalık bir grubun küçük gruplara ayrılarak kısa sürede bir konuyu tartıştığı ve grup sözcüsü aracılığıyla sonuç bildirdiği tekniktir (Phillips 66).", cue:"Büyük grup küçük gruplara bölünür, kısa süreli tartışma.", ex:"Sınıfın altışar kişilik gruplara ayrılıp altı dakika tartıştıktan sonra sözcülerin görüş bildirmesi." },
+    tip:"Asıl amaç eleştirisiz çok sayıda fikir üretmekse beyin fırtınası, kalabalık grubu küçük gruplara bölüp kısa tartışma yaptırmaksa vızıltı gruplarıdır.",
+    q:[
+      { s:"Kırk kişilik sınıf küçük gruplara ayrılıyor; her grup birkaç dakika tartıştıktan sonra sözcüsü sonucu sınıfa aktarıyor.", ans:"b", why:"Kalabalık grup küçük gruplara bölünmüş ve kısa süreli tartışma yapılmıştır." },
+      { s:"Öğretmen, ilk aşamada fikirlerin niteliğine değil sayısına önem verildiğini ve hiçbir fikrin eleştirilmeyeceğini söylüyor.", ans:"a", why:"Eleştirisiz ortamda çok sayıda fikir üretmek beyin fırtınasının temel kuralıdır." },
+      { s:"Öğrencilerin 'en uçuk' önerileri bile kabul edilip listeye ekleniyor, değerlendirme en sona bırakılıyor.", ans:"a", why:"Fikirler yargılanmadan toplanmakta, değerlendirme sonraya bırakılmaktadır." }
+    ] },
+  { id:"p9", area:"eb", topic:"4-4",
+    a:{ name:"Geçerlik", def:"Bir ölçme aracının ölçmek istediği özelliği, başka özelliklere karıştırmadan ölçebilme derecesidir.", cue:"Doğru şeyi mi ölçüyor?", ex:"Fen sınavının fen bilgisi yerine okuduğunu anlama becerisini ölçmesi geçerliği düşürür." },
+    b:{ name:"Güvenirlik", def:"Ölçme sonuçlarının tutarlı olması ve tesadüfi hatalardan arınık olma derecesidir.", cue:"Tekrarlandığında tutarlı sonuç veriyor mu?", ex:"Aynı test iki hafta arayla uygulandığında benzer puanların elde edilmesi." },
+    tip:"Soru 'neyi ölçüyor?' ise geçerlik, 'ne kadar tutarlı ölçüyor?' ise güvenirliktir; güvenirlik geçerliğin ön koşuludur ama tek başına yetmez.",
+    q:[
+      { s:"Matematik sınavındaki soruların çok uzun ve ağır bir dille yazılması, sınavın matematik başarısını ölçmesini zorlaştırıyor.", ans:"a", why:"Sınav, ölçmesi gereken özellik yerine dil becerisini de ölçmektedir." },
+      { s:"İki öğretmenin aynı yazılı kâğıtlarına verdiği puanlar birbirinden çok farklı çıkıyor.", ans:"b", why:"Puanlamadaki tutarsızlık, sonuçların tesadüfi hatalardan arınık olmadığını gösterir." },
+      { s:"Bir tartı her ölçümde aynı değeri gösteriyor ama gerçek ağırlıktan hep 2 kg fazla ölçüyor; bu araçta sorunlu olan nitelik hangisidir?", ans:"a", why:"Tartı tutarlı ölçmekte fakat gerçek değeri ölçmemektedir; bu bir geçerlik sorunudur." }
+    ] },
+  { id:"p10", area:"eb", topic:"4-4",
+    a:{ name:"Biçimlendirici (izleme) değerlendirme", def:"Öğretim süreci içinde öğrenme eksiklerini belirleyip gidermek ve süreci düzenlemek amacıyla yapılan değerlendirmedir; not vermek amaçlanmaz.", cue:"Süreç içinde, eksik bulma, not yok.", ex:"Her konu sonunda yapılan kısa izleme testleriyle eksiklerin belirlenip giderilmesi." },
+    b:{ name:"Düzey belirleyici (sonuç) değerlendirme", def:"Bir ünite, dönem ya da program sonunda öğrencinin ulaştığı başarı düzeyini belirlemek, not vermek ve karar almak amacıyla yapılan değerlendirmedir.", cue:"Süreç sonunda, not ve karar.", ex:"Dönem sonunda yapılan sınavla öğrencinin karne notunun belirlenmesi." },
+    tip:"Amaç öğrenmeyi süreç içinde iyileştirmekse biçimlendirici, sonunda başarı düzeyini belirleyip not vermekse düzey belirleyici değerlendirmedir.",
+    q:[
+      { s:"Öğretmen dönem sonunda yaptığı sınavın sonuçlarına göre öğrencilerin sınıf geçip geçmeyeceğine karar veriyor.", ans:"b", why:"Süreç sonunda karar almak ve not vermek amaçlanmıştır." },
+      { s:"Ünite içindeki her konudan sonra not verilmeyen kısa testler yapılıyor ve hatalı yanıtlara göre ek etkinlikler veriliyor.", ans:"a", why:"Süreç içinde eksikleri belirleyip gidermek amaçlanmıştır." },
+      { s:"Sınav puanları doğrudan karne notuna dönüştürülüyor.", ans:"b", why:"Not vermek düzey belirleyici değerlendirmenin işlevidir." }
+    ] },
+  { id:"p11", area:"eb", topic:"4-4",
+    a:{ name:"Mutlak (ölçüt dayanaklı) değerlendirme", def:"Öğrencinin başarısının, önceden belirlenmiş sabit bir ölçüte göre değerlendirilmesidir; diğer öğrencilerin puanları sonucu etkilemez.", cue:"Sabit ölçüt, başkalarına bakılmaz.", ex:"100 üzerinden 50 ve üzeri alan her öğrencinin başarılı sayılması." },
+    b:{ name:"Bağıl (norm dayanaklı) değerlendirme", def:"Öğrencinin başarısının, grubun puan dağılımı içindeki konumuna (örneğin ortalamaya göre yerine) bakılarak değerlendirilmesidir.", cue:"Gruba göre konum, ortalama, sıralama.", ex:"Notların sınıf ortalaması ve standart sapmaya göre belirlenmesi." },
+    tip:"Başarı sabit bir ölçüte göre belirleniyorsa mutlak, öğrencinin grup içindeki konumuna göre belirleniyorsa bağıl değerlendirmedir.",
+    q:[
+      { s:"Sınavda en yüksek puanı alan ilk %10'luk dilimdeki öğrencilere en yüksek harf notu veriliyor.", ans:"b", why:"Not, öğrencinin grup içindeki konumuna göre verilmiştir." },
+      { s:"Ehliyet sınavında 70 ve üzeri puan alan herkes başarılı sayılıyor.", ans:"a", why:"Başarı, önceden belirlenmiş sabit bir ölçüte göre belirlenmiştir." },
+      { s:"Öğrencinin aldığı 65 puan, sınıf ortalaması 80 olduğu için düşük kabul ediliyor.", ans:"b", why:"Puan, grubun ortalamasına göre yorumlanmıştır." }
+    ] },
+  { id:"p12", area:"eb", topic:"4-0",
+    a:{ name:"Kültürleme", def:"Bireyin, içinde doğup büyüdüğü toplumun kültürünü (dil, değer, gelenek) kazanma sürecidir.", cue:"Kendi toplumunun kültürünü edinme.", ex:"Çocuğun ailesinden bayramlarda büyükleri ziyaret etmeyi öğrenmesi." },
+    b:{ name:"Kültürlenme", def:"Bireyin farklı bir kültürle etkileşime girerek o kültüre ait öğeleri benimsemesi sürecidir.", cue:"Başka bir kültürden öğe alma.", ex:"Yurt dışına taşınan bir gencin o ülkenin yemek alışkanlıklarını benimsemesi." },
+    tip:"Birey kendi doğduğu toplumun kültürünü öğreniyorsa kültürleme, başka bir kültürden öğe alıyorsa kültürlenmedir.",
+    q:[
+      { s:"Çocuğun annesinden ve çevresinden ana dilini ve sofra adabını öğrenmesi.", ans:"a", why:"Birey kendi toplumunun kültürünü edinmektedir." },
+      { s:"Başka bir ülkede eğitim gören öğrencinin o ülkenin selamlaşma biçimini benimsemesi.", ans:"b", why:"Birey farklı bir kültürle etkileşip o kültürden öğe almıştır." },
+      { s:"Yabancı dizileri izleyen bir gencin o ülkeye özgü bir bayramı kutlamaya başlaması.", ans:"b", why:"Başka bir kültürün öğesi etkileşim yoluyla benimsenmiştir." }
+    ] },
+  { id:"p13", area:"eb", topic:"4-6",
+    a:{ name:"Mikrosistem", def:"Bronfenbrenner'in ekolojik kuramında çocuğun doğrudan ve yüz yüze etkileşimde bulunduğu en yakın çevredir.", cue:"Çocuk içinde, doğrudan etkileşim: aile, okul, akran.", ex:"Çocuğun öğretmeniyle ve sınıf arkadaşlarıyla olan ilişkisi." },
+    b:{ name:"Ekzosistem", def:"Çocuğun doğrudan içinde yer almadığı ancak kararları ve olayları çocuğu dolaylı olarak etkileyen çevredir.", cue:"Çocuk içinde değil, etkisi dolaylı.", ex:"Annenin iş yerindeki çalışma saatlerinin değişmesinin çocukla geçirilen zamanı azaltması." },
+    tip:"Çocuk o ortamda bizzat bulunup etkileşiyorsa mikrosistem, bulunmadığı halde oradaki olaylardan dolaylı etkileniyorsa ekzosistemdir.",
+    q:[
+      { s:"Babasının iş yerinde fazla mesaiye kalmaya başlaması, çocuğun babasıyla geçirdiği zamanı azaltıyor.", ans:"b", why:"Çocuk babasının iş yerinde bulunmamakta, oradaki gelişmelerden dolaylı etkilenmektedir." },
+      { s:"Çocuğun evde kardeşleriyle kurduğu ilişki.", ans:"a", why:"Aile, çocuğun doğrudan etkileşimde olduğu en yakın çevredir." },
+      { s:"Yerel yönetimin mahalledeki çocuk parkını kapatma kararı.", ans:"b", why:"Çocuk bu kararın alındığı ortamda yer almamakta ama sonuçtan dolaylı etkilenmektedir." }
+    ] },
+  { id:"p14", area:"eb", topic:"4-7",
+    a:{ name:"Oryantasyon (uyum) hizmeti", def:"Bireyin yeni girdiği bir ortamı (okul, sınıf, kurum) tanımasına ve bu ortama uyum sağlamasına yardım eden rehberlik hizmetidir.", cue:"Yeni ortamı tanıma ve uyum.", ex:"Okula yeni başlayan öğrencilere okul binasının, kurallarının ve personelin tanıtılması." },
+    b:{ name:"Yöneltme ve yerleştirme hizmeti", def:"Bireyin ilgi, yetenek ve özelliklerine uygun eğitim programına, alana, kurs ya da etkinliğe yönelmesine ve yerleşmesine yardım eden rehberlik hizmetidir.", cue:"İlgi-yeteneğe uygun alan, program, etkinlik.", ex:"Yetenek ve ilgi envanteri sonuçlarına göre öğrencinin uygun bir alanı seçmesine yardım edilmesi." },
+    tip:"Amaç yeni ortama alışmaksa oryantasyon, bireyi özelliklerine uygun program veya etkinliğe yönlendirmekse yöneltme-yerleştirmedir.",
+    q:[
+      { s:"Başka şehirden nakil gelen öğrenciye okulun bölümleri gezdiriliyor ve okul kuralları anlatılıyor.", ans:"a", why:"Öğrencinin yeni ortamı tanıması ve uyum sağlaması amaçlanmıştır." },
+      { s:"Resim yeteneği yüksek bulunan öğrenciye okuldaki görsel sanatlar kulübüne katılması önerilip kaydı yapılıyor.", ans:"b", why:"Öğrenci yeteneğine uygun bir etkinliğe yönlendirilip yerleştirilmiştir." },
+      { s:"Lise 9. sınıfa başlayan öğrencilere ilk hafta okulun yönetmeliği ve sunulan imkânlar tanıtılıyor.", ans:"a", why:"Yeni başlayan öğrencilerin okula uyumu amaçlanmaktadır." }
+    ] },
+  { id:"p15", area:"mv", topic:"5-1",
+    a:{ name:"Genellik ve eşitlik ilkesi", def:"Eğitim kurumlarının dil, ırk, cinsiyet, engellilik ve din ayrımı gözetilmeksizin herkese açık olduğunu ve eğitimde hiçbir kişiye, aileye, zümreye veya sınıfa ayrıcalık tanınamayacağını ifade eden ilkedir.", cue:"Herkese açık, ayrım yok, imtiyaz yok.", ex:"Bir okulun öğrenci kabulünde öğrencinin dinine veya ana diline göre ayrım yapamaması." },
+    b:{ name:"Fırsat ve imkân eşitliği ilkesi", def:"Eğitimde kadın erkek herkese fırsat ve imkân eşitliği sağlanmasını; maddi imkânı olmayan başarılı öğrencilerin ve özel eğitime ihtiyaç duyan çocukların desteklenmesini öngören ilkedir.", cue:"Burs, parasız yatılılık, özel eğitim desteği.", ex:"Ailesinin maddi durumu yetersiz olan başarılı bir öğrenciye burs verilmesi." },
+    tip:"Kapıların herkese açık olması ve ayrıcalık yasağı genellik ve eşitliği, dezavantajlı bireylere destekle eşit şans yaratılması fırsat ve imkân eşitliğini anlatır.",
+    q:[
+      { s:"Maddi imkânı olmayan başarılı öğrencilere parasız yatılılık imkânı sağlanması.", ans:"b", why:"Dezavantajlı öğrencilere destek sağlanarak eşit fırsat yaratılmaktadır." },
+      { s:"Eğitimde hiçbir aileye veya zümreye ayrıcalık tanınmaması.", ans:"a", why:"İmtiyaz yasağı genellik ve eşitlik ilkesinin kapsamındadır." },
+      { s:"Özel eğitime ihtiyaç duyan çocuklar için özel tedbirler alınması.", ans:"b", why:"Özel eğitime muhtaç çocukların desteklenmesi fırsat ve imkân eşitliği ilkesinde yer alır." }
+    ] },
+  { id:"p16", area:"ta", topic:"2-1",
+    a:{ name:"Sened-i İttifak (1808)", def:"II. Mahmut döneminde, Alemdar Mustafa Paşa'nın girişimiyle devlet ile ayanlar arasında imzalanan, ayanların varlığını resmen tanıyan ve padişahın yetkilerini ilk kez sınırlayan belgedir.", cue:"II. Mahmut, ayanlar, padişah yetkisi ilk kez sınırlandı.", ex:"Ayanların devlet tarafından resmen tanınması bu belgeyle gerçekleşmiştir." },
+    b:{ name:"Tanzimat Fermanı (1839)", def:"Abdülmecid döneminde ilan edilen; can, mal ve namus güvenliğini, yargılanmadan ceza verilmemesini ve vergilerin gelire göre alınmasını öngören, hukuk üstünlüğü ilkesini getiren fermandır.", cue:"Abdülmecid, can-mal-namus güvenliği, hukuk üstünlüğü.", ex:"Yargılanmadan kimseye ceza verilemeyeceğinin ilan edilmesi." },
+    tip:"Ayanlarla yapılan sözleşme ve II. Mahmut Sened-i İttifak'ı, halkın can-mal güvenliği ve kanun üstünlüğü ise Tanzimat Fermanı'nı gösterir.",
+    q:[
+      { s:"Ayanların varlığının merkezi otorite tarafından resmen kabul edilmesi.", ans:"a", why:"Ayanlar Sened-i İttifak ile resmen tanınmıştır." },
+      { s:"Vergilerin herkesin gelirine göre alınacağının belirtilmesi.", ans:"b", why:"Vergide gelire göre adalet Tanzimat Fermanı'nın maddeleri arasındadır." },
+      { s:"Kanun üstünlüğü ilkesinin Osmanlı'da ilk kez kabul edilmesi.", ans:"b", why:"Hukuk üstünlüğü ilkesi ilk kez Tanzimat Fermanı ile kabul edilmiştir." }
+    ] }
+];
+
+const CASES = [
+  { s:"Öğretmen, haftalık ödevlerini zamanında teslim eden öğrencilerin cuma günü verilecek ek çalışma kâğıdını yapmayacaklarını söylüyor. Sonraki haftalarda ödevlerini zamanında teslim eden öğrenci sayısı artıyor.", o:["Olumsuz pekiştirme","Olumlu pekiştirme","Birinci tür ceza","İkinci tür ceza"], a:0, e:"Hoşa gitmeyen ek çalışma ortadan kaldırılarak davranış artırılmıştır; ikinci tür cezada ise hoşa giden bir şey alınır ve davranış azalır.", t:"4-5" },
+  { s:"Kendisine iğne yapan beyaz önlüklü hemşireden korkmayı öğrenen çocuk, bir süre sonra beyaz önlük giyen eczacıdan ve berberden de korkmaya başlıyor.", o:["Ayırt etme","Uyarıcı genellemesi","Sönme","Üst düzey koşullanma"], a:1, e:"Koşullu uyarıcıya benzeyen başka uyarıcılara da aynı tepkinin verilmesi uyarıcı genellemesidir.", t:"4-5" },
+  { s:"Ablasının ödevlerini düzenli yaptığı için anne babası tarafından övüldüğünü ve ödüllendirildiğini gören Ali, kendisi hiç ödül almadığı halde ödevlerini düzenli yapmaya başlıyor.", o:["Doğrudan pekiştirme","Kendi kendini pekiştirme","Dolaylı pekiştirme","Olumsuz pekiştirme"], a:2, e:"Model alınan kişinin pekiştirildiğini gözlemlemek davranışı artırmıştır; bu Bandura'nın dolaylı pekiştirmesidir.", t:"4-5" },
+  { s:"Bir köpek tarafından ısırıldıktan sonra köpeklerden korkan Zeynep, köpeklerle yaşadığı zararsız deneyimler sonucunda bu korkudan kurtuluyor. Aylar sonra sokakta bir köpek görünce kısa süreliğine yeniden korku hissediyor.", o:["Uyarıcı genellemesi","Ayırt etme","Sönme","Kendiliğinden geri gelme"], a:3, e:"Sönmüş bir koşullu tepkinin bir süre sonra yeniden kendiliğinden ortaya çıkması kendiliğinden geri gelmedir.", t:"4-5" },
+  { s:"Öğrenci, kendisine söylenen 05324567890 numarasını akılda tutmak için onu '0532 - 456 - 78 - 90' biçiminde parçalara ayırarak tekrar ediyor.", o:["Gruplama (kümeleme)","Ayrıntılama","Bozulma","Geriye ket vurma"], a:0, e:"Bilgiyi anlamlı birimlere ayırarak kısa süreli belleğin sınırlı kapasitesini daha verimli kullanmak gruplamadır.", t:"4-5" },
+  { s:"Dört yaşındaki Efe koşarken masaya çarpıp düşüyor. Ağlayarak 'Yaramaz masa, bana vurdu!' diyor ve masaya vuruyor.", o:["Yapaycılık","Animizm","Tersine çevirememe","Nesne sürekliliği"], a:1, e:"Cansız varlıklara canlılık ve niyet yüklemek işlem öncesi dönemdeki animizmdir; yapaycılık ise doğal olayların insan yapımı olduğunu düşünmektir.", t:"4-6" },
+  { s:"Sekiz yaşındaki Elif, eşit miktarda su bulunan iki bardaktan biri ince uzun bir bardağa dökülünce suyun miktarının değişmediğini söylüyor. Gerekçe olarak 'Suyu eski bardağa geri dökersek yine aynı olur.' diyor.", o:["Merkezleme","Nesne sürekliliği","Tersine çevirebilme","Hipotetik-tümdengelimsel düşünme"], a:2, e:"Bir işlemi zihinde geri alarak başlangıç durumuna dönebilmek somut işlemler dönemine ait tersine çevirebilmedir.", t:"4-6" },
+  { s:"On beş yaşındaki Mert bir dönem sporcu, bir dönem müzisyen olmak istiyor; sık sık tarzını ve arkadaş grubunu değiştirip 'Ben aslında kimim?' sorusunu düşünüyor.", o:["Girişimciliğe karşı suçluluk","Çalışkanlığa karşı aşağılık duygusu","Yakınlığa karşı yalnızlık","Kimlik kazanmaya karşı rol karmaşası"], a:3, e:"Ergenlikte farklı rollerin denenip benlik sorgulanması Erikson'un kimlik kazanmaya karşı rol karmaşası evresidir.", t:"4-6" },
+  { s:"Öğretmen 'Sınavda neden kopya çekmiyorsun?' diye sorduğunda Can 'Çünkü yakalanırsam öğretmen beni cezalandırır.' diye cevap veriyor.", o:["Ceza ve itaat yönelimi","Saf çıkarcı (araçsal) yönelim","İyi çocuk (kişilerarası uyum) yönelimi","Kanun ve düzen yönelimi"], a:0, e:"Davranışın doğruluğunun cezadan kaçınmaya göre belirlenmesi Kohlberg'in gelenek öncesi düzeyindeki ceza ve itaat yönelimidir.", t:"4-6" },
+  { s:"Öğretmen, öğrencinin tek başına çözemediği ancak yardımla çözebileceği bir problemde önce ipuçları ve yönlendirici sorular veriyor. Öğrenci ilerledikçe desteğini azaltıyor ve sonunda öğrenci problemi tek başına çözüyor.", o:["Özel konuşma","İskele kurma (yapı iskelesi)","Özümleme","Dengeleme"], a:1, e:"Yakınsal gelişim alanında verilen ve öğrenci yetkinleştikçe azaltılan geçici destek iskele kurmadır.", t:"4-6" },
+  { s:"Yüzünde sivilce çıkan on dört yaşındaki Ece, okula girdiğinde herkesin yalnızca kendisine baktığını ve sivilcesini konuştuğunu düşünerek okula gitmek istemiyor.", o:["Kişisel efsane (öykü)","Yapaycılık","Hayali seyirci","Merkezleme"], a:2, e:"Ergenin sürekli başkalarının ilgi odağı olduğuna inanması hayali seyircidir; kişisel efsane ise kendini eşsiz ve başına kötü bir şey gelmez görmesidir.", t:"4-6" },
+  { s:"Öğretmen, başka bir okulda yaşanmış gerçek bir zorbalık olayını ayrıntılarıyla yazılı metin hâlinde öğrencilere dağıtıyor. Öğrenciler olayın nedenlerini ve olası çözüm yollarını tartışıp öneriler geliştiriyor.", o:["Drama","Proje tabanlı öğrenme","Gösterip yaptırma","Örnek olay incelemesi"], a:3, e:"Gerçek ya da gerçeğe yakın bir olayın yazılı olarak sunulup çözüm yollarının tartışılması örnek olay incelemesidir.", t:"4-1" },
+  { s:"Biyoloji öğretmeni mikroskobun nasıl ayarlanacağını önce kendisi adım adım yaparak gösteriyor. Ardından her öğrencinin aynı adımları uygulamasını izleyip hatalarını anında düzeltiyor.", o:["Gösterip yaptırma","Deney","Gezi-gözlem","Soru-cevap"], a:0, e:"Bir becerinin öğretmen tarafından gösterilip öğrenciye uygulatılması gösterip yaptırma yöntemidir; deneyde ise bir hipotez test edilir.", t:"4-1" },
+  { s:"Sınıfta iç içe iki halka oluşturuluyor. İç halkadaki öğrenciler konuyu tartışırken dış halkadakiler onları sessizce gözlemleyip not alıyor; belli bir süre sonra halkalar yer değiştiriyor.", o:["Vızıltı grupları","Akvaryum tekniği","Panel","Konuşma halkası"], a:1, e:"İç halkanın tartıştığı, dış halkanın gözlemlediği ve rollerin değiştiği teknik akvaryum (balık kavanozu) tekniğidir.", t:"4-1" },
+  { s:"Öğretmen ünite sonunda yaptığı testte belirlenen başarı ölçütüne ulaşamayan öğrencilere ek öğretim (düzeltme) etkinlikleri yapıyor. Ölçüte ulaşan öğrencilere ise zenginleştirme etkinlikleri veriyor ve herkes ölçüte ulaştıktan sonra yeni üniteye geçiyor.", o:["Proje tabanlı öğrenme","İşbirlikli öğrenme","Tam öğrenme modeli","Probleme dayalı öğrenme"], a:2, e:"Ölçüte ulaşamayanlara düzeltme, ulaşanlara zenginleştirme yapılıp herkesin ölçüte ulaştırılması Bloom'un tam öğrenme modelinin özelliğidir.", t:"4-1" },
+  { s:"Sınıfta farklı masalara farklı görevler yerleştiriliyor. Gruplar belirli bir süre bir masada çalıştıktan sonra bir sonraki masaya geçerek önceki grubun bıraktığı çalışmaya katkı yapıyor.", o:["Akvaryum","Kartopu","Altı şapkalı düşünme","İstasyon tekniği"], a:3, e:"Grupların belirli sürelerle masalar arasında dönerek ortak ürüne katkı yaptığı teknik istasyon tekniğidir.", t:"4-1" },
+  { s:"Beden eğitimi öğretmeni koşu yarışında öğrencilerin bitiş çizgisine varış sırasını 1., 2., 3. şeklinde kaydediyor. Dereceler arasındaki süre farkları kaydedilmiyor.", o:["Sıralama ölçeği","Sınıflama ölçeği","Eşit aralıklı ölçek","Oranlı ölçek"], a:0, e:"Yalnızca büyüklük-küçüklük sırası verilip aralıkların eşit olduğu varsayılmıyorsa sıralama ölçeğidir.", t:"4-4" },
+  { s:"Öğretmen yazılı sınavı hazırlarken bir belirtke tablosu oluşturuyor. Ünitedeki tüm kazanımların sınavda önem ve ağırlıklarına uygun sayıda soruyla temsil edilmesini sağlıyor.", o:["Yapı geçerliği","Kapsam geçerliği","Ölçüt dayanaklı geçerlik","Test-tekrar test güvenirliği"], a:1, e:"Belirtke tablosu, soruların ölçülecek alanı dengeli temsil etmesini sağlayarak kapsam geçerliğini artırır.", t:"4-4" },
+  { s:"Okul yönetimi kompozisyon sınavındaki kâğıtların iki farklı Türkçe öğretmeni tarafından birbirinden bağımsız olarak puanlanmasını istiyor. Ardından iki öğretmenin verdiği puanlar arasındaki tutarlılık inceleniyor.", o:["Test-tekrar test güvenirliği","Paralel (eşdeğer) formlar güvenirliği","Puanlayıcılar arası güvenirlik","İç tutarlılık güvenirliği"], a:2, e:"Aynı yanıtların farklı puanlayıcılarca puanlanması ve puanların tutarlılığının incelenmesi puanlayıcılar arası güvenirliktir.", t:"4-4" },
+  { s:"Öğretmen yeni üniteye başlamadan önce, öğrencilerin bu ünite için gerekli ön koşul bilgilere sahip olup olmadıklarını belirlemek amacıyla kısa bir test uyguluyor. Test sonuçlarına not vermiyor, öğretimini bu sonuçlara göre planlıyor.", o:["Biçimlendirici (izleme) değerlendirme","Düzey belirleyici (sonuç) değerlendirme","Bağıl değerlendirme","Tanıma amaçlı (tanılayıcı) değerlendirme"], a:3, e:"Öğretim başında hazırbulunuşluğu belirlemek için yapılan değerlendirme tanıma amaçlı (tanılayıcı) değerlendirmedir.", t:"4-4" },
+  { s:"Bir sınavdaki 5. maddeyi sınava giren öğrencilerin %90'ı doğru cevaplamıştır. Bu bilgiye göre madde hakkında kesin olarak söylenebilecek yargı hangisidir?", o:["Madde kolay bir maddedir","Madde zor bir maddedir","Maddenin ayırt ediciliği negatiftir","Madde orta güçlüktedir"], a:0, e:"Madde güçlük indeksi (p) 0,90 olduğundan madde kolaydır; ayırt edicilik hakkında yalnızca bu bilgiyle kesin yargıya varılamaz.", t:"4-4" },
+  { s:"Rehber öğretmen, görüşmede öğrencinin anlattığı aile sorunlarını öğrencinin izni olmadan sınıf öğretmeniyle ya da başka biriyle paylaşmıyor.", o:["Gönüllülük","Gizlilik","Süreklilik","Bireyin kendini yönlendirmesi"], a:1, e:"Danışanın paylaştığı bilgilerin izni olmadan başkalarına aktarılmaması rehberliğin gizlilik ilkesidir.", t:"4-7" },
+  { s:"Rehber öğretmen 12. sınıf öğrencilerine yükseköğretim programları, meslekler, bu mesleklerin çalışma koşulları ve iş olanakları hakkında sunumlar yapıp broşürler dağıtıyor.", o:["Oryantasyon","Bireyi tanıma","Bilgi verme","Müşavirlik (konsültasyon)"], a:2, e:"Öğrencilere eğitsel ve mesleki seçenekler hakkında bilgi sağlanması bilgi verme hizmetidir.", t:"4-7" },
+  { s:"Öğretmen öğrencilere 'Proje ödevinde en çok kiminle çalışmak istersin?' sorusunu yöneltiyor. Verilen tercihleri tabloya döküp sınıftaki yıldız ve yalnız kalan öğrencileri belirliyor.", o:["Kimdir bu?","Otobiyografi","Anekdot kaydı","Sosyometri"], a:3, e:"Grup üyelerinin birbirlerini tercih etme durumlarına göre grubun sosyal yapısını ortaya koyan teknik sosyometridir.", t:"4-7" },
+  { s:"Öğretmen, normalde sakin olan bir öğrencisinin teneffüste beklenmedik şekilde arkadaşını ittiğini görüyor. Olayı tarih, saat ve yer bilgisiyle, yorum katmadan olduğu gibi yazıya geçiriyor.", o:["Anekdot kaydı","Vaka konferansı","Sosyometri","Derecelendirme ölçeği"], a:0, e:"Bireyin dikkat çekici bir davranışının gözlendiği biçimde ve nesnel olarak kaydedilmesi anekdot kaydıdır.", t:"4-7" },
+  { s:"Rehber öğretmen, henüz hiçbir öğrencide sorun gözlenmemişken sınav döneminde kaygı yaşanmasının önüne geçmek amacıyla tüm 8. sınıflara etkili çalışma ve kaygıyla başa çıkma semineri düzenliyor.", o:["Krize müdahale","Önleyici rehberlik","İyileştirici (çare bulucu) rehberlik","Yöneltme ve yerleştirme"], a:1, e:"Sorun ortaya çıkmadan önce olası sorunlara karşı tedbir almak önleyici rehberliktir; iyileştirici rehberlik ise ortaya çıkmış soruna yöneliktir.", t:"4-7" },
+  { s:"Bir eğitimci, hakikatin evrensel ve değişmez olduğunu savunuyor. Eğitimin amacının aklı geliştirmek olduğunu ve bunun için öğrencilere insanlığın büyük klasik eserlerinin okutulması gerektiğini söylüyor.", o:["İlerlemecilik","Esasicilik","Daimicilik","Yeniden kurmacılık"], a:2, e:"Değişmeyen evrensel hakikatleri ve klasik eserlerin okutulmasını savunan akım daimiciliktir; esasicilik ise kültürün temel öğelerinin aktarılmasını öne çıkarır.", t:"4-0" },
+  { s:"Bir eğitimciye göre okul yalnızca var olan kültürü aktarmakla yetinmemelidir. Okul, toplumsal sorunların çözümünde öncülük ederek toplumu yeniden biçimlendiren bir değişim aracı olmalıdır.", o:["Daimicilik","Esasicilik","İlerlemecilik","Yeniden kurmacılık"], a:3, e:"Okulu toplumsal değişimin ve toplumu yeniden şekillendirmenin aracı olarak gören akım yeniden kurmacılıktır.", t:"4-0" },
+  { s:"Altı yaşındaki Defne, annesini mutfakta izleyerek herhangi bir plan ya da öğretme amacı olmaksızın kendiliğinden kek yapmayı öğreniyor.", o:["İnformal eğitim","Formal eğitim","Örgün eğitim","Yaygın eğitim"], a:0, e:"Planlı, amaçlı ve kasıtlı olmayan, kendiliğinden gerçekleşen öğrenmeler informal eğitimdir.", t:"4-0" },
+  { s:"Öğrenciler kendi aralarında 'Öğretmenimizin sanki arkasında da gözü var; sınıfta kim ne yaparsa hemen fark ediyor.' diye konuşuyor. Öğretmen gerçekten de sınıfın her köşesini sürekli izliyor ve sorunlara erkenden müdahale ediyor.", o:["Örtüşme (aynı anda birden çok işle ilgilenme)","Her şeyden haberdar olma","Dalgalanma etkisi","Akıcılık"], a:1, e:"Öğretmenin sınıfta olan biteni sürekli izlemesi ve öğrencilerin bunu fark etmesi Kounin'in her şeyden haberdar olma kavramıdır.", t:"4-2" },
+  { s:"Öğretmen ders sırasında telefonuyla oynayan bir öğrenciyi uyarıyor. Bunu gören sınıftaki diğer öğrenciler de kendilerine bir şey söylenmeden telefonlarını hemen çantalarına kaldırıyor.", o:["Her şeyden haberdar olma","Grup odağını koruma","Dalgalanma etkisi","Örtüşme"], a:2, e:"Bir öğrenciye yapılan müdahalenin diğer öğrencilerin davranışlarını da etkilemesi Kounin'in dalgalanma etkisidir.", t:"4-2" },
+  { s:"Öğretmen eğitim-öğretim yılının ilk haftasında öğrencilerle birlikte sınıf kurallarını belirliyor. Malzeme dağıtma ve toplama gibi işler için rutinler oluşturarak istenmeyen davranışların ortaya çıkmasının önüne geçmeye çalışıyor.", o:["Tepkisel (düzeltici) yaklaşım","Otoriter yaklaşım","Serbest bırakıcı yaklaşım","Önleyici yaklaşım"], a:3, e:"İstenmeyen davranışlar ortaya çıkmadan kurallar ve rutinlerle onları engellemeye çalışmak önleyici sınıf yönetimi yaklaşımıdır.", t:"4-2" },
+  { s:"Matematik programında kesirler konusu 3., 4. ve 5. sınıflarda yeniden ele alınıyor. Her sınıf düzeyinde konu bir öncekinden daha ayrıntılı ve karmaşık biçimde işleniyor.", o:["Sarmal düzenleme","Doğrusal düzenleme","Modüler düzenleme","Piramit düzenleme"], a:0, e:"Aynı konunun farklı düzeylerde tekrar ele alınıp her seferinde derinleştirilmesi sarmal içerik düzenlemesidir.", t:"4-3" },
+  { s:"Bir programda konular, her biri bir sonrakinin ön koşulu olacak şekilde ardışık olarak sıralanmıştır. Bir konu tamamlandıktan sonra programda o konuya bir daha dönülmemektedir.", o:["Sarmal düzenleme","Doğrusal düzenleme","Piramit düzenleme","Modüler düzenleme"], a:1, e:"Konuların birbirini izleyecek şekilde sıralanıp bir daha tekrar edilmemesi doğrusal içerik düzenlemesidir.", t:"4-3" },
+  { s:"Fen bilimleri öğretmeni bitkilerin büyümesini öğretmek için öğrencilerin okul bahçesinde fide dikmesini, sulamasını ve gelişimini bizzat izlemesini sağlıyor.", o:["Sözel semboller","Görsel semboller","Doğrudan amaçlı yaşantılar","Gösteriler"], a:2, e:"Öğrencinin bizzat yaparak yaşayarak öğrendiği etkinlikler Dale'in yaşantı konisinin en somut basamağı olan doğrudan amaçlı yaşantılardır.", t:"4-8" },
+  { s:"Öğrenciler konu anlatım videolarını derse gelmeden önce evde izliyor. Sınıfta ise ders süresi soru çözme, tartışma ve uygulama etkinliklerine ayrılıyor.", o:["Programlı öğretim","Eşzamanlı uzaktan eğitim","Bilgisayar destekli alıştırma-tekrar","Ters yüz edilmiş sınıf"], a:3, e:"Konu anlatımının evde, uygulamanın sınıfta yapıldığı model ters yüz edilmiş sınıftır.", t:"4-8" }
+];
+
+const MATCH = [
+{ id:"m1", title:"Kuramcı → kavram", t:"4-6", pairs:[
+["Piaget","Bilişsel gelişim dönemleri"],
+["Vygotsky","Yakınsal gelişim alanı"],
+["Erikson","Psikososyal gelişim evreleri"],
+["Kohlberg","Ahlak gelişimi düzeyleri"],
+["Bandura","Model alarak (gözlem yoluyla) öğrenme"],
+["Freud","Psikoseksüel gelişim dönemleri"]
+]},
+{ id:"m2", title:"Koşullanma kavramları", t:"4-5", pairs:[
+["Olumlu pekiştirme","Hoşa giden bir uyaranın ortama eklenmesi"],
+["Olumsuz pekiştirme","Hoşa gitmeyen uyaranın ortamdan çıkarılması"],
+["Uyarıcı genellemesi","Benzer uyaranlara da aynı tepkinin verilmesi"],
+["Ayırt etme","Benzer uyaranlardan yalnız birine tepki"],
+["Sönme","Pekiştirilmeyen tepkinin giderek kaybolması"],
+["Kendiliğinden geri gelme","Sönmüş tepkinin dinlenme sonrası belirmesi"]
+]},
+{ id:"m3", title:"Öğretim teknikleri", t:"4-1", pairs:[
+["Beyin fırtınası","Eleştirmeden çok sayıda fikir üretme"],
+["Altı şapkalı düşünme","Renklerle farklı bakış açılarına bürünme"],
+["Balık kılçığı","Bir sorunun nedenlerini şemada inceleme"],
+["Kartopu","Bireyden büyük gruba genişleyen tartışma"],
+["Akvaryum","İç çember tartışır, dış çember gözlemler"],
+["Münazara","İki grubun karşıt görüşleri savunması"]
+]},
+{ id:"m4", title:"Ölçme kavramları", t:"4-4", pairs:[
+["Güvenirlik","Ölçme sonuçlarının tutarlılığı"],
+["Geçerlik","Ölçülmek isteneni ölçebilme derecesi"],
+["Madde güçlük indeksi","Maddeyi doğru yanıtlayanların oranı"],
+["Madde ayırt edicilik","Bilenle bilmeyeni ayırma gücü"],
+["Standart sapma","Puanların ortalama etrafındaki yayılımı"],
+["Medyan","Sıralı puanları ikiye bölen orta değer"]
+]},
+{ id:"m5", title:"Rehberlik hizmetleri → örnek", t:"4-7", pairs:[
+["Bireyi tanıma","Öğrencilere ilgi envanteri uygulanması"],
+["Bilgi verme","Lise türlerinin öğrencilere tanıtılması"],
+["Psikolojik danışma","Sınav kaygılı öğrenciyle bireysel görüşme"],
+["Yerleştirme","Öğrencinin ilgisine uygun kulübe alınması"],
+["İzleme ve değerlendirme","Mezun öğrencilerin durumunun takibi"],
+["Sevk","Ağır vakanın uzman kuruma gönderilmesi"]
+]},
+{ id:"m6", title:"Eğitim felsefeleri", t:"4-0", pairs:[
+["Daimicilik","Değişmeyen evrensel gerçekler, klasik eserler"],
+["Esasicilik","Kültürün temel bilgi ve becerilerini aktarma"],
+["İlerlemecilik","Yaparak yaşayarak, problem çözerek öğrenme"],
+["Yeniden kurmacılık","Okul, toplumu değiştirip yeniden kurmalı"],
+["Varoluşçuluk","Bireyin özgür seçimi ve sorumluluğu"],
+["İdealizm","Asıl gerçeklik fikirler dünyasıdır"]
+]},
+{ id:"m7", title:"1739 temel ilkeleri", t:"5-1", pairs:[
+["Genellik ve eşitlik","Ayrım gözetmeden herkese açık eğitim"],
+["Karma eğitim","Kız ve erkek öğrencilerin birlikte eğitimi"],
+["Süreklilik","Eğitimin hayat boyu devam etmesi"],
+["Yöneltme","İlgi ve yeteneğe göre programlara yönlendirme"],
+["Okul ile ailenin iş birliği","Okul ve ailenin birlikte çalışması"],
+["Her yerde eğitim","Okulun yanında her ortamda eğitim yapılması"]
+]},
+{ id:"m8", title:"Atatürk ilkeleri → temel anlam", t:"2-2", pairs:[
+["Cumhuriyetçilik","Egemenliğin kayıtsız şartsız milletin olması"],
+["Laiklik","Din ve devlet işlerinin birbirinden ayrılması"],
+["Halkçılık","Kişi, aile ve sınıflara ayrıcalık tanınmaması"],
+["Devletçilik","Devletin ekonomide yatırımcı rolü"],
+["Milliyetçilik","Dil, kültür ve ülkü birliğine dayalı millet"],
+["İnkılapçılık","Yapılan yeniliklerin korunup sürdürülmesi"]
+]},
+{ id:"m9", title:"İnkılap → yıl", t:"2-2", pairs:[
+["Saltanatın kaldırılması","1922"],
+["Cumhuriyetin ilanı","1923"],
+["Tevhid-i Tedrisat Kanunu","1924"],
+["Türk Medeni Kanunu","1926"],
+["Harf İnkılabı","1928"],
+["Soyadı Kanunu","1934"]
+]},
+{ id:"m10", title:"Türkiye coğrafyası → yer", t:"3-1", pairs:[
+["Taş kömürü","Zonguldak"],
+["Çay tarımı","Rize (Doğu Karadeniz)"],
+["Peribacaları","Nevşehir (Kapadokya)"],
+["Bor mineralleri","Balıkesir, Eskişehir, Kütahya"],
+["Fındık","Ordu ve Giresun"],
+["En az yağış alan yer","Tuz Gölü çevresi"]
+]}
+];
+
+const TF = [
+{ s:"Ertürk'e göre eğitim, bireyin davranışında kendi yaşantısı yoluyla kasıtlı değişme oluşturma sürecidir.", v:true, e:"Bu, Selahattin Ertürk'ün bilinen eğitim tanımıdır.", t:"4-0" },
+{ s:"Plansız ve kendiliğinden gerçekleşen eğitime formal eğitim denir.", v:false, e:"Plansız, kendiliğinden olan eğitim informal eğitimdir.", t:"4-0" },
+{ s:"Daimicilik, değişmeyen evrensel gerçeklerin öğretilmesini savunur.", v:true, e:"Daimicilik kalıcı gerçeklere ve klasik eserlere önem verir.", t:"4-0" },
+{ s:"İlerlemeci eğitim felsefesinin öncüsü John Dewey'dir.", v:true, e:"Dewey, yaparak yaşayarak öğrenmeyi savunan ilerlemeciliğin öncüsüdür.", t:"4-0" },
+{ s:"Yeniden kurmacılığa göre okulun tek görevi kültürü olduğu gibi aktarmaktır.", v:false, e:"Yeniden kurmacılık okulun toplumu değiştirmesini savunur; aktarım esasiciliğe yakındır.", t:"4-0" },
+
+{ s:"Sunuş yoluyla öğretim stratejisi Jean Piaget ile ilişkilendirilir.", v:false, e:"Sunuş yoluyla öğretim David Ausubel ile ilişkilendirilir.", t:"4-1" },
+{ s:"Buluş yoluyla öğretim stratejisi en çok Jerome Bruner ile ilişkilendirilir.", v:true, e:"Bruner, öğrencinin örneklerden genellemeye ulaşmasını savunur.", t:"4-1" },
+{ s:"Altı şapkalı düşünme tekniğinde beyaz şapka duyguları temsil eder.", v:false, e:"Beyaz şapka nesnel bilgiyi, kırmızı şapka duyguları temsil eder.", t:"4-1" },
+{ s:"Beyin fırtınasında fikirler üretilirken hemen eleştirilir.", v:false, e:"Fikir üretme aşamasında eleştiri yapılmaz; değerlendirme sonra yapılır.", t:"4-1" },
+{ s:"Örnek olay yöntemi, gerçek ya da gerçeğe yakın bir durumun incelenmesine dayanır.", v:true, e:"Öğrenciler bir olayı inceleyip çözüm önerileri geliştirir.", t:"4-1" },
+
+{ s:"Kounin'e göre 'her şeyden haberdar olma', öğretmenin sınıfta olup biteni fark etmesidir.", v:true, e:"Kounin bu davranışı etkili sınıf yönetiminin parçası sayar.", t:"4-2" },
+{ s:"Ben dili, öğrenciyi suçlayan 'sen' merkezli ifadelerden oluşur.", v:false, e:"Ben dili öğretmenin kendi duygusunu anlatmasıdır; suçlayıcı olan sen dilidir.", t:"4-2" },
+{ s:"Tepkisel yaklaşım, sorun çıkmadan önce önlem almayı ifade eder.", v:false, e:"Sorun çıkmadan önlem almak önlemsel yaklaşımdır; tepkisel yaklaşım sonra müdahale eder.", t:"4-2" },
+{ s:"Geleneksel sınıf yönetiminde otorite ve kontrol öğretmendedir.", v:true, e:"Geleneksel anlayışta öğretmen merkezdedir, öğrenci pasiftir.", t:"4-2" },
+
+{ s:"Tyler modelinde program geliştirme hedeflerin belirlenmesiyle başlar.", v:true, e:"Tyler'ın ilk sorusu okulun hangi amaçlara ulaşmaya çalışacağıdır.", t:"4-3" },
+{ s:"Eğitim programının ögeleri hedef, içerik, eğitim durumları ve sınama durumlarıdır.", v:true, e:"Bu dört öge birbiriyle etkileşim içindedir.", t:"4-3" },
+{ s:"Örtük program, resmî olarak yazılı hâle getirilmiş programdır.", v:false, e:"Örtük program yazılı değildir; okul yaşantısıyla planlanmadan kazanılan öğrenmelerdir.", t:"4-3" },
+{ s:"Sarmal program yaklaşımı Bruner'in görüşleriyle ilişkilendirilir.", v:true, e:"Bruner, konuların artan derinlikle tekrar ele alınmasını savunur.", t:"4-3" },
+{ s:"Bloom'un özgün bilişsel alan taksonomisinde en alt basamak değerlendirmedir.", v:false, e:"Özgün taksonomide en alt basamak bilgi, en üst basamak değerlendirmedir.", t:"4-3" },
+{ s:"Konu merkezli program tasarımlarında öğrencinin ilgi ve ihtiyaçları merkezdedir.", v:false, e:"Öğrencinin ilgi ve ihtiyaçları öğrenen merkezli tasarımların odağıdır.", t:"4-3" },
+
+{ s:"Güvenirliği yüksek bir testin geçerliği de mutlaka yüksektir.", v:false, e:"Güvenirlik geçerliğin ön koşuludur ama tek başına geçerliği garanti etmez.", t:"4-4" },
+{ s:"Madde güçlük indeksi 1'e yaklaştıkça madde kolaylaşır.", v:true, e:"İndeks, maddeyi doğru yanıtlayanların oranıdır; yüksek değer kolay madde demektir.", t:"4-4" },
+{ s:"Sıcaklığın Celsius ile ölçülmesi oranlı ölçeğe örnektir.", v:false, e:"Celsius'ta sıfır keyfîdir; bu eşit aralıklı ölçektir.", t:"4-4" },
+{ s:"Yarışma sonunda öğrencilerin birinci, ikinci, üçüncü diye sıralanması sıralama ölçeğidir.", v:true, e:"Sıralama ölçeği büyüklük sırasını gösterir ama aralıklar eşit değildir.", t:"4-4" },
+{ s:"Biçimlendirmeye yönelik değerlendirme öğrenme süreci içinde yapılır.", v:true, e:"Amacı öğrenme eksiklerini süreçte belirleyip gidermektir.", t:"4-4" },
+{ s:"Ölçüt dayanaklı değerlendirmede başarı grubun ortalamasına göre yorumlanır.", v:false, e:"Ölçüt dayanaklı değerlendirmede önceden belirlenen ölçüt esas alınır; ortalamaya göre yorum bağıl değerlendirmedir.", t:"4-4" },
+
+{ s:"Klasik koşullanma kuramı en çok B. F. Skinner ile ilişkilendirilir.", v:false, e:"Klasik koşullanma Pavlov ile, edimsel koşullanma Skinner ile ilişkilendirilir.", t:"4-5" },
+{ s:"Edimsel koşullanma ile en çok özdeşleşen isim B. F. Skinner'dır.", v:true, e:"Skinner davranışın sonuçlarına göre şekillendiğini göstermiştir.", t:"4-5" },
+{ s:"Olumsuz pekiştirme bir davranışı azaltmak için kullanılır.", v:false, e:"Olumsuz pekiştirme de davranışı artırır; davranışı azaltan cezadır.", t:"4-5" },
+{ s:"Thorndike'ın etki yasasına göre doyum sağlayan tepkilerin tekrarlanma olasılığı artar.", v:true, e:"Hoşa giden sonuç doğuran bağlar güçlenir.", t:"4-5" },
+{ s:"Kısa süreli belleğin kapasitesi sınırsızdır.", v:false, e:"Kısa süreli bellek sınırlıdır; sınırsız kabul edilen uzun süreli bellektir.", t:"4-5" },
+
+{ s:"Piaget'ye göre nesne sürekliliği duyusal-motor dönemde kazanılır.", v:true, e:"Bebek, görmediği nesnenin var olmaya devam ettiğini bu dönemde kavrar.", t:"4-6" },
+{ s:"Piaget'ye göre korunum ilkesi duyusal-motor dönemde kazanılır.", v:false, e:"Korunum somut işlemler döneminde kazanılır.", t:"4-6" },
+{ s:"Erikson'a göre ergenlik döneminin temel krizi güvene karşı güvensizliktir.", v:false, e:"Ergenliğin krizi kimlik kazanmaya karşı rol karmaşasıdır; güven krizi bebeklik dönemidir.", t:"4-6" },
+{ s:"Yakınsal gelişim alanı kavramı Kohlberg'e aittir.", v:false, e:"Yakınsal gelişim alanı Vygotsky'nin kavramıdır.", t:"4-6" },
+{ s:"Kohlberg'in kuramında 'iyi çocuk' yönelimi geleneksel düzeyde yer alır.", v:true, e:"Geleneksel düzey iyi çocuk ile kanun ve düzen yönelimlerini içerir.", t:"4-6" },
+{ s:"Freud'a göre kişiliğin haz ilkesine göre işleyen bölümü süperegodur.", v:false, e:"Haz ilkesiyle işleyen id'dir; süperego vicdanı temsil eder.", t:"4-6" },
+
+{ s:"Okul rehberlik hizmetlerinde gönüllülük esastır.", v:true, e:"Psikolojik danışma, öğrencinin gönüllü katılımına dayanır.", t:"4-7" },
+{ s:"Gelişimsel rehberlik yalnızca sorun yaşayan öğrencilere yöneliktir.", v:false, e:"Gelişimsel rehberlik tüm öğrencilerin gelişimini destekler.", t:"4-7" },
+{ s:"Danışan merkezli yaklaşımın kurucusu B. F. Skinner'dır.", v:false, e:"Danışan merkezli yaklaşımın kurucusu Carl Rogers'tır.", t:"4-7" },
+{ s:"Ağır sorunu olan öğrencinin uzman bir kuruma gönderilmesi oryantasyon hizmetidir.", v:false, e:"Uzman kuruma gönderme sevk hizmetidir; oryantasyon yeni ortama uyumdur.", t:"4-7" },
+
+{ s:"Dale'in yaşantı konisinde en somut yaşantılar koninin tabanında yer alır.", v:true, e:"Tabanda doğrudan yaşantılar, tepede sözel semboller bulunur.", t:"4-8" },
+{ s:"Dale'in yaşantı konisinde sözel semboller en somut yaşantıları temsil eder.", v:false, e:"Sözel semboller koninin tepesindedir ve en soyut yaşantılardır.", t:"4-8" },
+{ s:"ADDIE öğretim tasarımı modelinin ilk aşaması değerlendirmedir.", v:false, e:"ADDIE analizle başlar, değerlendirmeyle biter.", t:"4-8" },
+{ s:"Ters yüz edilmiş sınıfta konu evde öğrenilir, sınıf saati uygulamaya ayrılır.", v:true, e:"Ders anlatımı eve, uygulama ve tartışma sınıfa taşınır.", t:"4-8" },
+{ s:"Eş zamansız uzaktan eğitimde öğretmen ve öğrenciler aynı anda çevrim içi olmak zorundadır.", v:false, e:"Aynı anda çevrim içi olmak eş zamanlı eğitimin özelliğidir; eş zamansızda öğrenci istediği zaman erişir.", t:"4-8" },
+
+{ s:"Anayasa'ya göre ilköğretim kız ve erkek bütün vatandaşlar için zorunludur, devlet okullarında parasızdır.", v:true, e:"Bu hüküm Anayasa'nın eğitim hakkını düzenleyen maddesinde yer alır.", t:"5-0" },
+{ s:"Anayasa'ya göre Türkiye Devleti'nin başkenti İstanbul'dur.", v:false, e:"Anayasa'ya göre başkent Ankara'dır.", t:"5-0" },
+{ s:"Anayasa'ya göre Türkiye Devleti'nin dili Türkçedir.", v:true, e:"Devletin dili Türkçe olarak belirlenmiştir.", t:"5-0" },
+{ s:"Anayasa'nın ilk üç maddesinin değiştirilmesi teklif edilebilir.", v:false, e:"İlk üç madde değiştirilemez, değiştirilmesi teklif dahi edilemez.", t:"5-0" },
+{ s:"Anayasa'ya göre din kültürü ve ahlak öğretimi ilk ve ortaöğretimde zorunlu dersler arasındadır.", v:true, e:"Bu hüküm Anayasa'da din ve vicdan hürriyeti başlığı altında yer alır.", t:"5-0" },
+{ s:"Anayasa'ya göre Türkçeden başka hiçbir dil Türk vatandaşlarına ana dil olarak okutulamaz.", v:true, e:"Eğitim hakkı maddesindeki bu hükümde uluslararası antlaşmalar saklı tutulur.", t:"5-0" },
+
+{ s:"1739 sayılı Kanun'a göre millî eğitim sistemi örgün ve yaygın eğitimden oluşur.", v:true, e:"Sistem örgün ve yaygın eğitim olmak üzere iki ana bölümdür.", t:"5-1" },
+{ s:"1739 sayılı Millî Eğitim Temel Kanunu 1983 yılında kabul edilmiştir.", v:false, e:"Kanun 1973'te kabul edilmiştir.", t:"5-1" },
+{ s:"1739'a göre karma eğitim esastır; ancak bazı okullar yalnız kız ya da erkek öğrencilere ayrılabilir.", v:true, e:"Kanun, eğitim türü ve imkânlara göre bu istisnaya izin verir.", t:"5-1" },
+{ s:"Süreklilik, 1739 sayılı Kanun'un temel ilkeleri arasında yer almaz.", v:false, e:"Süreklilik 1739'un temel ilkelerindendir.", t:"5-1" },
+{ s:"1739'a göre öğretmenlik özel bir ihtisas mesleğidir.", v:true, e:"Kanun öğretmenliği özel bir ihtisas mesleği olarak tanımlar.", t:"5-1" },
+{ s:"1739'a göre eğitim kurumlarında siyasi ve ideolojik telkinlere izin verilir.", v:false, e:"Kanun eğitim kurumlarında siyasi ve ideolojik telkine izin vermez.", t:"5-1" },
+
+{ s:"7528 sayılı Kanun'a göre kariyer basamakları öğretmen, uzman öğretmen ve başöğretmendir.", v:true, e:"7528 bu üç basamaklı kariyer yapısını düzenler.", t:"5-3" },
+{ s:"7528 sayılı Kanun'a göre adayların hazırlık eğitimi Millî Eğitim Akademisi'nde verilir.", v:true, e:"AGS, bu akademiye giriş sınavıdır.", t:"5-3" },
+{ s:"7528 sayılı Kanun'a göre öğretmenlik kariyerinin ilk basamağı başöğretmenliktir.", v:false, e:"Başöğretmenlik en üst basamaktır; ilk basamak öğretmenliktir.", t:"5-3" },
+
+{ s:"Türk adını resmî devlet adı olarak ilk kullanan Türk devleti Göktürklerdir.", v:true, e:"Türk adı devlet adı olarak ilk kez Göktürklerde kullanıldı.", t:"2-0" },
+{ s:"Talas Savaşı 751'de Abbasiler ile Çin arasında yapılmıştır.", v:true, e:"Karlukların Abbasileri desteklemesi savaşın sonucunu etkiledi.", t:"2-0" },
+{ s:"Malazgirt Savaşı 1071'de Karahanlılar ile Bizans arasında yapılmıştır.", v:false, e:"Malazgirt'te Bizans'ı yenen devlet Büyük Selçuklulardır.", t:"2-0" },
+{ s:"Dandanakan Savaşı'ndan sonra Büyük Selçuklu Devleti resmen kurulmuştur.", v:true, e:"1040'ta Gaznelileri yenen Selçuklular devletlerini kurdu.", t:"2-0" },
+
+{ s:"İstanbul 1453'te Fatih Sultan Mehmet tarafından fethedilmiştir.", v:true, e:"Fetihle Bizans İmparatorluğu sona erdi.", t:"2-1" },
+{ s:"Tanzimat Fermanı II. Mahmud döneminde ilan edilmiştir.", v:false, e:"Tanzimat Fermanı 1839'da Sultan Abdülmecid döneminde ilan edildi.", t:"2-1" },
+{ s:"Mohaç Savaşı Kanuni döneminde Venedik'e karşı yapılmıştır.", v:false, e:"Mohaç Savaşı 1526'da Macaristan'a karşı yapıldı.", t:"2-1" },
+{ s:"I. Meşrutiyet 1876'da II. Abdülhamid döneminde ilan edilmiştir.", v:true, e:"Kanun-i Esasi ile birlikte meşrutiyet ilan edildi.", t:"2-1" },
+
+{ s:"TBMM 23 Nisan 1923'te açılmıştır.", v:false, e:"TBMM 23 Nisan 1920'de Ankara'da açıldı.", t:"2-2" },
+{ s:"Sakarya Meydan Muharebesi'nden sonra Mustafa Kemal'e mareşal rütbesi ve gazi unvanı verildi.", v:true, e:"Bu rütbe ve unvan TBMM tarafından verildi.", t:"2-2" },
+{ s:"Mudanya Ateşkes Antlaşması, Sakarya Savaşı'nın hemen ardından imzalanmıştır.", v:false, e:"Mudanya, Büyük Taarruz'dan sonra 1922'de imzalandı.", t:"2-2" },
+{ s:"Soyadı Kanunu 1924 yılında kabul edilmiştir.", v:false, e:"Soyadı Kanunu 1934'te kabul edildi.", t:"2-2" },
+
+{ s:"Türkiye NATO'ya 1952'de üye olmuştur.", v:true, e:"Türkiye ve Yunanistan 1952'de NATO'ya katıldı.", t:"2-3" },
+{ s:"Türkiye, Birleşmiş Milletler'in kurucu üyeleri arasında yer almaz.", v:false, e:"Türkiye 1945'te BM'nin kurucu üyeleri arasında yer aldı.", t:"2-3" },
+{ s:"Berlin Duvarı 1989'da yıkılmıştır.", v:true, e:"Duvarın yıkılması Soğuk Savaş'ın sona ermesinin simgesidir.", t:"2-3" },
+
+{ s:"Türkiye'de en fazla yağış alan yer Doğu Karadeniz kıyılarıdır.", v:true, e:"Rize çevresi Türkiye'nin en çok yağış alan yeridir.", t:"3-0" },
+{ s:"Tamamı Türkiye topraklarında bulunan en uzun akarsu Kızılırmak'tır.", v:true, e:"Kızılırmak kaynağından denize kadar Türkiye'de akar.", t:"3-0" },
+{ s:"Türkiye'nin yüz ölçümü en büyük gölü Tuz Gölü'dür.", v:false, e:"Türkiye'nin en büyük gölü Van Gölü'dür.", t:"3-0" },
+{ s:"Türkiye'nin en yüksek dağı Erciyes Dağı'dır.", v:false, e:"Türkiye'nin en yüksek dağı Ağrı Dağı'dır.", t:"3-0" },
+{ s:"Karstik şekiller Türkiye'de en yaygın olarak Akdeniz Bölgesi'nde (Toroslar) görülür.", v:true, e:"Kalkerli arazinin geniş yer kapladığı Toroslarda karst yaygındır.", t:"3-0" },
+{ s:"Ege kıyılarında dağlar kıyıya paralel uzanır.", v:false, e:"Ege'de dağlar kıyıya dik uzanır; paralel kıyılar Karadeniz ve Akdeniz'dedir.", t:"3-0" },
+{ s:"Akdeniz ikliminde yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.", v:true, e:"Bu, Akdeniz ikliminin temel özelliğidir.", t:"3-0" },
+
+{ s:"Türkiye'de çay tarımı en çok Doğu Karadeniz'de, özellikle Rize'de yapılır.", v:true, e:"Çay bol ve düzenli yağış isteyen bir bitkidir.", t:"3-1" },
+{ s:"Zonguldak, Türkiye'nin başlıca taş kömürü havzasıdır.", v:true, e:"Taş kömürü en çok Zonguldak çevresinden çıkarılır.", t:"3-1" },
+{ s:"Türkiye, bor rezervleri bakımından dünyada ilk sıradadır.", v:true, e:"Dünya bor rezervlerinin büyük bölümü Türkiye'dedir.", t:"3-1" },
+{ s:"Türkiye'de nüfus yoğunluğunun en az olduğu bölge Marmara Bölgesi'dir.", v:false, e:"Marmara en yoğun bölgedir; en seyrek nüfuslu bölge Doğu Anadolu'dur.", t:"3-1" },
+{ s:"Türkiye'nin en kalabalık ili Ankara'dır.", v:false, e:"En kalabalık il İstanbul'dur.", t:"3-1" },
+{ s:"Pamuk Türkiye'de en çok Doğu Karadeniz Bölgesi'nde yetiştirilir.", v:false, e:"Pamuk başta Güneydoğu Anadolu, Çukurova ve Ege'de yetiştirilir.", t:"3-1" },
+{ s:"GAP, Fırat ve Dicle havzalarını kapsayan bir kalkınma projesidir.", v:true, e:"Güneydoğu Anadolu Projesi bu iki nehir üzerinde kurulmuştur.", t:"3-1" }
+];
+
 
 /* ================= Deneme motoru ================= */
 const pad=n=>String(n).padStart(2,'0');
@@ -628,7 +1052,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const mmss=ms=>{const s=Math.round(ms/1000);return s<60?`${s} sn`:`${Math.floor(s/60)} dk ${pad(s%60)} sn`};
 
 /* Etkinlik günü kaydı (seri için) */
-{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(/^ags_(exam|topics|weeks|denemeler|defter|quiz|learned|minis)/.test(k)){const d=ymd(new Date()),a=S.get('ags_days',[]);if(a[a.length-1]!==d){a.push(d);_set('ags_days',a.slice(-400))}}}}
+{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(/^ags_(exam|topics|weeks|denemeler|defter|quiz|learned|minis|pairs|tf_|match|case|chal|duels)/.test(k)){const d=ymd(new Date()),a=S.get('ags_days',[]);if(a[a.length-1]!==d){a.push(d);_set('ags_days',a.slice(-400))}}}}
 
 const REC={sz:20,sy:24,ta:7,co:7,eb:40,mv:10},SH={sz:'Sözel',sy:'Sayısal',ta:'Tarih',co:'Coğrafya',eb:'Eğitim bil.',mv:'Mevzuat'};
 const TOPIC=k=>{const[a,t]=k.split('-').map(Number);return K[a][2][t]};
@@ -921,7 +1345,7 @@ const topicPct=()=>{const t=S.get('ags_topics',{});return Object.values(t).filte
 const BD=[["İlk deneme","Bir denemeyi bitir",()=>exDone('1')||exDone('2')||S.get('ags_mixcount',0)>0],["Zorlu yol","Deneme 2'yi bitir",()=>exDone('2')],["Karışık","Bir karışık deneme bitir",()=>S.get('ags_mixcount',0)>0],
  ["40 net","Bir denemede 40 net yap",()=>maxNet()>=40],["50 net","Bir denemede 50 net yap",()=>maxNet()>=50],["60 net","Bir denemede 60 net yap",()=>maxNet()>=60],
  ["3 gün seri","3 gün üst üste çalış",()=>streaks()[1]>=3],["7 gün seri","7 gün üst üste çalış",()=>streaks()[1]>=7],["30 gün seri","30 gün üst üste çalış",()=>streaks()[1]>=30],
- ["Defter avcısı","Defterden 20 soru öğren",()=>S.get('ags_learned',0)>=20],["Mini maratoncu","10 mini test çöz",()=>S.get('ags_minis',0)>=10],["Yarı yol","Konuların yarısını bitir",()=>topicPct()>=50],["Konular tamam","Bütün konuları bitir",()=>topicPct()>=100]];
+ ["Defter avcısı","Defterden 20 soru öğren",()=>S.get('ags_learned',0)>=20],["Mini maratoncu","10 mini test çöz",()=>S.get('ags_minis',0)>=10],["Yarı yol","Konuların yarısını bitir",()=>topicPct()>=50],["Konular tamam","Bütün konuları bitir",()=>topicPct()>=100],["Hız ustası","Hızlı turda 15 puan yap",()=>S.get('ags_tf_best',0)>=15],["Kavram dedektifi","8 kavram çiftini tamamla",()=>S.get('ags_pairs_done',[]).length>=8],["Meydan okuyucu","Bir meydan okumayı tamamla",()=>S.get('ags_chal',[]).length>0],["Düellocu","Bir canlı düello bitir",()=>S.get('ags_duels',0)>0]];
 const STAR=`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="currentColor"/></svg>`;
 function drawBadges(){const[cur,best,todayOk]=streaks();const got=BD.filter(b=>S.get('ags_badges',[]).includes(b[0])||b[2]()).length;
  $('rozet').innerHTML=`<div class="streak"><b>${cur}</b><span>günlük seri</span></div><p class="small" style="margin:4px 0 0">${todayOk?'Bugün çalıştın, seri devam ediyor.':cur?'Bugün henüz çalışmadın; seriyi korumak için bir konu işaretle ya da bir test çöz.':'Bir konu işaretleyerek ya da test çözerek seriye başla.'} En uzun seri: ${best} gün · Rozetler: ${got}/${BD.length}</p>
@@ -932,6 +1356,229 @@ function drawBadges(){const[cur,best,todayOk]=streaks();const got=BD.filter(b=>S
 drawN();drawBadges();
 {const c=S.get('ags_cur','');const e1=S.get('ags_exam1',null);if(QZ&&!QZ.done)VIEW='quiz';else if(c)sel(c);else if(e1&&!e1.done)sel('1')}
 view();
+
+
+/* ================= Öğren ve oyna ================= */
+const GSH={eb:'Eğitim bilimleri',mv:'Mevzuat',ta:'Tarih',co:'Coğrafya',sz:'Sözel',sy:'Sayısal'};
+const TOPICX=k=>{try{return TOPIC(k)}catch(e){return ''}};
+let GV='home',gtick=null;
+const gEl=()=>$('game');
+const myName=()=>S.get('ags_name','');
+const gb=(id,t,cls)=>`<button class="btn ${cls||''}" id="${id}">${t}</button>`;
+function gshow(v){GV=v;clearInterval(gtick);gview();const t=document.querySelector('#oyna .w');if(t&&t.getBoundingClientRect().top<0)scrollTo(0,0)}
+function gview(){clearInterval(gtick);const f={home:ghome,pairs:pairsList,pair:pairView,pmix:pairMix,cases:caseGame,match:matchList,matchp:matchPlay,tf:tfSetup,tfp:tfPlay,chal:chalSetup,chalin:chalIncoming,set:setPlay,chalres:chalResult,duel:duelLobby,duelp:duelPlay}[GV]||ghome;f()}
+const gback=(to,l)=>`<button class="back" data-gb="${to||'home'}">← ${l||'Öğren ve oyna'}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gb]');if(b&&$('oyna').contains(b)){if(GV==='duelp'||GV==='duel')duelLeave();gshow(b.dataset.gb)}});
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sshuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
+const baseURL=()=>location.origin+location.pathname;
+function shareRow(url,text){const wa='https://wa.me/?text='+encodeURIComponent(text+' '+url);
+ return `<div class="share"><input type="text" readonly value="${esc(url)}" aria-label="Paylaşım linki" id="shu"><div class="row"><button class="btn" id="shc">Linki kopyala</button>${navigator.share?'<button class="btn o" id="shn">Paylaş</button>':''}<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">WhatsApp</a></div></div>`}
+function bindShare(url,text){const c=$('shc');if(c)c.onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>toast('Link kopyalandı'),()=>{$('shu').select();toast('Linki seçip kopyala')})}catch(e){$('shu').select()}};
+ const n=$('shn');if(n)n.onclick=()=>{navigator.share({title:'AGS Hazırlık',text,url}).catch(()=>{})};const u=$('shu');if(u)u.onclick=()=>u.select()}
+function nameBox(){return `<label class="small" style="display:block;max-width:320px">Adın (arkadaşın görecek)<input type="text" id="gname" maxlength="20" value="${esc(myName())}" placeholder="Örn. Ayşe"></label>`}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gname')S.set('ags_name',e.target.value.trim().slice(0,20))});
+function needName(){const v=($('gname')&&$('gname').value||'').trim();if(!v){toast('Önce adını yaz');$('gname')&&$('gname').focus();return null}S.set('ags_name',v);return v}
+
+/* ---------- Ana ekran ---------- */
+function ghome(){const pd=S.get('ags_pairs_done',[]).length,tb=S.get('ags_tf_best',0),mb=Object.keys(S.get('ags_match_best',{})).length,cs=S.get('ags_case_stats',{n:0,ok:0});
+ gEl().innerHTML=`<h2 class="xsec" style="margin-top:0">Öğren</h2><div class="xl">
+ <div class="xc"><div class="xh"><h3>Kavram ayırıcı</h3><span class="tag">${pd}/${PAIRS.length}</span></div><p class="mut gp">Sık karıştırılan kavramlar yan yana: tanım, ayırt edici ipucu, örnek ve hemen ardından "hangisi?" soruları.</p>${gb('g_p','Kartları aç')}</div>
+ <div class="xc"><div class="xh"><h3>Vaka avcısı</h3><span class="tag">${cs.n?Math.round(cs.ok/cs.n*100)+'% isabet':'Yeni'}</span></div><p class="mut gp">Kısa bir sınıf sahnesi oku, kullanılan yöntemi ya da kavramı bul. AGS eğitim bilimleri sorularının tarzı.</p>${gb('g_c','10 vaka çöz')}</div>
+ <div class="xc"><div class="xh"><h3>Eşleştirme</h3><span class="tag">${mb}/${MATCH.length} set</span></div><p class="mut gp">Kuramcıları kavramlarla, ilkeleri açıklamalarla, inkılapları yıllarla süreye karşı eşleştir.</p>${gb('g_m','Set seç')}</div>
+ <div class="xc"><div class="xh"><h3>Hızlı tur</h3><span class="tag">${tb?'Rekor '+tb:'Yeni'}</span></div><p class="mut gp">60 saniyede olabildiğince çok doğru-yanlış. Mevzuat ve bilgi ağırlıklı konular için ideal.</p>${gb('g_t','Başla')}</div></div>
+ <h2 class="xsec">Arkadaşınla</h2><div class="xl">
+ <div class="xc"><div class="xh"><h3>Meydan oku</h3><span class="tag">Link ile</span></div><p class="mut gp">Bir soru seti çöz, skorunla birlikte linki gönder. Arkadaşın aynı soruları çözer, sonuçlar yan yana gelir. Aynı anda çevrimiçi olmanız gerekmez.</p>${gb('g_ch','Meydan okuma oluştur')}</div>
+ <div class="xc"><div class="xh"><h3>Canlı düello</h3><span class="tag hard">Canlı</span></div><p class="mut gp">Oda kodu ile bağlanın, aynı soruları aynı anda çözün. Hızlı ve doğru cevap daha çok puan getirir; skorlar anlık görünür.</p>${gb('g_d','Düello odası')}</div></div>
+ ${S.get('ags_chal',[]).length?`<h3 style="margin:26px 0 8px">Son meydan okumalar</h3>${S.get('ags_chal',[]).slice(-5).reverse().map(c=>`<div class="slow"><span>${esc(c.d)}</span><span>${esc(c.a)} <b>${c.as}</b> – <b>${c.bs}</b> ${esc(c.b)}</span><span class="small">${esc(c.set)}</span></div>`).join('')}`:''}`;
+ $('g_p').onclick=()=>gshow('pairs');$('g_c').onclick=()=>{CS=null;gshow('cases')};$('g_m').onclick=()=>gshow('match');$('g_t').onclick=()=>gshow('tf');$('g_ch').onclick=()=>gshow('chal');$('g_d').onclick=()=>gshow('duel')}
+
+/* ---------- Kavram ayırıcı ---------- */
+let PI=0,PQ=null;
+function pairsList(){const done=S.get('ags_pairs_done',[]);
+ gEl().innerHTML=`${gback()}<div class="qbar"><div><b>Kavram ayırıcı</b><div class="small">${done.length}/${PAIRS.length} çift tamamlandı</div></div>${gb('pmx','Karışık 10 soru','ac')}</div>
+ <div class="plist">${PAIRS.map((p,i)=>`<button class="pc${done.includes(p.id)?' done':''}" data-pi="${i}"><span class="small">${GSH[p.area]||''}${p.topic?' · '+esc(TOPICX(p.topic)):''}</span><b>${esc(p.a.name)}</b><i>mi, yoksa</i><b>${esc(p.b.name)}</b>${done.includes(p.id)?'<span class="ok small">Tamamlandı</span>':''}</button>`).join('')}</div>`;
+ gEl().querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{PI=+b.dataset.pi;PQ={k:0,ok:0,ans:null};gshow('pair')});$('pmx').onclick=()=>{PM=null;gshow('pmix')}}
+function pairCol(c,cls){return `<div class="pcol ${cls}"><h3>${c.name}</h3><p>${c.def}</p><div class="cue"><span class="small">Ayırt edici ipucu</span>${c.cue}</div><p class="small"><b>Örnek:</b> ${c.ex}</p></div>`}
+function pairView(){const p=PAIRS[PI],q=p.q[PQ.k];const ans=PQ.ans;
+ gEl().innerHTML=`${gback('pairs','Tüm çiftler')}<div class="pv"><div class="pcols">${pairCol(p.a,'pa')}${pairCol(p.b,'pb')}</div><div class="tip"><b>Nasıl ayırırım?</b> ${p.tip}</div></div>
+ <div class="qz"><div class="src">Soru ${PQ.k+1} / ${p.q.length} · Hangisi?</div><div class="stem">${q.s}</div>
+ <div class="ab"><button class="opt${ans?(q.ans==='a'?' ok':ans==='a'?' no':''):''}" data-pa="a"${ans?' disabled':''}><span>${esc(p.a.name)}</span></button><button class="opt${ans?(q.ans==='b'?' ok':ans==='b'?' no':''):''}" data-pa="b"${ans?' disabled':''}><span>${esc(p.b.name)}</span></button></div>
+ ${ans?`<div class="fb">${ans===q.ans?'<b class="ok">Doğru!</b>':'<b class="no">Yanlış.</b>'} ${q.why}</div><div class="enav"><span></span>${gb('pn2',PQ.k===p.q.length-1?'Bitir':'Sonraki')}</div>`:''}</div>`;
+ gEl().querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{PQ.ans=b.dataset.pa;if(PQ.ans===q.ans)PQ.ok++;pairView()});
+ const n=$('pn2');if(n)n.onclick=()=>{if(PQ.k===p.q.length-1){const done=S.get('ags_pairs_done',[]);if(PQ.ok===p.q.length&&!done.includes(p.id))S.set('ags_pairs_done',[...done,p.id]);toast(`${PQ.ok}/${p.q.length} doğru${PQ.ok===p.q.length?' · çift tamamlandı':''}`);gshow('pairs');return}PQ.k++;PQ.ans=null;pairView()}}
+let PM=null;
+function pairMix(){if(!PM){const all=[];PAIRS.forEach((p,pi)=>p.q.forEach((q,qi)=>all.push([pi,qi])));PM={list:shuffle(all).slice(0,10),k:0,ok:0,ans:null}}
+ if(PM.k>=PM.list.length){gEl().innerHTML=`${gback('pairs','Tüm çiftler')}<div class="res"><h2>Karışık tur bitti</h2><div class="big"><div><b>${PM.ok}/${PM.list.length}</b><span class="small">doğru</span></div></div><div class="row">${gb('pmr','Yeni tur','ac')}</div></div>`;$('pmr').onclick=()=>{PM=null;pairMix()};return}
+ const[pi,qi]=PM.list[PM.k],p=PAIRS[pi],q=p.q[qi],ans=PM.ans;
+ gEl().innerHTML=`${gback('pairs','Tüm çiftler')}<div class="qbar"><div><b>Karışık tur</b><div class="small">${PM.k+1} / ${PM.list.length} · ${PM.ok} doğru</div></div></div><div class="pbar"><i style="width:${PM.k/PM.list.length*100}%"></i></div>
+ <div class="qz"><div class="src">${esc(p.a.name)} mı, ${esc(p.b.name)} mı?</div><div class="stem">${q.s}</div>
+ <div class="ab">${['a','b'].map(x=>`<button class="opt${ans?(q.ans===x?' ok':ans===x?' no':''):''}" data-pa="${x}"${ans?' disabled':''}><span>${esc(p[x].name)}</span></button>`).join('')}</div>
+ ${ans?`<div class="fb">${ans===q.ans?'<b class="ok">Doğru!</b>':'<b class="no">Yanlış.</b>'} ${q.why}<div class="small" style="margin-top:6px">İpucu: ${p.tip}</div></div><div class="enav"><span></span>${gb('pn3','Sonraki')}</div>`:''}</div>`;
+ gEl().querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{PM.ans=b.dataset.pa;if(PM.ans===q.ans)PM.ok++;pairMix()});const n=$('pn3');if(n)n.onclick=()=>{PM.k++;PM.ans=null;pairMix()}}
+
+/* ---------- Vaka avcısı ---------- */
+let CS=null;
+function caseGame(){if(!CS){const seen=S.get('ags_case_seen',{}),wr=S.get('ags_case_wrong',[]);const idx=CASES.map((_,i)=>i);shuffle(idx);idx.sort((a,b)=>(wr.includes(b)-wr.includes(a))||((seen[a]||0)-(seen[b]||0)));CS={list:idx.slice(0,10),k:0,ok:0,st:0,best:0,ans:null}}
+ if(CS.k>=CS.list.length){const s=S.get('ags_case_stats',{n:0,ok:0});
+  gEl().innerHTML=`${gback()}<div class="res"><h2>Vaka avı bitti</h2><div class="big"><div><b>${CS.ok}/${CS.list.length}</b><span class="small">doğru</span></div><div><b>${CS.best}</b><span class="small">en uzun doğru serisi</span></div><div><b>${s.n?Math.round(s.ok/s.n*100):0}%</b><span class="small">genel isabet</span></div></div><p class="small">Yanlış yaptığın vakalar bir sonraki turda önce gelir.</p><div class="row">${gb('cr','Yeni 10 vaka','ac')}</div></div>`;$('cr').onclick=()=>{CS=null;caseGame()};return}
+ const ci=CS.list[CS.k],c=CASES[ci],ans=CS.ans;
+ gEl().innerHTML=`${gback()}<div class="qbar"><div><b>Vaka avcısı</b><div class="small">${CS.k+1} / ${CS.list.length} · ${CS.ok} doğru</div></div>${CS.st>=2?`<span class="chip over">${CS.st} üst üste</span>`:''}</div><div class="pbar"><i style="width:${CS.k/CS.list.length*100}%"></i></div>
+ <div class="qz"><div class="src">${esc(TOPICX(c.t))}</div><div class="stem">${c.s}</div><p class="small" style="margin:8px 0 0">Bu durumda hangisi kullanılmış / söz konusu?</p>
+ <div class="opts">${c.o.map((o,j)=>{let k='';if(ans!=null){if(j===c.a)k=' ok';else if(j===ans)k=' no'}return `<button class="opt${k}" data-co="${j}"${ans!=null?' disabled':''}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ ${ans!=null?`<div class="fb">${ans===c.a?'<b class="ok">Yakaladın!</b>':'<b class="no">Kaçtı.</b>'} ${c.e}</div><div class="enav"><span></span>${gb('cn',CS.k===CS.list.length-1?'Sonucu gör':'Sonraki vaka')}</div>`:''}</div>`;
+ gEl().querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{const j=+b.dataset.co;CS.ans=j;const ok=j===c.a;const seen=S.get('ags_case_seen',{});seen[ci]=(seen[ci]||0)+1;S.set('ags_case_seen',seen);
+  let wr=S.get('ags_case_wrong',[]);wr=ok?wr.filter(x=>x!==ci):[...new Set([...wr,ci])];S.set('ags_case_wrong',wr);const st=S.get('ags_case_stats',{n:0,ok:0});st.n++;if(ok)st.ok++;S.set('ags_case_stats',st);
+  if(ok){CS.ok++;CS.st++;CS.best=Math.max(CS.best,CS.st)}else CS.st=0;caseGame()});
+ const n=$('cn');if(n)n.onclick=()=>{CS.k++;CS.ans=null;caseGame()}}
+
+/* ---------- Eşleştirme ---------- */
+let MI=0,MP=null;
+function matchList(){const best=S.get('ags_match_best',{});
+ gEl().innerHTML=`${gback()}<div class="qbar"><div><b>Eşleştirme</b><div class="small">Bir set seç. Soldan bir öğeye, sonra sağdan eşine dokun.</div></div></div>
+ <div class="plist">${MATCH.map((m,i)=>`<button class="pc${best[m.id]?' done':''}" data-mi="${i}"><b>${esc(m.title)}</b><span class="small">${m.pairs.length} eşleşme${best[m.id]?` · rekor ${best[m.id].t} sn, ${best[m.id].e} hata`:''}</span></button>`).join('')}</div>`;
+ gEl().querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{MI=+b.dataset.mi;MP=null;gshow('matchp')})}
+function matchPlay(){const m=MATCH[MI];if(!MP){const L2=m.pairs.map((p,i)=>i),R2=shuffle(m.pairs.map((p,i)=>i));MP={L:shuffle(L2),R:R2,sel:null,done:[],err:0,t0:Date.now(),fin:false}}
+ const el=gEl();const t=Math.round(((MP.t1||Date.now())-MP.t0)/1000);
+ if(MP.fin){const best=S.get('ags_match_best',{});const b=best[m.id];
+  el.innerHTML=`${gback('match','Tüm setler')}<div class="res"><h2>${esc(m.title)}</h2><div class="big"><div><b>${t} sn</b><span class="small">süre</span></div><div><b>${MP.err}</b><span class="small">hata</span></div></div>${b&&b.t===t&&b.e===MP.err?'<p><b class="ok">Yeni rekor!</b></p>':b?`<p class="small">Rekorun: ${b.t} sn, ${b.e} hata</p>`:''}
+  <div class="mlist">${m.pairs.map(p=>`<div class="slow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div><div class="row" style="margin-top:14px">${gb('mr','Tekrar oyna','ac')}${MI<MATCH.length-1?gb('mnx','Sonraki set','o'):''}</div></div>`;
+  $('mr').onclick=()=>{MP=null;matchPlay()};const nx=$('mnx');if(nx)nx.onclick=()=>{MI++;MP=null;matchPlay()};return}
+ el.innerHTML=`${gback('match','Tüm setler')}<div class="qbar"><div><b>${esc(m.title)}</b><div class="small">${MP.done.length}/${m.pairs.length} eşleşti · ${MP.err} hata</div></div><span class="timer" id="mt">${t} sn</span></div>
+ <div class="mgrid"><div>${MP.L.map(i=>`<button class="mb${MP.done.includes(i)?' ok':''}${MP.sel===i?' sel':''}" data-ml="${i}"${MP.done.includes(i)?' disabled':''}>${esc(m.pairs[i][0])}</button>`).join('')}</div><div>${MP.R.map(i=>`<button class="mb${MP.done.includes(i)?' ok':''}" data-mr="${i}"${MP.done.includes(i)?' disabled':''}>${esc(m.pairs[i][1])}</button>`).join('')}</div></div>`;
+ el.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{MP.sel=+b.dataset.ml;matchPlay()});
+ el.querySelectorAll('[data-mr]').forEach(b=>b.onclick=()=>{if(MP.sel==null){toast('Önce soldan bir öğe seç');return}const r=+b.dataset.mr;if(r===MP.sel){MP.done.push(r);MP.sel=null;if(MP.done.length===m.pairs.length){MP.fin=true;MP.t1=Date.now();const tt=Math.round((MP.t1-MP.t0)/1000);const best=S.get('ags_match_best',{});const bb=best[m.id];if(!bb||MP.err<bb.e||(MP.err===bb.e&&tt<bb.t)){best[m.id]={t:tt,e:MP.err};S.set('ags_match_best',best)}}matchPlay()}else{MP.err++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);const s=el.querySelector('.qbar .small');if(s)s.textContent=`${MP.done.length}/${m.pairs.length} eşleşti · ${MP.err} hata`}});
+ gtick=setInterval(()=>{const x=$('mt');if(x)x.textContent=Math.round((Date.now()-MP.t0)/1000)+' sn'},1000)}
+
+/* ---------- Hızlı tur ---------- */
+let TFS={f:'all'},TP=null;
+const TFF={all:['Tümü',()=>true],eb:['Eğitim bilimleri',x=>x.t[0]==='4'],mv:['Mevzuat',x=>x.t[0]==='5'],tc:['Tarih ve coğrafya',x=>x.t[0]==='2'||x.t[0]==='3']};
+function tfSetup(){gEl().innerHTML=`${gback()}<div class="intro"><h2>Hızlı tur</h2><p class="mut" style="margin:0">60 saniye. Her doğru +1, her yanlış −1. Klavyede ← doğru, → yanlış.</p>
+ <h3 style="font-size:16px;margin-top:16px">Konu</h3><div class="seg" id="tff">${Object.entries(TFF).map(([k,[n,fn]])=>`<button data-f="${k}" class="${TFS.f===k?'on':''}">${n} <span class="small">(${TF.filter(fn).length})</span></button>`).join('')}</div>
+ <p class="small">Rekorun: <b>${S.get('ags_tf_best',0)}</b></p>${gb('tfg','Başla','ac')}</div>`;
+ $('tff').onclick=e=>{const b=e.target.closest('button');if(!b)return;TFS.f=b.dataset.f;tfSetup()};$('tfg').onclick=()=>{TP={list:shuffle(TF.filter(TFF[TFS.f][1]).slice()),k:0,sc:0,miss:[],t0:Date.now(),fb:null};gshow('tfp')}}
+function tfPlay(){const el=gEl();if(!TP)return tfSetup();const left=60000-(Date.now()-TP.t0);
+ if(left<=0||TP.k>=TP.list.length){clearInterval(gtick);const best=S.get('ags_tf_best',0);const nb=TP.sc>best;if(nb)S.set('ags_tf_best',TP.sc);
+  el.innerHTML=`${gback()}<div class="res"><h2>Süre doldu</h2><div class="big"><div><b>${TP.sc}</b><span class="small">puan</span></div><div><b>${TP.k}</b><span class="small">önerme</span></div><div><b>${Math.max(best,TP.sc)}</b><span class="small">rekor</span></div></div>${nb?'<p><b class="ok">Yeni rekor!</b></p>':''}
+  <div class="row">${gb('tfa','Tekrar','ac')}${gb('tfs','Konu değiştir','o')}</div>${TP.miss.length?`<h3 style="margin:22px 0 8px">Kaçırdıkların</h3>${TP.miss.map(x=>`<div class="rv"><div class="stem" style="font-size:16px">${esc(x.s)}</div><div class="k">Doğrusu: <b>${x.v?'Doğru':'Yanlış'}</b></div><div class="exp">${esc(x.e)}</div></div>`).join('')}`:''}</div>`;
+  $('tfa').onclick=()=>{TP={list:shuffle(TF.filter(TFF[TFS.f][1]).slice()),k:0,sc:0,miss:[],t0:Date.now(),fb:null};tfPlay()};$('tfs').onclick=()=>gshow('tf');return}
+ const x=TP.list[TP.k];
+ el.innerHTML=`${gback()}<div class="qbar"><div><b>Hızlı tur</b><div class="small">Puan: <b id="tsc">${TP.sc}</b></div></div><span class="timer" id="ttm">${Math.ceil(left/1000)}</span></div><div class="pbar"><i id="tpb" style="width:${left/600}%"></i></div>
+ <div class="qz tfc${TP.fb?' '+TP.fb:''}"><div class="src">${esc(TOPICX(x.t))}</div><div class="stem tfs">${esc(x.s)}</div><div class="ab tfb"><button class="opt" id="tfy"><span>Doğru</span></button><button class="opt" id="tfn"><span>Yanlış</span></button></div></div>`;
+ const ans=v=>{if(Date.now()-TP.t0>=60000)return tfPlay();const ok=v===x.v;TP.sc+=ok?1:-1;if(!ok)TP.miss.push(x);TP.fb=ok?'gok':'gno';TP.k++;tfPlay()};
+ $('tfy').onclick=()=>ans(true);$('tfn').onclick=()=>ans(false);TFK=ans;
+ clearInterval(gtick);gtick=setInterval(()=>{const l=60000-(Date.now()-TP.t0);if(l<=0){tfPlay();return}const t=$('ttm');if(t){t.textContent=Math.ceil(l/1000);t.classList.toggle('low',l<10000)}const p=$('tpb');if(p)p.style.width=l/600+'%'},250)}
+let TFK=null;
+addEventListener('keydown',e=>{if(GV!=='tfp'||!$('oyna').classList.contains('on')||!TFK||!$('tfy'))return;if(e.key==='ArrowLeft'){e.preventDefault();TFK(true)}if(e.key==='ArrowRight'){e.preventDefault();TFK(false)}});
+
+/* ---------- Ortak soru seti (meydan okuma) ---------- */
+const SETSEC={all:'Karışık',eb:'Eğitim bilimleri',sz:'Sözel',sy:'Sayısal',ta:'Tarih',co:'Coğrafya',mv:'Mevzuat'};
+function setKeys(seed,c,n){const pool=ALL.filter(q=>c==='all'||q.s===c).map(qkey).sort();return sshuffle(pool,rng(seed)).slice(0,n)}
+let SP=null,CH={c:'eb',n:10},INC=null;
+function chalSetup(){gEl().innerHTML=`${gback()}<div class="intro"><h2>Meydan oku</h2><p class="mut" style="margin:0 0 12px">Soruları önce sen çöz. Bitince skorunla birlikte bir link oluşur; arkadaşın aynı soruları aynı sürede çözer.</p>${nameBox()}
+ <h3 style="font-size:16px;margin-top:16px">Bölüm</h3><div class="seg" id="chs">${Object.entries(SETSEC).map(([k,n])=>`<button data-c="${k}" class="${CH.c===k?'on':''}">${n}</button>`).join('')}</div>
+ <h3 style="font-size:16px">Soru sayısı</h3><div class="seg" id="chn">${[5,10,20].map(n=>{const max=ALL.filter(q=>CH.c==='all'||q.s===CH.c).length;return `<button data-n="${n}" class="${CH.n===n?'on':''}"${max<n?' disabled':''}>${n} soru · ${n} dk</button>`}).join('')}</div>${gb('chg','Başla','ac')}</div>`;
+ $('chs').onclick=e=>{const b=e.target.closest('button');if(!b)return;CH.c=b.dataset.c;const max=ALL.filter(q=>CH.c==='all'||q.s===CH.c).length;if(max<CH.n)CH.n=10;chalSetup()};
+ $('chn').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;CH.n=+b.dataset.n;chalSetup()};
+ $('chg').onclick=()=>{const nm=needName();if(!nm)return;const seed=Math.floor(Math.random()*2147483647);startSet({seed,c:CH.c,n:CH.n,from:null})}}
+function startSet(cfg){SP={...cfg,keys:setKeys(cfg.seed,cfg.c,cfg.n),k:0,ans:{},t0:Date.now(),lim:cfg.n*60000,fin:false,shown:false};gshow('set')}
+function setPlay(){const el=gEl();if(!SP)return ghome();const n=SP.keys.length,left=SP.lim-(Date.now()-SP.t0);
+ if(SP.fin||left<=0){SP.fin=true;SP.t1=SP.t1||Math.min(Date.now(),SP.t0+SP.lim);return setDone()}
+ const q=fromKey(SP.keys[SP.k]),a=SP.ans[SP.k];
+ el.innerHTML=`<div class="qbar"><div><b>${SP.from?esc(SP.from.name)+' ile meydan okuma':'Meydan okuma'}</b><div class="small">${SP.k+1} / ${n} · ${SETSEC[SP.c]}</div></div><span class="timer" id="stm">--:--</span></div><div class="pbar"><i style="width:${SP.k/n*100}%"></i></div>
+ <div class="qz"><div class="src">${SEC[q.s][0]} · ${esc(TOPICX(q.t))}</div>${q.p?`<div class="shared">${stemOne(q)}</div>`:''}<div class="stem">${q.stem}</div>
+ <div class="opts">${q.o.map((o,j)=>{let c='';if(a!=null){if(j===q.a)c=' ok';else if(j===a)c=' no'}return `<button class="opt${c}" data-so="${j}"${a!=null?' disabled':''}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ ${a!=null?`<div class="fb">${a===q.a?'<b class="ok">Doğru!</b>':'<b class="no">Yanlış.</b>'} ${q.e}</div><div class="enav"><span></span>${gb('sn',SP.k===n-1?'Bitir':'Sonraki')}</div>`:`<div class="enav"><span></span>${gb('sk','Boş bırak','o')}</div>`}</div>`;
+ el.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{SP.ans[SP.k]=+b.dataset.so;setPlay()});
+ const nx=()=>{if(SP.k===n-1){SP.fin=true;SP.t1=Date.now();setPlay()}else{SP.k++;setPlay();scrollTo(0,0)}};const sn=$('sn');if(sn)sn.onclick=nx;const sk=$('sk');if(sk)sk.onclick=nx;
+ const up=()=>{const l=SP.lim-(Date.now()-SP.t0);if(l<=0){SP.fin=true;setPlay();return}const t=$('stm');if(t){t.textContent=`${Math.floor(l/60000)}:${pad(Math.floor(l/1000)%60)}`;t.classList.toggle('low',l<30000)}};clearInterval(gtick);up();gtick=setInterval(up,1000)}
+const setScore=()=>{let d=0,y=0;SP.keys.forEach((k,i)=>{const q=fromKey(k),a=SP.ans[i];if(a==null)return;if(a===q.a)d++;else y++});return{d,y,net:d-y/4,ms:SP.t1-SP.t0}};
+function setDone(){clearInterval(gtick);const sc=setScore();const me={name:myName()||'Ben',d:sc.d,y:sc.y,ms:sc.ms};
+ addDefter(SP.keys.map((k,i)=>({q:fromKey(k),i})).filter(z=>SP.ans[z.i]!==z.q.a).map(z=>z.q));
+ if(SP.from){const payload={v:1,s:SP.seed,c:SP.c,n:SP.n,a:SP.from,b:me};recordChal(payload);location.hash='oyna';INC=payload;GV='chalres';chalResult(true);return}
+ const payload={v:1,s:SP.seed,c:SP.c,n:SP.n,a:me};const url=baseURL()+'?mo='+enc(payload)+'#oyna';const text=`AGS meydan okuması: ${SETSEC[SP.c]} bölümünden ${SP.n} soruda ${sc.d} doğru yaptım. Sen kaç yaparsın?`;
+ gEl().innerHTML=`${gback()}<div class="res"><h2>Skorun hazır</h2><div class="big"><div><b>${sc.d}/${SP.n}</b><span class="small">doğru</span></div><div><b>${f(sc.net)}</b><span class="small">net</span></div><div><b>${mmss(sc.ms)}</b><span class="small">süre</span></div></div>
+ <p>Şimdi bu linki arkadaşına gönder. Aynı ${SP.n} soruyu aynı sürede çözecek; bitirince sonucu sana geri gönderebilir.</p>${shareRow(url,text)}
+ <h3 style="margin:22px 0 8px">Cevapların</h3>${SP.keys.map((k,i)=>{const q=fromKey(k),a=SP.ans[i];return `<div class="slow" style="grid-template-columns:34px minmax(0,1fr) auto"><b>${i+1}.</b><span>${esc(TOPICX(q.t))}</span><span>${a==null?'<span class="mut">Boş</span>':a===q.a?'<span class="ok">Doğru</span>':'<span class="no">Yanlış</span>'}</span></div>`}).join('')}</div>`;
+ bindShare(url,text)}
+function recordChal(p){const l=S.get('ags_chal',[]);l.push({d:ymd(new Date()),a:p.a.name,as:p.a.d,b:p.b.name,bs:p.b.d,set:`${SETSEC[p.c]} · ${p.n} soru`});S.set('ags_chal',l.slice(-30))}
+function chalIncoming(){const p=INC;if(!p){ghome();return}
+ if(p.b){GV='chalres';return chalResult(false)}
+ gEl().innerHTML=`<div class="intro"><h2>${esc(p.a.name)} sana meydan okuyor</h2><p class="mut">${SETSEC[p.c]||''} bölümünden <b>${p.n}</b> soru, <b>${p.n}</b> dakika. ${esc(p.a.name)} bu soruların <b>${p.a.d}</b> tanesini ${mmss(p.a.ms)} içinde doğru yaptı.</p>${nameBox()}<div class="row" style="margin-top:14px">${gb('ica','Kabul et ve başla','ac')}${gb('icn','Şimdi değil','o')}</div></div>`;
+ $('ica').onclick=()=>{const nm=needName();if(!nm)return;startSet({seed:p.s,c:p.c,n:p.n,from:p.a})};$('icn').onclick=()=>{INC=null;gshow('home')}}
+function chalResult(fresh){const p=INC;const A=p.a,B=p.b;const win=A.d===B.d?(A.ms===B.ms?0:A.ms<B.ms?1:2):A.d>B.d?1:2;const me=myName();
+ const url=baseURL()+'?mo='+enc(p)+'#oyna',text=`Meydan okuma sonucu: ${A.name} ${A.d} – ${B.d} ${B.name}`;
+ gEl().innerHTML=`${gback()}<div class="res"><h2>${win===0?'Berabere!':`${esc(win===1?A.name:B.name)} kazandı`}</h2><p class="mut">${SETSEC[p.c]} · ${p.n} soru · doğru sayısı eşitse süre kısa olan kazanır.</p>
+ <div class="vs"><div class="${win===1?'w':''}"><span>${esc(A.name)}</span><b>${A.d}</b><span class="small">${A.y} yanlış · ${mmss(A.ms)}</span></div><i>–</i><div class="${win===2?'w':''}"><span>${esc(B.name)}</span><b>${B.d}</b><span class="small">${B.y} yanlış · ${mmss(B.ms)}</span></div></div>
+ ${fresh?`<p>Sonucu ${esc(A.name)} ile paylaş:</p>${shareRow(url,text)}`:''}<div class="row" style="margin-top:14px">${gb('rv2','Rövanş: yeni meydan okuma','ac')}</div></div>`;
+ if(fresh)bindShare(url,text);$('rv2').onclick=()=>{INC=null;gshow('chal')}}
+
+/* ---------- Canlı düello ---------- */
+const D={};const CODEC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:6},()=>CODEC[Math.floor(Math.random()*CODEC.length)]).join('');
+const localMode=()=>new URLSearchParams(location.search).has('yerel');
+function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const add=(src,next)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=next;document.head.appendChild(s)};add('peerjs.min.js',()=>add('https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js',()=>rej(new Error('yüklenemedi'))))})}
+function duelReset(){Object.keys(D).forEach(k=>delete D[k]);D.phase='idle';D.c='eb';D.n=10;D.per=30}
+duelReset();
+function duelLeave(){try{D.send&&D.send({t:'bye'})}catch(e){}try{D.close&&D.close()}catch(e){}try{D.peer&&D.peer.destroy()}catch(e){}clearInterval(gtick);duelReset()}
+function dstatus(m,err){D.msg=m;D.err=!!err;if(GV==='duel')duelLobby()}
+async function openRoom(role,code){D.me=myName()||'Sen';D.role=role;D.code=code;D.phase='connecting';dstatus(role==='host'?'Oda açılıyor…':'Odaya bağlanılıyor…');
+ if(localMode()){const bc=new BroadcastChannel('agsduel-'+code);const id=Math.random().toString(36).slice(2);bc.onmessage=e=>{if(e.data.from!==id)onMsg(e.data.m)};D.send=m=>bc.postMessage({from:id,m});D.close=()=>bc.close();D.phase=role==='host'?'wait':'connecting';if(role==='guest')D.send({t:'hello',name:D.me});dstatus(role==='host'?'Arkadaşının katılması bekleniyor…':'Bağlanılıyor…');return}
+ try{await loadPeer()}catch(e){D.phase='idle';return dstatus('Bağlantı kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.',true)}
+ const fail=err=>{const t=err&&err.type;D.phase='idle';dstatus(t==='peer-unavailable'?'Bu kodla açık bir oda bulunamadı. Kodu kontrol et; arkadaşının sayfası açık olmalı.':t==='unavailable-id'?'Bu oda kodu kullanımda, tekrar dene.':t==='browser-incompatible'||t==='webrtc'?'Bu tarayıcı canlı bağlantıyı desteklemiyor.':'Bağlantı kurulamadı ('+(t||'bilinmeyen hata')+'). Biraz sonra tekrar dene.',true)};
+ try{if(role==='host'){const p=new Peer('agsduel-'+code.toLowerCase());D.peer=p;p.on('open',()=>{D.phase='wait';dstatus('Arkadaşının katılması bekleniyor…')});p.on('connection',c=>{if(D.conn){c.close();return}attach(c)});p.on('error',fail)}
+ else{const p=new Peer();D.peer=p;p.on('open',()=>{const c=p.connect('agsduel-'+code.toLowerCase(),{reliable:true});attach(c)});p.on('error',fail)}}catch(e){fail({type:'webrtc'})}
+ D.close=()=>{try{D.conn&&D.conn.close()}catch(e){}}}
+function attach(c){D.conn=c;c.on('open',()=>{D.send=m=>{try{c.send(m)}catch(e){}};D.send({t:'hello',name:D.me})});c.on('data',onMsg);c.on('close',()=>{if(D.phase!=='idle'&&D.phase!=='end'){D.phase='lost';toast('Bağlantı koptu');gview()}})}
+function onMsg(m){if(!m||!m.t)return;
+ if(m.t==='hello'){const first=!D.opp;D.opp=String(m.name||'Arkadaşın').slice(0,20);if(!D.greeted){D.greeted=true;D.send({t:'hello',name:D.me})}D.phase='ready';if(first)toast(`${D.opp} bağlandı`);if(GV==='duel')duelLobby();return}
+ if(m.t==='start'){D.seed=m.seed;D.c=m.c;D.n=m.n;D.per=m.per;beginDuel();return}
+ if(m.t==='ans'){D.oppRes[m.k]=m;D.oppPts=(D.oppPts||0)+(m.pts||0);if(GV==='duelp')duelBoard();return}
+ if(m.t==='done'){D.oppDone=true;if(GV==='duelp')duelPlay();return}
+ if(m.t==='again'){D.phase='ready';gshow('duel');toast(`${D.opp} rövanş istiyor`);return}
+ if(m.t==='bye'){D.phase='lost';toast(`${D.opp||'Arkadaşın'} odadan ayrıldı`);gview()}}
+function duelLobby(){const el=gEl();const inv=D.code&&D.role==='host'?baseURL()+'?duel='+D.code+'#oyna':'';const blocked=!/github\.io$|localhost|127\.0\.0\.1/.test(location.hostname)&&!localMode();
+ let body='';
+ if(D.phase==='idle'||D.phase==='lost'){body=`${D.phase==='lost'?'<p class="no">Bağlantı kapandı.</p>':''}${nameBox()}<div class="dgrid"><div><h3>Oda aç</h3><p class="small">Bir kod oluşur; arkadaşına gönder.</p>${gb('dh','Oda aç','ac')}</div><div><h3>Odaya katıl</h3><p class="small">Arkadaşının verdiği 6 haneli kodu yaz.</p><div class="row"><input type="text" id="dcode" maxlength="6" placeholder="Örn. K7P2QX" value="${esc(D.pref||'')}" style="max-width:160px;text-transform:uppercase">${gb('dj','Katıl')}</div></div></div>`}
+ else if(D.phase==='connecting'||D.phase==='wait'){body=`<div class="code"><span class="small">Oda kodu</span><b>${esc(D.code||'')}</b></div>${D.role==='host'?`<p>Kodu ya da linki arkadaşına gönder. Sayfayı açık tut.</p>${shareRow(inv,'AGS canlı düellosuna gel! Oda kodu: '+D.code)}`:''}`}
+ else if(D.phase==='ready'){body=`<div class="vs"><div><span>${esc(D.me||'Sen')}</span><b>Sen</b></div><i>vs</i><div><span>${esc(D.opp||'')}</span><b>Rakip</b></div></div>${D.role==='host'?`<h3 style="font-size:16px;margin-top:10px">Bölüm</h3><div class="seg" id="dsec">${Object.entries(SETSEC).map(([k,n])=>`<button data-c="${k}" class="${D.c===k?'on':''}">${n}</button>`).join('')}</div><h3 style="font-size:16px">Soru sayısı</h3><div class="seg" id="dn">${[5,10,15].map(n=>`<button data-n="${n}" class="${D.n===n?'on':''}"${ALL.filter(q=>D.c==='all'||q.s===D.c).length<n?' disabled':''}>${n} soru</button>`).join('')}</div><p class="small">Her soru için 30 saniye. Doğru cevap 100 puan, hızlı cevaba 50 puana kadar bonus.</p>${gb('ds','Düelloyu başlat','ac')}`:'<p>Oda sahibi bölümü seçip düelloyu başlatacak…</p>'}`}
+ el.innerHTML=`${gback()}<div class="intro"><h2>Canlı düello</h2>${blocked?'<p class="pct">Canlı düello yalnızca sitenin kendi adresinde (cancan58.github.io/ags-hazirlik) çalışır; bu önizlemede bağlantı engellenebilir.</p>':''}${D.msg?`<p class="${D.err?'no':'mut'}">${esc(D.msg)}</p>`:''}${body}</div>`;
+ const dh=$('dh');if(dh)dh.onclick=()=>{if(!needName())return;openRoom('host',newCode())};
+ const dj=$('dj');if(dj)dj.onclick=()=>{if(!needName())return;const c=($('dcode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast('Kod 6 karakter olmalı');return}openRoom('guest',c)};
+ if(inv)bindShare(inv,'AGS canlı düellosuna gel! Oda kodu: '+D.code);
+ const ds=$('dsec');if(ds)ds.onclick=e=>{const b=e.target.closest('button');if(!b)return;D.c=b.dataset.c;if(ALL.filter(q=>D.c==='all'||q.s===D.c).length<D.n)D.n=10;duelLobby()};
+ const dn=$('dn');if(dn)dn.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.n=+b.dataset.n;duelLobby()};
+ const st=$('ds');if(st)st.onclick=()=>{D.seed=Math.floor(Math.random()*2147483647);D.per=30;D.send({t:'start',seed:D.seed,c:D.c,n:D.n,per:D.per});beginDuel()}}
+function beginDuel(){D.keys=setKeys(D.seed,D.c,D.n);D.k=0;D.myRes=[];D.oppRes=[];D.myPts=0;D.oppPts=0;D.ans=null;D.oppDone=false;D.phase='play';D.qt0=Date.now();S.set('ags_duels',S.get('ags_duels',0)+0);gshow('duelp')}
+function duelBoard(){const b=$('dboard');if(!b)return;const dots=(arr)=>D.keys.map((_,i)=>`<i class="${arr[i]?arr[i].ok?'ok':'no':''}"></i>`).join('');
+ b.innerHTML=`<div class="dp"><span>${esc(D.me||'Sen')}</span><b>${D.myPts}</b><div class="dots">${dots(D.myRes)}</div></div><div class="dp"><span>${esc(D.opp||'Rakip')}</span><b>${D.oppPts}</b><div class="dots">${dots(D.oppRes)}</div></div>`}
+function duelAnswer(j){if(D.ans!=null)return;const q=fromKey(D.keys[D.k]);const el=Date.now()-D.qt0,lim=D.per*1000;const ok=j===q.a;const pts=ok?100+Math.round(50*Math.max(0,lim-el)/lim):0;D.ans=j;D.myRes[D.k]={k:D.k,ok,pts};D.myPts+=pts;D.send({t:'ans',k:D.k,ok,pts});duelPlay()}
+function duelPlay(){const el=gEl();if(D.phase==='lost'){el.innerHTML=`${gback()}<div class="res"><h2>Bağlantı koptu</h2><p class="mut">Rakibin odadan ayrıldı ya da bağlantı kesildi.</p>${gb('dl2','Düello ekranına dön','ac')}</div>`;$('dl2').onclick=()=>{duelLeave();gshow('duel')};return}
+ if(D.k>=D.keys.length){clearInterval(gtick);if(!D.sentDone){D.sentDone=true;D.send({t:'done'})}
+  if(!D.oppDone){el.innerHTML=`<div class="res"><h2>Bitirdin!</h2><p class="mut">${esc(D.opp)} hâlâ çözüyor…</p><div id="dboard" class="dboard"></div></div>`;duelBoard();return}
+  D.phase='end';const w=D.myPts===D.oppPts?0:D.myPts>D.oppPts?1:2;if(w===1)S.set('ags_duel_wins',S.get('ags_duel_wins',0)+1);if(!D.counted){D.counted=true;S.set('ags_duels',S.get('ags_duels',0)+1)}
+  addDefter(D.keys.map((k,i)=>({q:fromKey(k),r:D.myRes[i]})).filter(z=>!z.r||!z.r.ok).map(z=>z.q));
+  el.innerHTML=`<div class="res"><h2>${w===0?'Berabere!':w===1?'Kazandın!':`${esc(D.opp)} kazandı`}</h2><div id="dboard" class="dboard"></div><div class="row" style="margin-top:16px">${gb('dag','Rövanş','ac')}${gb('dex','Odadan çık','o')}</div>
+  <h3 style="margin:22px 0 8px">Sorular</h3>${D.keys.map((k,i)=>{const q=fromKey(k);return `<div class="rv"><div class="sec">${i+1}. soru · ${esc(TOPICX(q.t))} · ${D.myRes[i]&&D.myRes[i].ok?'<span class="ok">Doğru</span>':'<span class="no">Yanlış / süre doldu</span>'}</div><div class="stem">${q.stem}</div><div class="k">Doğru cevap: <b>${L[q.a]}) ${q.o[q.a]}</b></div><div class="exp">${q.e}</div></div>`}).join('')}</div>`;
+  duelBoard();$('dag').onclick=()=>{D.phase='ready';D.sentDone=false;D.counted=false;D.send({t:'again'});gshow('duel')};$('dex').onclick=()=>{duelLeave();gshow('home')};drawBadges();return}
+ const q=fromKey(D.keys[D.k]),a=D.ans;
+ el.innerHTML=`<div id="dboard" class="dboard"></div><div class="qbar"><div><b>Düello</b><div class="small">${D.k+1} / ${D.keys.length}</div></div><span class="timer" id="dtm">${D.per}</span></div><div class="pbar"><i id="dpb" style="width:100%"></i></div>
+ <div class="qz"><div class="src">${SEC[q.s][0]} · ${esc(TOPICX(q.t))}</div>${q.p?`<div class="shared">${stemOne(q)}</div>`:''}<div class="stem">${q.stem}</div>
+ <div class="opts">${q.o.map((o,j)=>{let c='';if(a!=null){if(j===q.a)c=' ok';else if(j===a)c=' no'}return `<button class="opt${c}" data-do="${j}"${a!=null?' disabled':''}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ ${a!=null?`<div class="fb">${D.myRes[D.k].ok?`<b class="ok">+${D.myRes[D.k].pts}</b>`:'<b class="no">0 puan</b>'} ${q.e}</div><div class="enav"><span></span>${gb('dnx',D.k===D.keys.length-1?'Bitir':'Sonraki soru')}</div>`:''}</div>`;
+ duelBoard();el.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>duelAnswer(+b.dataset.do));
+ const nx=$('dnx');if(nx)nx.onclick=()=>{D.k++;D.ans=null;D.qt0=Date.now();duelPlay();scrollTo(0,0)};
+ clearInterval(gtick);if(a==null){const up=()=>{const l=D.per*1000-(Date.now()-D.qt0);if(l<=0){clearInterval(gtick);D.ans=-1;D.myRes[D.k]={k:D.k,ok:false,pts:0};D.send({t:'ans',k:D.k,ok:false,pts:0});duelPlay();return}const t=$('dtm');if(t){t.textContent=Math.ceil(l/1000);t.classList.toggle('low',l<8000)}const p=$('dpb');if(p)p.style.width=l/(D.per*10)+'%'};up();gtick=setInterval(up,250)}}
+
+/* ---------- Giriş linkleri ---------- */
+{const u=new URLSearchParams(location.search);const mo=u.get('mo'),du=u.get('duel');
+ if(mo){const p=dec(mo);if(p&&p.v===1&&p.a){INC=p;GV='chalin';if(p.b)recordChal(p)}}
+ if(du&&/^[A-Z0-9]{6}$/i.test(du)){D.pref=du.toUpperCase();GV='duel'}
+ if((mo||du)&&history.replaceState)history.replaceState(null,'',location.pathname+(localMode()?'?yerel':'')+'#oyna')}
+addEventListener('hashchange',()=>{if(location.hash==='#oyna'&&GV==='home')ghome()});
+gview();
 
 }
 </script>
