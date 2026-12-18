@@ -315,6 +315,186 @@ body.edtxt [data-e]:hover,body.edtxt [data-e]:focus{outline:2px dashed #f5b82e;o
 }
 body.focus .dgp,body.focus .dgbd{display:none}
 </style>
+<style>
+/* Mektup / mesajlaşma */
+.mbtn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .15s,transform .15s}
+.mbtn:hover{background:rgba(255,255,255,.28)}.mbtn:active{transform:scale(.94)}
+.mbtn:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+.mbtn svg{width:23px;height:23px}
+.mbadge{position:absolute;top:1px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ff2d4a;color:#fff;border:2px solid #fff;font:700 11px/15px var(--fb);text-align:center;box-sizing:border-box;display:none}
+.mbtn.un .mbadge{display:block;animation:mpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mpop{from{transform:scale(0)}to{transform:scale(1)}}
+@media(max-width:720px){.mbtn{margin-left:auto}.mbtn+.pill{margin-left:0}}
+
+.mq{position:fixed;inset:0;z-index:70;background:rgba(18,10,12,.5);backdrop-filter:blur(2px);opacity:0;transition:opacity .22s;pointer-events:none}
+.mq.on{opacity:1;pointer-events:auto}
+.mp{--paper:light-dark(#fff9ea,#3a3025);--paper2:light-dark(#fbefd2,#2f261d);--pen:light-dark(#4a3426,#f0e3c8);--penm:light-dark(#8a735f,#b3a283);--rose:light-dark(#fde3e8,#4d2531);--rosei:light-dark(#5e1f2e,#ffdce3);--wood:light-dark(#fbf6ee,#1b1719);
+ position:fixed;z-index:71;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--wood);color:var(--ink);display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(0,0,0,.28);transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);font:15px/1.5 var(--fb);visibility:hidden}
+.mp.on{transform:none;visibility:visible}
+.mp[hidden]{display:none}
+.mph{flex:none;display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;background:var(--red);color:#fff;position:relative}
+.mph::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:radial-gradient(circle at 6px 0,var(--red) 5px,transparent 5.5px) 0 0/12px 6px repeat-x}
+.mph .mts{width:34px;height:34px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mph h2{margin:0;flex:1;min-width:0;font:700 26px/1.1 'Dancing Script',cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mph h2 small{display:block;font:500 12px/1.2 var(--fb);opacity:.85;margin-top:2px}
+.mic{flex:none;min-width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:#fff;font:600 14px var(--fb);display:grid;place-items:center;padding:0 10px;cursor:pointer}
+.mic:hover{background:rgba(255,255,255,.18)}.mic:focus-visible{outline:3px solid #ffd98a}
+.mic.x{font-size:28px;line-height:1;width:44px;padding:0}
+.mpb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 16px 10px;display:flex;flex-direction:column;gap:6px;background:var(--wood)}
+.mpb>:first-child{margin-top:auto}
+.mday{align-self:center;margin:12px 0 6px;font:600 12px var(--fb);letter-spacing:.04em;color:var(--penm);display:flex;align-items:center;gap:10px;width:100%}
+.mday::before,.mday::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+.mn{position:relative;max-width:88%;margin:6px 0 12px}
+.mn .mt{font-size:11.5px;color:var(--penm);margin-top:5px}
+.mn .mbd{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.mn.note{align-self:flex-start;padding:26px 18px 12px 24px;margin-left:12px;margin-top:16px;background:linear-gradient(165deg,var(--paper),var(--paper2));color:var(--pen);border-radius:3px 12px 6px 10px;box-shadow:0 1px 1px rgba(80,50,20,.18),0 8px 18px -6px rgba(80,50,20,.3);transform:rotate(var(--rot,-.5deg));transform-origin:20% 0}
+.mn.note::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(315deg,var(--wood) 50%,rgba(0,0,0,.1) 50%);border-radius:10px 0 6px 0;box-shadow:-2px -2px 3px rgba(80,50,20,.1)}
+.mn.note .mh{position:absolute;left:34px;top:-14px;font:700 25px/1 'Dancing Script',cursive,'Segoe Script';color:var(--acc);transform:rotate(-2deg);text-shadow:0 1px 0 var(--paper)}
+.mn.note .mbd{font:500 19px/1.45 'Dancing Script','Segoe Script',cursive,var(--fb);letter-spacing:.01em}
+.mn.note .mt{color:var(--penm)}
+.mn.note .seal2{position:absolute;left:-14px;top:-14px;width:36px;height:36px;filter:drop-shadow(0 2px 2px rgba(60,10,10,.4))}
+.mn.note.long .mbd{font:15.5px/1.6 var(--fb)}
+.mn.me{align-self:flex-end;background:var(--rose);color:var(--rosei);padding:9px 14px 8px;border-radius:20px 20px 5px 20px;box-shadow:0 2px 6px -2px rgba(150,30,60,.25)}
+.mn.me .ml{font:600 11.5px var(--fb);color:var(--acc);margin-bottom:2px;letter-spacing:.02em}
+.mn.me .mt{text-align:right;color:inherit;opacity:.65}
+.mn.pend{opacity:.7}.mn.fail{outline:1.5px dashed var(--bad);outline-offset:2px}
+.mn .mrt{color:var(--bad);font-weight:600;background:none;border:0;padding:8px 4px;margin:-6px 0;cursor:pointer;font-size:12px;min-height:32px;text-decoration:underline}
+.mempty{margin:auto;text-align:center;padding:30px 20px;color:var(--penm)}
+.mempty svg{width:84px;height:84px;margin-bottom:6px}
+.mempty .mev{fill:light-dark(#fff9ea,#3a3025)}
+.mempty b{display:block;font:700 30px/1.2 'Dancing Script',cursive;color:var(--acc);margin-bottom:6px}
+.mempty p{margin:0 0 4px;font-size:14px}
+.mnote{flex:none;margin:0 16px 8px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--mut);font-size:13px}
+.mnote[hidden]{display:none}
+.mpc{flex:none;padding:10px 12px 6px;background:var(--bg);border-top:1px solid var(--line)}
+.mpc .mrow{display:flex;gap:8px;align-items:flex-end}
+.mpc textarea{flex:1;min-width:0;resize:none;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;font:16px/1.4 var(--fb);background:var(--soft);color:var(--ink);min-height:44px;max-height:140px;box-sizing:border-box;display:block}
+.mpc textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px light-dark(rgba(200,16,46,.15),rgba(255,77,99,.25))}
+.mpc textarea:disabled{opacity:.6}
+.msend{flex:none;height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:700 15px var(--fb);cursor:pointer;transition:opacity .15s,transform .1s}
+.msend:disabled{opacity:.4;cursor:default}.msend:not(:disabled):active{transform:scale(.96)}
+.mcnt{font-size:11.5px;color:var(--mut);text-align:right;height:16px;line-height:16px;padding-right:4px}
+.mcnt.hi{color:var(--bad);font-weight:700}
+.mpf{flex:none;padding:6px 14px calc(10px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut);text-align:center;background:var(--bg)}
+.mkey{margin:auto 0;padding:24px 20px;text-align:center}
+.mkey b{display:block;font:700 28px 'Dancing Script',cursive;color:var(--acc)}
+.mkey p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.mkey form,.mnew{display:flex;gap:8px}
+.mkey input,.mnew input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px var(--fb);background:var(--soft);color:var(--ink)}
+.mkey .err{color:var(--bad);font-size:13px;min-height:18px;margin:8px 0 0}
+.mkey .msend,.mnew .msend{border-radius:12px}
+.mlist{display:flex;flex-direction:column;gap:8px;margin:0}
+.mrowu{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:62px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.mrowu:hover{border-color:var(--acc)}
+.mrowu .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--rose);color:var(--acc);display:grid;place-items:center;font:700 19px var(--fh)}
+.mrowu .tx{flex:1;min-width:0}.mrowu b{display:block}.mrowu span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrowu .dt{flex:none;font-size:12px;color:var(--mut)}
+.mrowu .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#ff2d4a}
+.mnew{margin-top:12px}
+body.mlock{overflow:hidden}
+
+.mcard{position:relative;margin:22px 0 0;padding:28px 22px 18px 28px;background:linear-gradient(165deg,light-dark(#fff9ea,#3a3025),light-dark(#fbefd2,#2f261d));color:light-dark(#4a3426,#f0e3c8);border-radius:4px 16px 8px 14px;box-shadow:0 1px 1px rgba(80,50,20,.18),0 12px 28px -8px rgba(80,50,20,.35);transform:rotate(-.5deg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end}
+.mcard[hidden]{display:none}
+.mcard .seal2{position:absolute;left:-12px;top:-14px;width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(60,10,10,.4))}
+.mcard .mh{grid-column:1/-1;font:700 28px/1 'Dancing Script',cursive,'Segoe Script';color:var(--acc);margin-left:26px;display:flex;align-items:center;gap:10px}
+.mcard .new{font:700 11px var(--fb);background:#ff2d4a;color:#fff;border-radius:99px;padding:3px 8px;letter-spacing:.03em}
+.mcard .mbd{grid-column:1/-1;margin:0;font:500 21px/1.4 'Dancing Script','Segoe Script',cursive,var(--fb);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mcard.long .mbd{font:15.5px/1.6 var(--fb)}
+.mcard .mt{font-size:12.5px;color:light-dark(#8a735f,#b3a283)}
+.mcard .btn{min-height:44px;border-radius:99px;padding:10px 20px}
+@media(max-width:520px){.mcard{grid-template-columns:minmax(0,1fr);padding-right:18px}.mcard .btn{justify-self:stretch}.mcard .mbd{font-size:19px}}
+@media(max-width:720px){
+ .mp{top:12px;left:0;width:100%;border-radius:20px 20px 0 0;transform:translateY(105%);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+ .mp.on{transform:none}
+ .mph{border-radius:20px 20px 0 0;padding-top:max(12px,env(safe-area-inset-top))}
+ .mn{max-width:92%}
+}
+@media(min-width:721px){.mp{border-left:1px solid var(--line)}}
+</style>
+<style>
+/* sheet */
+body.sxlock{overflow:hidden}
+.sx-back{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:60;display:flex;justify-content:flex-end;animation:sxf .18s}
+.sx-sheet{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.3);max-height:100dvh}
+.sx-sheet.sx-drawer{width:min(560px,100%);height:100dvh;animation:sxr .22s ease-out}
+.sx-sheet.sx-modal{width:min(560px,calc(100% - 28px));margin:auto;border-radius:20px;max-height:min(92dvh,760px);animation:sxu .2s ease-out}
+.sx-back:has(.sx-modal){justify-content:center}
+.sx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);flex:none}
+.sx-ht{font:700 16px var(--fh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-x{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);font-size:26px;line-height:1;flex:none}
+.sx-body{padding:18px 20px 24px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.sx-title{font-size:clamp(24px,5vw,30px);margin:2px 0 14px}
+.sx-sec{margin:20px 0 0}.sx-sec h3{font-size:14px;color:var(--acc);margin-bottom:8px}
+.sx-kl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sx-kl li{background:var(--soft);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.5}
+.sx-kl b{display:block;font-size:15px}.sx-kl span{color:var(--ink)}
+.sx-vs{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.sx-vsr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.sx-a{background:var(--bg);border-radius:10px;padding:8px 10px;text-align:center;font-size:14px;box-shadow:var(--sh)}
+.sx-v{font:700 12px var(--fh);color:var(--mut);text-transform:uppercase}
+.sx-vs p{margin:10px 0 0;font-size:14.5px}
+.sx-sec p{margin:0 0 8px;font-size:15px}
+.sx-tip{margin-top:20px;padding:14px 16px;border-radius:14px;background:light-dark(#fff6df,#2a2412);border-left:4px solid #f5b82e}
+.sx-tip b{display:block;margin-bottom:4px}.sx-tip p{margin:0;font-size:15px}
+.sx-srcl{margin:18px 0 0}
+.sx-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);flex:none}
+.sx-foot .btn{flex:1 1 auto;padding:10px 14px;font-size:15px}.sx-foot .btn.done{background:var(--ok);color:#fff}.sx-foot .btn[disabled]{opacity:.45}
+@media(max-width:600px){.sx-sheet.sx-drawer{width:100%;height:94dvh;align-self:flex-end;border-radius:20px 20px 0 0;animation:sxu .22s ease-out}.sx-back{align-items:flex-end}
+ .sx-sheet.sx-modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}}
+@keyframes sxf{from{opacity:0}}@keyframes sxr{from{transform:translateX(40px);opacity:0}}@keyframes sxu{from{transform:translateY(24px);opacity:0}}
+/* Özet düğmesi */
+.sx-ob{margin-left:auto;flex:none;border:1.5px solid var(--acc);color:var(--acc);background:transparent;border-radius:99px;padding:0 14px;min-height:44px;font-weight:600;font-size:14px}
+.sx-ob.read{border-color:var(--ok);color:var(--ok)}
+.area label:has(.sx-ob){align-items:center}
+/* SRS */
+#srsBox{margin-bottom:20px}
+.srs-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;border-top:4px solid var(--acc)}
+.srs-card h2{margin:2px 0 4px}.srs-card p{margin:0 0 12px;font-size:15px;max-width:60ch}
+.srs-boxes{display:flex;gap:8px;flex-wrap:wrap}
+.srs-bx{background:var(--soft);border-radius:12px;padding:6px 12px;text-align:center;min-width:64px}.srs-bx b{display:block;font:700 18px var(--fh);color:var(--acc)}.srs-bx span{font-size:12px;color:var(--mut)}
+.srs-r{display:grid;gap:8px;justify-items:end;text-align:right}
+@media(max-width:620px){.srs-card{grid-template-columns:minmax(0,1fr)}.srs-r{justify-items:stretch;text-align:left}}
+.sx-card{display:block;width:100%;text-align:left;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;min-height:240px;color:var(--ink);font:inherit;font-weight:400;cursor:pointer;position:relative}.sx-card .sx-big{color:var(--ink)}.sx-card .sx-ans-t,.sx-card .sx-exp,.sx-card .sx-stem,.sx-card .sx-opts{color:var(--ink)}
+.sx-card.back{background:light-dark(#f2faf4,#16241a)}
+.sx-lab{font-size:12px;color:var(--acc);font-weight:600;margin-bottom:10px}
+.sx-big{font:700 clamp(22px,5vw,28px)/1.2 var(--fh);margin:14px 0 8px}.sx-q{color:var(--mut)}
+.sx-stem{font-size:16px;margin-bottom:10px}.sx-shared{font-size:14px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.sx-shared table{border-collapse:collapse}.sx-shared td,.sx-shared th{border:1px solid var(--line);padding:3px 8px}
+.sx-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}.sx-opts li{display:flex;gap:8px}.sx-opts b{color:var(--acc);flex:none}
+.sx-card hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.sx-ans small{display:block;color:var(--mut)}.sx-ans b{font-size:17px;color:var(--ok)}.sx-exp,.sx-ans-t{margin-top:8px;font-size:15.5px}
+.sx-hint{position:absolute;right:16px;bottom:10px;font-size:12px;color:var(--mut)}
+.sx-row{display:flex;gap:10px;margin-top:14px}.sx-row .btn{flex:1}.sx-row.hid{visibility:hidden}
+.sx-sum{text-align:center;padding:6px 0}.sx-sum h3{font-size:24px;margin:8px 0 14px}
+.sx-pg{width:150px;margin:0 auto}.sx-pg svg{width:100%;height:auto;display:block;animation:pgpop .7s cubic-bezier(.3,1.5,.5,1)}
+.sx-stats{display:flex;gap:10px;justify-content:center;margin-bottom:12px}.sx-stats div{background:var(--soft);border-radius:14px;padding:10px 16px;min-width:88px}.sx-stats b{display:block;font:700 24px var(--fh)}.sx-stats span{font-size:13px;color:var(--mut)}
+/* Bugün ne yapayım */
+#todayBox{margin-top:18px}
+.tp-card{position:relative;overflow:hidden;border-top:4px solid var(--acc)}
+.tp-hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tp-hd h2{margin:0}
+.tp-pr{display:flex;align-items:center;gap:10px;min-width:150px}.tp-pr b{font:700 24px var(--fh);color:var(--acc)}
+.tp-bar{width:90px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.tp-bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.tp-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tp-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 10px}
+.tp-chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:#fff;font-size:22px;font-weight:700}
+.tp-list li.done .tp-chk{background:var(--ok);border-color:var(--ok)}
+.tp-t{display:grid;line-height:1.35}.tp-n{font-size:12px;color:var(--mut)}.tp-t b{font-size:15.5px}
+.tp-list li.done .tp-t b{text-decoration:line-through;color:var(--mut)}
+.tp-list .btn{padding:8px 16px}
+@media(max-width:520px){.tp-list li{grid-template-columns:44px minmax(0,1fr)}.tp-list .btn{grid-column:1/-1}}
+.tp-win{background:linear-gradient(180deg,light-dark(#fff7e6,#2a2414),var(--bg) 60%)}
+.tp-cel{display:flex;align-items:center;gap:18px;margin-top:10px;flex-wrap:wrap;justify-content:center;text-align:left}
+.tp-pgw{width:150px;flex:none}.tp-pgw svg{width:100%;height:auto;display:block}.tp-pgw.pop svg{animation:pgpop .9s cubic-bezier(.3,1.6,.5,1)}
+.pg-eye{transform-box:fill-box;transform-origin:center;animation:pgblink 4.5s infinite}
+.tp-photo{width:64px;height:auto;border-radius:8px;box-shadow:var(--sh);transform:rotate(4deg);background:#fff}
+.tp-tx{flex:1 1 240px}.tp-tx h3{font-size:22px;margin-bottom:6px}.tp-tx p{margin:0;font-size:15px}
+.tp-cf{position:absolute;top:-8px;width:9px;height:14px;border-radius:2px;animation:tpcf 2.4s ease-in forwards;pointer-events:none;z-index:2}
+@keyframes tpcf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),420px) rotate(var(--r));opacity:0}}
+@keyframes pgpop{0%{transform:scale(.3) translateY(30px);opacity:0}60%{transform:scale(1.08) translateY(-8px);opacity:1}100%{transform:scale(1) translateY(0)}}
+@keyframes pgblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+body.focus #todayBox,body.focus #srsBox,body.focus .sx-back{display:none!important}
+</style>
 <style>:root{--fh:Outfit,Inter,sans-serif;--fb:Inter,system-ui,sans-serif}</style></head>
 <body>
 
@@ -359,7 +539,7 @@ body.focus .seal.sclone{display:none}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
 .hero .cta a{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none}
 .hero .cta a:first-child{background:#fff;color:var(--red)}.hero .cta a:last-child{color:#fff;border:1.5px solid rgba(255,255,255,.5)}
-.hero svg{width:100%;height:auto;max-height:300px}.hero .art{position:relative}.pingui{position:absolute;left:-36px;bottom:-18px;margin:0;width:108px;transform:rotate(-10deg);transition:transform .25s ease;z-index:2;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}.pingui:hover{transform:rotate(-4deg) scale(1.05)}.pingui img{display:block;width:100%;height:auto}@media(max-width:760px){.pingui{width:74px;left:14px;bottom:-10px}}.pingui:hover{transform:rotate(-3deg) scale(1.28)}.pingui{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.pparty{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.35),rgba(200,16,46,.55) 70%)}.pparty .pp{position:absolute;top:0;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));will-change:transform}.pparty .ppc{position:absolute;left:50%;top:50%;height:min(70vh,560px);width:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));will-change:transform}.pparty .ppt{position:absolute;left:50%;bottom:7vh;font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(34px,7vw,64px);color:#fff;text-shadow:0 3px 0 #7a0718,0 8px 22px rgba(0,0,0,.35);white-space:nowrap}@media(prefers-reduced-motion:reduce){.pingui{transition:none}}
+.hero svg{width:100%;height:auto;max-height:300px}.hero .art{position:relative}.pingui{position:absolute;left:-36px;bottom:-18px;margin:0;width:108px;transform:rotate(-10deg);transition:transform .25s ease;z-index:2;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}.pingui:hover{transform:rotate(-4deg) scale(1.05)}.pingui img{display:block;width:100%;height:auto}@media(max-width:760px){.pingui{width:74px;left:14px;bottom:-10px}}.pingui:hover{transform:rotate(-3deg) scale(1.28)}.pingui{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.pparty{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.35),rgba(200,16,46,.55) 70%);transition:background .5s}.pparty.live{pointer-events:auto;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.18),rgba(40,4,12,.82) 75%)}.pprain{position:absolute;inset:0}.pparty .pp{position:absolute;top:0;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));will-change:transform}.ppwrap{position:absolute;left:50%;top:50%;perspective:1400px;touch-action:none;cursor:grab;will-change:transform}.ppwrap:active{cursor:grabbing}.ppcard{position:relative;width:100%;height:100%;transform-style:preserve-3d}.ppfront,.ppback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ppfront{width:100%;height:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45));user-select:none;-webkit-user-drag:none}.ppback{transform:rotateY(180deg);top:3.5%;bottom:3.5%;border-radius:calc(var(--u)*2);overflow:hidden;display:flex;flex-direction:column;font-family:var(--fb);color:#1d2b4f;background:linear-gradient(180deg,#d9e6f2 0,#f7fafd 18%,#ffffff 60%,#eef3f8 100%);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 calc(var(--u)*.6) rgba(255,255,255,.7);-webkit-mask:linear-gradient(#000,#000);}.ppback::before,.ppback::after{content:"";position:absolute;left:0;right:0;height:calc(var(--u)*3.2);background:repeating-linear-gradient(90deg,#c9ced6 0 calc(var(--u)*1.2),#eef1f5 calc(var(--u)*1.2) calc(var(--u)*2.4));opacity:.9}.ppback::before{top:0}.ppback::after{bottom:0}.ppb-top{margin-top:calc(var(--u)*5);text-align:center;padding:0 calc(var(--u)*6)}.ppb-k{display:inline-block;font-size:calc(var(--u)*4.2);letter-spacing:.18em;font-weight:700;color:#fff;background:#1f4fa3;border-radius:99px;padding:calc(var(--u)*.8) calc(var(--u)*3.4)}.ppb-t{font-family:"Dancing Script",cursive;font-weight:700;font-size:calc(var(--u)*13);color:#1f4fa3;line-height:1;margin-top:calc(var(--u)*2.5)}.ppb-s{font-size:calc(var(--u)*4.4);color:#c8102e;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ppb-body{flex:1;margin:calc(var(--u)*3.5) calc(var(--u)*6) 0;display:flex;flex-direction:column;gap:calc(var(--u)*2)}.ppb-h{font-size:calc(var(--u)*5.2);font-weight:800;color:#1f4fa3;border-bottom:calc(var(--u)*.4) solid #1f4fa3;padding-bottom:calc(var(--u)*.6);margin-top:calc(var(--u)*1)}.ppb-p{margin:0;font-size:calc(var(--u)*4.4);line-height:1.35}.ppb-tb{border:calc(var(--u)*.45) solid #1d2b4f;border-radius:calc(var(--u)*1)}.ppb-r{display:flex;justify-content:space-between;font-size:calc(var(--u)*4.3);padding:calc(var(--u)*.7) calc(var(--u)*2);border-top:calc(var(--u)*.3) solid rgba(29,43,79,.25)}.ppb-r.hd{border-top:0;background:#1d2b4f;color:#fff;font-weight:700}.ppb-ft{margin-top:auto;display:flex;gap:calc(var(--u)*3);align-items:flex-end;padding-bottom:calc(var(--u)*2)}.ppb-bw{background:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);border-radius:calc(var(--u)*.8)}.ppb-bc{display:flex;gap:1px;height:calc(var(--u)*11);align-items:stretch}.ppb-bc i{background:#111;display:block}.ppb-bn{font-family:ui-monospace,monospace;font-size:calc(var(--u)*3.2);text-align:center;margin-top:calc(var(--u)*.5)}.ppb-mk{font-size:calc(var(--u)*3.8);line-height:1.35}.ppb-ok{display:inline-block;margin-top:calc(var(--u)*1);color:#fff;background:#c8102e;font-weight:700;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4) calc(var(--u)*1.6);transform:rotate(-4deg)}.ppb-bot{background:linear-gradient(90deg,#c8102e,#e2303f);color:#fff;text-align:center;font-weight:700;font-size:calc(var(--u)*5);padding:calc(var(--u)*2.6) 0 calc(var(--u)*5)}.pparty .ppt{position:absolute;left:50%;bottom:7vh;font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(34px,7vw,64px);color:#fff;text-shadow:0 3px 0 #7a0718,0 8px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}.ppx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1d1d22;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}.ppbar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px}.ppbtn{min-height:46px;padding:0 20px;border-radius:99px;border:0;background:#fff;color:#c8102e;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}.pphint{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);color:#fff;font-size:14px;opacity:.85;background:rgba(0,0,0,.35);padding:8px 14px;border-radius:99px;transition:opacity .4s;pointer-events:none;white-space:nowrap}@media(prefers-reduced-motion:reduce){.pingui{transition:none}}
 @media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:190px}}
 .nolift .lift{margin-top:28px}
 .lift{margin-top:-80px;position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
@@ -435,17 +615,54 @@ details.wk.done .tt{text-decoration:line-through;color:var(--mut)}
 (function(){var f=document.querySelector('.pingui');if(!f)return;var img=f.querySelector('img'),busy=false,t=null;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function R(a,b){return a+Math.random()*(b-a)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function backFace(){var b=el('div','ppback');
+var top=el('div','ppb-top');top.appendChild(el('div','ppb-k','ARKA YÜZ'));top.appendChild(el('div','ppb-t','Buse Serisi'));top.appendChild(el('div','ppb-s','öğretmen adayı enerjisi'));b.appendChild(top);
+var body=el('div','ppb-body');
+body.appendChild(el('div','ppb-h','İçindekiler'));
+body.appendChild(el('p','ppb-p','Azim (%32), hırs (%21), düzenli çalışma (%18), sabır (%12), merak (%9), Pingui molası (%5), bol çay ve kahve (%3). Vazgeçmek içermez.'));
+body.appendChild(el('div','ppb-h','Başarı değerleri'));
+var tb=el('div','ppb-tb'),rows=[['Günlük porsiyon','1 gün'],['Okunan özet','1 konu'],['Tekrar kartı','15 adet'],['Çözülen soru','40+'],['Mola','4 × 10 dk'],['Uyku','8 saat']];
+rows.forEach(function(r,i){var row=el('div','ppb-r'+(i==0?' hd':''));row.appendChild(el('span',null,r[0]));row.appendChild(el('b',null,r[1]));tb.appendChild(row)});body.appendChild(tb);
+body.appendChild(el('p','ppb-p','Kullanım önerisi: Her çalışma seansından sonra 1 adet. Zor konularda 2 adet.'));
+body.appendChild(el('p','ppb-p','Uyarı: Alışkanlık yapar, başarı alışkanlığı. Hedefinden uzak tutmayınız.'));
+var ft=el('div','ppb-ft');var bc=el('div','ppb-bc');var s='';for(var i=0;i<38;i++){var w=[1,1,2,1,3,1,2][(i*7+3)%7];s+='<i style="width:'+w+'px"></i>'}bc.innerHTML=s;
+var bw=el('div','ppb-bw');bw.appendChild(bc);bw.appendChild(el('div','ppb-bn','8 0527 2027 AGS'));ft.appendChild(bw);
+var mk=el('div','ppb-mk');mk.appendChild(el('div',null,'Üretici: Can'));mk.appendChild(el('div',null,'Son tarih: 8 Mayıs 2027'));mk.appendChild(el('div','ppb-ok','✓ Buse onaylı'));ft.appendChild(mk);
+body.appendChild(ft);b.appendChild(body);b.appendChild(el('div','ppb-bot','Her gün biraz daha yakın 💙'));return b}
 function party(){if(busy||!img)return;busy=true;var W=innerWidth,H=innerHeight;
-var o=document.createElement('div');o.className='pparty';document.body.appendChild(o);
+var o=el('div','pparty');document.body.appendChild(o);var prevOv=document.body.style.overflow;
 o.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'});
-if(!rm){var n=W<600?18:30;for(var i=0;i<n;i++){var p=new Image();p.src=img.src;p.alt='';p.className='pp';var w=R(50,W<600?95:140);p.style.width=w+'px';p.style.left=R(-30,W-30)+'px';o.appendChild(p);
+var rain=el('div','pprain');o.appendChild(rain);
+if(!rm){var n=W<600?18:30;for(var i=0;i<n;i++){var p=new Image();p.src=img.src;p.alt='';p.className='pp';var w=R(50,W<600?95:140);p.style.width=w+'px';p.style.left=R(-30,W-30)+'px';rain.appendChild(p);
 var r0=R(-60,60),r1=r0+R(-260,260),d=R(1700,2600),dl=R(0,700);
 p.animate([{transform:'translateY(-'+(w*3)+'px) rotate('+r0+'deg)'},{transform:'translateY('+(H+w*3)+'px) rotate('+r1+'deg)'}],{duration:d,delay:dl,easing:'cubic-bezier(.35,0,.7,1)',fill:'both'});}}
-var c=new Image();c.src=img.src;c.alt='';c.className='ppc';o.appendChild(c);
-var b=document.createElement('div');b.className='ppt';b.textContent='Pingui molası! 🍫';o.appendChild(b);
-c.animate(rm?[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}]:[{transform:'translate(-50%,-50%) scale(.1) rotate(-200deg)',opacity:1},{transform:'translate(-50%,-50%) scale(1.15) rotate(8deg)',opacity:1,offset:.22},{transform:'translate(-50%,-50%) scale(.95) rotate(-5deg)',opacity:1,offset:.32},{transform:'translate(-50%,-50%) scale(1.05) rotate(3deg)',opacity:1,offset:.42},{transform:'translate(-50%,-50%) scale(1) rotate(-4deg)',opacity:1,offset:.6},{transform:'translate(-50%,-50%) scale(1.04) rotate(4deg)',opacity:1,offset:.78},{transform:'translate(-50%,-50%) scale(.2) rotate(180deg)',opacity:0}],{duration:3000,easing:'ease-out',fill:'both'});
-b.animate([{opacity:0,transform:'translateX(-50%) scale(.6)'},{opacity:1,transform:'translateX(-50%) scale(1.08)',offset:.25},{opacity:1,transform:'translateX(-50%) scale(1)',offset:.85},{opacity:0,transform:'translateX(-50%) scale(1)'}],{duration:3000,fill:'both'});
-setTimeout(function(){var a=o.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});a.onfinish=function(){o.remove();setTimeout(function(){busy=false},1200)}},3000)}
+var ch=Math.min(H*(W<600?.6:.7),560),cw=ch*img.naturalWidth/img.naturalHeight||ch*.4;
+var wrap=el('div','ppwrap');wrap.style.width=cw+'px';wrap.style.height=ch+'px';wrap.style.setProperty('--u',(cw/100)+'px');
+var card=el('div','ppcard');var fr=new Image();fr.src=img.src;fr.alt='Pingui ön yüz';fr.className='ppfront';fr.draggable=false;
+card.appendChild(fr);card.appendChild(backFace());wrap.appendChild(card);o.appendChild(wrap);
+var txt=el('div','ppt','Pingui molası! 🍫');o.appendChild(txt);
+var ry=0,rx=0;function setR(){card.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+wrap.animate(rm?[{opacity:0},{opacity:1}]:[{transform:'translate(-50%,-50%) scale(.1) rotate(-200deg)'},{transform:'translate(-50%,-50%) scale(1.15) rotate(8deg)',offset:.35},{transform:'translate(-50%,-50%) scale(.95) rotate(-5deg)',offset:.5},{transform:'translate(-50%,-50%) scale(1.04) rotate(3deg)',offset:.68},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)'}],{duration:rm?300:2000,easing:'ease-out',fill:'both'});
+txt.animate([{opacity:0,transform:'translateX(-50%) scale(.6)'},{opacity:1,transform:'translateX(-50%) scale(1.08)',offset:.25},{opacity:1,transform:'translateX(-50%) scale(1)',offset:.85},{opacity:0,transform:'translateX(-50%) scale(1)'}],{duration:3000,fill:'both'});
+var closed=false,vel=0,raf=0,drag=null;
+function close(){if(closed)return;closed=true;cancelAnimationFrame(raf);document.removeEventListener('keydown',key);var a=o.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});a.onfinish=function(){o.remove();document.body.style.overflow=prevOv;setTimeout(function(){busy=false},800)}}
+function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){ry-=30;setR()}else if(e.key==='ArrowRight'){ry+=30;setR()}}
+function spinTo(target,dur){var s=ry,t0=performance.now();cancelAnimationFrame(raf);(function st(now){var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ry=s+(target-s)*e;setR();if(k<1)raf=requestAnimationFrame(st)})(t0)}
+function inertia(){vel*=0.94;ry+=vel;rx*=0.9;setR();if(Math.abs(vel)>0.05||Math.abs(rx)>0.2)raf=requestAnimationFrame(inertia)}
+setTimeout(function(){if(closed)return;
+ rain.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=function(){rain.remove()};
+ o.classList.add('live');document.body.style.overflow='hidden';
+ var bar=el('div','ppbar');var flip=el('button','ppbtn','↻ Çevir');flip.type='button';var x=el('button','ppx','×');x.type='button';x.setAttribute('aria-label','Kapat');
+ bar.appendChild(flip);o.appendChild(bar);o.appendChild(x);var hint=el('div','pphint','Sürükleyerek 360° döndür');o.appendChild(hint);
+ flip.onclick=function(){spinTo(Math.round(ry/180)*180+180,700)};x.onclick=close;
+ o.addEventListener('click',function(e){if(e.target===o)close()});document.addEventListener('keydown',key);x.focus({preventScroll:true});
+ wrap.addEventListener('pointerdown',function(e){cancelAnimationFrame(raf);drag={x:e.clientX,y:e.clientY,t:performance.now()};vel=0;wrap.setPointerCapture(e.pointerId);hint.style.opacity=0;e.preventDefault()});
+ wrap.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now();ry+=dx*.55;rx=Math.max(-18,Math.min(18,rx-dy*.25));vel=dx*.55*16/Math.max(8,now-drag.t);drag={x:e.clientX,y:e.clientY,t:now};setR()});
+ function up(){if(!drag)return;drag=null;raf=requestAnimationFrame(inertia)}
+ wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+ if(!rm)spinTo(360,1600);
+},rm?400:3000)}
 f.addEventListener('mouseenter',function(){clearTimeout(t);t=setTimeout(party,450)});
 f.addEventListener('mouseleave',function(){clearTimeout(t)});
 f.addEventListener('click',party);f.style.cursor='pointer';})();
@@ -472,6 +689,7 @@ f.addEventListener('click',party);f.style.cursor='pointer';})();
    </div>
   </div>
  </div>
+ <div class="w" data-sec="gorev"><div id="todayBox"></div></div>
  <div class="w" data-sec="program">
   <div class="sh"><div><h2 data-e="prog_h">20 haftalık program</h2><span class="mut" data-e="prog_sub">Önce konular, sonra soru, en son deneme.</span></div>
   <div class="ph"><span><i style="background:var(--acc)"></i>1–9 Konu</span><span><i style="background:#f59e0b"></i>10–16 Soru</span><span><i style="background:var(--ink)"></i>17–20 Deneme</span></div></div>
@@ -504,7 +722,7 @@ f.addEventListener('click',party);f.style.cursor='pointer';})();
   <p data-e="konular_p">ÖSYM'nin resmî AGS konu dağılımı. Anlatımı bitirip en az 100 soru çözdüğün konuyu işaretle.</p>
   <div class="prog"><div class="bar"><i id="pBar"></i></div><b id="pTxt">%0</b></div>
  </div></div>
- <div class="w"><div id="wkb"></div><div id="areas"></div></div>
+ <div class="w"><div id="srsBox"></div><div id="wkb"></div><div id="areas"></div></div>
 </section>
 
 <style>
@@ -807,7 +1025,7 @@ const Q1=[
 ["eb","1739 sayılı Millî Eğitim Temel Kanunu'na göre Türk millî eğitim sistemi hangi iki ana bölümden oluşur?",["Resmî ve özel eğitim","Temel ve orta eğitim","Okul öncesi ve ilköğretim","Örgün eğitim ve yaygın eğitim","Genel ve mesleki eğitim"],3,"Sistem örgün eğitim ve yaygın eğitim olmak üzere iki ana bölümdür."],
 ["eb","Bir öğretmen kesirleri anlatırken önce gerçek pizza dilimleri ve kâğıt modeller kullanıyor, ardından sembollerle işlem yapmaya geçiyor.<br><br>Öğretmen hangi öğretim ilkesine uygun davranmıştır?",["Yakından uzağa","Somuttan soyuta","Hayatilik","Tasarruf","Aktüalite"],1,"Somut nesnelerden sembollere geçiş: somuttan soyuta."],
 ["eb","Öğrenciler, okullarındaki su israfını azaltmaya yönelik gerçek bir problem üzerinde birkaç hafta boyunca araştırma yapıyor, çözüm önerisi geliştiriyor ve sonunda bir ürün sunuyor.<br><br>Bu süreçte kullanılan yöntem hangisidir?",["Gösterip yaptırma","Örnek olay","Soru-cevap","Drama","Proje tabanlı öğrenme"],4,"Uzun süreli, gerçek bir problem ve sonunda ürün: proje tabanlı öğrenme."],
-["mv","1739 sayılı Millî Eğitim Temel Kanunu'na göre öğretmenlik mesleği aşağıdakilerden hangisi gibi tanımlanmıştır?",["Kamu hizmeti niteliği taşımayan serbest bir meslek","Yalnızca öğretim görevlerini kapsayan bir memuriyet","Yerel yönetimlerin eğitim görevlerini yürüten bir meslek","Devletin eğitim, öğretim ve bununla ilgili yönetim görevlerini üzerine alan özel bir ihtisas mesleği","Geçici süreli sözleşmeye dayanan bir kamu görevi"],3,"Kanun öğretmenliği özel bir ihtisas mesleği olarak tanımlar."],
+["mv","7528 sayılı Öğretmenlik Meslek Kanunu'na göre öğretmenlik mesleği aşağıdakilerden hangisi gibi tanımlanmıştır?",["Kamu hizmeti niteliği taşımayan serbest bir meslek","Yalnızca öğretim görevlerini kapsayan bir memuriyet","Yerel yönetimlerin eğitim görevlerini yürüten bir meslek","Devletin eğitim, öğretim ve bununla ilgili yönetim görevlerini üzerine alan özel bir ihtisas mesleği","Geçici süreli sözleşmeye dayanan bir kamu görevi"],3,"7528 sayılı Kanun (md. 7) öğretmenliği özel bir ihtisas mesleği olarak tanımlar. Bu tanım eskiden 1739'un 43. maddesindeydi; o madde yürürlükten kaldırıldı."],
 ["mv","Bireylerin ilgi, yetenek ve kabiliyetleri ölçüsünde ve doğrultusunda çeşitli programlara veya okullara yönlendirilmesi, 1739 sayılı Kanun'daki hangi temel ilkeyle ilgilidir?",["Genellik ve eşitlik","Yöneltme","Süreklilik","Planlılık","Bilimsellik"],1,"Tanım yöneltme ilkesine aittir."],
 ["mv","Maddi imkânlardan yoksun başarılı öğrencilerin en yüksek eğitim kademelerine kadar öğrenim görmelerini sağlamak amacıyla parasız yatılılık, burs ve kredi gibi yardımlar yapılması, 1739 sayılı Kanun'daki hangi temel ilkeyle ilgilidir?",["Genellik ve eşitlik","Süreklilik","Planlılık","Bilimsellik","Fırsat ve imkân eşitliği"],4,"Bu düzenleme fırsat ve imkân eşitliği ilkesinde yer alır."],
 ["mv","Anayasa'nın eğitim ve öğrenim hakkını düzenleyen 42. maddesine göre aşağıdakilerden hangisi doğrudur?",["Yükseköğretim bütün vatandaşlar için zorunludur.","Eğitim hakkının kapsamı yönetmelikle belirlenir.","İlköğretim, kız ve erkek bütün vatandaşlar için zorunludur ve Devlet okullarında parasızdır.","Eğitim ve öğretim, Devletin gözetim ve denetimi dışında da yapılabilir.","Özel okullar, Devlet okullarının seviyesine uymak zorunda değildir."],2,"Madde 42: ilköğretim zorunlu ve Devlet okullarında parasız; eğitim Devletin gözetim ve denetimi altında; kapsam kanunla belirlenir."],
@@ -1295,7 +1513,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const mmss=ms=>{const s=Math.round(ms/1000);return s<60?`${s} sn`:`${Math.floor(s/60)} dk ${pad(s%60)} sn`};
 
 /* Etkinlik günü kaydı (seri için) */
-{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(/^ags_(exam|topics|weeks|denemeler|defter|quiz|learned|minis|pairs|tf_|match|case|chal|duels)/.test(k)){const d=ymd(new Date()),a=S.get('ags_days',[]);if(a[a.length-1]!==d){a.push(d);_set('ags_days',a.slice(-400))}}}}
+{const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(/^ags_(exam|topics|weeks|denemeler|defter|quiz|learned|minis|srs|ozet_read|today|pairs|tf_|match|case|chal|duels)/.test(k)){const d=ymd(new Date()),a=S.get('ags_days',[]);if(a[a.length-1]!==d){a.push(d);_set('ags_days',a.slice(-400))}}}}
 
 const REC={sz:20,sy:24,ta:7,co:7,eb:40,mv:10},SH={sz:'Sözel',sy:'Sayısal',ta:'Tarih',co:'Coğrafya',eb:'Eğitim bil.',mv:'Mevzuat'};
 const TOPIC=k=>{const[a,t]=k.split('-').map(Number);return K[a][2][t]};
@@ -2109,6 +2327,7 @@ function siteEvents(k){
  const out=[];
  S.get('ags_denemeler',[]).forEach(x=>{if(x&&x.date===k&&String(x.id||'').startsWith('site'))out.push(`${x.name||'Deneme'}: ${f(x.t||0)} net`)});
  S.get('ags_glog',[]).forEach(x=>{if(x&&x.d===k)out.push(String(x.l||'Oyun'))});
+ ((S.get('ags_todaylog',{})||{})[k]||[]).forEach(l=>out.push('Günün görevi: '+l));
  S.get('ags_chal',[]).forEach(x=>{if(x&&x.d===k)out.push(`Meydan okuma: ${x.a} ${x.as} – ${x.bs} ${x.b}`)});
  return out}
 
@@ -2183,6 +2402,858 @@ redraw();
 }
 {const on=()=>{const a=document.querySelector('nav.site .links a.on');if(a&&a.dataset.t==='gunluk'&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft}
 addEventListener('hashchange',on);on()}
+
+
+/* ---------- Mesajlar: Can <-> ziyaretçi ---------- */
+try{(()=>{
+const URL0=()=>(window.SITE_CFG&&window.SITE_CFG.sync)||'';
+const getU=()=>{const u=S.get('ags_user',null);return u&&u.name&&u.uid?u:null};
+const nrm=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
+const rnd=n=>{let s='';const a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';try{const b=new Uint8Array(n);crypto.getRandomValues(b);for(const x of b)s+=a[x%a.length]}catch(e){for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)]}return s};
+const tokFor=name=>{const m=S.get('ags_msgtok',{})||{};const k=nrm(name);if(!m[k]){m[k]=rnd(24);S.set('ags_msgtok',m)}return m[k]};
+const MAX=1000;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const SVGNS='http://www.w3.org/2000/svg';
+
+/* ortak SVG: mum mührü + zarf */
+const defs=document.createElementNS(SVGNS,'svg');defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');defs.style.cssText='position:absolute;width:0;height:0';
+defs.innerHTML='<defs><linearGradient id="mxgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f5b82e"/><stop offset="1" stop-color="#d48a0b"/></linearGradient><radialGradient id="mxcore" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3213f"/><stop offset="1" stop-color="#8e0a20"/></radialGradient></defs>';
+document.body.appendChild(defs);
+const SEAL='<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 4c14 0 20 10 33 12 13 2 25 4 30 17 5 13-3 22 0 34 3 12 14 20 10 33-4 13-17 15-24 25-7 10-6 24-18 30-12 6-22-3-31-3s-19 9-31 3c-12-6-11-20-18-30-7-10-20-12-24-25-4-13 7-21 10-33 3-12-5-21 0-34 5-13 17-15 30-17C80 14 86 4 100 4z" fill="url(#mxcore)"/><circle cx="100" cy="100" r="62" fill="none" stroke="url(#mxgold)" stroke-width="5"/><circle cx="100" cy="100" r="52" fill="none" stroke="#ffe08a" stroke-opacity=".35" stroke-width="2"/><path d="M100 138c-4-3-34-22-34-46 0-14 10-22 20-22 7 0 12 3 14 9 2-6 7-9 14-9 10 0 20 8 20 22 0 24-30 43-34 46z" fill="url(#mxgold)"/></svg>';
+const ENV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg>';
+const sealEl=c=>{const s=el('span');s.innerHTML=SEAL;const v=s.firstChild;v.setAttribute('class',c);return v};
+const ENVBIG='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="24" width="80" height="54" rx="6" class="mev" stroke="#c8102e" stroke-width="3"/><path d="M12 28l38 28 38-28" fill="none" stroke="#c8102e" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="56" r="9" fill="url(#mxcore)"/><path d="M50 61c-1.6-1.2-6-3.8-6-7.6 0-2.4 1.8-3.6 3.4-3.6 1.2 0 2.2.6 2.6 1.6.4-1 1.4-1.6 2.6-1.6 1.6 0 3.4 1.2 3.4 3.6 0 3.8-4.4 6.4-6 7.6z" fill="url(#mxgold)"/></svg>';
+
+/* durum */
+let isAdmin=false,adminKey='',curUser=null; /* admin: seçili konuşma */
+let msgs=[],threads=[],pend=[],lastOk=true,loaded=false,open=false,adminForm=false,pollT=null,lastFocus=null;
+let cbN=0;
+const adminKeyNow=()=>S.get('ags_cankey','')||'';
+
+/* ---- JSONP ---- */
+function jsonp(qs,done){const base=URL0();if(!base){done(null);return}
+ const cb='__agsMsg'+(++cbN)+'_'+Date.now().toString(36);let fin=false,tm;
+ const sc=document.createElement('script');
+ const end=r=>{if(fin)return;fin=true;clearTimeout(tm);try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove();done(r)};
+ window[cb]=d=>end(d&&typeof d==='object'?d:null);
+ sc.onerror=()=>end(null);tm=setTimeout(()=>end(null),10000);
+ sc.async=true;sc.src=base+(base.indexOf('?')<0?'?':'&')+qs+'&cb='+cb+'&_='+Date.now();document.head.appendChild(sc)}
+const q=o=>Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&');
+function postRaw(o,ok,bad){const u=URL0();if(!u){bad&&bad();return}
+ try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(()=>ok&&ok()).catch(()=>bad&&bad())}catch(e){bad&&bad()}}
+
+/* ---- yardımcılar ---- */
+const clean=t=>{let s=String(t).replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,' ').trim();if(s.length>MAX)s=s.slice(0,MAX);if(/^[=+\-@]/.test(s))s="'"+s;return s};
+const shown=t=>/^'[=+\-@]/.test(t)?t.slice(1):t;
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+function dayLabel(t){const n=sod(Date.now()),d=sod(t);if(d===n)return'Bugün';if(d===n-864e5)return'Dün';const o={day:'numeric',month:'long'};if(new Date(t).getFullYear()!==new Date().getFullYear())o.year='numeric';return new Date(t).toLocaleDateString('tr-TR',o)}
+const clock=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const agoLbl=t=>{const d=sod(Date.now())-sod(t);return d===0?clock(t):d===864e5?'Dün':new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
+const myTok=()=>{const u=getU();return u?tokFor(u.name):''};
+
+/* okunmamış */
+const seenU=()=>Number(S.get('ags_msg_seen',0))||0;
+const seenA=()=>S.get('ags_msg_seen_a',{})||{};
+function unread(){if(isAdmin)return threads.filter(t=>t.last&&t.last.from==='user'&&t.last.t>(seenA()[nrm(t.u)]||0)).length;
+ const s=seenU();return msgs.filter(m=>m.from==='can'&&m.t>s).length}
+function markSeen(){if(isAdmin){if(curUser){const m=seenA();const last=msgs.length?msgs[msgs.length-1].t:Date.now();m[nrm(curUser)]=last;S.set('ags_msg_seen_a',m)}}
+ else{const c=msgs.filter(m=>m.from==='can');if(c.length){const mx=Math.max(...c.map(m=>m.t));if(mx>seenU())S.set('ags_msg_seen',mx)}}}
+
+/* ---- üst çubuk düğmesi ---- */
+const btn=el('button','mbtn');btn.type='button';btn.setAttribute('aria-label','Mesajlar');btn.innerHTML=ENV+'<span class="mbadge" aria-hidden="true"></span>';
+{const pill=document.querySelector('nav.site .pill');if(pill)pill.parentNode.insertBefore(btn,pill);else{const w=document.querySelector('nav.site .w');w&&w.appendChild(btn)}}
+function drawBadge(){const n=unread();btn.classList.toggle('un',n>0);btn.querySelector('.mbadge').textContent=n>9?'9+':String(n||'');btn.setAttribute('aria-label',n>0?'Mesajlar, '+n+' okunmamış':'Mesajlar')}
+
+/* ---- panel ---- */
+const bd=el('div','mq');bd.hidden=true;
+const pn=el('aside','mp');pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-modal','true');pn.setAttribute('aria-labelledby','mpt');
+const hd=el('div','mph');const hs=sealEl('mts');const ht=el('h2');ht.id='mpt';
+const back=el('button','mic','‹');back.type='button';back.style.fontSize='28px';back.setAttribute('aria-label','Konuşmalara dön');back.hidden=true;
+const lo=el('button','mic','Çıkış');lo.type='button';lo.hidden=true;lo.title='Yönetici anahtarını unut';
+const xb=el('button','mic x','×');xb.type='button';xb.setAttribute('aria-label','Kapat');
+hd.append(back,hs,ht,lo,xb);
+const body=el('div','mpb');body.id='mpb';body.setAttribute('aria-live','polite');
+const note=el('div','mnote');note.hidden=true;note.setAttribute('role','status');
+const form=el('form','mpc');const row=el('div','mrow');const ta=el('textarea');ta.rows=1;ta.maxLength=MAX;ta.placeholder='Bir not yaz…';ta.setAttribute('aria-label','Mesajın');
+const sb=el('button','msend','Gönder');sb.type='submit';row.append(ta,sb);const cnt=el('div','mcnt');form.append(row,cnt);
+const ft=el('div','mpf',"Mesajlar Can'ın Google tablosunda saklanır.");
+pn.append(hd,body,note,form,ft);document.body.append(bd,pn);
+
+function grow(){ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight+2)+'px'}
+function updComposer(){const n=ta.value.length;cnt.textContent=n>=700?n+' / '+MAX:'';cnt.classList.toggle('hi',n>=950);sb.disabled=!ta.value.trim()||ta.disabled}
+ta.addEventListener('input',()=>{grow();updComposer()});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();if(!sb.disabled)form.requestSubmit()}});
+form.addEventListener('submit',e=>{e.preventDefault();send()});
+
+/* ---- çizim ---- */
+function noteEl(m,i,label,rot){const d=el('div','mn note'+(m.text.length>160?' long':''));d.style.setProperty('--rot',rot+'deg');d.append(sealEl('seal2'),el('span','mh',label),el('div','mbd',shown(m.text)),el('div','mt',clock(m.t)));return d}
+function bubbleEl(m,label){const d=el('div','mn me'+(m.state==='sending'?' pend':'')+(m.state==='failed'?' fail':''));d.append(el('div','ml',label),el('div','mbd',shown(m.text)));
+ const t=el('div','mt');
+ if(m.state==='sending')t.textContent='gönderiliyor…';
+ else if(m.state==='failed'){t.append('gönderilemedi, ');const r=el('button','mrt','tekrar dene');r.type='button';r.onclick=()=>retry(m.p||m);t.append(r)}
+ else t.textContent=clock(m.t);
+ d.append(t);return d}
+function allMsgs(){const base=msgs.map(m=>({...m}));pend.forEach(p=>base.push({t:p.t,from:isAdmin?'can':'user',text:p.text,state:p.state,p}));return base.sort((a,b)=>a.t-b.t)}
+function drawThread(keepScroll){
+ const near=body.scrollHeight-body.scrollTop-body.clientHeight<80;
+ body.textContent='';body.className='mpb';
+ const list=allMsgs();
+ if(!list.length){const e=el('div','mempty');e.innerHTML=ENVBIG;e.append(el('b','', isAdmin?'Henüz mesaj yok':"Can'a bir not bırak 💌"),el('p','',isAdmin?curUser+' için ilk notu sen yaz.':"Yazdıkların doğrudan Can'a ulaşır; cevabı burada göreceksin."));body.append(e);return}
+ let lastDay=-1,k=0;const name=isAdmin?curUser:(getU()||{}).name;
+ list.forEach(m=>{const d=sod(m.t);if(d!==lastDay){lastDay=d;const s=el('div','mday',dayLabel(m.t));body.append(s)}
+  const mine=isAdmin?m.from==='can':m.from==='user';
+  if(mine)body.append(bubbleEl(m,isAdmin?'Can':name));
+  else{const rot=[-.6,.5,-.35,.6][k++%4];body.append(noteEl(m,k,isAdmin?name+"'dan":"Can'dan",rot))}});
+ if(!keepScroll||near)body.scrollTop=body.scrollHeight}
+function drawList(){body.textContent='';body.className='mpb';
+ const l=el('div','mlist');
+ if(!threads.length)l.append(el('p','mnote','Henüz kimse yazmadı. Aşağıdan bir kullanıcı adı yazarak konuşma başlatabilirsin.'));
+ threads.forEach(t=>{const b=el('button','mrowu');b.type='button';const un=t.last.from==='user'&&t.last.t>(seenA()[nrm(t.u)]||0);
+  const tx=el('div','tx');tx.append(el('b','',t.u),el('span','',(t.last.from==='can'?'Sen: ':'')+shown(t.last.text).replace(/\s+/g,' ')));
+  b.append(el('div','av',(t.u[0]||'?').toUpperCase()),tx,el('div','dt',agoLbl(t.last.t)));if(un)b.append(el('div','dot'));
+  b.onclick=()=>openThread(t.u);l.append(b)});
+ const nf=el('form','mnew');const ni=el('input');ni.placeholder='Yeni konuşma: kullanıcı adı';ni.maxLength=30;ni.setAttribute('aria-label','Kullanıcı adı');const nb=el('button','msend','Aç');nb.type='submit';nf.append(ni,nb);
+ nf.onsubmit=e=>{e.preventDefault();const v=ni.value.replace(/\s+/g,' ').trim();if(v)openThread(v)};
+ body.append(l,nf)}
+function drawKeyForm(){body.textContent='';body.className='mpb';
+ const d=el('div','mkey');d.append(el('b','',"Merhaba Can"),el('p','','Yönetici anahtarını bir kez gir; bu cihazda saklanır.'));
+ const f=el('form');const i=el('input');i.type='password';i.autocomplete='off';i.placeholder='Yönetici anahtarı';i.setAttribute('aria-label','Yönetici anahtarı');const b=el('button','msend','Kaydet');b.type='submit';f.append(i,b);
+ const er=el('p','err');er.setAttribute('role','alert');
+ f.onsubmit=e=>{e.preventDefault();const k=i.value.trim();if(!k)return;b.disabled=true;er.textContent='';
+  jsonp(q({msgadmin:1,k}),r=>{b.disabled=false;
+   if(r&&r.ok){S.set('ags_cankey',k);adminForm=false;enterAdmin(r.threads||[])}
+   else er.textContent=!r?'Sunucuya ulaşılamadı.':r.err==='kapali'?'Yönetici anahtarı sunucuda tanımlı değil (CAN_KEY).':'Anahtar yanlış.'})};
+ d.append(f,er);body.append(d);setTimeout(()=>i.focus(),50)}
+
+/* ---- görünüm yönetimi ---- */
+function setNote(t){note.hidden=!t;note.textContent=t||''}
+function render(keep){
+ isAdmin=!!adminKeyNow();adminKey=adminKeyNow();
+ lo.hidden=!isAdmin;back.hidden=!(isAdmin&&curUser);hs.style.display=back.hidden?'':'none';
+ const u=getU();
+ if(adminForm&&!isAdmin){ht.textContent='Can';ht.innerHTML='';ht.append('Can');form.hidden=true;drawKeyForm();setNote('');return}
+ form.hidden=false;
+ if(isAdmin&&!curUser){ht.textContent='';ht.append('Mesajlar',el('small','','Can olarak giriş yaptın'));form.hidden=true;drawList();setNote(lastOk?'':'Bağlantı kurulamadı, biraz sonra yeniden denenecek.');return}
+ if(isAdmin){ht.textContent='';ht.append(curUser)}
+ else{ht.textContent='';ht.append("Can'a not",el('small','',u?u.name+' olarak yazıyorsun':''))}
+ if(!URL0()){setNote("Mesajlaşma şu an kapalı: site ayarlarında eşitleme adresi yok.");ta.disabled=true;sb.disabled=true;ta.placeholder='Mesajlaşma kapalı';drawThread();return}
+ if(!isAdmin&&!u){setNote('Mesaj bırakmak için önce kullanıcı adını belirlemelisin.');ta.disabled=true;ta.placeholder='Önce kullanıcı adı belirle';sb.disabled=true;
+  body.textContent='';body.className='mpb';const e=el('div','mempty');e.innerHTML=ENVBIG;e.append(el('b','','Önce adını söyle'),el('p','','"Netlerim" sayfasından kullanıcı adını belirledikten sonra Can\'a yazabilirsin.'));const a=el('a','btn ac','Netlerim sayfasına git');a.href='#netler';a.style.cssText='display:inline-block;margin-top:10px;text-decoration:none;line-height:20px';a.onclick=()=>closeP();e.append(a);body.append(e);return}
+ ta.disabled=false;ta.placeholder='Bir not yaz…';
+ setNote(lastOk?(navigator.onLine===false?'Çevrimdışısın; bağlanınca mesajların yenilenecek.':''):'Bağlantı kurulamadı, biraz sonra yeniden denenecek.');
+ updComposer();drawThread(keep)}
+
+function openP(){if(open)return;open=true;lastFocus=document.activeElement;bd.hidden=false;pn.hidden=false;document.body.classList.add('mlock');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{bd.classList.add('on');pn.classList.add('on')}));
+ render(false);refresh(true);
+ setTimeout(()=>{if(!form.hidden&&!ta.disabled&&matchMedia('(pointer:fine)').matches)ta.focus();else{pn.tabIndex=-1;pn.focus({preventScroll:true})}},300);
+ document.addEventListener('keydown',kd,true);poll()}
+function closeP(){if(!open)return;open=false;bd.classList.remove('on');pn.classList.remove('on');document.body.classList.remove('mlock');document.removeEventListener('keydown',kd,true);
+ setTimeout(()=>{if(!open){bd.hidden=true;pn.hidden=true}},300);markSeen();drawBadge();drawCard();try{lastFocus&&lastFocus.focus&&lastFocus.focus()}catch(e){}poll()}
+function kd(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeP()}
+ else if(e.key==='Tab'){const f=[...pn.querySelectorAll('button:not([hidden]),input,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);
+  if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}}
+btn.onclick=()=>open?closeP():openP();xb.onclick=closeP;bd.onclick=closeP;
+back.onclick=()=>{curUser=null;msgs=[];render();refresh(true)};
+lo.onclick=()=>{S.set('ags_cankey','');isAdmin=false;curUser=null;threads=[];msgs=[];pend=[];loaded=false;render();drawBadge();drawCard();refresh(true)};
+function openThread(u){curUser=u;msgs=[];pend=[];render();refresh(true);setTimeout(()=>{if(matchMedia('(pointer:fine)').matches)ta.focus()},50)}
+function enterAdmin(th){isAdmin=true;threads=th;curUser=null;msgs=[];render();drawBadge();drawCard()}
+
+/* ---- veri çekme ---- */
+function refresh(force,cb){
+ if(!URL0()){drawBadge();cb&&cb();return}
+ if(adminKeyNow()){
+  const k=adminKeyNow();
+  jsonp(q({msgadmin:1,k}),r=>{if(r&&r.ok){lastOk=true;threads=r.threads||[];loaded=true;
+    if(curUser){jsonp(q({msgadmin:1,k,u:curUser}),r2=>{if(r2&&r2.ok){msgs=r2.msgs||[];reconcile();if(open){markSeen();render(true)}}else lastOk=!!r2;drawBadge();cb&&cb()});return}
+    if(open)render(true)}
+   else{lastOk=false;if(r&&r.err==='yetki'){S.set('ags_cankey','')}if(open)render(true)}
+   drawBadge();drawCard();cb&&cb()});return}
+ const u=getU();if(!u){drawBadge();cb&&cb();return}
+ jsonp(q({msg:1,u:u.name,tok:tokFor(u.name)}),r=>{
+  if(r&&r.ok){lastOk=true;msgs=r.msgs||[];loaded=true;try{S.set('ags_msg_cache',{u:nrm(u.name),m:msgs.slice(-30)})}catch(e){}reconcile();if(open){markSeen()}}
+  else lastOk=false;
+  drawBadge();drawCard();if(open)render(true);cb&&cb()})}
+function reconcile(){const used=new Set();
+ pend=pend.filter(p=>{if(p.state==='failed')return true;const want=clean(p.text);const i=msgs.findIndex((m,ix)=>!used.has(ix)&&m.from===(isAdmin?'can':'user')&&m.text===want&&m.t>=p.t-180000);if(i>=0){used.add(i);return false}return true})}
+function poll(){clearTimeout(pollT);pollT=setTimeout(()=>{if(document.visibilityState==='visible')refresh();poll()},open?20000:60000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded!==undefined)refresh()});
+
+/* ---- gönder ---- */
+function send(){const text=ta.value.trim();if(!text||ta.disabled)return;
+ const p={t:Date.now(),text:text.slice(0,MAX),state:'sending'};pend.push(p);ta.value='';grow();updComposer();render(false);
+ doSend(p)}
+function doSend(p){p.state='sending';
+ const o=isAdmin?{type:'msg',admin:adminKeyNow(),to:curUser,text:p.text}:{type:'msg',u:getU().name,tok:tokFor(getU().name),text:p.text};
+ postRaw(o,null,()=>{});
+ const check=(final)=>refresh(true,()=>{if(!pend.includes(p))return;if(final){p.state='failed';if(open)render(true)}else setTimeout(()=>check(true),3500)});
+ setTimeout(()=>check(false),2500);if(open)render(true)}
+function retry(p){p.t=Date.now();doSend(p);render(true)}
+
+/* ---- ana sayfa kartı ---- */
+const card=el('div','mcard');card.hidden=true;
+{const w=document.querySelector('#plan [data-sec="bugun"]');const lift=w&&w.querySelector('.lift');if(lift)lift.parentNode.insertBefore(card,lift.nextSibling);else if(w)w.appendChild(card)}
+function drawCard(){
+ let list=msgs;
+ if(!isAdmin&&!loaded){const c=S.get('ags_msg_cache',null),u=getU();if(c&&u&&c.u===nrm(u.name))list=c.m||[]}
+ const lastCan=isAdmin?null:[...list].reverse().find(m=>m.from==='can');
+ if(!lastCan){card.hidden=true;return}
+ const isNew=lastCan.t>seenU();card.hidden=false;card.textContent='';card.className='mcard'+(lastCan.text.length>160?' long':'');
+ const h=el('div','mh',"Can'dan son mesaj");if(isNew)h.append(el('span','new','YENİ'));
+ const b=el('button','btn ac','Cevap yaz');b.type='button';b.onclick=()=>{openP();setTimeout(()=>ta.focus(),320)};
+ card.append(sealEl('seal2'),h,el('p','mbd',shown(lastCan.text)),el('div','mt',dayLabel(lastCan.t)+' · '+clock(lastCan.t)),b)}
+card.addEventListener('click',e=>{if(e.target.closest('button'))return;openP()});
+
+/* ---- ?can ---- */
+let wantCan=false;
+try{const sp=new URLSearchParams(location.search);if(sp.has('can')){wantCan=true;sp.delete('can');const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}
+
+isAdmin=!!adminKeyNow();drawBadge();drawCard();
+if(wantCan){setTimeout(()=>{if(!adminKeyNow())adminForm=true;openP()},500)}
+setTimeout(()=>refresh(true),isAdmin||getU()?1200:400);poll();
+window.addEventListener('storage',e=>{if(e.key==='ags_user'){loaded=false;msgs=[];refresh(true)}});
+})()}catch(e){try{console.warn('msg',e)}catch(x){}}
+
+/* AGS 2027 – Konu özet kartları (Eğitim bilimleri + Mevzuat). Anahtarlar core.js K dizisindeki "alan-konu" indeksleridir.
+   4-x = "Eğitim bilimleri ve TMES", 5-x = "Mevzuat". Sürüm: 2026-12 */
+const OZET = {
+
+"4-0": {
+b: "Eğitimin tarihî, felsefi, toplumsal, ekonomik ve politik temelleri",
+k: [
+"Daimicilik — Değişmez gerçek ve ilkeler, klasik eserler, aklı geliştirme; konu merkezli (Hutchins, Adler).",
+"Esasicilik — Kültürün temel bilgi ve becerileri (okuma-yazma-hesap) öğretilir; konu/öğretmen merkezli, disiplin önemli (Bagley).",
+"İlerlemecilik — Pragmatizme dayanır; yaparak yaşayarak öğrenme, problem çözme, öğrenci merkezli, okul hayatın kendisidir (Dewey, Kilpatrick: proje yöntemi).",
+"Yeniden kurmacılık — Okul toplumu yeniden kuran bir araçtır; toplum merkezli, toplumsal sorunlara odaklanır (Counts, Brameld).",
+"Varoluşçuluk — Birey, özgür seçim ve sorumluluk; öğrenci merkezli, öğrencinin kendini gerçekleştirmesi (Sartre, Kierkegaard).",
+"Felsefe–eğitim eşleşmesi — İdealizm/realizm → daimicilik ve esasicilik; pragmatizm → ilerlemecilik ve yeniden kurmacılık; varoluşçuluk → varoluşçu eğitim.",
+"Toplumsal temeller — Kültür, sosyalleşme, toplumsal değişme, toplumsal tabakalaşma ve hareketlilik; eğitimin işlevleri: kültür aktarımı, sosyalleştirme, seçme-yerleştirme. Fonksiyonalizm düzeni, çatışma kuramı (Bowles-Gintis, Bourdieu) eşitsizliğin yeniden üretimini vurgular.",
+"Ekonomik ve politik temeller — İnsan sermayesi kuramı (Schultz, Becker): eğitim bir yatırımdır; eğitim planlama yaklaşımları: sosyal talep, insan gücü ihtiyacı, getiri oranı. Eğitim politikası devletin eğitim alanındaki tercihlerini belirler."
+],
+c: [
+["Kültürleme (enculturation)","Kültürlenme (acculturation)","Kültürleme bireyin kendi toplumunun kültürünü öğrenmesidir; kültürlenme farklı kültürlerle etkileşimle bir kültürün öğe alıp değişmesidir."],
+["Daimicilik","Esasicilik","İkisi de konu merkezlidir; daimicilik değişmez ilkeleri ve klasikleri, esasicilik kültürün temel bilgi-becerilerini öne çıkarır."],
+["İlerlemecilik","Yeniden kurmacılık","İlerlemecilik bireyin yaşantıyla gelişimini, yeniden kurmacılık okulun toplumu yeniden inşa etme görevini vurgular."],
+["Fonksiyonalizm","Çatışma kuramı","Fonksiyonalizm okulu toplumsal düzenin sürdürücüsü, çatışma kuramı eşitsizliğin yeniden üretildiği alan olarak görür."]
+],
+s: "Genellikle bir öğretmen/okul uygulaması veya görüş verilip hangi felsefi akıma (ilerlemecilik, esasicilik vb.) ait olduğu sorulur; ayrıca kültürleme-kültürlenme ve Türk eğitim tarihi (1924, Dewey raporu) tarihleri çıkar.",
+h: "Türk eğitim tarihi: Tevhid-i Tedrisat 3 Mart 1924 (430 sayılı; Anayasa 174'te sayılır) · Dewey 1924'te davet edildi · Latin harfleri Kasım 1928 · Köy Enstitüleri 1940 (1954'te kapatıldı) · 1739 sayılı Kanun 1973. Kodlama: Daimicilik=Değişmez, Esasicilik=Esas olan temel, İlerlemecilik=Dewey, Yeniden kurmacılık=Toplumu yeniden kur.",
+src: ["MEB TTKB/AGS konu dağılımı (ÖSYM 2026 duyurusu)", "Standart eğitim felsefesi ve eğitim sosyolojisi ders kitapları"],
+v: "2026-12"
+},
+
+"4-1": {
+b: "Öğretim yöntem ve teknikleri",
+k: [
+"İlke–strateji–yöntem–teknik — İlke genel kuraldır (bilinenden bilinmeyene, somuttan soyuta); strateji genel yaklaşım; yöntem izlenen yol; teknik yöntemin uygulanış biçimidir.",
+"Sunuş yoluyla öğretim — Bilgi hazır sunulur; alıcı öğrenme, anlamlı sözel öğrenme (Ausubel); ön örgütleyici, anlatım, gösteri.",
+"Buluş yoluyla öğretim — Öğrenci kuralı kendi keşfeder (Bruner); tümevarım ve tümdengelim, keşfetme.",
+"Araştırma-inceleme yoluyla öğretim — Öğrenci problemi tanımlar, veri toplar, çözer; proje, problem çözme, probleme dayalı öğrenme.",
+"Anlatım, soru-cevap, tartışma, gösteri, drama/rol oynama, örnek olay, gezi-gözlem, laboratuvar, programlı öğretim — Sık sorulan yöntemler.",
+"Beyin fırtınası (Osborn) — Yargılamasız çok fikir üretme; altı şapkalı düşünme (de Bono); jigsaw/yapboz (Aronson), STAD ve TGT (Slavin) iş birlikli öğrenme teknikleri.",
+"Tam öğrenme (Bloom) — Hemen her öğrenci yeterli zaman ve geri bildirimle öğrenebilir; öğrenme eksikleri giderilir.",
+"Ters yüz sınıf, harmanlanmış öğrenme, 5E modeli — Güncel öğretim modelleri."
+],
+c: [
+["Yöntem","Teknik","Yöntem öğretimde izlenen genel yoldur; teknik o yolun uygulamadaki biçimidir (örn. tartışma yöntemi, panel tekniği)."],
+["Sunuş yolu (Ausubel)","Buluş yolu (Bruner)","Sunuşta bilgi hazır verilir, buluşta öğrenci keşfeder."],
+["Beyin fırtınası","Altı şapkalı düşünme","Beyin fırtınasında amaç yargılamadan fikir sayısıdır; altı şapkada düşünce altı farklı bakış açısıyla ele alınır."],
+["Jigsaw","STAD / TGT","Jigsaw'da uzman gruplar bilgiyi ev grubuna öğretir; STAD ve TGT'de takım başarısı bireysel gelişmeye/yarışmaya dayanır."]
+],
+s: "Bir sınıf etkinliği anlatılır ve hangi yöntem/tekniğin kullanıldığı ya da hangi öğretim stratejisine girdiği sorulur; bir yöntemin tanımı verilip adı istenir.",
+h: "Sunuş=Ausubel, Buluş=Bruner, Araştırma-inceleme=Dewey'in problem çözme geleneği. Jigsaw: «uzman olup öğret».",
+src: ["MEB TTKB eğitim programları ve öğretim yöntemleri kaynakları", "Standart öğretim ilke ve yöntemleri ders kitapları"],
+v: "2026-12"
+},
+
+"4-2": {
+b: "Sınıf yönetimi",
+k: [
+"Sınıf yönetimi — Öğrenme ortamını düzenleme, kuralları belirleme, iletişim ve disiplini sağlama sürecidir; önleyici yaklaşım düzeltici müdahaleden önceliklidir.",
+"Disiplin türleri — Önleyici (sorun çıkmadan), destekleyici (hatırlatma-ipucu), düzeltici (sorun çıktıktan sonra) disiplin.",
+"Kounin — Her şeyden haberdar olma (withitness), eşzamanlı ilgilenme (çakışma/overlapping), akıcılık ve süreklilik, grubu uyarma; dalga etkisi (ripple effect).",
+"Glasser — Gerçeklik terapisi/seçim kuramı: temel ihtiyaçlar sevgi-ait olma, güç, özgürlük, eğlence ve yaşamdır; öğrenci davranışından kendi sorumludur.",
+"Skinner — Davranış değiştirme: olumlu pekiştireç, sönme, ceza; ödül-jeton sistemi.",
+"Gordon — Öğretmen Etkililik Eğitimi: ben dili, aktif dinleme, «sorun kimde» ayrımı, kazan-kazan (kaybedenin olmadığı) çözüm.",
+"Dreikurs — Yanlış davranışın amaçları: dikkat çekme, güç elde etme, intikam alma, yetersizliğini gösterme; demokratik sınıf.",
+"Canter — Kararlı (assertive) disiplin: net kurallar ve önceden bilinen sonuçlar; Lewin liderlik biçimleri: otoriter, demokratik, serbest (laissez-faire)."
+],
+c: [
+["Ben dili","Sen dili","Ben dili duyguyu ve etkiyi anlatır, suçlamaz; sen dili suçlayıcıdır (Gordon)."],
+["Olumsuz pekiştirme","Ceza","Olumsuz pekiştirmede hoşa gitmeyen uyarıcı kaldırılır ve davranış artar; cezada davranışı azaltmak hedeflenir."],
+["Önleyici disiplin","Düzeltici disiplin","Önleyici disiplin sorun çıkmadan önce ortamı düzenler; düzeltici disiplin sorun çıktıktan sonra devreye girer."],
+["Kounin","Glasser","Kounin grup yönetimi (dalga etkisi, haberdarlık); Glasser öğrencinin ihtiyaç ve seçimlerine dayalı sorumluluktur."]
+],
+s: "Bir sınıf içi davranış sorunu veya öğretmen tepkisi verilir; hangi kuramcının/yaklaşımın örneği olduğu ya da en uygun yanıtın ne olduğu sorulur.",
+h: "Kounin=«gözü her yerde, dalga etkisi». Gordon=«ben dili». Dreikurs=4 amaç: Dikkat, Güç, İntikam, Yetersizlik (D-G-İ-Y).",
+src: ["Standart sınıf yönetimi ders kitapları (Kounin 1970, Gordon, Glasser, Dreikurs, Canter)"],
+v: "2026-12"
+},
+
+"4-3": {
+b: "Program okuryazarlığı",
+k: [
+"Program geliştirme ögeleri — Hedef (kazanım/öğrenme çıktısı), içerik, öğrenme-öğretme süreci (eğitim durumları), ölçme-değerlendirme (sınama durumu).",
+"Tyler modeli — Amaçlar, öğrenme yaşantıları, yaşantıların düzenlenmesi, değerlendirme; hedef merkezli; Taba tabandan tavana (öğretmenin katılımı).",
+"Program türleri — Konu merkezli, öğrenci (çocuk) merkezli, çekirdek (ortak ihtiyaçlar) ve sarmal (Bruner: konuların artan derinlikle tekrar ele alınması) program.",
+"Gizli program — Okulun plansız öğrettikleri: tutum, değer, norm (Jackson). Boş (null) program — Okulda öğretilmeyen/dışarıda bırakılan konular (Eisner).",
+"Program değerlendirme modelleri — Tyler (hedefe dayalı), Stufflebeam CIPP (bağlam-girdi-süreç-ürün), Scriven (hedeften bağımsız), Stake, Provus.",
+"Bloom taksonomisi — Bilişsel basamaklar: bilgi, kavrama, uygulama, analiz, sentez, değerlendirme. Revize (Anderson-Krathwohl, 2001): hatırlama, anlama, uygulama, analiz, değerlendirme, yaratma (en üstte).",
+"Program okuryazarlığı — Öğretmenin öğretim programını okuyup anlaması, planlamaya dönüştürmesi, uyarlaması ve değerlendirmesi; Maarif Modeli programlarında öğrenme çıktıları, süreç bileşenleri ve farklılaştırma ögeleri yer alır."
+],
+c: [
+["Gizli program","Boş (null) program","Gizli program okulda öğretilen ama planlanmayan davranış/değerdir; boş program okulda öğretilmeyen içeriktir."],
+["Kazanım","Öğrenme çıktısı","Maarif Modeli programlarında kazanım yerine «öğrenme çıktısı» terimi kullanılır; ikisi öğrenciden beklenen davranışı ifade eder."],
+["Tyler","Taba","Tyler hedefle başlar, yukarıdan aşağıya ilerler; Taba tabandan başlar, öğretmenin rolü büyüktür."],
+["Bloom 1956","Revize Bloom 2001","Revizede basamaklar fiil olur ve en üst basamak «yaratma»dır."]
+],
+s: "Bir kazanım ya da soru kökü verilip Bloom basamağı sorulur; bir program uygulaması anlatılıp gizli/boş/sarmal gibi türü istenir.",
+h: "Sarmal=Bruner (tekrar ama daha derin). Gizli program=Jackson. Revize Bloom: Hatırla-Anla-Uygula-Analiz et-Değerlendir-Yarat.",
+src: ["MEB Türkiye Yüzyılı Maarif Modeli (tymm.meb.gov.tr)", "Standart program geliştirme ders kitapları"],
+v: "2026-12"
+},
+
+"4-4": {
+b: "Ölçme ve değerlendirme",
+k: [
+"Ölçek türleri — Sınıflama (nominal), sıralama (ordinal), eşit aralıklı (interval), eşit oranlı (ratio); mutlak sıfır yalnızca oranlı ölçekte vardır.",
+"Merkezî eğilim ve dağılım — Aritmetik ortalama aşırı değerlerden etkilenir, ortanca (medyan) etkilenmez, tepe değer (mod) en sık görülen değerdir. Standart sapma, varyans ve açıklık yaygınlığı gösterir.",
+"Çarpıklık — Pozitif (sağa) çarpıklıkta ortalama > ortanca > mod, test zordur; negatif (sola) çarpıklıkta ortalama < ortanca < mod, test kolaydır.",
+"Standart puanlar — z (ortalama 0, SS 1), T (50, 10), stanine (5, 2; 1-9 arası), Wechsler zekâ (100, 15), Binet (100, 16).",
+"Madde analizi — Güçlük indeksi (p) 0-1 arasıdır; büyükse madde kolaydır. Ayırt edicilik (üst-alt %27 grupla) +1'e yaklaştıkça iyidir; 0,40 ve üstü çok iyi, 0,20'nin altı zayıf kabul edilir.",
+"Güvenirlik — Tutarlılık: test-tekrar test, eşdeğer form, iki yarı (Spearman-Brown), KR-20/KR-21, Cronbach alfa. Geçerlik — Doğru ölçme: kapsam (belirtke tablosu), ölçüt (yordama/eş zamanlı), yapı geçerliği.",
+"Değerlendirme türleri — Tanılayıcı (hazırbulunuşluk), biçimlendirici (süreç), düzey belirleyici/toplam (sonuç); norm (bağıl) ve ölçüt (mutlak) başvurulu değerlendirme.",
+"Alternatif değerlendirme — Portfolyo, performans görevi, proje, rubrik (dereceli puanlama anahtarı), kontrol listesi, öz ve akran değerlendirme."
+],
+c: [
+["Güvenirlik","Geçerlik","Güvenirlik tutarlılıktır, geçerlik doğru şeyi ölçmedir; güvenirlik geçerliğin gerek, yeter olmayan şartıdır."],
+["Norm başvurulu","Ölçüt başvurulu","Norm başvurulu bireyi gruba göre, ölçüt başvurulu önceden belirlenen ölçüte göre değerlendirir."],
+["Biçimlendirici","Düzey belirleyici (toplam)","Biçimlendirici öğrenme sürerken geri bildirim verir; düzey belirleyici ünite/dönem sonunda başarıyı belirler."],
+["Ölçme","Değerlendirme","Ölçme nitelik sayıya dönüştürmedir; değerlendirme ölçüm sonucuna ölçütle karar vermedir."]
+],
+s: "Bir ortalama/ortanca/mod verisi verilip çarpıklık ya da test zorluğu sorulur; bir madde analizi sonucu verilir; bir durumdan hangi güvenirlik/geçerlik türünün söz konusu olduğu istenir.",
+h: "T=50±10, z=0±1, stanine=5±2. Sağa çarpık=Zor test (Ort sağda). Güvenirlik arttırma: madde sayısı↑, homojenlik↑.",
+src: ["MEB Ölçme ve Değerlendirme Yönetmeliği ve ilgili 2026 değişikliği (meb.gov.tr)", "Standart ölçme-değerlendirme ders kitapları"],
+v: "2026-12"
+},
+
+"4-5": {
+b: "Öğrenme psikolojisi",
+k: [
+"Klasik koşullanma (Pavlov) — Nötr uyarıcı koşulsuz uyarıcıyla eşleşince koşullu uyarıcı olur. Sönme, kendiliğinden geri gelme, genelleme, ayırt etme; Watson «Küçük Albert» (1920) ile fobi koşullanması.",
+"Deneme-yanılma (Thorndike) — Bulmaca kutusu; hazırlık, alıştırma ve etki yasaları; en önemlisi etki yasasıdır.",
+"Edimsel koşullanma (Skinner) — Davranış sonucuna göre biçimlenir. Olumlu pekiştirme (hoş uyarıcı sunma) ve olumsuz pekiştirme (hoşa gitmeyen uyarıcıyı kaldırma) davranışı artırır; ceza (I: hoşa gitmeyeni sunma, II: hoş olanı kaldırma) azaltır.",
+"Pekiştirme tarifeleri — Sürekli; aralıklı: sabit/değişken oran, sabit/değişken aralık. Değişken oranlı tarife en yüksek tepki hızı ve sönmeye en çok direnç sağlar.",
+"Sosyal öğrenme (Bandura) — Gözlem ve model alma: dikkat, hatırlama (tutma), yeniden üretme, güdülenme; dolaylı pekiştirme; öz-yeterlik.",
+"Bilişsel kuramlar — Gestalt (Köhler: içgörü/kavrayış), Tolman (bilişsel harita, örtük öğrenme), Bruner (buluş), Ausubel (anlamlı sözel öğrenme, ön örgütleyici), Gagné (öğrenme koşulları).",
+"Bilgi işleme (Atkinson-Shiffrin) — Duyusal kayıt → kısa süreli (çalışan) bellek (7±2 öbek, Miller) → uzun süreli bellek; kodlama, depolama, geri getirme; Craik-Lockhart işleme düzeyleri; Tulving: epizodik/anlamsal/işlemsel bellek.",
+"Unutma ve güdülenme — İz silinmesi, girişim (ileriye/geriye), güdülenmiş unutma; Ebbinghaus unutma eğrisi. Güdülenme: Maslow, Weiner (yükleme), Deci-Ryan (öz belirleme), Bandura öz-yeterlik."
+],
+c: [
+["Olumsuz pekiştirme","Ceza","Olumsuz pekiştirme davranışı artırır (hoşa gitmeyen uyarıcı kalkar); ceza davranışı azaltır."],
+["Klasik koşullanma","Edimsel koşullanma","Klasik koşullanmada tepki uyarıcı tarafından ortaya çıkarılır, edimselde davranış sonucu tarafından güçlendirilir/zayıflatılır."],
+["Köhler (içgörü)","Thorndike (deneme-yanılma)","Köhler'de çözüm ani kavrayışla bulunur; Thorndike'da tesadüfî denemelerle kademeli öğrenilir."],
+["İleriye girişim","Geriye girişim","İleriye girişimde eski bilgi yeniyi engeller; geriye girişimde yeni bilgi eskiyi engeller."]
+],
+s: "Küçük bir olay verilir (köpek çanla salya akıtıyor, öğrenci ödül için ödev yapıyor) ve hangi kuramın/kavramın örneği olduğu sorulur; pekiştirme-ceza ayrımı ve tarifeleri sorulur.",
+h: "Ceza=davranış↓; Pekiştirme=davranış↑. «Olumlu/olumsuz» = sunma/kaldırma, iyi/kötü değil. Değişken oran = kumar makinesi, en dirençli.",
+src: ["Standart eğitimde öğrenme psikolojisi ders kitapları", "Atkinson & Shiffrin (1968); Bandura (1961, 1977)"],
+v: "2026-12"
+},
+
+"4-6": {
+b: "Gelişim psikolojisi",
+k: [
+"Gelişim ilkeleri — Olgunlaşma ve öğrenme birlikte; kritik/duyarlı dönemler; baştan ayağa (sefalokaudal), merkezden uca (proksimodistal), genelden özele; bireysel farklılıklar; Havighurst gelişim görevleri.",
+"Piaget — Duyusal-motor (0-2: nesne sürekliliği), işlem öncesi (2-7: sembolik düşünce, benmerkezcilik, korunum yok), somut işlemler (7-11: korunum, sınıflama, serileme), soyut işlemler (11-12+: hipotetik-dedüktif). Şema, özümseme (asimilasyon), uyma/düzenleme (akomodasyon), dengeleme.",
+"Erikson (psikososyal, 8 evre) — Güvene karşı güvensizlik; özerkliğe karşı utanç/şüphe; girişimciliğe karşı suçluluk; başarıya karşı aşağılık (çalışkanlığa karşı aşağılık); kimlik kazanmaya karşı rol karmaşası; yakınlığa karşı yalnızlık; üretkenliğe karşı durgunluk; benlik bütünlüğüne karşı umutsuzluk.",
+"Freud (psikoseksüel) — Oral, anal, fallik (Oidipus/Elektra), gizil (latent), genital dönem; id, ego, süperego.",
+"Kohlberg (ahlak gelişimi) — Gelenek öncesi: ceza-itaat, araçsal çıkar; geleneksel: iyi çocuk, kanun-düzen; gelenek ötesi: toplumsal sözleşme, evrensel etik ilkeler (Heinz ikilemi).",
+"Vygotsky — Toplumsal-kültürel kuram: yakınsak gelişim alanı (YGA), iskele kurma, daha bilgili öteki, dil ve içsel konuşma. Bronfenbrenner — Ekolojik sistemler: mikro, mezo, ekzo, makro (ve krono) sistem.",
+"Bağlanma — Bowlby; Ainsworth «yabancı durum»: güvenli, kaygılı-kaçıngan, kaygılı-direngen (ambivalan); Harlow (maymun deneyleri: temas rahatlığı).",
+"Ergenlik ve dil — Marcia kimlik statüleri: kimlik başarısı, moratoryum, erken bağlanma, kimlik karmaşası; Elkind: hayali izleyici, kişisel masal. Dil edinimi: Chomsky (doğuştan dil edinim düzeneği), Skinner (pekiştirme), Bandura (gözlem)."
+],
+c: [
+["Asimilasyon (özümseme)","Akomodasyon (uyma)","Asimilasyonda yeni bilgi mevcut şemaya katılır; akomodasyonda şema yeni bilgiye göre değişir."],
+["Piaget","Vygotsky","Piaget'de gelişim öğrenmeden önce gelir ve bireysel keşifle ilerler; Vygotsky'de sosyal etkileşim ve rehberlik gelişimi öne çeker (YGA)."],
+["Erikson (psikososyal)","Freud (psikoseksüel)","Erikson toplumsal çatışmalara, Freud cinsel enerjinin yönlendiği bedensel bölgelere dayanır; Erikson'un evreleri yaşam boyudur."],
+["Gelenek öncesi ahlak","Gelenek ötesi ahlak","Gelenek öncesinde ahlaki yargı ceza/çıkara, gelenek ötesinde evrensel ilke ve vicdana dayanır."]
+],
+s: "Bir çocuğun davranışı/sözleri anlatılır ve hangi Piaget dönemi, Erikson evresi veya Kohlberg düzeyine uyduğu sorulur; YGA/iskele kavramının tanımı verilip adı istenir.",
+h: "Piaget yaşları: 0-2 / 2-7 / 7-11 / 11+. Erikson 5. evre ergenlik=kimlik. Kohlberg: 1-2 öncesi, 3-4 geleneksel, 5-6 ötesi.",
+src: ["Standart gelişim psikolojisi ders kitapları (Piaget, Erikson, Kohlberg, Vygotsky)", "Ainsworth (1970'ler), Marcia (1966)"],
+v: "2026-12"
+},
+
+"4-7": {
+b: "Rehberlik",
+k: [
+"Rehberlik — Önleyici ve gelişimsel; tüm öğrencilere yönelik, sürekli bir yardım sürecidir. Psikolojik danışma — Uzman ve danışan arasında, genellikle birebir ve gizlilik içinde yürüyen yardım ilişkisidir.",
+"Rehberlik alanları — Eğitsel, mesleki, kişisel-sosyal rehberlik.",
+"Okul rehberlik hizmetleri — Bireyi tanıma, bilgi verme, yöneltme, yerleştirme, izleme ve değerlendirme, psikolojik danışma (ve konsültasyon).",
+"Bireyi tanıma (test dışı) — Gözlem, görüşme, anket, sosyometri (Moreno), anekdot kaydı, otobiyografi, günlük, vaka çalışması, kümülatif dosya. Test teknikleri: zekâ, yetenek, ilgi, kişilik envanterleri.",
+"Psikolojik danışma kuramları — Kişi merkezli (Rogers: koşulsuz olumlu kabul, empati, içtenlik), psikanalitik (Freud), davranışçı (Skinner, Wolpe), bilişsel (Beck), akılcı-duygucu-davranışçı (Ellis: ABC modeli), gerçeklik terapisi (Glasser), Gestalt (Perls), Adler (bireysel psikoloji).",
+"Mesleki rehberlik kuramları — Parsons (özellik-faktör, 1909), Holland (RIASEC: gerçekçi, araştırmacı, sanatçı, sosyal, girişimci, geleneksel), Super (yaşam boyu gelişim, benlik kavramı), Ginzberg, Roe.",
+"Etik — Gizlilik esastır; danışanın kendisine veya başkasına zarar verme riski gizliliğin istisnasıdır.",
+"Görevliler ve kurumlar — Okul psikolojik danışmanı/rehber öğretmen, okul rehberlik servisi, Rehberlik ve Araştırma Merkezleri (RAM)."
+],
+c: [
+["Rehberlik","Psikolojik danışma","Rehberlik daha geniş, önleyici ve gruba dönük süreçtir; psikolojik danışma sorun veya gelişim için birebir ilişkidir."],
+["Yöneltme","Yerleştirme","Yöneltme bireyin ilgi-yeteneğine uygun programa yönlendirilmesidir; yerleştirme onu seçilen programa/işe yerleştirmektir."],
+["Rogers","Ellis","Rogers danışman tutumuna (koşulsuz kabul, empati) odaklanan yönlendirmesiz yaklaşımdır; Ellis mantıksız inançları sorgulayan, öğretici ve yönlendirici bir yaklaşımdır."],
+["Sosyometri","Gözlem","Sosyometri grup içi seçimleri/ilişkileri ölçer; gözlem davranışı doğal ortamda izler."]
+],
+s: "Bir danışman davranışı veya danışan cümlesi verilip hangi kuram/tekniğe ait olduğu sorulur; bir öğrencinin durumu anlatılıp hangi rehberlik hizmetinin gerektiği veya hangi bireyi tanıma tekniğinin kullanıldığı sorulur.",
+h: "Holland RIASEC, Parsons=meslek rehberliğinin babası. Ellis=ABC. Rogers=«koşulsuz kabul».",
+src: ["MEB Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği (meb.gov.tr)", "Standart rehberlik ders kitapları"],
+v: "2026-12"
+},
+
+"4-8": {
+b: "Eğitim ve öğretim teknolojileri",
+k: [
+"Eğitim teknolojisi — Eğitimin tüm süreçlerine sistemli teknoloji uygulaması; öğretim teknolojisi öğrenme-öğretme sürecini tasarlama, geliştirme, uygulama ve değerlendirmedir.",
+"Dale yaşantı konisi (1946) — Somuttan soyuta: doğrudan amaçlı yaşantılar → kurgulanmış yaşantılar → dramatize edilmiş yaşantılar → gösteri → gezi → sergi → televizyon/film → radyo/kayıt/sabit resim → görsel semboller → sözel semboller.",
+"Öğretim tasarımı — ADDIE (analiz, tasarım, geliştirme, uygulama, değerlendirme); Gagné'nin dokuz öğretim olayı; Dick-Carey, Kemp modelleri.",
+"Bilgisayar destekli öğretim — Alıştırma-tekrar, birebir öğretim (tutorial), benzetim (simülasyon), eğitsel oyun, problem çözme türleri.",
+"Çoklu ortam ve bilişsel yük — Mayer çoklu ortam ilkeleri, Sweller bilişsel yük kuramı, Paivio ikili kodlama; Siemens bağlantıcılık (dijital çağ öğrenme kuramı).",
+"TPACK (Mishra-Koehler, 2006) — Teknoloji, pedagoji ve alan bilgisinin kesişimi. SAMR (Puentedura) — Yerine koyma, artırma, değiştirme, yeniden tanımlama.",
+"Uzaktan ve karma öğrenme — Eş zamanlı/eş zamansız, harmanlanmış öğrenme, ters yüz sınıf, MOOC, öğrenme yönetim sistemi (LMS); Türkiye'de FATİH Projesi ve EBA.",
+"Sanal ve artırılmış gerçeklik — Artırılmış gerçeklik gerçek dünyaya dijital katman ekler; sanal gerçeklik tamamen yapay bir ortam sunar. Etik: telif, dijital vatandaşlık, siber güvenlik."
+],
+c: [
+["Artırılmış gerçeklik","Sanal gerçeklik","AR gerçek ortamı dijital öğelerle zenginleştirir, VR kullanıcıyı tamamen sanal ortama sokar."],
+["Eş zamanlı (senkron)","Eş zamansız (asenkron)","Eş zamanlıda öğretmen ve öğrenci aynı anda çevrimiçidir; eş zamansızda içerik istenen zamanda izlenir."],
+["Eğitim teknolojisi","Öğretim teknolojisi","Eğitim teknolojisi daha geniştir (yönetim dahil); öğretim teknolojisi öğrenme-öğretme sürecine odaklanır."],
+["SAMR «yerine koyma»","SAMR «yeniden tanımlama»","Yerine koymada teknoloji işlevsel değişiklik yapmadan aracın yerini alır; yeniden tanımlamada daha önce mümkün olmayan görevler yapılır."]
+],
+s: "Bir materyalin/yaşantının Dale konisindeki yeri, bir bilgisayar destekli öğretim türü, ADDIE'nin hangi aşaması veya TPACK/SAMR kavramı sorulur.",
+h: "ADDIE=A-D-D-I-E. TPACK=Teknoloji+Pedagoji+Alan. Dale: «yaparak» en tabanda, kelimeler en tepede.",
+src: ["MEB YEĞİTEK ve EBA kaynakları (meb.gov.tr)", "Standart öğretim teknolojileri ders kitapları"],
+v: "2026-12"
+},
+
+"4-9": {
+b: "Türk Millî Eğitim Sisteminin genel yapısı",
+k: [
+"Genel yapı — Örgün ve yaygın eğitim. Örgün eğitim: okul öncesi, ilkokul, ortaokul, ortaöğretim, yükseköğretim. Yaygın eğitim: örgün eğitim dışı, okuma-yazma, mesleki ve kişisel gelişim kursları, halk eğitimi.",
+"Zorunlu eğitim — 12 yıl, 4+4+4 (ilkokul 4, ortaokul 4, lise 4); 6287 sayılı Kanunla (30 Mart 2012) 2012-2013 öğretim yılından itibaren. Okul öncesi genel olarak isteğe bağlıdır (özel eğitim ihtiyacı olanlar için zorunludur).",
+"Okul öncesi — Bağımsız anaokulları ve ana sınıfları; 2026 tarihli yönetmelik değişikliğine göre anaokulu bulunmayan ilçelerde ana sınıflarına 36-68 aylık çocuklar kaydedilebilir.",
+"Ortaöğretim — Genel (Anadolu, fen, sosyal bilimler), mesleki ve teknik (MTAL), din öğretimi (imam hatip) ve diğer liseler; açık öğretim yaygın/örgün seçenektir.",
+"MEB teşkilatı — Merkez: Bakan, Talim ve Terbiye Kurulu Başkanlığı, Teftiş Kurulu, Millî Eğitim Akademisi Başkanlığı, genel müdürlükler; taşra: il ve ilçe millî eğitim müdürlükleri (vali ve kaymakam); yurt dışı teşkilatı.",
+"Yükseköğretim — YÖK (Yükseköğretim Kurulu) yönetir; MEB değildir. Özel okullar 5580 sayılı Özel Öğretim Kurumları Kanunu kapsamındadır.",
+"Özel eğitim ve kapsayıcılık — Özel eğitim ihtiyacı olan bireyler için okul öncesinden ortaöğretime özel eğitim programları ve kaynaştırma/bütünleştirme uygulamaları.",
+"Yönetim ilkeleri — Millî eğitimde Cumhurbaşkanlığı Eğitim ve Öğretim Politikaları Kurulu, plan-program yaklaşımı ve TTKB'nin program/ders kitabı onayı."
+],
+c: [
+["Örgün eğitim","Yaygın eğitim","Örgün belirli yaş ve seviyedeki bireylere okul çatısı altında düzenli, yaygın ise bunun dışında veya yanında verilen eğitimdir."],
+["İlköğretim","Zorunlu eğitim","İlköğretim ilkokul + ortaokul (8 yıl); zorunlu eğitim bunlara lise dahil toplam 12 yıldır."],
+["MEB","YÖK","Okul öncesi, ilk ve ortaöğretim MEB'e, yükseköğretim YÖK'e bağlıdır."],
+["Talim ve Terbiye Kurulu","Millî Eğitim Şûrası","TTKB program/ders kitabı gibi eğitim konularında bilimsel karar-danışma organıdır; Şûra eğitimde danışma niteliğinde dönemsel toplantıdır."]
+],
+s: "Okul türü, eğitim kademesi veya yapı hakkında bir ifade verilip doğru/yanlış olanı sorulur; 12 yıllık zorunlu eğitimin yapısı ve 6287 sık çıkar.",
+h: "4+4+4=12 yıl (2012). Okul öncesi isteğe bağlı. Yükseköğretim=YÖK.",
+src: ["MEB Türk Millî Eğitim Sistemi (sgb.meb.gov.tr/yayinlarimiz/yayin/88)", "Eurydice Türkiye: eurydice.eacea.ec.europa.eu/tr/eurypedia/turkiye/turk-egitim-sistemi", "MEB duyurusu (28.07.2026) Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği değişikliği"],
+v: "2026-12"
+},
+
+"4-10": {
+b: "Türkiye Yüzyılı Maarif Modeli",
+k: [
+"Genel çerçeve — MEB, 2024'te Türkiye Yüzyılı Maarif Modeli'ni «Köklerden Geleceğe» vizyonuyla açıkladı; yeni öğretim programlarının temelidir. Amaç millî ve manevi değerleri korurken maddi gelişmenin zirvesine ulaşmaktır.",
+"Bütüncül eğitim yaklaşımı — Öğrenciyi zihinsel, sosyal, duygusal, fiziksel ve ahlaki açıdan bir bütün olarak görür.",
+"Öğrenci profili — «Yetkin ve Erdemli İnsan»: ahlaklı, cesaretli, iradeli, sağlıklı, üretken, bilge, estetik, merhametli, sorgulayıcı, vatansever.",
+"Erdem-Değer-Eylem çerçevesi — Eylemden değere, değerden erdeme; çatı değerler adalet, saygı, sorumluluk. Hedef: huzurlu insan, huzurlu aile ve toplum, yaşanabilir çevre.",
+"Beceriler çerçevesi — Kavramsal beceriler (temel, bütünleşik, üst düzey düşünme), alan becerileri, eğilimler (becerilerin işe koşulmasını tetikler), sosyal-duygusal öğrenme becerileri, okuryazarlık becerileri.",
+"Sosyal-duygusal öğrenme becerileri — Benlik, sosyal yaşam ve ortak/birleşik beceriler. Okuryazarlık becerileri sistem düşüncesi içinde bilgi, dijital, finansal, görsel, kültür, vatandaşlık, veri, sürdürülebilirlik ve sanat okuryazarlığını kapsar.",
+"Program bileşenleri — Öğrenme çıktıları çerçevesi, öğrenme yaşantıları, ölçme ve değerlendirme (biçimlendirici ve geliştirici, öğrenme kanıtları), farklılaştırılmış öğretim, programlar arası bileşenler, okul temelli planlama, program dışı etkinlikler.",
+"Farklılaştırma — Zenginleştirme ve destekleme; amaç dezavantajları giderici tedbirlerle herkes için adil öğrenme sürecidir."
+],
+c: [
+["Kavramsal beceriler","Alan becerileri","Kavramsal beceriler alanlar arası ortak düşünme becerileridir; alan becerileri bir disipline özgü becerilerdir."],
+["Beceri","Eğilim","Beceri yapabilmeyi, eğilim o becerinin kullanılmasını tetikleyen tutum/yatkınlığı ifade eder."],
+["Zenginleştirme","Destekleme","Zenginleştirme öğrenme çıktılarına ulaşan öğrencilere ek derinlik, destekleme ise zorlanan öğrencilere yardım sunar."],
+["Erdem","Değer","Değer benimsenen ilke, erdem bu değerlerin davranışa yansıyan kalıcı karakter özelliğidir."]
+],
+s: "Modelin hangi bileşenine (öğrenci profili, erdem-değer-eylem, beceriler çerçevesi, okuryazarlıklar) ait bir ifade verilir; bir uygulama örneği hangi beceri türüne girdiği sorulur.",
+h: "Çatı değerler: Adalet-Saygı-Sorumluluk. Beceriler: Kavramsal-Alan-Eğilim-Sosyal duygusal-Okuryazarlık. Vizyon: «Köklerden geleceğe».",
+src: ["tymm.meb.gov.tr", "meb.gov.tr/turkiye-yuzyili-maarif-modeli-mufredatla-beceri-temelli-sadelestirilmis-ve-derinlemesine-ogrenme-yaklasimi/haber/33493/tr", "Eurydice Türkiye: genel ortaöğretimde öğretme ve öğrenme"],
+v: "2026-12"
+},
+
+"5-0": {
+b: "Anayasa ve insan hakları hukuku",
+k: [
+"Temel nitelikler — Madde 2: Cumhuriyet demokratik, laik ve sosyal bir hukuk devletidir; insan haklarına saygılıdır, Atatürk milliyetçiliğine bağlıdır. Madde 3: Devlet ülkesi ve milletiyle bölünmez bir bütündür; dili Türkçedir. Madde 4: İlk üç madde değiştirilemez ve değiştirilmesi teklif edilemez.",
+"Eşitlik — Madde 10: Herkes dil, ırk, renk, cinsiyet, siyasi düşünce, felsefi inanç, din, mezhep ve benzeri sebeplerle ayrım gözetilmeksizin kanun önünde eşittir; kadınlar ve erkekler eşit haklara sahiptir.",
+"Temel hak ve özgürlüklerin niteliği ve sınırlanması — Madde 12: Dokunulmaz, devredilmez, vazgeçilmezdir. Madde 13: Yalnız Anayasada belirtilen sebeplerle, özlerine dokunulmaksızın ve ancak kanunla sınırlanabilir; ölçülülük ilkesine aykırı olamaz. Madde 15: Savaş/olağanüstü hâllerde durdurma ve çekirdek hak (yaşam hakkı, işkence yasağı vb.) istisnası.",
+"Eğitim ve öğrenim hakkı — Madde 42: Kimse eğitim ve öğrenim hakkından yoksun bırakılamaz; kapsamı kanunla belirlenir. Eğitim Atatürk ilkeleri doğrultusunda, çağdaş bilim ve eğitim esaslarına göre Devletin gözetim ve denetimi altında yapılır. İlköğretim kız-erkek herkes için zorunludur ve Devlet okullarında parasızdır. Devlet maddi imkânı olmayan başarılı öğrencilere burs ve yardım sağlar, özel eğitime ihtiyacı olanları topluma yararlı kılacak tedbirleri alır. Türkçeden başka hiçbir dil Türk vatandaşlarına ana dilleri olarak okutulamaz ve öğretilemez.",
+"Eğitimle ilgili diğer maddeler — Madde 24: Din ve ahlak eğitimi Devletin gözetim ve denetimindedir; din kültürü ve ahlak bilgisi ilk ve ortaöğretim kurumlarında zorunlu derslerdendir. Madde 174: İnkılap kanunları (Tevhid-i Tedrisat Kanunu dahil) Anayasaya aykırı sayılamaz.",
+"İnsan hakları belgeleri — İnsan Hakları Evrensel Beyannamesi (BM, 10 Aralık 1948; Madde 26 eğitim hakkı); Avrupa İnsan Hakları Sözleşmesi (Avrupa Konseyi, 4 Kasım 1950; 1 No'lu Ek Protokol Madde 2 eğitim hakkı; AİHM Strazburg'da; Türkiye bireysel başvuruyu 1987'de kabul etti); BM Çocuk Hakları Sözleşmesi (1989).",
+"Hak kuşakları ve statüler — 1. kuşak medeni-siyasi (negatif statü: devlet karışmaz), 2. kuşak ekonomik-sosyal-kültürel (pozitif statü: devlet edimde bulunur; eğitim hakkı), 3. kuşak dayanışma hakları (çevre, barış, kalkınma).",
+"İç hukukta uluslararası sözleşmeler — Madde 90: Temel hak ve özgürlüklere ilişkin usulüne uygun yürürlüğe konmuş uluslararası andlaşmalarla kanunların çatışmasında andlaşma hükümleri esas alınır. Anayasa Mahkemesi'ne bireysel başvuru 23 Eylül 2012'de başladı."
+],
+c: [
+["Madde 10 (eşitlik)","Madde 42 (eğitim hakkı)","Madde 10 herkesin kanun önünde eşitliğini düzenler; Madde 42 eğitim ve öğrenim hakkını, zorunlu ve parasız ilköğretimi düzenler."],
+["1. kuşak haklar","2. kuşak haklar","1. kuşak medeni-siyasi özgürlüklerdir (devlet müdahale etmez); 2. kuşak sosyal-ekonomik haklardır (devlet sağlar; eğitim hakkı gibi)."],
+["İHEB (1948)","AİHS (1950)","İHEB BM Genel Kurulu bildirgesidir (bağlayıcılığı sınırlı); AİHS Avrupa Konseyi'nin AİHM denetimli bağlayıcı sözleşmesidir."],
+["Madde 12","Madde 13","Madde 12 hakların niteliğini, Madde 13 bu hakların nasıl sınırlanabileceğini düzenler."]
+],
+s: "Anayasa maddesinin metni verilip numarası ya da hangi ilkeyi düzenlediği sorulur; Madde 42 ve ilköğretimin zorunlu-parasız olması, Türkçe dışında ana dil yasağı, eşitlik ve hakların sınırlanması sık çıkar; insan hakları belgelerinde tarih/kuruluş eşleştirilir.",
+h: "12=niteliği, 13=sınırlama. İHEB 1948 BM; AİHS 1950 Avrupa Konseyi. 42=eğitim, 10=eşitlik, 174=inkılap kanunları.",
+src: ["ÖSYM 2026-MEB-AGS konu dağılımı: dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/konudagilimi08012026.pdf", "Lexpera konsolide Anayasa metni (lexpera.com.tr/mevzuat/kanunlar/turkiye-cumhuriyeti-anayasasi-2709)"],
+v: "2026-12"
+},
+
+"5-1": {
+b: "1739 sayılı Millî Eğitim Temel Kanunu",
+k: [
+"Kapsam ve genel amaçlar — Madde 1 kapsam; Madde 2 genel amaçlar (Türk milletinin bütün fertlerini Atatürk inkılap ve ilkelerine bağlı, millî değerleri benimseyen, dengeli ve sağlıklı kişilikli, hür ve bilimsel düşünen, insan haklarına saygılı, ilgi-yeteneklerini geliştirmiş, topluma katkıda bulunan bireyler olarak yetiştirmek). Madde 3: Özel amaçlar genel amaçlara ve temel ilkelere uygun belirlenir.",
+"14 temel ilke (Madde 4-17) — Genellik ve eşitlik (4), ferdin ve toplumun ihtiyaçları (5), yöneltme (6), eğitim hakkı (7), fırsat ve imkân eşitliği (8), süreklilik (9), Atatürk inkılap ve ilkeleri ile Atatürk milliyetçiliği (10), demokrasi eğitimi (11), laiklik (12), bilimsellik (13), planlılık (14), karma eğitim (15), eğitim kampüsleri ile okul ve aile iş birliği (16), her yerde eğitim (17).",
+"Genellik ve eşitlik (4) — Kurumlar dil, ırk, cinsiyet, engellilik ve din ayrımı gözetmeksizin herkese açıktır; hiçbir kişiye, aileye, zümreye veya sınıfa imtiyaz tanınamaz.",
+"Fırsat ve imkân eşitliği (8) — Kadın-erkek herkese eşit imkân; maddi imkânı olmayan başarılı öğrencilere burs, parasız yatılılık; özel eğitim ihtiyacı olanlara özel tedbirler. Yöneltme (6) — Bireyi ilgi, yetenek ve kabiliyetine göre programlara/okullara yönlendirme; rehberlik hizmeti.",
+"Süreklilik (9) — Eğitim yaşam boyu sürer, yaygın eğitim ve yetişkin eğitimi. Demokrasi eğitimi (11) — Okullarda siyasi ve ideolojik telkin yapılamaz. Laiklik (12) — Din kültürü ve ahlak öğretimi ilk ve ortaöğretim kurumlarında zorunlu derslerdendir.",
+"Eğitim sistemi (Madde 18 ve devamı) — Örgün ve yaygın eğitim; okul öncesi eğitim isteğe bağlıdır; ilköğretim, ortaöğretim ve yükseköğretim bölümleri.",
+"Öğretmenlik — Öğretmenlik mesleği Devletin eğitim, öğretim ve bununla ilgili yönetim görevlerini üzerine alan özel ihtisas mesleğidir (1739'daki bu eski tanım; güncel dayanak 7528 Madde 7). Öğretmenlerin ülkenin değişik bölgelerinde görev yapması esastır."
+],
+c: [
+["Genellik ve eşitlik","Fırsat ve imkân eşitliği","Genellik ve eşitlik kapıların herkese açık olması ve imtiyaz yasağıdır; fırsat ve imkân eşitliği dezavantajlılara destek (burs, parasız yatılılık) ile eşit şans yaratmaktır."],
+["Karma eğitim","Genellik ve eşitlik","Karma eğitim okullarda kız ve erkek öğrencilerin birlikte eğitim görmesinin esas olmasıdır; genellik ve eşitlik ayrım gözetmeden herkese açık olmaktır."],
+["Eğitim hakkı","Süreklilik","Eğitim hakkında ilköğretim her vatandaşın hakkıdır, sonraki kademelere ilgi-yetenek ölçüsünde devam edilir; süreklilikte eğitim yaşam boyu sürer."],
+["Laiklik","Demokrasi eğitimi","Laiklikte din kültürü ve ahlak öğretiminin zorunlu ders olması düzenlenir; demokrasi eğitiminde okullarda siyasi telkin yasağı vardır."]
+],
+s: "Bir hüküm verilip hangi temel ilkeye ait olduğu sorulur (genellik-eşitlik, fırsat eşitliği, yöneltme, laiklik) veya ilkenin sırası ya da numarası istenir; öğretmenlik mesleği ve eğitim sistemi kademeleri sorulur.",
+h: "İlkeler Md. 4-17 (14 tane): Genellik, Ferdin, Yöneltme, Hak, Fırsat, Süreklilik, Atatürk, Demokrasi, Laiklik, Bilimsellik, Planlılık, Karma, Aile-okul, Her yerde.",
+src: ["Lexpera konsolide 1739 metni (lexpera.com.tr/mevzuat/kanunlar/milli-egitim-temel-kanunu-1739)", "ÖSYM 2026-MEB-AGS konu dağılımı"],
+v: "2026-12"
+},
+
+"5-2": {
+b: "222 sayılı İlköğretim ve Eğitim Kanunu",
+k: [
+"Amaç ve nitelik — İlköğretim, kız ve erkek bütün çocuklar için zorunludur ve Devlet okullarında parasızdır (Madde 2); ilköğretimin amacı her Türk çocuğuna iyi vatandaş olmak için gerekli temel bilgi, beceri, davranış ve alışkanlıkları kazandırmaktır (Madde 1).",
+"Zorunlu çağ — Madde 3 (7180 sayılı Kanunla değişik, 2019): Mecburi ilköğretim çağı 6-14 yaş grubundaki çocukları kapsar; ilkokulların birinci sınıflarına o yılın 31 Aralık tarihinde 72 ayını dolduran çocukların kaydı yapılır (erken veya geç başlama özel hükümlere tabidir).",
+"Yapı — Madde 7 (6287 sayılı Kanunla değişik, 30 Mart 2012): İlköğretim 4 yıllık zorunlu ilkokul ve 4 yıllık zorunlu ortaokuldan oluşur. Zorunlu eğitim lise dahil 12 yıldır (4+4+4).",
+"Okul türleri (Madde 6) — Mecburi olanlar: ilkokullar, ortaokullar; isteğe bağlı olanlar: okul öncesi eğitim kurumları ile tamamlayıcı sınıflar ve kurslar.",
+"Veli ve kayıt yükümlülüğü — Velilerin çocuklarını zamanında kaydettirme ve devamını sağlama sorumluluğu vardır; devamsızlığın takibi okul müdürü ve ilgili idarelerin görevidir.",
+"Özel durumlar — Özel eğitime muhtaç çocukların eğitimi, hasta/engelli veya yurt dışında bulunan çocukların öğrenimi (evde veya hastanede eğitim, sınavla kabul) ayrı hükümlerle düzenlenir.",
+"Kanunun değişen/mülga yapısı — 222'nin birçok maddesi (ilköğretim kurulları vb.) 2917, 4306, 4359 gibi kanunlarla mülga edilmiştir; güncel metne bakılmalıdır."
+],
+c: [
+["İlköğretim (222)","Zorunlu eğitim","222'ye göre ilköğretim ilkokul+ortaokuldur (8 yıl); zorunlu eğitim ortaöğretimle birlikte 12 yıldır."],
+["Mecburi ilköğretim çağı (6-14 yaş)","Okul öncesi","Mecburi çağ ilkokul ve ortaokulu kapsar; okul öncesi isteğe bağlıdır."],
+["222 sayılı Kanun","1739 sayılı Kanun","222 ilköğretime özgü ayrıntılı hükümler getirir; 1739 tüm sistemin amaç, ilke ve yapısını belirler."],
+["7180 (2019)","6287 (2012)","7180 mecburi çağ ve 72 ay kuralını, 6287 4+4 yapısını getirmiştir."]
+],
+s: "Zorunlu eğitim çağı/yaşı, ilköğretimin süresi, parasız olması, okul türleri veya 4+4+4 ile ilgili bir ifade verilip doğru/yanlış sorulur.",
+h: "6-14 yaş, 31 Aralık'ta 72 ay, ilkokul 4+ortaokul 4. İsteğe bağlı: okul öncesi + tamamlayıcı sınıf/kurs.",
+src: ["Lexpera konsolide 222 metni (lexpera.com.tr/mevzuat/kanunlar/ilkogretim-ve-egitim-kanunu-222)", "7180 sayılı Kanun (RG 5 Temmuz 2019, sayı 30822)", "6287 sayılı Kanun (30.03.2012)"],
+v: "2026-12"
+},
+
+"5-3": {
+b: "7528 sayılı Öğretmenlik Mesleği Kanunu",
+k: [
+"Künye — Kabul 10/10/2024, Resmî Gazete 18/10/2024 (sayı 32696). 7354 sayılı Öğretmenlik Meslek Kanunu'nu yürürlükten kaldırır. Madde 7, 8, 9, 10, 11, 12, 13, 14, 15 ve 21 1/9/2025'te; 26-32. maddeler (Akademi) 1/1/2025'te yürürlüğe girmiştir.",
+"Temel ilkeler (Madde 4) — Nitelik, görev ve yetkilerin öğretmenlik mesleğinin gereklerine göre belirlenmesi; atama, görevlendirme ve ilerlemede liyakat ve kariyer esasları; karar süreçlerine katılımın teşviki; mesleğe giriş öncesi yetiştirme ve meslek içi sürekli gelişim. Madde 7: Öğretmenlik genel kültür, özel alan eğitimi ve öğretmenlik meslek bilgisi bakımından hazırlık gerektiren özel bir ihtisas mesleğidir; en az lisans mezunu ve hazırlık eğitiminde başarı şarttır.",
+"Millî Eğitim Akademisi (Madde 26-27) — MEB'e bağlı; öğretmen adaylarının hazırlık eğitimini verir, öğretmen/yönetici/personelin mesleki gelişimini ve görevde yükselme eğitimlerini düzenler. Madde 8: Hazırlık eğitimi 4 dönemdir (mezun olunan programa göre 3 dönem uygulanabilir); bir dönem en az 10, en fazla 14 hafta (Madde 3).",
+"Hazırlık eğitimine giriş (Madde 9) — Türk vatandaşlığı, kamu haklarından yoksun olmamak, belirli suçlardan hükümlü olmamak, atanacağı alanın programından mezun olmak, ÖSYM sınavında (MEB-AGS) alan bazında Bakanlıkça belirlenen puanı almak, sağlık şartı, güvenlik soruşturması.",
+"Hazırlık eğitiminde başarı (Madde 10) — Her teorik dersten en az iki yazılı sınav, ortalama 60 ve üzeri başarı; başarısız derse bir ek sınav. Uygulamalı derslerde üç değerlendirme (%20, %30, %50), başarı için 70. Atamaya esas puan: teorik ortalamanın %40'ı + uygulamalı ortalamanın %60'ı. Disiplin (Madde 12-13): Adaylar için kınama, ödeme kesintisi (Madde 14 ödemesinin 1/10'u) ve Akademiden çıkarma. İlişik kesilme: şartları kaybetme, Akademiden çıkarma cezası, başarısızlık (Madde 11). Adaylara hazırlık süresince aylık ödeme yapılır (Madde 14), askerlik ertelenir, genel sağlık sigortası kapsamındadırlar.",
+"İstihdam (Madde 15-16) — Hazırlık eğitimini başarıyla bitirenler 657 sayılı Kanun 4/B kapsamında sözleşmeli öğretmen olur; can güvenliği ve sağlık mazereti hariç 3 yıl başka yere atanamaz. 3 yıllık çalışmayı tamamlayanlar talep hâlinde bulundukları yerde kadrolu öğretmenliğe atanır; 1 yıl yer değiştiremez (mazeret hâlleri saklı).",
+"Kariyer (Madde 20) — Öğretmen, uzman öğretmen ve başöğretmen üç basamaktır. Uzman: en az 10 yıl hizmet, kademe ilerlemesinin durdurulması cezası almamış olmak, Akademi eğitimini tamamlama. Başöğretmen: uzman öğretmenlikte en az 10 yıl, aynı koşullar ve Akademi eğitimi.",
+"Diğer — Hizmet puanı (Madde 17), yer değiştirme (18), mesleki gelişim (19), yöneticilik (21: ilk görevlendirme için Akademi programı, sınavda 60 ve üstü puan, 4 ders yılı görev, aynı kurumda aynı unvanla en fazla 8 ders yılı), ödül (23), disiplin (24: 657'ye ek özel durumlar), öğretmenliğin sona ermesi (25), öğretmene karşı suçlarda ceza artırımı (Madde 33: yarı oranında artırım), Madde 34: hüküm yoksa 657 uygulanır. Geçici Madde 2: Aday öğretmenlik yetiştirme programı en az 240 ders saati, adaylık en az 1 yıl, en çok 2 yıl."
+],
+c: [
+["Sözleşmeli öğretmen","Kadrolu öğretmen","Hazırlık eğitimini bitirenler önce 4/B sözleşmeli olur; 3 yıl sonra talep hâlinde kadroya (4/A) geçer."],
+["Uzman öğretmen","Başöğretmen","Uzman için en az 10 yıl öğretmenlik hizmeti, başöğretmen için uzman öğretmenlikte en az 10 yıl gerekir."],
+["7354 (2022)","7528 (2024)","7354 Öğretmenlik Meslek Kanunu 7528 ile yürürlükten kaldırılmıştır; AGS ve Akademi 7528 ile gelmiştir."],
+["Aday öğretmenlik (geçiş dönemi)","Hazırlık eğitimi","Geçici Madde 2'ye göre aday öğretmenlik 1-2 yıl ve 240 saatlik yetiştirme programıdır; hazırlık eğitimi 7528'in yeni girişidir (4 dönem)."]
+],
+s: "Süre, sayı ve oran sorularıdır: hazırlık eğitimi süresi (4 dönem/3 dönem), sözleşmeli sonrası kadro (3 yıl), uzman/başöğretmen süreleri (10 yıl), kariyer basamakları ve Akademi'nin görevi; bir adayın durumu verilip hangi hükmün uygulanacağı sorulabilir.",
+h: "3-4-10: kadroya 3 yıl, hazırlık 4 dönem (bazı programlarda 3), uzman ve başöğretmen için 10'ar yıl. Başarı: teorik 60, uygulama 70; atama puanı %40 teorik + %60 uygulama. Kariyer: Öğretmen → Uzman → Baş.",
+src: ["Resmî Gazete 18.10.2024 sayı 32696 (resmigazete.gov.tr/eskiler/2024/10/20241018-1.htm)", "MEB kanun metni (tut.meb.gov.tr/meb_iys_dosyalar/2025_03/06153805_ogretmenlikmeslegikanunu.pdf)", "Öğretmenlik Mesleğine Hazırlık Eğitimi Yönetmeliği (RG 17.03.2026)", "MEB: meb.gov.tr/ogretmenlik-meslegi-kanunu-resmi-gazetede-yayimlandi/haber/35166/tr"],
+v: "2026-12"
+}
+
+};
+
+/* ================= Penguen (özgün çizim) ================= */
+{
+const X=window.__sx=window.__sx||{};let uid=0;
+function markup(o){
+ o=o||{};const u='pg'+(++uid),happy=o.eyes==='happy',bar=o.bar!==false;
+ const eye=(cx)=>happy
+  ?`<path d="M${cx-8} 95 Q${cx} 84 ${cx+8} 95" fill="none" stroke="#1d2740" stroke-width="4.2" stroke-linecap="round"/>`
+  :`<g class="pg-eye"><ellipse cx="${cx}" cy="92" rx="6.6" ry="8.2" fill="#1d2740"/><circle cx="${cx+2.4}" cy="88.6" r="2.7" fill="#fff"/><circle cx="${cx-2.2}" cy="95.4" r="1.3" fill="#fff" opacity=".9"/></g>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 216" class="pg-svg" role="img" aria-label="${o.label||'Çikolata yiyen sevimli penguen'}">
+<defs>
+<linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43598a"/><stop offset="1" stop-color="#27345a"/></linearGradient>
+<radialGradient id="${u}w" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eee8df"/></radialGradient>
+<linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5532"/><stop offset="1" stop-color="#57311b"/></linearGradient>
+<linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5243f"/><stop offset="1" stop-color="#b30f29"/></linearGradient>
+<mask id="${u}m"><rect x="0" y="0" width="200" height="216" fill="#fff"/><circle cx="143" cy="147" r="6.5" fill="#000"/><circle cx="147.5" cy="157" r="5.5" fill="#000"/><circle cx="136" cy="143" r="4.5" fill="#000"/></mask>
+</defs>
+<ellipse cx="100" cy="206" rx="60" ry="8" fill="#000" opacity=".14"/>
+<g class="pg-body">
+ <ellipse cx="72" cy="199" rx="19" ry="9" fill="#ffab2e"/><ellipse cx="128" cy="199" rx="19" ry="9" fill="#ffab2e"/>
+ <ellipse cx="66" cy="196" rx="6" ry="2.6" fill="#ffd27a" opacity=".7"/><ellipse cx="122" cy="196" rx="6" ry="2.6" fill="#ffd27a" opacity=".7"/>
+ <path d="M100 26C152 26 174 76 174 128C174 177 142 200 100 200C58 200 26 177 26 128C26 76 48 26 100 26Z" fill="url(#${u}b)"/>
+ <path d="M52 52C64 36 80 30 100 30" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+ <path d="M97 28C90 14 98 6 108 12" fill="none" stroke="#27345a" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="100" cy="140" rx="52" ry="56" fill="url(#${u}w)"/>
+ <circle cx="75" cy="94" r="29" fill="url(#${u}w)"/><circle cx="125" cy="94" r="29" fill="url(#${u}w)"/>
+ <ellipse cx="100" cy="112" rx="34" ry="22" fill="url(#${u}w)"/>
+ ${eye(76)}${eye(124)}
+ <ellipse cx="57" cy="108" rx="10" ry="6.6" fill="#ff8fa6" opacity=".62"/><ellipse cx="143" cy="108" rx="10" ry="6.6" fill="#ff8fa6" opacity=".62"/>
+ <path d="M88 104Q100 96 112 104Q110 118 100 121Q90 118 88 104Z" fill="#ff9d1c"/><path d="M92 105Q100 100 108 105" fill="none" stroke="#ffd37a" stroke-width="2.4" stroke-linecap="round"/>
+ ${o.scarf===false?'':`<path d="M62 129Q100 148 138 129L141 143Q100 163 59 143Z" fill="url(#${u}s)"/><path d="M122 140L134 168Q140 174 147 168L141 140Z" fill="#b30f29"/><path d="M70 137Q100 150 130 137" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round"/>`}
+ ${bar?`<g transform="rotate(-7 100 166)">
+  <g mask="url(#${u}m)"><rect x="54" y="150" width="92" height="30" rx="7" fill="url(#${u}c)"/>
+   <rect x="54" y="160" width="92" height="10" fill="#fff0cc"/>
+   <g stroke="#3f2212" stroke-opacity=".28" stroke-width="1.3"><path d="M66 150v30M78 150v30M90 150v30M102 150v30M114 150v30M126 150v30M138 150v30"/></g>
+   <rect x="56" y="152" width="88" height="3" rx="1.5" fill="#fff" opacity=".22"/></g>
+ </g>
+ <path d="M32 118C14 142 30 174 60 169" fill="none" stroke="#2c3a62" stroke-width="19" stroke-linecap="round"/>
+ <path d="M168 118C186 142 170 174 140 169" fill="none" stroke="#2c3a62" stroke-width="19" stroke-linecap="round"/>
+ <circle cx="60" cy="168" r="10" fill="#34456f"/><circle cx="140" cy="168" r="10" fill="#34456f"/>`
+ :`<path d="M32 118C10 142 8 168 20 180" fill="none" stroke="#2c3a62" stroke-width="19" stroke-linecap="round"/><path d="M168 118C190 142 192 168 180 180" fill="none" stroke="#2c3a62" stroke-width="19" stroke-linecap="round"/>`}
+</g></svg>`}
+function el(o){const d=new DOMParser().parseFromString(markup(o),'image/svg+xml');return document.importNode(d.documentElement,true)}
+X.penguin=el;X.penguinMarkup=markup;
+}
+
+/* ================= Aralıklı tekrar (SRS) + ortak yardımcılar ================= */
+{
+const X=window.__sx=window.__sx||{};
+const mk=(tag,cls,txt,at)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(at)for(const k in at)e.setAttribute(k,at[k]);return e};
+const ALLOW=new Set(['B','I','U','EM','STRONG','BR','UL','OL','LI','TABLE','TBODY','THEAD','TR','TD','TH','SUP','SUB','P','SPAN']);
+/* veri HTML'ini beyaz listeyle temizleyip DOM'a ekler (öznitelik yok, script yok) */
+function setHtml(el,str){el.textContent='';const d=new DOMParser().parseFromString('<body>'+String(str==null?'':str),'text/html');
+ const walk=(src,dst)=>{src.childNodes.forEach(n=>{if(n.nodeType===3)dst.appendChild(document.createTextNode(n.textContent));else if(n.nodeType===1){if(['SCRIPT','STYLE','IFRAME','OBJECT'].includes(n.tagName))return;if(ALLOW.has(n.tagName)){const c=document.createElement(n.tagName.toLowerCase());walk(n,c);dst.appendChild(c)}else walk(n,dst)}})};
+ walk(d.body,el);return el}
+X.mk=mk;X.setHtml=setHtml;
+X.plain=s=>{const d=document.createElement('div');setHtml(d,s);return d.textContent};
+X.toast=m=>{const t=mk('div','toast',m);document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
+
+/* ---------- Sheet (çekmece / modal) ---------- */
+let open=null;
+function sheet(kind,title,label){if(open)open.close(true);const prev=document.activeElement;
+ const back=mk('div','sx-back'),panel=mk('div','sx-sheet '+kind,null,{role:'dialog','aria-modal':'true','aria-label':label||title||''});
+ const head=mk('div','sx-head');head.appendChild(mk('b','sx-ht',title||''));const x=mk('button','sx-x','×',{type:'button','aria-label':'Kapat'});head.appendChild(x);
+ const body=mk('div','sx-body');panel.appendChild(head);panel.appendChild(body);back.appendChild(panel);document.body.appendChild(back);document.body.classList.add('sxlock');
+ const h={body,panel,title:head.firstChild,onclose:null,close(silent){document.removeEventListener('keydown',kd,true);back.remove();document.body.classList.remove('sxlock');if(open===h)open=null;if(!silent&&h.onclose)h.onclose();if(!silent&&prev&&prev.focus&&document.contains(prev))try{prev.focus()}catch(e){}}};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();h.close()}else if(h.onkey)h.onkey(e)};
+ document.addEventListener('keydown',kd,true);x.onclick=()=>h.close();back.addEventListener('mousedown',e=>{if(e.target===back)h.close()});
+ open=h;setTimeout(()=>x.focus(),30);return h}
+X.sheet=sheet;
+
+/* ---------- Deste ---------- */
+const KEY='ags_srs',DKEY='ags_srs_day',INT=[1,2,4,8,16],NEWCAP=20,SESS=30;
+const ymdS=d=>{const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const nowK=()=>ymdS(new Date());
+const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return ymdS(d)};
+const load=()=>{const o=S.get(KEY,{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
+const dayLog=()=>{const o=S.get(DKEY,null);return o&&o.date===nowK()?o:{date:nowK(),new:0,rev:0}};
+const oz=t=>typeof OZET!=='undefined'&&OZET&&OZET[t]||null;
+const asList=v=>Array.isArray(v)?v:(v==null||v===''?[]:[v]);
+function splitK(s){s=String(s);const i=s.indexOf(' — ');return i>0?[s.slice(0,i).trim(),s.slice(i+3).trim()]:null}
+/* kart içeriği: {src,label,front:fn(el),back:fn(el)} ya da null */
+function content(id,c){
+ if(c.src==='q'){const q=fromKey(c.ref);if(!q)return null;
+  return{label:`${SEC[q.s][0]} · ${TOPIC(q.t)}`,
+   front(el){if(q.p){const sh=mk('div','sx-shared');setHtml(sh,stemOne(q));el.appendChild(sh)}const st=mk('div','sx-stem');setHtml(st,q.stem);el.appendChild(st);const ol=mk('ol','sx-opts');q.o.forEach((o,j)=>{const li=mk('li');li.appendChild(mk('b','',L[j]+')'));const sp=mk('span');setHtml(sp,o);li.appendChild(sp);ol.appendChild(li)});el.appendChild(ol)},
+   back(el){const a=mk('div','sx-ans');a.appendChild(mk('small','','Doğru cevap'));const b=mk('b');setHtml(b,L[q.a]+') '+q.o[q.a]);a.appendChild(b);el.appendChild(a);const e=mk('div','sx-exp');setHtml(e,q.e);el.appendChild(e)}}}
+ const[t,i]=String(c.ref).split('|'),z=oz(t);if(!z)return null;const tn=(()=>{const[a,b]=t.split('-').map(Number);return K[a]&&K[a][2][b]||t})();
+ if(c.src==='o'){const s=asList(z.k)[+i];if(s==null)return null;const sp=splitK(Array.isArray(s)?s.join(' — '):s);
+  const front=sp?sp[0]:tn+' · kavram '+(+i+1),back=sp?sp[1]:String(s);
+  return{label:'Özet · '+tn,front(el){el.appendChild(mk('div','sx-big',front));el.appendChild(mk('div','sx-q','Bu kavram ne anlama geliyor?'))},back(el){el.appendChild(mk('div','sx-ans-t',back))}}}
+ if(c.src==='p'){const p=asList(z.c)[+i];if(!p)return null;
+  return{label:'Karıştırılanlar · '+tn,front(el){el.appendChild(mk('div','sx-big',`${p[0]} ile ${p[1]} farkı?`))},back(el){el.appendChild(mk('div','sx-ans-t',String(p[2]||'')))}}}
+ return null}
+function addCard(id,src,ref,dueDays){const d=load();if(d[id])return false;d[id]={box:1,due:plus(dueDays||0),src,ref,added:nowK(),r:0};S.set(KEY,d);return true}
+X.srsAddOzet=function(t){const z=oz(t);if(!z)return 0;let n=0;
+ asList(z.k).forEach((_,i)=>{if(addCard(`o:${t}:${i}`,'o',`${t}|${i}`,0))n++});
+ asList(z.c).forEach((p,i)=>{if(Array.isArray(p)&&addCard(`p:${t}:${i}`,'p',`${t}|${i}`,0))n++});
+ if(n)X.srsDraw();return n};
+X.srsWrong=function(qs){const d=load();let ch=false;qs.forEach(q=>{if(!q)return;const id='q:'+qkey(q),e=d[id];if(e){e.box=1;e.due=plus(1);ch=true}else{d[id]={box:1,due:plus(1),src:'q',ref:qkey(q),added:nowK(),r:0};ch=true}});if(ch){S.set(KEY,d);X.srsDraw()}};
+function queue(){const d=load(),k=nowK(),log=dayLog();const rev=[],nw=[];
+ Object.keys(d).forEach(id=>{const c=d[id];if(c.due>k)return;if(!content(id,c))return;(c.r>0?rev:nw).push(id)});
+ const by=(a,b)=>d[a].due<d[b].due?-1:d[a].due>d[b].due?1:d[a].box-d[b].box;rev.sort(by);nw.sort(by);
+ return[...rev,...nw.slice(0,Math.max(0,NEWCAP-log.new))]}
+X.srsDue=()=>queue().length;
+X.srsReviewedToday=()=>dayLog().rev;
+X.srsCount=()=>Object.keys(load()).length;
+function answer(id,ok){const d=load(),c=d[id];if(!c)return;const log=dayLog();if(!c.r)log.new++;log.rev++;S.set(DKEY,log);
+ c.box=ok?Math.min(5,c.box+1):1;c.due=plus(ok?INT[c.box-1]:1);c.r=(c.r||0)+1;c.last=nowK();S.set(KEY,d)}
+
+/* ---------- Oturum ---------- */
+function session(){const q=queue().slice(0,SESS);if(!q.length){X.toast('Bugün için kart yok');return}
+ const h=sheet('sx-modal','Tekrar kartları','Aralıklı tekrar oturumu');let i=0,flip=false,ok=0,no=0;
+ const body=h.body;
+ const draw=()=>{body.textContent='';if(i>=q.length)return done();const id=q[i],c=load()[id],ct=c&&content(id,c);if(!ct){i++;return draw()}
+  h.title.textContent=`Kart ${i+1} / ${q.length}`;
+  const pb=mk('div','pbar');pb.appendChild(mk('i'));pb.firstChild.style.width=(i/q.length*100)+'%';body.appendChild(pb);
+  const card=mk('button','sx-card'+(flip?' back':''),null,{type:'button','aria-label':flip?'Kartın ön yüzünü göster':'Cevabı göster'});
+  card.appendChild(mk('div','sx-lab',ct.label+' · Kutu '+c.box));const inner=mk('div','sx-inner');card.appendChild(inner);
+  if(flip){ct.front(inner);inner.appendChild(mk('hr'));ct.back(inner)}else ct.front(inner);
+  if(!flip)card.appendChild(mk('div','sx-hint','Cevabı görmek için dokun · Boşluk'));
+  card.onclick=()=>{flip=!flip;draw()};body.appendChild(card);
+  const row=mk('div','sx-row'+(flip?'':' hid'));const b1=mk('button','btn ac','Bildim (1)',{type:'button'}),b2=mk('button','btn o','Bilemedim (2)',{type:'button'});
+  const go=k=>{answer(id,k);k?ok++:no++;i++;flip=false;draw()};b1.onclick=()=>go(true);b2.onclick=()=>go(false);
+  row.appendChild(b2);row.appendChild(b1);body.appendChild(row);
+  if(flip)setTimeout(()=>b1.focus({preventScroll:true}),0);else setTimeout(()=>card.focus({preventScroll:true}),0)};
+ const done=()=>{h.title.textContent='Oturum bitti';const n=ok+no,pct=n?Math.round(ok/n*100):0;body.textContent='';const box=mk('div','sx-sum');
+  if(pct>=80&&n>0){const pw=mk('div','sx-pg');pw.appendChild(X.penguin({eyes:'happy'}));box.appendChild(pw)}
+  box.appendChild(mk('h3','',n?`${n} kart tekrar ettin`:'Kart yok'));
+  const st=mk('div','sx-stats');[[ok,'Bildim'],[no,'Bilemedim'],['%'+pct,'başarı']].forEach(([v,l])=>{const c=mk('div');c.appendChild(mk('b','',String(v)));c.appendChild(mk('span','',l));st.appendChild(c)});box.appendChild(st);
+  box.appendChild(mk('p','mut',pct>=80?'Harika gidiyorsun, bu kartlar bir sonraki kutuya geçti.':no?'Bilemediklerin yarın yeniden karşına çıkacak. Tekrar, öğrenmenin kendisi.':'Bugünlük bu kadar.'));
+  const left=queue().length,row=mk('div','sx-row');if(left){const m=mk('button','btn o','Devam et ('+left+' kart daha)',{type:'button'});m.onclick=()=>{h.close(true);session()};row.appendChild(m)}
+  const cl=mk('button','btn ac','Kapat',{type:'button'});cl.onclick=()=>h.close();row.appendChild(cl);box.appendChild(row);body.appendChild(box);setTimeout(()=>cl.focus(),0);X.srsDraw();if(X.todayCheck)X.todayCheck()};
+ h.onclose=()=>{X.srsDraw();if(X.todayCheck)X.todayCheck()};
+ h.onkey=e=>{if(i>=q.length)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key===' '||e.code==='Space'){e.preventDefault();flip=!flip;draw()}
+  else if(flip&&(e.key==='1'||e.key==='2')){e.preventDefault();const id=q[i];const k=e.key==='1';answer(id,k);k?ok++:no++;i++;flip=false;draw()}};
+ draw()}
+X.srsStart=session;
+
+/* ---------- Konular sekmesi panosu ---------- */
+X.srsDraw=function(){const box=document.getElementById('srsBox');if(!box)return;box.textContent='';
+ const d=load(),ids=Object.keys(d).filter(id=>content(id,d[id])),due=queue().length,k=nowK();
+ const card=mk('div','card srs-card');const l=mk('div','srs-l');l.appendChild(mk('div','eyebrow','Aralıklı tekrar'));
+ const h=mk('h2','',due?`Bugün ${due} kart`:'Bugün kart yok');l.appendChild(h);
+ l.appendChild(mk('p','mut',ids.length?`Destede ${ids.length} kart var. Yanlış yaptığın sorular ve özetlerden eklediklerin burada aralıklarla geri gelir.`:'Yanlış yaptığın sorular otomatik, özet kartlarındaki kavramlar "Kartlara ekle" ile buraya gelir. 1, 2, 4, 8, 16 günlük aralıklarla tekrar edersin.'));
+ const bx=mk('div','srs-boxes');for(let b=1;b<=5;b++){const n=ids.filter(id=>d[id].box===b).length,c=mk('div','srs-bx');c.appendChild(mk('b','',String(n)));c.appendChild(mk('span','','Kutu '+b));bx.appendChild(c)}
+ l.appendChild(bx);card.appendChild(l);
+ const r=mk('div','srs-r');const go=mk('button','btn ac','Tekrara başla',{type:'button',id:'srsGo'});if(!due)go.disabled=true;go.onclick=session;r.appendChild(go);
+ r.appendChild(mk('span','small',due?`Bir oturumda en fazla ${SESS} kart · günde ${NEWCAP} yeni kart`:(ids.length?'Sıradaki kartlar yarın ve sonrası':'')));card.appendChild(r);box.appendChild(card)};
+const hh=addDefter;addDefter=function(qs){hh(qs);try{X.srsWrong(qs)}catch(e){}};
+addEventListener('hashchange',()=>{if(location.hash==='#konular')X.srsDraw()});
+setTimeout(()=>X.srsDraw(),0);
+}
+
+/* ================= Konu özet kartları ================= */
+{
+const X=window.__sx=window.__sx||{};const mk=X.mk;
+const RK='ags_ozet_read';
+const has=t=>typeof OZET!=='undefined'&&OZET&&!!OZET[t];
+const asList=v=>Array.isArray(v)?v:(v==null||v===''?[]:[v]);
+const readMap=()=>{const o=S.get(RK,{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
+const tName=t=>{const[a,b]=String(t).split('-').map(Number);return K[a]&&K[a][2][b]||String(t)};
+const aName=t=>{const a=+String(t).split('-')[0];return K[a]?K[a][0]:''};
+X.ozetHas=has;X.ozetRead=t=>!!readMap()[t];X.topicName=tName;
+X.topicPool=t=>ALL.filter(q=>q.t===t).length;
+X.startTopicQuiz=function(t,n,taskId){const pool=ALL.filter(q=>q.t===t);if(!pool.length){X.toast('Bu konuda henüz soru yok');return false}
+ const m=Math.min(n,pool.length);const keys=pickLeastSeen(pool,m).map(qkey);if(X.closeSheet)X.closeSheet();
+ location.hash='#deneme';startQuiz('mini',keys,m,tName(t));if(QZ){QZ.tk=t;QZ.task=taskId||'';saveQZ()}return true};
+
+function openOzet(t,after){const z=OZET[t];if(!z)return;
+ const h=X.sheet('sx-drawer',tName(t),'Konu özeti: '+tName(t));X.closeSheet=()=>h.close(true);h.onclose=()=>{X.closeSheet=null;drawBtns()};
+ const b=h.body;
+ b.appendChild(mk('div','eyebrow',aName(t)));
+ const title=z.b&&String(z.b).trim()&&z.b!==tName(t)?String(z.b):tName(t);b.appendChild(mk('h2','sx-title',title));
+ const sec=(n,cls)=>{const s=mk('section','sx-sec '+(cls||''));s.appendChild(mk('h3','',n));b.appendChild(s);return s};
+ const k=asList(z.k);if(k.length){const s=sec('Kilit kavramlar');const ul=mk('ul','sx-kl');k.forEach(x=>{x=Array.isArray(x)?x.join(' — '):String(x);const li=mk('li'),i=x.indexOf(' — ');if(i>0){li.appendChild(mk('b','',x.slice(0,i)));li.appendChild(mk('span','',x.slice(i+3)))}else li.appendChild(mk('span','',x));ul.appendChild(li)});s.appendChild(ul)}
+ const c=asList(z.c).filter(Array.isArray);if(c.length){const s=sec('Karıştırılanlar');c.forEach(p=>{const r=mk('div','sx-vs'),row=mk('div','sx-vsr');row.appendChild(mk('b','sx-a',String(p[0])));row.appendChild(mk('i','sx-v','vs'));row.appendChild(mk('b','sx-a',String(p[1])));r.appendChild(row);if(p[2])r.appendChild(mk('p','',String(p[2])));s.appendChild(r)})}
+ const sn=asList(z.s);if(sn.length){const s=sec('Sınavda nasıl sorulur');sn.forEach(x=>s.appendChild(mk('p','',String(x))))}
+ const hp=asList(z.h);if(hp.length){const s=mk('div','sx-tip');s.appendChild(mk('b','','İpucu'));hp.forEach(x=>s.appendChild(mk('p','',String(x))));b.appendChild(s)}
+ const sr=asList(z.src);if(sr.length)b.appendChild(mk('p','small sx-srcl','Kaynak: '+sr.join(' · ')));
+ const foot=mk('div','sx-foot');
+ const ok=mk('button','btn ac','',{type:'button',id:'ozOk'}),q=mk('button','btn o','',{type:'button',id:'ozQ'}),ad=mk('button','btn o','Kartlara ekle',{type:'button',id:'ozAdd'});
+ const np=X.topicPool(t),nq=Math.min(5,np);q.textContent=np?`Bu konudan ${nq} soru`:'Bu konuda soru yok';if(!np)q.disabled=true;
+ const upd=()=>{const r=X.ozetRead(t);ok.textContent=r?'✓ Okundu':'Okudum';ok.classList.toggle('done',r)};upd();
+ ok.onclick=()=>{const m=readMap();if(m[t]){delete m[t]}else m[t]=ymd(new Date());S.set(RK,m);upd();drawBtns();if(X.todayCheck)X.todayCheck();if(m[t])X.toast('Okundu olarak işaretlendi')};
+ q.onclick=()=>X.startTopicQuiz(t,5);
+ ad.onclick=()=>{const n=X.srsAddOzet(t);X.toast(n?`${n} kart desteye eklendi`:'Bu konunun kartları zaten destede');if(n)ad.textContent='Kartlar eklendi ✓'};
+ foot.appendChild(ok);foot.appendChild(q);foot.appendChild(ad);h.panel.appendChild(foot);
+ b.scrollTop=0}
+X.ozetOpen=openOzet;
+
+/* Konular sekmesine "Özet" düğmeleri */
+function drawBtns(){const root=document.getElementById('areas');if(!root||typeof OZET==='undefined')return;
+ root.querySelectorAll('.sx-ob').forEach(e=>e.remove());const rd=readMap();
+ root.querySelectorAll('input[data-k]').forEach(inp=>{const t=inp.dataset.k;if(!has(t))return;const lab=inp.closest('label');if(!lab)return;
+  const b=mk('button','sx-ob'+(rd[t]?' read':''),rd[t]?'Özet ✓':'Özet',{type:'button','aria-label':tName(t)+' özetini aç'});
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();openOzet(t)};lab.appendChild(b)})}
+const dk=drawK;drawK=function(){dk();drawBtns()};drawBtns();
+}
+
+/* ================= Bugün ne yapayım? ================= */
+{
+const X=window.__sx=window.__sx||{};const mk=X.mk;
+const KEY='ags_today',LOG='ags_todaylog';
+/* plan haftası → konu kimlikleri (K dizisine göre) */
+const WT=[["4-6","0-0","1-0","2-0","5-0"],["4-6","0-1","1-0","3-0","5-0"],["4-5","0-1","1-1","2-1","5-1"],["4-5","0-3","1-1","3-0","5-1"],["4-1","0-3","1-2","2-1","5-2"],
+["4-1","4-8","0-2","1-3","3-1","5-3"],["4-2","0-4","1-3","2-2","5-3"],["4-3","4-10","0-4","1-3","2-2","3-1","5-0"],["4-4","0-3","1-4","2-2","3-1","5-0"],["4-4","0-3","1-5","2-3","3-0","5-0"],
+["4-7","0-4","1-5","3-0","5-1"],["4-0","0-3","1-3","2-0","5-3"],["4-9","0-0","1-0","3-1","5-0"],["4-5","4-6","0-3","1-4","2-1"],["4-1","4-8","4-2","0-3","1-3"],["4-3","4-10","4-4","4-7","0-4"],
+["4-0","4-4","0-3","1-4","5-0","5-1"],["4-6","4-5","1-3","1-5","5-3"],["4-1","4-4","0-3","1-4","5-1"],["4-6","4-5","4-4","0-3","1-3"]];
+const ymdT=()=>ymd(new Date());
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const pool=t=>X.topicPool(t);
+const nm=t=>X.topicName(t);
+function gen(date){
+ const wk=cur<0?0:cur,cands=WT[Math.min(19,wk)],r=hash(date)%cands.length,ord=cands.map((_,i)=>cands[(i+r)%cands.length]);
+ const withQ=ord.filter(t=>pool(t)>0);
+ let t1;const oz=ord.find(t=>X.ozetHas(t)&&!X.ozetRead(t));
+ if(oz)t1={id:'t1',kind:'ozet',label:`${nm(oz)} özetini oku`,ref:oz};
+ else{const t=withQ[0]||ALL[hash(date)%ALL.length].t,n=Math.min(10,pool(t));t1={id:'t1',kind:'q',label:`${nm(t)} konusundan ${n} soru`,ref:t,n}}
+ let t2;const due=Math.min(30,X.srsDue()),dl=getD().filter(z=>fromKey(z.k)).length;
+ if(due>0)t2={id:'t2',kind:'srs',label:`${due} kart tekrar et`,ref:String(due),base:X.srsReviewedToday()};
+ else if(dl>0)t2={id:'t2',kind:'defter',label:`Yanlış defterinden ${Math.min(10,dl)} soru`,ref:String(Math.min(10,dl))};
+ else t2={id:'t2',kind:'game',label:'Bir öğrenme oyunu oyna',ref:'oyna'};
+ /* en zayıf konu */
+ const wk8=S.get('ags_weak',null),weak=(wk8&&wk8.keys||[]).filter(t=>pool(t)>0);
+ const cnt={};getD().forEach(z=>{const q=fromKey(z.k);if(q)cnt[q.t]=(cnt[q.t]||0)+z.w});
+ const byD=Object.keys(cnt).filter(t=>pool(t)>0).sort((a,b)=>cnt[b]-cnt[a]||(a<b?-1:1));
+ const t1t=t1.kind==='q'?t1.ref:t1.ref;
+ const pick=l=>{const f=l.filter(t=>t!==t1t);return f.length?f[hash(date+'w')%Math.min(f.length,3)]:null};
+ const wt=pick(weak)||pick(byD)||pick(withQ)||pick(ALL.map(q=>q.t))||ALL[0].t;const n3=Math.min(10,pool(wt));
+ const t3={id:'t3',kind:'wq',label:`${nm(wt)} konusundan ${n3} soruluk mini test`,ref:wt,n:n3,weak:weak.includes(wt)||!!cnt[wt]};
+ return{date,tasks:[t1,t2,t3].map(t=>Object.assign(t,{done:false}))}}
+function get(){let d=S.get(KEY,null);if(!d||d.date!==ymdT()||!Array.isArray(d.tasks)||d.tasks.length!==3){d=gen(ymdT());S.set(KEY,d)}return d}
+let just=false;
+function save(d){S.set(KEY,d);const lg=S.get(LOG,{});const l=d.tasks.filter(t=>t.done).map(t=>t.label);if(l.length)lg[d.date]=l;else delete lg[d.date];S.set(LOG,lg)}
+function complete(id,val){const d=get(),t=d.tasks.find(x=>x.id===id);if(!t)return;const v=val==null?true:val;if(t.done===v)return;const was=d.tasks.every(x=>x.done);t.done=v;save(d);if(!was&&d.tasks.every(x=>x.done))just=true;draw()}
+X.todayComplete=complete;
+/* otomatik kontrol */
+X.todayCheck=function(){const d=get();let ch=false;const k=ymdT();
+ d.tasks.forEach(t=>{if(t.done)return;let ok=false;
+  if(t.kind==='ozet')ok=(S.get('ags_ozet_read',{})||{})[t.ref]===k;
+  else if(t.kind==='srs')ok=X.srsReviewedToday()-(t.base||0)>=+t.ref;
+  else if(t.kind==='game')ok=S.get('ags_glog',[]).some(x=>x&&x.d===k);
+  if(ok){t.done=true;ch=true}});
+ if(ch){const was=false;save(d);if(d.tasks.every(x=>x.done))just=true;draw()}};
+const _eq=endQuiz;endQuiz=function(){_eq.apply(this,arguments);try{if(QZ&&QZ.done&&QZ.task)complete(QZ.task)}catch(e){}};
+const _set=S.set.bind(S);S.set=(k,v)=>{_set(k,v);if(k==='ags_glog'||k==='ags_srs_day')setTimeout(()=>X.todayCheck(),0)};
+
+function go(t){
+ if(t.kind==='ozet'){location.hash='#konular';X.ozetOpen(t.ref)}
+ else if(t.kind==='srs'){location.hash='#konular';X.srsStart()}
+ else if(t.kind==='q'||t.kind==='wq')X.startTopicQuiz(t.ref,t.n||10,t.id);
+ else if(t.kind==='defter'){const keys=shuffle(getD().filter(z=>fromKey(z.k)).map(z=>z.k)).slice(0,+t.ref||10);if(X.closeSheet)X.closeSheet();location.hash='#deneme';startQuiz('tekrar',keys,0,'Yanlış defteri');if(QZ){QZ.task=t.id;saveQZ()}}
+ else if(t.kind==='game')location.hash='#oyna'}
+const BTN={ozet:'Özeti aç',srs:'Başla',q:'Başla',wq:'Başla',defter:'Başla',game:'Oyunlara git'};
+
+function confetti(host){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cols=['#c8102e','#ffb02e','#43a047','#42a5f5','#ec407a','#8d5524'];
+ for(let i=0;i<28;i++){const s=mk('i','tp-cf');s.style.left=(8+Math.random()*84)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.5)+'s';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');if(i%3===0)s.style.borderRadius='50%';host.appendChild(s)}
+ setTimeout(()=>host.querySelectorAll('.tp-cf').forEach(e=>e.remove()),3200)}
+
+function draw(){const host=document.getElementById('todayBox');if(!host)return;const d=get(),n=d.tasks.filter(t=>t.done).length,all=n===3;
+ host.textContent='';const card=mk('div','card tp-card'+(all?' tp-win':''));
+ const hd=mk('div','tp-hd');const l=mk('div');l.appendChild(mk('div','eyebrow','Günün görevleri'));l.appendChild(mk('h2','','Bugün ne yapayım?'));hd.appendChild(l);
+ const pr=mk('div','tp-pr');pr.appendChild(mk('b','',n+'/3',{id:'tpCount'}));const bar=mk('div','tp-bar');const i=mk('i');i.style.width=(n/3*100)+'%';bar.appendChild(i);pr.appendChild(bar);hd.appendChild(pr);card.appendChild(hd);
+ if(all){const c=mk('div','tp-cel');const pgw=mk('div','tp-pgw'+(just?' pop':''));pgw.appendChild(X.penguin({eyes:'happy'}));c.appendChild(pgw);
+  const ph=document.querySelector('.pingui img');if(ph&&ph.getAttribute('src')){const im=mk('img','tp-photo',null,{alt:'Kinder Pingui',loading:'lazy'});im.src=ph.getAttribute('src');im.onerror=()=>im.remove();c.appendChild(im)}
+  const tx=mk('div','tp-tx');tx.appendChild(mk('h3','','3/3 tamam! Bir Kinder Pingui molası hak ettin 🍫'));tx.appendChild(mk('p','mut','Bugünün görevlerini bitirdin. Dinlen, yarın yeni görevler seni bekliyor.'));c.appendChild(tx);card.appendChild(c);if(just){setTimeout(()=>confetti(card),250);just=false}}
+ const ul=mk('ul','tp-list');d.tasks.forEach((t,ix)=>{const li=mk('li',t.done?'done':'');
+  const cb=mk('button','tp-chk',t.done?'✓':'',{type:'button',role:'checkbox','aria-checked':String(t.done),'aria-label':'Tamamlandı olarak işaretle: '+t.label,'data-t':t.id});cb.onclick=()=>complete(t.id,!t.done);
+  const tx=mk('div','tp-t');tx.appendChild(mk('span','tp-n','Görev '+(ix+1)));tx.appendChild(mk('b','',t.label));
+  const bt=mk('button','btn '+(t.done?'o':'ac'),t.done?'Tekrar':BTN[t.kind],{type:'button','data-go':t.id});bt.onclick=()=>go(t);
+  li.appendChild(cb);li.appendChild(tx);li.appendChild(bt);ul.appendChild(li)});card.appendChild(ul);host.appendChild(card)}
+X.todayDraw=draw;
+addEventListener('hashchange',()=>{if(location.hash===''||location.hash==='#plan'){X.todayCheck();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+X.todayCheck();draw();
+}
 
 /* Mührü diğer sayfaların başlıklarına da koy */
 {const orig=document.querySelector('#plan .seal');
