@@ -1,0 +1,148 @@
+{
+ "units": "m",
+ "floor": {
+  "y": 0,
+  "bounds": {
+   "minX": 0.13,
+   "maxX": 7.4,
+   "minZ": -8.0,
+   "maxZ": 0
+  }
+ },
+ "colliders": [
+  {
+   "name": "desk_0",
+   "stage": 4,
+   "minX": 3.31,
+   "maxX": 4.51,
+   "minZ": -4.977,
+   "maxZ": -4.117
+  },
+  {
+   "name": "desk_1",
+   "stage": 4,
+   "minX": 4.741,
+   "maxX": 5.941,
+   "minZ": -5.027,
+   "maxZ": -4.167
+  },
+  {
+   "name": "desk_2",
+   "stage": 5,
+   "minX": 3.327,
+   "maxX": 4.527,
+   "minZ": -3.751,
+   "maxZ": -2.891
+  },
+  {
+   "name": "desk_3",
+   "stage": 5,
+   "minX": 4.727,
+   "maxX": 5.927,
+   "minZ": -3.76,
+   "maxZ": -2.9
+  },
+  {
+   "name": "desk_4",
+   "stage": 5,
+   "minX": 1.817,
+   "maxX": 3.017,
+   "minZ": -2.529,
+   "maxZ": -1.669
+  },
+  {
+   "name": "desk_5",
+   "stage": 5,
+   "minX": 3.303,
+   "maxX": 4.503,
+   "minZ": -2.53,
+   "maxZ": -1.67
+  },
+  {
+   "name": "desk_6",
+   "stage": 5,
+   "minX": 4.782,
+   "maxX": 5.982,
+   "minZ": -2.515,
+   "maxZ": -1.655
+  },
+  {
+   "name": "teacher_desk",
+   "stage": 3,
+   "minX": 1.65,
+   "maxX": 3.11,
+   "minZ": -7.0,
+   "maxZ": -6.24
+  },
+  {
+   "name": "teacher_chair",
+   "stage": 3,
+   "minX": 2.0,
+   "maxX": 2.54,
+   "minZ": -7.49,
+   "maxZ": -7.02
+  },
+  {
+   "name": "bookshelf",
+   "stage": 7,
+   "minX": 0.14,
+   "maxX": 1.42,
+   "minZ": -8.0,
+   "maxZ": -7.64
+  },
+  {
+   "name": "cupboard",
+   "stage": 7,
+   "minX": 2.32,
+   "maxX": 3.88,
+   "minZ": -0.48,
+   "maxZ": -0.0
+  },
+  {
+   "name": "corner_plant",
+   "stage": 6,
+   "minX": 0.2,
+   "maxX": 0.72,
+   "minZ": -7.98,
+   "maxZ": -7.45
+  },
+  {
+   "name": "reading_shelf",
+   "stage": 11,
+   "minX": 0.18,
+   "maxX": 0.52,
+   "minZ": -6.38,
+   "maxZ": -5.52
+  },
+  {
+   "name": "ladder",
+   "stage": 0,
+   "minX": 4.25,
+   "maxX": 4.95,
+   "minZ": -7.15,
+   "maxZ": -6.25,
+   "stage_max": 0
+  },
+  {
+   "name": "buckets",
+   "stage": 0,
+   "minX": 3.2,
+   "maxX": 3.95,
+   "minZ": -6.68,
+   "maxZ": -5.9,
+   "stage_max": 0
+  }
+ ],
+ "start": {
+  "position": [
+   6.55,
+   1.5,
+   -0.7
+  ],
+  "look": [
+   3.0,
+   0.6,
+   -7.4
+  ]
+ }
+}

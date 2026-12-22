@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c1712">
+<meta name="robots" content="noindex">
+<title>Sınıfım · AGS Hazırlık</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--paper:#fbf6ea;--ink:#2a2420;--mut:#6b6152;--red:#c8102e;--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#1c1712;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#stage canvas{cursor:grab}#stage canvas.over{cursor:pointer}#stage canvas.drag{cursor:grabbing}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.pill{position:fixed;z-index:5;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:0;background:rgba(251,246,234,.92);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#back{left:calc(12px + var(--sl));top:calc(12px + var(--st))}
+#help{right:calc(12px + var(--sr));bottom:calc(14px + var(--sb))}
+#help[aria-pressed=true]{background:var(--red);color:#fff}
+/* klavye / ekran okuyucu listesi: odaklanınca görünür */
+#keys{position:fixed;z-index:7;left:calc(12px + var(--sl));top:calc(64px + var(--st));display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-height:calc(100dvh - 76px - var(--st));overflow-y:auto}
+#keys button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0}
+#keys:focus-within button{position:static;width:auto;height:auto;clip-path:none;min-height:44px;padding:0 18px;border-radius:12px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#labels{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;min-height:44px;padding:0 10px;display:flex;align-items:center;background:none;border:0;cursor:pointer;white-space:nowrap}
+.lab span{padding:4px 10px;border-radius:99px;background:rgba(251,246,234,.95);font-weight:600;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.lab.near{pointer-events:none}.lab.near span{background:rgba(42,36,32,.82);color:#fff;font-weight:500}
+#joy{position:fixed;z-index:4;left:calc(18px + var(--sl));bottom:calc(18px + var(--sb));width:104px;height:104px;border-radius:50%;background:rgba(251,246,234,.28);border:2px solid rgba(251,246,234,.7);touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(251,246,234,.92);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#panel{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));width:min(420px,calc(100% - 20px - var(--sl) - var(--sr)));max-height:min(60dvh,calc(100dvh - 80px - var(--st)));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--paper);border-radius:16px;border-top:5px solid var(--red);box-shadow:0 8px 30px rgba(0,0,0,.45);padding:14px 16px 14px}
+#panel h2{margin:0 44px 6px 0;font-size:19px;line-height:1.25}
+#panel p{margin:0 0 6px}
+#panel ul{list-style:none;margin:0 0 4px;padding:0}
+#panel li{display:flex;gap:8px;padding:3px 0;font-size:15px}
+#panel li b{flex:none;width:18px;color:var(--red)}
+#panel li.done span{text-decoration:line-through;color:var(--mut)}
+#panel .mut{color:var(--mut);font-size:14px}
+#pClose{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
+#pGo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
+body.panel #joy,body.panel #help{display:none!important}
+@media(max-height:520px){#panel{left:auto;transform:none;right:calc(10px + var(--sr));width:min(360px,56vw);max-height:calc(100dvh - 20px - var(--st) - var(--sb))}}
+#fade{position:fixed;inset:0;z-index:2;background:#1c1712;opacity:0;pointer-events:none;transition:opacity .16s}
+#fade.on{opacity:1}
+#load,#fail{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 20px 20px;background:#1c1712;color:var(--paper);text-align:center}
+.bar{width:min(240px,70vw);height:6px;border-radius:99px;background:rgba(251,246,234,.2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--paper)}
+#fail img{max-width:100%;max-height:60dvh;width:auto;height:auto;border-radius:12px}
+#fail a{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#fade{transition-duration:.12s}}
+
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Sınıf"></main>
+<a id="back" class="pill" href="index.html">Siteye dön</a>
+<nav id="keys" aria-label="Sınıfta yapılabilecekler"></nav>
+<div id="labels"></div>
+<div id="joy" hidden aria-hidden="true"><i></i></div>
+<button id="help" class="pill" type="button" aria-pressed="false" hidden>Neye dokunabilirim?</button>
+<section id="panel" role="dialog" aria-labelledby="pTitle" hidden>
+ <button id="pClose" type="button" aria-label="Kapat">×</button>
+ <h2 id="pTitle"></h2>
+ <div id="pBody" aria-live="polite"></div>
+ <a id="pGo" href="index.html"></a>
+</section>
+<div id="fade"></div>
+<div id="load" role="status"><p id="loadText">Sınıf hazırlanıyor…</p><div class="bar"><i id="loadBar"></i></div></div>
+<div id="fail" hidden><p id="failText"></p><img id="failImg" alt="Sınıfın resmi" width="1600" height="1000"><a href="index.html">Siteye dön</a></div>
+<noscript><p style="color:#fff;padding:80px 20px">Bu sayfa için JavaScript gerekiyor. <a href="index.html" style="color:#fff">Siteye dön</a></p></noscript>
+<script src="vendor/three.min.js"></script>
+<script>
+{
+const W=[
+["Gelişim psikolojisi I: temel kavramlar, Piaget","Sözcükte anlam","Sayı kümeleri, temel kavramlar","Osmanlı öncesi Türk devletleri","Anayasa: temel ilkeler, temel haklar"],
+["Gelişim II: Erikson, Freud, Kohlberg, Vygotsky","Cümlede anlam I","Bölünebilme, EBOB-EKOK","Türkiye: konum, yer şekilleri","Anayasa: eğitim hakkı, insan hakları"],
+["Öğrenme I: klasik ve edimsel koşullanma, sosyal öğrenme","Cümlede anlam II","Rasyonel ve ondalık sayılar","Osmanlı: kuruluş ve yükselme","1739: amaçlar ve temel ilkeler"],
+["Öğrenme II: bilişsel kuramlar, bilgi işleme","Paragraf: ana düşünce","Üslü ve köklü sayılar","İklim, bitki örtüsü, sular","1739: sistemin yapısı, öğretmenlik"],
+["Öğretim ilke, strateji ve yöntemleri","Paragraf: yardımcı düşünce","Oran-orantı, denklemler","Osmanlı: XVII–XIX. yy, ıslahatlar","222 İlköğretim ve Eğitim Kanunu"],
+["Öğretim teknikleri + eğitim teknolojileri","Anlatımın oluşması","Sayı, kesir, yaş problemleri","Nüfus ve yerleşme","7528: akademi, kariyer"],
+["Sınıf yönetimi","Sözel mantık I","Yüzde, kâr-zarar, karışım","I. Dünya Savaşı, Kurtuluş Savaşı","7528: görev, disiplin"],
+["Program okuryazarlığı + Maarif Modeli","Sözel mantık II","Hız, işçi, havuz","Lozan · tarım ve hayvancılık","4 kanun tekrar + soru"],
+["Ölçme ve değerlendirme I","Karma paragraf","Grafik ve tablo","Atatürk ilkeleri · maden, enerji, sanayi","Anayasa soru · ilk deneme"],
+["Ölçme II: istatistik, madde analizi","Paragraf hız","Muhakeme I: sıralama, tablolama","II. Dünya Savaşı · ulaşım, turizm","Anayasa + insan hakları soru · deneme"],
+["Rehberlik ve psikolojik danışma","Sözel mantık soru","Muhakeme II: örüntü, şekil","Soğuk Savaş · korunan alanlar","1739 + 222 soru · deneme"],
+["Eğitimin temelleri: tarih, felsefe, toplum, ekonomi","Karma Türkçe","Problem karması","Tarih tekrar","7528 soru · deneme"],
+["Türk Millî Eğitim Sistemi","Sözcük/cümle tekrar","Temel matematik tekrar","Coğrafya tekrar","Madde okuması · başvuru 19 Mart'ta açılır"],
+["Tekrar: gelişim + öğrenme","Paragraf hız","Grafik + muhakeme","Karışık soru","Karışık soru · son başvuru 29 Mart"],
+["Tekrar: yöntem, teknoloji, sınıf yönetimi","Karma Türkçe","Zayıf problem türü","Yanlış defteri","Karışık soru · 2 deneme"],
+["Tekrar: program, Maarif Modeli, ölçme, rehberlik","Karma Türkçe","Zayıf problem türü","Yanlış defteri","Anayasa + 7528 · geç başvuru 6 Nisan"],
+["Çıkmış sorular + eski KPSS eğitim bilimleri","Günde 20 paragraf","Günde 15 soru","Yanlış defteri","3 deneme + analiz"],
+["En zayıf 2 konuya kamp","Günde 20 paragraf","Zayıf alana kamp","Hızlı tekrar","3 deneme"],
+["Bütün özetler","Günde 20 paragraf","Günde 15 soru","Hızlı tekrar","3 deneme, sınav saatinde"],
+["Sadece özet ve yanlış defteri","Hafif","Hafif","Hafif","Pazartesi son deneme · 8 Mayıs AGS"]];
+const K=[["Sözel yetenek","15 soru",["Sözcükte anlam","Cümlede anlam","Anlatımın oluşması","Paragrafta anlam","Sözel mantık"]],
+["Sayısal yetenek","15 soru",["Temel matematik: sayılar, bölünebilme, EBOB-EKOK","Rasyonel, üslü ve köklü sayılar","Oran-orantı, denklemler","Problemler","Grafik ve tablo yorumlama","Mantıksal muhakeme"]],
+["Tarih","6 soru",["Osmanlı öncesi Türk devletleri","Osmanlı tarihi","Atatürk ilkeleri ve inkılap tarihi","Çağdaş Türk ve dünya tarihi"]],
+["Türkiye coğrafyası","6 soru",["Fiziki coğrafya","Beşerî ve ekonomik coğrafya"]],
+["Eğitim bilimleri ve TMES","30 soru",["Eğitimin tarihi, felsefi, toplumsal, ekonomik ve politik temelleri","Öğretim yöntem ve teknikleri","Sınıf yönetimi","Program okuryazarlığı","Ölçme ve değerlendirme","Öğrenme psikolojisi","Gelişim psikolojisi","Rehberlik","Eğitim ve öğretim teknolojileri","Türk Millî Eğitim Sisteminin genel yapısı","Türkiye Yüzyılı Maarif Modeli"]],
+["Mevzuat","8 soru",["Anayasa ve insan hakları hukuku","1739 Millî Eğitim Temel Kanunu","222 İlköğretim ve Eğitim Kanunu","7528 Öğretmenlik Mesleği Kanunu"]]];
+const ROZET=["İlk deneme", "Zorlu yol", "Karışık", "40 net", "50 net", "60 net", "3 gün seri", "7 gün seri", "30 gün seri", "Defter avcısı", "Mini maratoncu", "Yarı yol", "Konular tamam", "Hız ustası", "Kavram dedektifi", "Meydan okuyucu", "Düellocu"],OZETLER=["4-0", "4-1", "4-2", "4-3", "4-4", "4-5", "4-6", "4-7", "4-8", "4-9", "4-10", "5-0", "5-1", "5-2", "5-3"];
+/* ================= Sınıf puanı ve ortak hesaplar (index.html ve sinif.html bu dosyayı birlikte kullanır) ================= */
+/* get(anahtar, varsayılan): kayıtlı veriyi okuyan işlev. Burada hiçbir şey yazılmaz. */
+const PUAN=(()=>{
+const TH=[0,30,90,180,320,500,720,980,1280,1620,2000,2450,2950,3500],LAST=TH.length-1;
+const PT={task:10,topic:15,ozet:10,deneme:60,focus:5};
+const DAYCAP=600; /* günlükte bir günde en fazla bu kadar dakika puana sayılır (yazım hatasına karşı) */
+function points(get){
+ const obj=k=>{const o=get(k,{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
+ const arr=k=>{const a=get(k,[]);return Array.isArray(a)?a:[]};
+ const tasks=Object.values(obj('ags_todaylog')).reduce((s,l)=>s+(Array.isArray(l)?Math.min(3,l.length):0),0);
+ const topics=Object.values(obj('ags_topics')).filter(Boolean).length;
+ const ozet=Object.values(obj('ags_ozet_read')).filter(Boolean).length;
+ /* deneme: netler tablosu + tabloda silinmiş olsa da bitmiş site denemeleri */
+ const site=new Set(arr('ags_done').filter(x=>x!=='k').map(x=>'site'+x));let mixed=0,manual=0;
+ new Set(arr('ags_denemeler').map(x=>String(x&&x.id))).forEach(id=>{if(id.startsWith('sitek'))mixed++;else if(id.startsWith('site'))site.add(id);else manual++});
+ const deneme=site.size+Math.max(mixed,+get('ags_mixcount',0)||0)+manual;
+ const mins=Object.values(obj('ags_diary')).reduce((s,e)=>s+Math.min(DAYCAP,Math.max(0,e&&+e.m||0)),0);
+ return tasks*PT.task+topics*PT.topic+ozet*PT.ozet+deneme*PT.deneme+Math.floor(mins/25)*PT.focus}
+const stageOf=p=>{let s=0;while(s<LAST&&p>=TH[s+1])s++;return s};
+const clamp=n=>Math.min(LAST,Math.max(0,n|0));
+/* ulaşılmış aşama: hiç geri gitmez */
+const reached=get=>{const st=get('ags_sinif',null);return Math.max(stageOf(points(get)),clamp(st&&st.max))};
+/* aralıklı tekrar: bugün sırası gelen kartlar (yeni kartlar günde en fazla 20) */
+const NEWCAP=20;
+function queue(d,k,newUsed,valid){const rev=[],nw=[];
+ Object.keys(d||{}).forEach(id=>{const c=d[id];if(!c||c.due>k)return;if(valid&&!valid(id,c))return;(c.r>0?rev:nw).push(id)});
+ const by=(a,b)=>d[a].due<d[b].due?-1:d[a].due>d[b].due?1:d[a].box-d[b].box;rev.sort(by);nw.sort(by);
+ return[...rev,...nw.slice(0,Math.max(0,NEWCAP-newUsed))]}
+return{TH,LAST,PT,NEWCAP,points,stageOf,clamp,reached,queue}
+})();
+/* ================= Gezilebilen sınıf (sinif.html) ================= */
+/* Bu sayfa hiçbir şey kaydetmez ve dışarıya hiçbir şey göndermez; yalnız kayıtlı veriyi okur. */
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt,at)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(at)for(const k in at)e.setAttribute(k,at[k]);return e};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const STAGE=PUAN.reached(get);
+const userName=String((get('ags_user',null)||{}).name||'').replace(/\s+/g,' ').trim().slice(0,30);
+
+/* ---------- Siteden gelen veriler ---------- */
+const topicName=id=>{const[a,b]=String(id).split('-').map(Number);return K[a]&&K[a][2][b]||''};
+const tasks=()=>{const d=get('ags_today',null);return d&&d.date===ymd(new Date())&&Array.isArray(d.tasks)?d.tasks:null};
+function todayTopic(){const t=tasks();if(t){for(const x of t){const n=topicName(x.ref);if(n&&/^\d+-\d+$/.test(x.ref))return n}}
+ const start=new Date(2026,11,21),now=new Date();now.setHours(0,0,0,0);if(now<start)return'Program 21 Aralık’ta başlıyor';
+ return W[Math.min(19,Math.floor((now-start)/6048e5))][0]}
+
+/* Türkiye coğrafyası: yıldan yıla değişmeyen temel bilgiler */
+const FACTS=[
+'Türkiye, 36–42° kuzey paralelleri ile 26–45° doğu meridyenleri arasındadır.',
+'En doğu ile en batı arasında 76 dakikalık yerel saat farkı vardır.',
+'Türkiye’nin en yüksek dağı Ağrı Dağı’dır.',
+'Tamamı Türkiye sınırları içinde olan en uzun akarsu Kızılırmak’tır.',
+'Türkiye’nin en büyük gölü Van Gölü’dür; suyu sodalıdır.',
+'Karadeniz ve Akdeniz’de dağlar kıyıya paralel uzanır; boyuna kıyı tipi görülür.',
+'Ege’de dağlar kıyıya dik uzanır; enine kıyı tipi görülür ve deniz etkisi iç kesimlere sokulur.',
+'Dalmaçya tipi kıyılar en belirgin olarak Kaş çevresinde görülür.',
+'İstanbul ve Çanakkale boğazları ria tipi kıyıya örnektir.',
+'Her mevsim yağışlı iklim Karadeniz kıyılarında görülür; en çok yağış Rize çevresine düşer.',
+'Tuz Gölü çevresi, Türkiye’nin en az yağış alan yerlerindendir.',
+'Akdeniz ikliminin tipik bitki örtüsü makidir.',
+'Karasal İç Anadolu’nun doğal bitki örtüsü bozkırdır.',
+'Erzurum–Kars Platosu’nda yaz yağışlarıyla gür çayırlar yetişir; büyükbaş hayvancılık yaygındır.',
+'Türkiye, Alp–Himalaya kıvrım kuşağında yer alan genç oluşumlu bir ülkedir.',
+'Kuzey Anadolu Fay Hattı, Türkiye’nin başlıca deprem kuşaklarındandır.',
+'Erciyes, Hasan Dağı, Süphan ve Nemrut volkanik dağlardır.',
+'Bitlis’teki Nemrut Kaldera Gölü volkanik kökenlidir.',
+'Fırat ve Dicle, sularını Basra Körfezi’ne ulaştırır.',
+'Aras ve Kura, Hazar Denizi’ne döküldüğü için kapalı havza akarsularıdır.',
+'Çukurova, Seyhan ve Ceyhan’ın taşıdığı alüvyonlarla oluşmuş bir delta ovasıdır.',
+'Karstik şekiller en çok Toroslar’da, Teke ve Taşeli platolarında yaygındır.',
+'Kapadokya’daki peri bacaları, volkanik tüflerin aşınmasıyla oluşmuştur.',
+'Türkiye’nin en kuzey ucu Sinop’taki İnceburun’dur.',
+'Türkiye’nin en batı ucu Gökçeada’daki İncirburnu’dur.',
+'Afşin–Elbistan, Türkiye’nin en önemli linyit havzalarındandır.'];
+let factI=Math.floor(Math.random()*FACTS.length);
+
+/* ---------- Nesne panelleri ---------- */
+const site=h=>'index.html'+h;
+const OBJ={
+ board:{label:'Tahta',nodes:['board_surface','board'],min:2,
+  panel(b){b.appendChild(el('p','mut','Bugünün konusu'));b.appendChild(el('p','',todayTopic()));return['Konulara git',site('#konular')]}},
+ teacher:{label:'Öğretmen masası',nodes:['teacher_desk','apple_flowers'],min:3,
+  panel(b){const t=tasks();if(!t)b.appendChild(el('p','','Bugünün görevleri ana sayfayı açınca hazırlanır.'));
+   else{b.appendChild(el('p','mut',`${t.filter(x=>x.done).length}/3 görev tamam`));const ul=el('ul');t.forEach(x=>{const li=el('li',x.done?'done':'');li.appendChild(el('b','',x.done?'✓':'○',{'aria-label':x.done?'Bitti':'Bekliyor'}));li.appendChild(el('span','',x.label));ul.appendChild(li)});b.appendChild(ul)}
+   return['Görevlere git',site('#plan?bolum=gorev')]}},
+ desks:{label:'Sıralar ve defterler',nodes:['notebooks','desks_front','desks_rest'],min:4,
+  panel(b){const d=get('ags_srs',{}),log=get('ags_srs_day',null),n=PUAN.queue(d,ymd(new Date()),log&&log.date===ymd(new Date())?log.new||0:0).length;
+   b.appendChild(el('p','',n?`Bugün ${n} tekrar kartı seni bekliyor.`:'Bugün tekrar kartı yok.'));return['Tekrara git',site('#konular?tekrar=1')]}},
+ shelf:{label:'Kitaplık',nodes:['bookshelf'],min:7,
+  panel(b){const r=get('ags_ozet_read',{})||{},read=OZETLER.filter(k=>r[k]).length,nx=OZETLER.find(k=>!r[k]);
+   b.appendChild(el('p','',`${OZETLER.length} konu özetinden ${read} tanesini okudun.`));if(nx)b.appendChild(el('p','mut','Sırada: '+topicName(nx)));return['Konulara git',site('#konular')]}},
+ globe:{label:'Küre',nodes:['globe'],min:8,
+  panel(b){b.appendChild(el('p','',FACTS[factI++%FACTS.length]));b.appendChild(el('p','mut','Yeni bilgi için küreye yine dokun.'));return['Konulara git',site('#konular')]}},
+ clock:{label:'Saat',nodes:['clock','clock_hour','clock_minute'],min:8,
+  panel(b){const d=new Date();b.appendChild(el('p','',`Saat ${pad(d.getHours())}:${pad(d.getMinutes())}. Bir odak oturumuna ne dersin?`));return['Odak sayacını aç',site('#plan?odak=1')]}},
+ board2:{label:'Pano',nodes:['bulletin'],min:9,
+  panel(b){const e=get('ags_badges',[]),have=ROZET.filter(n=>Array.isArray(e)&&e.includes(n));
+   b.appendChild(el('p','',`${ROZET.length} rozetten ${have.length} tanesi senin.`));if(have.length){const ul=el('ul');have.forEach(n=>{const li=el('li');li.appendChild(el('b','','★',{'aria-hidden':'true'}));li.appendChild(el('span','',n));ul.appendChild(li)});b.appendChild(ul)}
+   return['Rozetlere git',site('#netler?bolum=rozet')]}},
+ door:{label:'Kapı',nodes:['door'],min:0,
+  panel(b){b.appendChild(el('p','','Ders çalışmaya dönmek ister misin?'));return['Siteye dön',site('')]}}
+};
+
+/* ---------- Panel ---------- */
+let openKey=null,lastFocus=null;
+function openPanel(key){const o=OBJ[key];if(!o)return;if(!openKey)lastFocus=document.activeElement;openKey=key;
+ $('pTitle').textContent=o.label;const b=$('pBody');b.textContent='';const[t,h]=o.panel(b);const a=$('pGo');a.textContent=t;a.href=h;
+ $('panel').hidden=false;$('panel').scrollTop=0;document.body.classList.add('panel');if(o.tap)o.tap();a.focus({preventScroll:true});invalidate()}
+function closePanel(){if(!openKey)return;openKey=null;$('panel').hidden=true;document.body.classList.remove('panel');
+ if(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}else if(document.activeElement)document.activeElement.blur();invalidate()}
+$('pClose').onclick=closePanel;
+
+/* ---------- Yedek görünüm ---------- */
+let dead=false;
+function fail(why){if(dead)return;dead=true;console.warn('sinif:',why);closePanel();
+ ['load','joy','help','labels','keys'].forEach(i=>$(i).hidden=true);$('stage').textContent='';
+ $('failText').textContent='Üç boyutlu sınıf bu cihazda açılamadı. İşte sınıfının resmi:';const im=$('failImg');im.onerror=()=>{im.hidden=true};im.src=`sinif/${pad(STAGE)}.webp`;$('fail').hidden=false}
+
+let invalidate=()=>{};
+try{main()}catch(e){fail(e)}
+
+function main(){
+const T=window.T;if(!T)return fail('three yüklenemedi');
+let renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'})}catch(e){return fail(e)}
+renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.SRGBColorSpace;
+const canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');$('stage').appendChild(canvas);
+const scene=new T.Scene();scene.background=new T.Color(0x1c1712);
+const camera=new T.PerspectiveCamera(65,1,.05,60);camera.rotation.order='YXZ';
+const hour=new Date().getHours(),evening=hour>=18||hour<6;
+const EYE=1.5,RAD=.24,CELL=.15,SPEED=1.35;
+const me={x:0,z:0,yaw:0,pitch:-.06};let floorY=0,bounds=null,rects=[],grid=null,path=null,ready=false;
+const extra=[];/* sonradan atılacak (dispose) kaynaklar */
+const track=x=>{extra.push(x);return x};
+
+/* ---------- Çizim: yalnız bir şey değişince ---------- */
+let raf=0,last=0,lost=false;const frameTimes=[];let frames=0;
+invalidate=()=>{if(!raf&&ready&&!document.hidden&&!lost&&!dead)raf=requestAnimationFrame(frame)};
+function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;
+ /* dik ekranda yatay görüş çok daralmasın */
+ camera.fov=Math.min(82,Math.max(60,2*Math.atan(Math.tan(27*Math.PI/180)/camera.aspect)*180/Math.PI));camera.updateProjectionMatrix();invalidate()}
+function frame(now){raf=0;if(dead||lost||document.hidden)return;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;
+ const more=update(dt);const t0=performance.now();draw();frameTimes.push(performance.now()-t0);if(frameTimes.length>240)frameTimes.shift();frames++;
+ if(more)invalidate();else last=0}
+function draw(){aim();highlight();renderer.render(scene,camera);placeLabels()}
+
+/* ---------- Çarpışma ve yol ---------- */
+const free=(x,z)=>x>=bounds.minX+RAD&&x<=bounds.maxX-RAD&&z>=bounds.minZ+RAD&&z<=bounds.maxZ-RAD&&!rects.some(r=>x>r.minX-RAD&&x<r.maxX+RAD&&z>r.minZ-RAD&&z<r.maxZ+RAD);
+function buildGrid(){const nx=Math.ceil((bounds.maxX-bounds.minX)/CELL),nz=Math.ceil((bounds.maxZ-bounds.minZ)/CELL),a=new Uint8Array(nx*nz);
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)a[j*nx+i]=free(bounds.minX+(i+.5)*CELL,bounds.minZ+(j+.5)*CELL)?1:0;grid={nx,nz,a}}
+const cx=i=>bounds.minX+(i+.5)*CELL,cz=j=>bounds.minZ+(j+.5)*CELL;
+function nearestCell(x,z,from){let best=-1,bd=1e9;const{nx,nz,a}=grid;for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){if(!a[j*nx+i]||(from&&!from[j*nx+i]))continue;const d=(cx(i)-x)**2+(cz(j)-z)**2;if(d<bd){bd=d;best=j*nx+i}}return best}
+const clearLine=(a,b)=>{const n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.05)||1;for(let k=1;k<=n;k++)if(!free(a.x+(b.x-a.x)*k/n,a.z+(b.z-a.z)*k/n))return false;return true};
+function findPath(tx,tz){const{nx,nz,a}=grid;const s=nearestCell(me.x,me.z);if(s<0)return null;
+ /* A* yerine basit genişlik öncelikli en kısa yol (ızgara küçük) */
+ const cost=new Float32Array(nx*nz).fill(1e9),prev=new Int32Array(nx*nz).fill(-1),seen=new Uint8Array(nx*nz),open=[s];cost[s]=0;
+ while(open.length){let bi=0;for(let k=1;k<open.length;k++)if(cost[open[k]]<cost[open[bi]])bi=k;const c=open[bi];open[bi]=open[open.length-1];open.pop();if(seen[c])continue;seen[c]=1;
+  const i=c%nx,j=(c/nx)|0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=nx||jj>=nz)continue;const n=jj*nx+ii;if(!a[n]||seen[n])continue;if(di&&dj&&(!a[j*nx+ii]||!a[jj*nx+i]))continue;
+   const v=cost[c]+(di&&dj?1.414:1);if(v<cost[n]){cost[n]=v;prev[n]=c;open.push(n)}}}
+ const exact=free(tx,tz);let g=nearestCell(tx,tz,seen);if(g<0)return null;
+ const pts=[];for(let c=g;c>=0&&c!==s;c=prev[c])pts.unshift({x:cx(c%nx),z:cz((c/nx)|0)});
+ if(exact&&Math.hypot(cx(g%nx)-tx,cz((g/nx)|0)-tz)<CELL)pts.push({x:tx,z:tz});if(!pts.length)return null;
+ const out=[];let cur={x:me.x,z:me.z},k=0;while(k<pts.length){let m=pts.length-1;while(m>k&&!clearLine(cur,pts[m]))m--;out.push(pts[m]);cur=pts[m];k=m+1}return out}
+function walkTo(x,z){const p=findPath(x,z);if(!p)return false;
+ if(reduce){const end=p[p.length-1];$('fade').classList.add('on');setTimeout(()=>{me.x=end.x;me.z=end.z;invalidate();$('fade').classList.remove('on')},180);return true}
+ path=p;last=0;invalidate();return true}
+function step(dx,dz){const n=Math.ceil(Math.hypot(dx,dz)/.05)||1;for(let k=0;k<n;k++){if(free(me.x+dx/n,me.z))me.x+=dx/n;if(free(me.x,me.z+dz/n))me.z+=dz/n}}
+
+/* ---------- Hareket ---------- */
+const keys=new Set();let jx=0,jy=0;const anim=[];
+function update(dt){let more=false;
+ let f=(keys.has('up')?1:0)-(keys.has('down')?1:0)-jy,s=(keys.has('right')?1:0)-(keys.has('left')?1:0)+jx;
+ if(f||s){path=null;const l=Math.max(1,Math.hypot(f,s)),v=SPEED*dt/l,sn=Math.sin(me.yaw),cs=Math.cos(me.yaw);step((-sn*f+cs*s)*v,(-cs*f-sn*s)*v);more=true}
+ else if(path){let d=SPEED*dt;while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l<=d){me.x=p.x;me.z=p.z;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;d=0}}if(!path.length)path=null;else more=true}
+ for(let i=anim.length-1;i>=0;i--){if(anim[i](dt))more=true;else anim.splice(i,1)}
+ return more}
+
+/* ---------- Nesneler ---------- */
+const items={};/* key -> {nodes,box,mats,anchor} */
+const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
+const byName={};
+const keyOf=o=>{for(let p=o;p;p=p.parent){const k=p.userData&&p.userData.objKey;if(k)return k}return null};
+const ray=new T.Raycaster(),ndc=new T.Vector2();let targets=[];
+function aim(){camera.position.set(me.x,floorY+EYE,me.z);camera.rotation.set(me.pitch,me.yaw,0);camera.updateMatrixWorld()}
+function pick(x,y){aim();ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(targets,false)[0];return h?{key:keyOf(h.object),point:h.point,object:h.object}:null}
+let hover=null,near=null,litKey=null;
+function setLit(k){if(k===litKey)return;const tint=(key,on)=>{const it=items[key];if(it)it.mats.forEach(m=>{m.color.copy(m.userData.base);if(on)m.color.multiplyScalar(1.28)})};tint(litKey,false);tint(k,true);litKey=k}
+function highlight(){/* yakındaki ve bakılan nesne */
+ near=null;let bd=1.7;for(const k in items){if(k==='desks')continue;const a=items[k].anchor,dx=a.x-me.x,dz=a.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(-Math.sin(me.yaw)*dx-Math.cos(me.yaw)*dz)/(d||1)>.55){bd=d;near=k}}
+ setLit(hover||near)}
+const v3=new T.Vector3();let labelsOn=false;const labs={};let nearLab;
+function project(p){v3.copy(p).project(camera);return{x:(v3.x+1)/2*innerWidth,y:(1-v3.y)/2*innerHeight,front:v3.z<1&&v3.z>-1}}
+function placeLabels(){const used=[];
+ for(const k in labs){const L=labs[k],p=project(items[k].anchor);const vis=labelsOn&&!openKey&&p.front&&p.x>-20&&p.x<innerWidth+20&&p.y>-20&&p.y<innerHeight+20;L.hidden=!vis;if(!vis)continue;
+  const w=L.offsetWidth,x=Math.max(4,Math.min(innerWidth-w-4,p.x-w/2));let y=Math.max(60,Math.min(innerHeight-120,p.y-44));
+  for(let n=0;n<8;n++){const o=used.find(u=>x<u.x+u.w&&x+w>u.x&&Math.abs(y-u.y)<34);if(!o)break;y=o.y+35}
+  used.push({x,y,w});L.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
+ const k=!labelsOn&&!openKey?(hover||near):null;nearLab.hidden=!k;if(k){const p=project(items[k].anchor);if(!p.front){nearLab.hidden=true;return}nearLab.firstChild.textContent=OBJ[k].label;const w=nearLab.offsetWidth;nearLab.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x-w/2)))}px,${Math.round(Math.max(60,Math.min(innerHeight-120,p.y-44)))}px)`}}
+
+/* ---------- Girdi ---------- */
+let down=null,pending=null;
+canvas.addEventListener('pointerdown',e=>{pending=null;if(document.activeElement&&$('keys').contains(document.activeElement))document.activeElement.blur();if(!ready||e.button>0||down)return;down={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
+canvas.addEventListener('pointermove',e=>{if(down&&e.pointerId===down.id){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;
+   if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)down.moved=true;
+   if(down.moved){canvas.classList.add('drag');/* parmak sahneyi sürükler */const k=camera.fov/innerHeight*Math.PI/180;me.yaw+=dx*k*1.15;me.pitch=Math.max(-.75,Math.min(.6,me.pitch+dy*k*1.15));invalidate()}}
+ else if(e.pointerType==='mouse'&&ready)hoverAt(e.clientX,e.clientY)});
+const up=e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;canvas.classList.remove('drag');
+ if(e.type==='pointerup'&&!d.moved&&performance.now()-d.t<600)pending={x:d.x,y:d.y}};
+/* dokunuş 'click' ile işlenir: pointerup'ta açılan panel aynı dokunuşun tıklamasını üstüne almasın */
+canvas.addEventListener('click',()=>{const t=pending;pending=null;if(t)tap(t.x,t.y)});
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+let hoverT=0,hx=0,hy=0;
+function hoverAt(x,y){hx=x;hy=y;if(hoverT)return;hoverT=setTimeout(()=>{hoverT=0;if(down)return;const h=pick(hx,hy),k=h&&h.key&&items[h.key]?h.key:null;canvas.classList.toggle('over',!!k);if(k!==hover){hover=k;invalidate()}},90)}
+function tap(x,y){const h=pick(x,y);if(h&&h.key&&items[h.key]){path=null;openPanel(h.key);return}
+ closePanel();
+ /* yere dokunma: görünen noktaya, eşyaya gelirse yanına yürü */
+ if(h){walkTo(h.point.x,h.point.z);return}
+ const hitY=(floorY-ray.ray.origin.y)/ray.ray.direction.y;if(hitY>0)walkTo(ray.ray.origin.x+ray.ray.direction.x*hitY,ray.ray.origin.z+ray.ray.direction.z*hitY)}
+const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();return}if(e.ctrlKey||e.metaKey||e.altKey)return;const k=KEYS[e.code];if(!k||!ready)return;e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();invalidate()});
+addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)keys.delete(k)});
+const still=()=>{keys.clear();jx=jy=0;down=null;joyId=null;knob.style.transform=''};
+addEventListener('blur',()=>still());
+const joy=$('joy'),knob=joy.firstChild;let joyId=null;
+function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=34;if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=Math.abs(dx)<5?0:dx/m;jy=Math.abs(dy)<5?0:dy/m;invalidate()}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;last=0;closePanel();try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>joy.addEventListener(n,()=>{joyId=null;jx=jy=0;knob.style.transform=''}));
+/* sayfa kaymasın, yakınlaşmasın */
+['gesturestart','gesturechange','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#panel')||e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey||!e.target.closest('#panel'))e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){still();path=null;cancelAnimationFrame(raf);raf=0}else{last=0;clockSet();if(openKey==='teacher'||openKey==='desks')openPanel(openKey);invalidate()}});
+let lostT=0;
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;lostT=setTimeout(()=>{if(lost)fail('grafik bağlamı kayboldu')},5000)});
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;clearTimeout(lostT);invalidate()});
+
+/* ---------- Saat ---------- */
+let clockSet=()=>{},clockT=0;
+
+/* ---------- Yükleme ---------- */
+const prog={model:0,shell:0};const bar=()=>{$('loadBar').style.width=Math.round((prog.model*.75+prog.shell*.25)*100)+'%'};
+const loadGlb=()=>new Promise((res,rej)=>new T.GLTFLoader().load('sinif3d/room.glb',res,e=>{if(e.total){prog.model=Math.min(1,e.loaded/e.total);$('loadText').textContent='Sınıf hazırlanıyor… %'+Math.round(prog.model*100)}else $('loadText').textContent=`Sınıf hazırlanıyor… ${(e.loaded/1048576).toFixed(1)} MB`;bar()},rej));
+const loadShell=()=>new Promise(res=>new T.TextureLoader().load(`sinif3d/shell_${pad(STAGE)}.webp`,t=>{t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());prog.shell=1;bar();res(t)},undefined,()=>res(null)));
+const loadCol=()=>fetch('sinif3d/colliders.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const fontReady=(window.FontFace?new FontFace('Tebesir',"url('vendor/caveat-tr.woff')",{weight:'400 700'}).load().then(f=>document.fonts.add(f)):Promise.resolve()).catch(()=>{});
+Promise.all([loadGlb(),loadShell(),loadCol(),fontReady]).then(([gltf,shell,col])=>{try{setup(gltf,shell,col)}catch(e){fail(e)}},e=>fail(e));
+
+/* colliders.json: farklı yazımlara dayanıklı okuma */
+function rect(r){if(!r)return null;if(Array.isArray(r))return r.length===4?{minX:Math.min(r[0],r[2]),minZ:Math.min(r[1],r[3]),maxX:Math.max(r[0],r[2]),maxZ:Math.max(r[1],r[3])}:null;
+ const n=(...k)=>{for(const x of k)if(typeof r[x]==='number')return r[x]};
+ let a=n('minX','xmin','x0','min_x'),b=n('minZ','zmin','z0','min_z'),c=n('maxX','xmax','x1','max_x'),d=n('maxZ','zmax','z1','max_z');
+ if(a==null&&Array.isArray(r.min)&&Array.isArray(r.max)){a=r.min[0];b=r.min[r.min.length-1];c=r.max[0];d=r.max[r.max.length-1]}
+ if(a==null&&Array.isArray(r.x)&&Array.isArray(r.z)){a=r.x[0];c=r.x[1];b=r.z[0];d=r.z[1]}
+ if(a==null&&n('x')!=null&&n('w','width')!=null){const w=n('w','width'),h=n('d','depth','h');a=r.x-w/2;c=r.x+w/2;b=r.z-h/2;d=r.z+h/2}
+ return[a,b,c,d].every(Number.isFinite)?{minX:Math.min(a,c),maxX:Math.max(a,c),minZ:Math.min(b,d),maxZ:Math.max(b,d)}:null}
+const stageFrom=u=>{const a=+(u.stage??u.s0??u.min_stage??0),b=+(u.stage_max??u.stageMax??u.until??u.s1??99);return STAGE>=a&&STAGE<=b};
+const xz=p=>Array.isArray(p)?{x:p[0],z:p[p.length-1]}:p&&Number.isFinite(p.x)?{x:p.x,z:p.z}:null;
+
+function setup(gltf,shellTex,col){
+ const root=gltf.scene;scene.add(root);
+ root.traverse(o=>{if(o.userData&&!stageFrom(o.userData))o.visible=false;if(o.name&&!byName[o.name])byName[o.name]=o});
+ root.updateMatrixWorld(true);
+ /* kabuk dokusu: yalnız bu aşamanınki */
+ const shell=byName.shell;
+ if(shell&&shellTex){track(shellTex);shell.traverse(o=>{if(o.isMesh){const old=o.material;o.material=old.clone();if(old.map&&old.map!==shellTex)old.map.dispose();old.dispose();o.material.map=shellTex;o.material.color.set(0xffffff);o.material.needsUpdate=true}})}
+ const shellBox=new T.Box3().setFromObject(shell||root);
+ /* zemin, engeller, başlangıç */
+ col=col||{};bounds=rect(col.floor&&col.floor.bounds||col.bounds||col.floor)||{minX:shellBox.min.x+.1,maxX:shellBox.max.x-.1,minZ:shellBox.min.z+.1,maxZ:shellBox.max.z-.1};
+ floorY=+((col.floor&&col.floor.y)??col.floorY??col.floor_y??0)||0;
+ rects=(col.colliders||col.rects||col.rectangles||col.boxes||[]).filter(r=>r&&stageFrom(r)).map(r=>rect(r.rect||r)).filter(Boolean);
+ buildGrid();
+ /* dokunulabilir nesneler */
+ const center=shellBox.getCenter(new T.Vector3());
+ for(const key in OBJ){const def=OBJ[key];if(STAGE<def.min)continue;const nodes=def.nodes.map(n=>byName[n]).filter(n=>n&&shown(n));if(!nodes.length)continue;
+  const box=new T.Box3(),mats=[];nodes.forEach(n=>{n.userData.objKey=key;box.expandByObject(n)});
+  const seenM=new Map();nodes.forEach(n=>n.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){let m=seenM.get(o.material);if(!m){m=o.material.clone();seenM.set(o.material,m);mats.push(m)}o.material=m}}));
+  const anchor=box.getCenter(new T.Vector3());anchor.y=key==='door'?floorY+1.6:key==='desks'?floorY+1:Math.min(box.max.y+.08,floorY+2.6);
+  items[key]={nodes,box,mats,anchor}}
+ /* kara tahta yazısı */
+ const bs=byName.board_surface||byName.board;if(bs&&shown(bs)&&STAGE>=2)chalk(bs,center);
+ /* akşam: sıcak, biraz koyu renk çarpanı + tavan lambaları */
+ const grade=evening?new T.Color().setRGB(.86,.74,.62,T.SRGBColorSpace):new T.Color(1,1,1);
+ const all=new Set();scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>all.add(m))});
+ all.forEach(m=>{if(!m.color)return;if(!m.userData.lamp)m.color.multiply(grade);m.userData=Object.assign({},m.userData,{base:m.color.clone()})});
+ if(evening)lamps(shellBox);
+ targets=[];root.traverse(o=>{if(o.isMesh&&shown(o))targets.push(o)});
+ /* saat */
+ const clock=byName.clock;
+ if(clock&&shown(clock)){const nrm=facing(new T.Box3().setFromObject(clock),center);
+  const hands=['clock_hour','clock_minute'].map(n=>byName[n]).map(h=>{if(!h)return null;const pq=h.parent.getWorldQuaternion(new T.Quaternion()).invert();return{h,axis:nrm.clone().applyQuaternion(pq).normalize(),base:h.quaternion.clone()}});
+  let shownMin=-1;clockSet=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();if(m===shownMin)return;shownMin=m;
+   const ang=[(m%720)/720,(m%60)/60];hands.forEach((x,i)=>{if(x)x.h.quaternion.copy(new T.Quaternion().setFromAxisAngle(x.axis,-ang[i]*Math.PI*2).multiply(x.base))});invalidate()};
+  clockSet();clockT=setInterval(()=>{if(!document.hidden)clockSet()},5000)}
+ /* küre dönüşü */
+ if(items.globe&&!reduce){const g=byName.globe_ball||byName.globe,c=new T.Box3().setFromObject(g).getCenter(new T.Vector3());let left=0;
+  const up=new T.Vector3(0,1,0).applyQuaternion(g.parent.getWorldQuaternion(new T.Quaternion()).invert()).normalize();const local=g.parent.worldToLocal(c.clone());
+  OBJ.globe.tap=()=>{const idle=left<=0;left=Math.PI*2;if(idle){last=0;anim.push(dt=>{const a=Math.min(left,dt*4.2);left-=a;g.position.sub(local).applyAxisAngle(up,a).add(local);g.rotateOnAxis(up.clone().applyQuaternion(g.quaternion.clone().invert()),a);return left>0})}}}
+ /* başlangıç konumu ve bakış */
+ const st=col.start||{},p=xz(st.position||st.pos||st)||{x:(bounds.minX+bounds.maxX)/2,z:bounds.maxZ-.8};me.x=p.x;me.z=p.z;
+ const look=st.look||st.lookAt||st.target,lp=xz(look);
+ if(Number.isFinite(st.yaw))me.yaw=st.yaw;else if(lp){me.yaw=Math.atan2(-(lp.x-me.x),-(lp.z-me.z));if(Array.isArray(look)&&look.length===3)me.pitch=Math.atan2(look[1]-(floorY+EYE),Math.hypot(lp.x-me.x,lp.z-me.z))}
+ if(!free(me.x,me.z)){const c=nearestCell(me.x,me.z);if(c>=0){me.x=cx(c%grid.nx);me.z=cz((c/grid.nx)|0)}}
+ /* etiketler ve klavye listesi */
+ for(const key in items){const b=el('button','lab',null,{type:'button',tabindex:'-1','data-o':key});b.appendChild(el('span','',OBJ[key].label));b.hidden=true;b.onclick=()=>openPanel(key);$('labels').appendChild(b);labs[key]=b;
+  const k=el('button','',OBJ[key].label,{type:'button','data-o':key});k.onclick=()=>openPanel(key);$('keys').appendChild(k)}
+ nearLab=el('div','lab near');nearLab.appendChild(el('span',''));nearLab.hidden=true;$('labels').appendChild(nearLab);
+ $('help').hidden=false;$('help').onclick=()=>{labelsOn=!labelsOn;$('help').setAttribute('aria-pressed',String(labelsOn));closePanel();invalidate()};
+ joy.hidden=!coarse;$('load').hidden=true;ready=true;resize()}
+
+/* kutunun en ince ekseni = yüzey yönü (oda içine bakan) */
+function facing(box,center){const s=box.getSize(new T.Vector3()),c=box.getCenter(new T.Vector3());const a=s.x<s.z?'x':'z',n=new T.Vector3();n[a]=Math.sign(center[a]-c[a])||1;return n}
+function chalk(node,center){const box=new T.Box3().setFromObject(node),n=facing(box,center),s=box.getSize(new T.Vector3()),c=box.getCenter(new T.Vector3());
+ const w=(n.x?s.z:s.x)*.9,h=s.y*.84,cv=document.createElement('canvas');cv.width=1024;cv.height=Math.round(1024*h/w);const g=cv.getContext('2d');const H=cv.height;
+ const font=px=>`600 ${px}px Tebesir, "Comic Sans MS", cursive`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(246,244,236,.95)';
+ const wrap=(text,px,max)=>{g.font=font(px);const out=[''];text.split(' ').forEach(wd=>{const t=out[out.length-1]?out[out.length-1]+' '+wd:wd;if(g.measureText(t).width>max&&out[out.length-1])out.push(wd);else out[out.length-1]=t});return out};
+ let lines;
+ if(STAGE>=PUAN.LAST)lines=[['Hoş geldiniz',H*.3],[(userName?userName+' ':'')+'Öğretmen',H*.26]];
+ else{let px=H*.2,t;do{t=wrap(todayTopic(),px,900);px-=4}while(t.length*px*1.15>H*.62&&px>28);lines=[['Bugünün konusu',H*.13],...t.map(x=>[x,px])]}
+ const tot=lines.reduce((a,l)=>a+l[1]*1.2,0);let y=(H-tot)/2;
+ lines.forEach(([t,px],i)=>{g.font=font(px);const m=g.measureText(t).width;g.fillText(t,512,y+px*.6,960);
+  if(STAGE<PUAN.LAST&&i===0){g.fillRect(512-Math.min(m,960)/2,y+px*1.15,Math.min(m,960),3)}y+=px*1.2});
+ const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+ const mesh=new T.Mesh(track(new T.PlaneGeometry(w,h)),track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false})));
+ mesh.position.copy(c);const a=n.x?'x':'z';mesh.position[a]=(n[a]>0?box.max[a]:box.min[a])+n[a]*.012;mesh.rotation.y=Math.atan2(n.x,n.z);mesh.userData.objKey='board';mesh.name='chalk_canvas';scene.add(mesh)}
+/* akşam lambaları: tavana yakın yumuşak ışık lekeleri */
+function lamps(b){const cv=document.createElement('canvas');cv.width=64;cv.height=128;const g=cv.getContext('2d');g.setTransform(1,0,0,2,0,0);const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,232,180,.95)');r.addColorStop(.35,'rgba(255,205,130,.4)');r.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+ const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;const geo=track(new T.PlaneGeometry(.75,1.7)),mat=track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));mat.userData.lamp=true;
+ const w=b.max.x-b.min.x,d=b.max.z-b.min.z,named=[];scene.traverse(o=>{if(/^(ceiling_)?lamp/i.test(o.name))named.push(new T.Box3().setFromObject(o).getCenter(new T.Vector3()))});
+ const spots=named.length?named:[[.3,.375],[.7,.375],[.3,.7],[.7,.7]].map(([u,v])=>new T.Vector3(b.min.x+w*u,0,b.max.z-d*v));
+ spots.forEach(p=>{const m=new T.Mesh(geo,mat);m.rotation.x=Math.PI/2;m.position.set(p.x,Math.min(b.max.y,floorY+3.2)-.09,p.z);scene.add(m)})}
+
+/* ---------- Kapanış ---------- */
+addEventListener('pagehide',e=>{still();if(e.persisted)return;dead=true;cancelAnimationFrame(raf);clearInterval(clockT);
+ scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}});extra.forEach(x=>x.dispose&&x.dispose());renderer.dispose()});
+
+/* test ve ölçüm için */
+window.__oda={stage:STAGE,evening,get ready(){return ready},get pos(){return{...me}},set(p){Object.assign(me,p);path=null;invalidate()},free:(x,z)=>free(x,z),walkTo,get walking(){return!!path},
+ get frames(){return frames},frameTimes,objects:()=>Object.keys(items),open:openPanel,get panel(){return openKey},screen:k=>(aim(),project(items[k].box.getCenter(new T.Vector3()))),project:(x,y,z)=>(aim(),project(new T.Vector3(x,y,z))),pick:(x,y)=>{const h=pick(x,y);return h&&{key:h.key,name:h.object.name}},
+ visible:n=>!!byName[n]&&shown(byName[n]),node:n=>byName[n],info:()=>renderer.info,lose:()=>{const x=renderer.getContext().getExtension('WEBGL_lose_context');x&&x.loseContext();return x},rects:()=>rects,bounds:()=>bounds,
+ bench(n){const a=[];const gl=renderer.getContext(),px=new Uint8Array(4);for(let i=0;i<n;i++){me.yaw+=.05;const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a.push(performance.now()-t)}me.yaw-=.05*n;draw();return a}};
+}
+
+}
+</script>
+</body>
+</html>
