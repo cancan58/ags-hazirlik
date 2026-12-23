@@ -2,6 +2,14 @@
  "units": "m",
  "up": "y",
  "yawNote": "yaw about +y; 0 faces +z",
+ "rig": {
+  "bind": "all six are bound STANDING; every bone has identity rotation in bind: local axes = character axes (+x = character's left, +y up, +z forward)",
+  "boneNames": "GLTFLoader strips ':' from node names: bone.name is e.g. 'busehips'; the original 'buse:hips' is bone.userData.name",
+  "poses": "apply 'sit' at start to every pupil. sit/stand/raise/rest: rotations are local quaternions [x,y,z,w], positions local translations. raise/rest touch only the raising arm and lie on top of sit. Standing up: slerp/lerp sit->stand while moving the root node from seat.position to standSpot.position",
+  "chains": "bones[i] points to bones[i+1]; the last one points to 'tip' (offset in its local frame). parent is the bone the chain hangs from",
+  "capsules": "a,b are offsets from the bone's joint in its local frame",
+  "meshes": "<id>_body and <id>_head are SkinnedMesh (head has morphs blink, talk); <id>_shadow and props (pencil, paper) are not skinned"
+ },
  "people": {
   "buse": {
    "name": "Buse",
@@ -14,18 +22,19 @@
    ],
    "headCenter": [
     5.12,
-    1.386,
+    1.3857,
     -7.12
    ],
-   "headNode": "buse_head",
+   "headBone": "buse:head",
+   "neckBone": "buse:neck",
    "pose": "standing",
    "seated": false,
    "facing": {
     "yaw": -0.2443,
     "dir": [
-     -0.242,
+     -0.2419,
      0.0,
-     0.97
+     0.9703
     ]
    },
    "maxHeadTurn": 0.6,
@@ -37,30 +46,679 @@
    },
    "bubbleAnchor": [
     5.12,
-    1.651,
+    1.6604,
     -7.12
    ],
-   "triangles": 15063,
-   "origin": "floor between the feet; at rotation 0 the node faces +z",
-   "walkable": true,
-   "legNodes": {
-    "left": "buse_leg_l",
-    "right": "buse_leg_r",
-    "pivotHeight": 0.6,
-    "swingAxis": "x",
-    "maxSwingRad": 0.35
+   "triangles": 19676,
+   "bones": [
+    "buse:hips",
+    "buse:spine",
+    "buse:chest",
+    "buse:neck",
+    "buse:head",
+    "buse:shoulder_l",
+    "buse:upperarm_l",
+    "buse:forearm_l",
+    "buse:hand_l",
+    "buse:shoulder_r",
+    "buse:upperarm_r",
+    "buse:forearm_r",
+    "buse:hand_r",
+    "buse:thigh_l",
+    "buse:shin_l",
+    "buse:foot_l",
+    "buse:toe_l",
+    "buse:thigh_r",
+    "buse:shin_r",
+    "buse:foot_r",
+    "buse:toe_r",
+    "buse:skirt_0_0",
+    "buse:skirt_0_1",
+    "buse:skirt_0_2",
+    "buse:skirt_1_0",
+    "buse:skirt_1_1",
+    "buse:skirt_1_2",
+    "buse:skirt_2_0",
+    "buse:skirt_2_1",
+    "buse:skirt_2_2",
+    "buse:skirt_3_0",
+    "buse:skirt_3_1",
+    "buse:skirt_3_2",
+    "buse:skirt_4_0",
+    "buse:skirt_4_1",
+    "buse:skirt_4_2",
+    "buse:skirt_5_0",
+    "buse:skirt_5_1",
+    "buse:skirt_5_2",
+    "buse:skirt_6_0",
+    "buse:skirt_6_1",
+    "buse:skirt_6_2",
+    "buse:skirt_7_0",
+    "buse:skirt_7_1",
+    "buse:skirt_7_2",
+    "buse:hair_b1_0",
+    "buse:hair_b1_1",
+    "buse:hair_b1_2",
+    "buse:hair_b1_3",
+    "buse:hair_b2_0",
+    "buse:hair_b2_1",
+    "buse:hair_b2_2",
+    "buse:hair_b2_3",
+    "buse:hair_b3_0",
+    "buse:hair_b3_1",
+    "buse:hair_b3_2",
+    "buse:hair_b3_3",
+    "buse:hair_b4_0",
+    "buse:hair_b4_1",
+    "buse:hair_b4_2",
+    "buse:hair_b4_3",
+    "buse:hair_b5_0",
+    "buse:hair_b5_1",
+    "buse:hair_b5_2",
+    "buse:hair_b5_3",
+    "buse:hair_f1_0",
+    "buse:hair_f1_1",
+    "buse:hair_f1_2",
+    "buse:hair_f2_0",
+    "buse:hair_f2_1",
+    "buse:hair_f2_2"
+   ],
+   "parents": {
+    "buse:hips": null,
+    "buse:spine": "buse:hips",
+    "buse:chest": "buse:spine",
+    "buse:neck": "buse:chest",
+    "buse:head": "buse:neck",
+    "buse:shoulder_l": "buse:chest",
+    "buse:upperarm_l": "buse:shoulder_l",
+    "buse:forearm_l": "buse:upperarm_l",
+    "buse:hand_l": "buse:forearm_l",
+    "buse:shoulder_r": "buse:chest",
+    "buse:upperarm_r": "buse:shoulder_r",
+    "buse:forearm_r": "buse:upperarm_r",
+    "buse:hand_r": "buse:forearm_r",
+    "buse:thigh_l": "buse:hips",
+    "buse:shin_l": "buse:thigh_l",
+    "buse:foot_l": "buse:shin_l",
+    "buse:toe_l": "buse:foot_l",
+    "buse:thigh_r": "buse:hips",
+    "buse:shin_r": "buse:thigh_r",
+    "buse:foot_r": "buse:shin_r",
+    "buse:toe_r": "buse:foot_r",
+    "buse:skirt_0_0": "buse:hips",
+    "buse:skirt_0_1": "buse:skirt_0_0",
+    "buse:skirt_0_2": "buse:skirt_0_1",
+    "buse:skirt_1_0": "buse:hips",
+    "buse:skirt_1_1": "buse:skirt_1_0",
+    "buse:skirt_1_2": "buse:skirt_1_1",
+    "buse:skirt_2_0": "buse:hips",
+    "buse:skirt_2_1": "buse:skirt_2_0",
+    "buse:skirt_2_2": "buse:skirt_2_1",
+    "buse:skirt_3_0": "buse:hips",
+    "buse:skirt_3_1": "buse:skirt_3_0",
+    "buse:skirt_3_2": "buse:skirt_3_1",
+    "buse:skirt_4_0": "buse:hips",
+    "buse:skirt_4_1": "buse:skirt_4_0",
+    "buse:skirt_4_2": "buse:skirt_4_1",
+    "buse:skirt_5_0": "buse:hips",
+    "buse:skirt_5_1": "buse:skirt_5_0",
+    "buse:skirt_5_2": "buse:skirt_5_1",
+    "buse:skirt_6_0": "buse:hips",
+    "buse:skirt_6_1": "buse:skirt_6_0",
+    "buse:skirt_6_2": "buse:skirt_6_1",
+    "buse:skirt_7_0": "buse:hips",
+    "buse:skirt_7_1": "buse:skirt_7_0",
+    "buse:skirt_7_2": "buse:skirt_7_1",
+    "buse:hair_b1_0": "buse:head",
+    "buse:hair_b1_1": "buse:hair_b1_0",
+    "buse:hair_b1_2": "buse:hair_b1_1",
+    "buse:hair_b1_3": "buse:hair_b1_2",
+    "buse:hair_b2_0": "buse:head",
+    "buse:hair_b2_1": "buse:hair_b2_0",
+    "buse:hair_b2_2": "buse:hair_b2_1",
+    "buse:hair_b2_3": "buse:hair_b2_2",
+    "buse:hair_b3_0": "buse:head",
+    "buse:hair_b3_1": "buse:hair_b3_0",
+    "buse:hair_b3_2": "buse:hair_b3_1",
+    "buse:hair_b3_3": "buse:hair_b3_2",
+    "buse:hair_b4_0": "buse:head",
+    "buse:hair_b4_1": "buse:hair_b4_0",
+    "buse:hair_b4_2": "buse:hair_b4_1",
+    "buse:hair_b4_3": "buse:hair_b4_2",
+    "buse:hair_b5_0": "buse:head",
+    "buse:hair_b5_1": "buse:hair_b5_0",
+    "buse:hair_b5_2": "buse:hair_b5_1",
+    "buse:hair_b5_3": "buse:hair_b5_2",
+    "buse:hair_f1_0": "buse:head",
+    "buse:hair_f1_1": "buse:hair_f1_0",
+    "buse:hair_f1_2": "buse:hair_f1_1",
+    "buse:hair_f2_0": "buse:head",
+    "buse:hair_f2_1": "buse:hair_f2_0",
+    "buse:hair_f2_2": "buse:hair_f2_1"
    },
-   "armNode": {
-    "right": "buse_arm_r",
-    "pivot": [
-     -0.138,
-     1.178,
-     -0.012
-    ],
-    "swingAxis": "x",
-    "maxSwingRad": 0.35,
-    "holds": "chalk"
-   }
+   "chains": [
+    {
+     "name": "buse:skirt_0",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_0_0",
+      "buse:skirt_0_1",
+      "buse:skirt_0_2"
+     ],
+     "tip": [
+      0.0,
+      -0.185,
+      0.0318
+     ],
+     "lengths": [
+      0.1712,
+      0.1826,
+      0.1877
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_1",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_1_0",
+      "buse:skirt_1_1",
+      "buse:skirt_1_2"
+     ],
+     "tip": [
+      0.0133,
+      -0.185,
+      0.0225
+     ],
+     "lengths": [
+      0.1709,
+      0.1815,
+      0.1868
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_2",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_2_0",
+      "buse:skirt_2_1",
+      "buse:skirt_2_2"
+     ],
+     "tip": [
+      0.0188,
+      -0.185,
+      0.0
+     ],
+     "lengths": [
+      0.1706,
+      0.1804,
+      0.186
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_3",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_3_0",
+      "buse:skirt_3_1",
+      "buse:skirt_3_2"
+     ],
+     "tip": [
+      0.0133,
+      -0.185,
+      -0.0225
+     ],
+     "lengths": [
+      0.1709,
+      0.1815,
+      0.1868
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_4",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_4_0",
+      "buse:skirt_4_1",
+      "buse:skirt_4_2"
+     ],
+     "tip": [
+      0.0,
+      -0.185,
+      -0.0318
+     ],
+     "lengths": [
+      0.1712,
+      0.1826,
+      0.1877
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_5",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_5_0",
+      "buse:skirt_5_1",
+      "buse:skirt_5_2"
+     ],
+     "tip": [
+      -0.0133,
+      -0.185,
+      -0.0225
+     ],
+     "lengths": [
+      0.1709,
+      0.1815,
+      0.1868
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_6",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_6_0",
+      "buse:skirt_6_1",
+      "buse:skirt_6_2"
+     ],
+     "tip": [
+      -0.0188,
+      -0.185,
+      -0.0
+     ],
+     "lengths": [
+      0.1706,
+      0.1804,
+      0.186
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:skirt_7",
+     "kind": "skirt",
+     "parent": "buse:hips",
+     "bones": [
+      "buse:skirt_7_0",
+      "buse:skirt_7_1",
+      "buse:skirt_7_2"
+     ],
+     "tip": [
+      -0.0133,
+      -0.185,
+      0.0225
+     ],
+     "lengths": [
+      0.1709,
+      0.1815,
+      0.1868
+     ],
+     "stiffness": 0.22,
+     "drag": 0.3,
+     "gravity": 0.8,
+     "radius": 0.012
+    },
+    {
+     "name": "buse:hair_b1",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_b1_0",
+      "buse:hair_b1_1",
+      "buse:hair_b1_2",
+      "buse:hair_b1_3"
+     ],
+     "tip": [
+      0.0069,
+      -0.0819,
+      -0.0062
+     ],
+     "lengths": [
+      0.0829,
+      0.0824,
+      0.0792,
+      0.0825
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_b2",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_b2_0",
+      "buse:hair_b2_1",
+      "buse:hair_b2_2",
+      "buse:hair_b2_3"
+     ],
+     "tip": [
+      -0.0064,
+      -0.0944,
+      -0.0043
+     ],
+     "lengths": [
+      0.0938,
+      0.0963,
+      0.0919,
+      0.0947
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_b3",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_b3_0",
+      "buse:hair_b3_1",
+      "buse:hair_b3_2",
+      "buse:hair_b3_3"
+     ],
+     "tip": [
+      -0.0024,
+      -0.0994,
+      -0.009
+     ],
+     "lengths": [
+      0.0996,
+      0.1084,
+      0.1034,
+      0.0998
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_b4",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_b4_0",
+      "buse:hair_b4_1",
+      "buse:hair_b4_2",
+      "buse:hair_b4_3"
+     ],
+     "tip": [
+      -0.002,
+      -0.0914,
+      -0.0068
+     ],
+     "lengths": [
+      0.0937,
+      0.0905,
+      0.0957,
+      0.0917
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_b5",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_b5_0",
+      "buse:hair_b5_1",
+      "buse:hair_b5_2",
+      "buse:hair_b5_3"
+     ],
+     "tip": [
+      -0.0041,
+      -0.0809,
+      -0.0046
+     ],
+     "lengths": [
+      0.083,
+      0.0828,
+      0.0849,
+      0.0811
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_f1",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_f1_0",
+      "buse:hair_f1_1",
+      "buse:hair_f1_2"
+     ],
+     "tip": [
+      0.0092,
+      -0.0752,
+      -0.0055
+     ],
+     "lengths": [
+      0.0693,
+      0.0849,
+      0.0759
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    },
+    {
+     "name": "buse:hair_f2",
+     "kind": "hair",
+     "parent": "buse:head",
+     "bones": [
+      "buse:hair_f2_0",
+      "buse:hair_f2_1",
+      "buse:hair_f2_2"
+     ],
+     "tip": [
+      0.0135,
+      -0.0985,
+      0.0121
+     ],
+     "lengths": [
+      0.0698,
+      0.0873,
+      0.1001
+     ],
+     "stiffness": 0.1,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.014
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "buse:head",
+     "a": [
+      0.0,
+      0.1137,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1137,
+      0.012
+     ],
+     "radius": 0.122
+    },
+    {
+     "bone": "buse:chest",
+     "a": [
+      -0.045,
+      -0.03,
+      -0.002
+     ],
+     "b": [
+      -0.045,
+      0.07,
+      -0.006
+     ],
+     "radius": 0.082
+    },
+    {
+     "bone": "buse:chest",
+     "a": [
+      0.045,
+      -0.03,
+      -0.002
+     ],
+     "b": [
+      0.045,
+      0.07,
+      -0.006
+     ],
+     "radius": 0.082
+    },
+    {
+     "bone": "buse:chest",
+     "a": [
+      -0.12,
+      0.07,
+      -0.006
+     ],
+     "b": [
+      0.12,
+      0.07,
+      -0.006
+     ],
+     "radius": 0.056
+    },
+    {
+     "bone": "buse:spine",
+     "a": [
+      0.0,
+      -0.03,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "radius": 0.095
+    },
+    {
+     "bone": "buse:hips",
+     "a": [
+      -0.045,
+      -0.005,
+      0.0
+     ],
+     "b": [
+      0.045,
+      -0.005,
+      0.0
+     ],
+     "radius": 0.096
+    },
+    {
+     "bone": "buse:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.001,
+      -0.37,
+      0.0
+     ],
+     "radius": 0.052
+    },
+    {
+     "bone": "buse:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.001,
+      -0.36,
+      -0.002
+     ],
+     "radius": 0.038
+    },
+    {
+     "bone": "buse:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.001,
+      -0.37,
+      0.0
+     ],
+     "radius": 0.052
+    },
+    {
+     "bone": "buse:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.001,
+      -0.36,
+      -0.002
+     ],
+     "radius": 0.038
+    }
+   ],
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "armFree": "right",
+   "armHolding": "left (book; keep still or move very little)",
+   "hipHeight": 0.8,
+   "thigh": 0.37,
+   "shin": 0.36,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "buse_shadow"
   },
   "ogrenci_1": {
    "name": "Elif",
@@ -69,22 +727,23 @@
    "position": [
     4.17,
     0.0,
-    -4.374
+    -4.3739
    ],
    "headCenter": [
-    4.17,
-    0.957,
-    -4.379
+    4.1769,
+    0.9521,
+    -4.376
    ],
-   "headNode": "ogrenci_1_head",
+   "headBone": "ogrenci_1:head",
+   "neckBone": "ogrenci_1:neck",
    "pose": "seated",
    "seated": true,
    "facing": {
     "yaw": -3.1158,
     "dir": [
-     -0.026,
+     -0.0258,
      0.0,
-     -1.0
+     -0.9997
     ]
    },
    "maxHeadTurn": 0.6,
@@ -95,46 +754,517 @@
     "maxZ": -4.158
    },
    "bubbleAnchor": [
-    4.17,
-    1.225,
-    -4.379
+    4.1769,
+    1.2202,
+    -4.376
    ],
-   "triangles": 6783,
-   "armNodes": {
-    "rest": "ogrenci_1_arm_rest",
-    "up": "ogrenci_1_arm_up",
-    "defaultVisible": "rest"
+   "triangles": 8892,
+   "bones": [
+    "ogrenci_1:hips",
+    "ogrenci_1:spine",
+    "ogrenci_1:chest",
+    "ogrenci_1:neck",
+    "ogrenci_1:head",
+    "ogrenci_1:shoulder_l",
+    "ogrenci_1:upperarm_l",
+    "ogrenci_1:forearm_l",
+    "ogrenci_1:hand_l",
+    "ogrenci_1:shoulder_r",
+    "ogrenci_1:upperarm_r",
+    "ogrenci_1:forearm_r",
+    "ogrenci_1:hand_r",
+    "ogrenci_1:thigh_l",
+    "ogrenci_1:shin_l",
+    "ogrenci_1:foot_l",
+    "ogrenci_1:toe_l",
+    "ogrenci_1:thigh_r",
+    "ogrenci_1:shin_r",
+    "ogrenci_1:foot_r",
+    "ogrenci_1:toe_r",
+    "ogrenci_1:hair_p1_0",
+    "ogrenci_1:hair_p1_1",
+    "ogrenci_1:hair_p1_2"
+   ],
+   "parents": {
+    "ogrenci_1:hips": null,
+    "ogrenci_1:spine": "ogrenci_1:hips",
+    "ogrenci_1:chest": "ogrenci_1:spine",
+    "ogrenci_1:neck": "ogrenci_1:chest",
+    "ogrenci_1:head": "ogrenci_1:neck",
+    "ogrenci_1:shoulder_l": "ogrenci_1:chest",
+    "ogrenci_1:upperarm_l": "ogrenci_1:shoulder_l",
+    "ogrenci_1:forearm_l": "ogrenci_1:upperarm_l",
+    "ogrenci_1:hand_l": "ogrenci_1:forearm_l",
+    "ogrenci_1:shoulder_r": "ogrenci_1:chest",
+    "ogrenci_1:upperarm_r": "ogrenci_1:shoulder_r",
+    "ogrenci_1:forearm_r": "ogrenci_1:upperarm_r",
+    "ogrenci_1:hand_r": "ogrenci_1:forearm_r",
+    "ogrenci_1:thigh_l": "ogrenci_1:hips",
+    "ogrenci_1:shin_l": "ogrenci_1:thigh_l",
+    "ogrenci_1:foot_l": "ogrenci_1:shin_l",
+    "ogrenci_1:toe_l": "ogrenci_1:foot_l",
+    "ogrenci_1:thigh_r": "ogrenci_1:hips",
+    "ogrenci_1:shin_r": "ogrenci_1:thigh_r",
+    "ogrenci_1:foot_r": "ogrenci_1:shin_r",
+    "ogrenci_1:toe_r": "ogrenci_1:foot_r",
+    "ogrenci_1:hair_p1_0": "ogrenci_1:head",
+    "ogrenci_1:hair_p1_1": "ogrenci_1:hair_p1_0",
+    "ogrenci_1:hair_p1_2": "ogrenci_1:hair_p1_1"
    },
+   "chains": [
+    {
+     "name": "ogrenci_1:hair_p1",
+     "kind": "hair",
+     "parent": "ogrenci_1:head",
+     "bones": [
+      "ogrenci_1:hair_p1_0",
+      "ogrenci_1:hair_p1_1",
+      "ogrenci_1:hair_p1_2"
+     ],
+     "tip": [
+      0.0047,
+      -0.0692,
+      0.0268
+     ],
+     "lengths": [
+      0.0659,
+      0.0735,
+      0.0744
+     ],
+     "stiffness": 0.16,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.035
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "ogrenci_1:head",
+     "a": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "radius": 0.125
+    },
+    {
+     "bone": "ogrenci_1:chest",
+     "a": [
+      -0.05,
+      0.03,
+      0.0
+     ],
+     "b": [
+      0.05,
+      0.03,
+      0.0
+     ],
+     "radius": 0.07
+    },
+    {
+     "bone": "ogrenci_1:spine",
+     "a": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.088,
+      0.008
+     ],
+     "radius": 0.088
+    },
+    {
+     "bone": "ogrenci_1:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3085,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_1:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3125,
+      -0.004
+     ],
+     "radius": 0.034
+    },
+    {
+     "bone": "ogrenci_1:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3085,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_1:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3125,
+      -0.004
+     ],
+     "radius": 0.034
+    }
+   ],
    "raiseArm": "right",
    "raisedHandTip": [
-    4.397,
-    1.207,
-    -4.423
-   ]
+    4.3961,
+    1.1566,
+    -4.4097
+   ],
+   "defaultPose": "sit",
+   "poses": {
+    "sit": {
+     "rotations": {
+      "ogrenci_1:spine": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_1:chest": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_1:head": [
+       -0.01744,
+       0.00061,
+       0.03489,
+       0.99924
+      ],
+      "ogrenci_1:thigh_l": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_1:shin_l": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_1:foot_l": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_1:thigh_r": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_1:shin_r": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_1:foot_r": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_1:upperarm_l": [
+       -0.413,
+       -0.32355,
+       0.39142,
+       0.756
+      ],
+      "ogrenci_1:forearm_l": [
+       -0.5415,
+       -0.28913,
+       0.00863,
+       0.78937
+      ],
+      "ogrenci_1:hand_l": [
+       0.22156,
+       0.01847,
+       -0.00452,
+       0.97496
+      ],
+      "ogrenci_1:upperarm_r": [
+       -0.413,
+       0.32355,
+       -0.39142,
+       0.756
+      ],
+      "ogrenci_1:forearm_r": [
+       -0.5415,
+       0.28913,
+       -0.00863,
+       0.78937
+      ],
+      "ogrenci_1:hand_r": [
+       0.22156,
+       -0.01847,
+       0.00452,
+       0.97496
+      ]
+     },
+     "positions": {
+      "ogrenci_1:hips": [
+       0.0,
+       0.515,
+       -0.0246
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0.284
+     ]
+    },
+    "stand": {
+     "rotations": {
+      "ogrenci_1:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_1:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "ogrenci_1:hips": [
+       0.0,
+       0.695,
+       0.0
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "raise": {
+     "rotations": {
+      "ogrenci_1:upperarm_r": [
+       -0.43672,
+       -0.04263,
+       -0.81056,
+       0.38788
+      ],
+      "ogrenci_1:forearm_r": [
+       -0.25367,
+       -0.24604,
+       -0.12995,
+       0.92641
+      ],
+      "ogrenci_1:hand_r": [
+       -0.0147,
+       -0.00551,
+       -0.05395,
+       0.99842
+      ]
+     },
+     "positions": {
+      "ogrenci_1:upperarm_r": [
+       -0.076,
+       0.028,
+       0.0
+      ]
+     }
+    },
+    "rest": {
+     "rotations": {
+      "ogrenci_1:upperarm_r": [
+       -0.413,
+       0.32355,
+       -0.39142,
+       0.756
+      ],
+      "ogrenci_1:forearm_r": [
+       -0.5415,
+       0.28913,
+       -0.00863,
+       0.78937
+      ],
+      "ogrenci_1:hand_r": [
+       0.22156,
+       -0.01847,
+       0.00452,
+       0.97496
+      ]
+     },
+     "positions": {
+      "ogrenci_1:upperarm_r": [
+       -0.07,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "seat": {
+    "position": [
+     4.17,
+     0.0,
+     -4.3739
+    ],
+    "height": 0.46,
+    "yaw": -3.1158
+   },
+   "standSpot": {
+    "position": [
+     4.547,
+     0.0,
+     -4.284
+    ],
+    "yaw": -3.1158
+   },
+   "props": {},
+   "hipHeight": 0.691,
+   "thigh": 0.3085,
+   "shin": 0.3125,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "ogrenci_1_shadow"
   },
   "ogrenci_2": {
    "name": "Mert",
    "role": "student",
    "height": 1.32,
    "position": [
-    5.036,
+    5.0363,
     0.0,
-    -4.421
+    -4.4207
    ],
    "headCenter": [
-    5.035,
-    0.969,
-    -4.453
+    5.0333,
+    0.9651,
+    -4.4664
    ],
-   "headNode": "ogrenci_2_head",
+   "headBone": "ogrenci_2:head",
+   "neckBone": "ogrenci_2:neck",
    "pose": "seated",
    "seated": true,
    "facing": {
     "yaw": -3.1118,
     "dir": [
-     -0.03,
+     -0.0298,
      0.0,
-     -1.0
+     -0.9996
     ]
    },
    "maxHeadTurn": 0.6,
@@ -145,46 +1275,512 @@
     "maxZ": -4.204
    },
    "bubbleAnchor": [
-    5.035,
-    1.238,
-    -4.453
+    5.0333,
+    1.2462,
+    -4.4664
    ],
-   "triangles": 7776,
-   "armNodes": {
-    "rest": "ogrenci_2_arm_rest",
-    "up": "ogrenci_2_arm_up",
-    "defaultVisible": "rest"
+   "triangles": 8217,
+   "bones": [
+    "ogrenci_2:hips",
+    "ogrenci_2:spine",
+    "ogrenci_2:chest",
+    "ogrenci_2:neck",
+    "ogrenci_2:head",
+    "ogrenci_2:shoulder_l",
+    "ogrenci_2:upperarm_l",
+    "ogrenci_2:forearm_l",
+    "ogrenci_2:hand_l",
+    "ogrenci_2:shoulder_r",
+    "ogrenci_2:upperarm_r",
+    "ogrenci_2:forearm_r",
+    "ogrenci_2:hand_r",
+    "ogrenci_2:thigh_l",
+    "ogrenci_2:shin_l",
+    "ogrenci_2:foot_l",
+    "ogrenci_2:toe_l",
+    "ogrenci_2:thigh_r",
+    "ogrenci_2:shin_r",
+    "ogrenci_2:foot_r",
+    "ogrenci_2:toe_r",
+    "ogrenci_2:hair_f1_0"
+   ],
+   "parents": {
+    "ogrenci_2:hips": null,
+    "ogrenci_2:spine": "ogrenci_2:hips",
+    "ogrenci_2:chest": "ogrenci_2:spine",
+    "ogrenci_2:neck": "ogrenci_2:chest",
+    "ogrenci_2:head": "ogrenci_2:neck",
+    "ogrenci_2:shoulder_l": "ogrenci_2:chest",
+    "ogrenci_2:upperarm_l": "ogrenci_2:shoulder_l",
+    "ogrenci_2:forearm_l": "ogrenci_2:upperarm_l",
+    "ogrenci_2:hand_l": "ogrenci_2:forearm_l",
+    "ogrenci_2:shoulder_r": "ogrenci_2:chest",
+    "ogrenci_2:upperarm_r": "ogrenci_2:shoulder_r",
+    "ogrenci_2:forearm_r": "ogrenci_2:upperarm_r",
+    "ogrenci_2:hand_r": "ogrenci_2:forearm_r",
+    "ogrenci_2:thigh_l": "ogrenci_2:hips",
+    "ogrenci_2:shin_l": "ogrenci_2:thigh_l",
+    "ogrenci_2:foot_l": "ogrenci_2:shin_l",
+    "ogrenci_2:toe_l": "ogrenci_2:foot_l",
+    "ogrenci_2:thigh_r": "ogrenci_2:hips",
+    "ogrenci_2:shin_r": "ogrenci_2:thigh_r",
+    "ogrenci_2:foot_r": "ogrenci_2:shin_r",
+    "ogrenci_2:toe_r": "ogrenci_2:foot_r",
+    "ogrenci_2:hair_f1_0": "ogrenci_2:head"
    },
+   "chains": [
+    {
+     "name": "ogrenci_2:hair_f1",
+     "kind": "hair",
+     "parent": "ogrenci_2:head",
+     "bones": [
+      "ogrenci_2:hair_f1_0"
+     ],
+     "tip": [
+      0.0,
+      -0.034,
+      0.056
+     ],
+     "lengths": [
+      0.0655
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "ogrenci_2:head",
+     "a": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "radius": 0.125
+    },
+    {
+     "bone": "ogrenci_2:chest",
+     "a": [
+      -0.05,
+      0.03,
+      0.0
+     ],
+     "b": [
+      0.05,
+      0.03,
+      0.0
+     ],
+     "radius": 0.07
+    },
+    {
+     "bone": "ogrenci_2:spine",
+     "a": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.096,
+      0.008
+     ],
+     "radius": 0.088
+    },
+    {
+     "bone": "ogrenci_2:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3185,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_2:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3225,
+      -0.004
+     ],
+     "radius": 0.034
+    },
+    {
+     "bone": "ogrenci_2:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3185,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_2:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3225,
+      -0.004
+     ],
+     "radius": 0.034
+    }
+   ],
    "raiseArm": "left",
    "raisedHandTip": [
-    4.807,
-    1.219,
-    -4.461
-   ]
+    4.8082,
+    1.1754,
+    -4.4581
+   ],
+   "defaultPose": "sit",
+   "poses": {
+    "sit": {
+     "rotations": {
+      "ogrenci_2:spine": [
+       0.02094,
+       0.0,
+       0.0,
+       0.99978
+      ],
+      "ogrenci_2:chest": [
+       0.01396,
+       0.0,
+       0.0,
+       0.9999
+      ],
+      "ogrenci_2:head": [
+       0.07968,
+       -0.04969,
+       -0.01833,
+       0.99541
+      ],
+      "ogrenci_2:thigh_l": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_2:shin_l": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_2:foot_l": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_2:thigh_r": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_2:shin_r": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_2:foot_r": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_2:upperarm_l": [
+       -0.34226,
+       -0.35018,
+       0.42196,
+       0.76301
+      ],
+      "ogrenci_2:forearm_l": [
+       -0.7051,
+       -0.3011,
+       0.04613,
+       0.64035
+      ],
+      "ogrenci_2:hand_l": [
+       0.03581,
+       0.00854,
+       0.05003,
+       0.99807
+      ],
+      "ogrenci_2:upperarm_r": [
+       -0.34813,
+       0.27332,
+       -0.4095,
+       0.79775
+      ],
+      "ogrenci_2:forearm_r": [
+       -0.64416,
+       0.24707,
+       0.01866,
+       0.72364
+      ],
+      "ogrenci_2:hand_r": [
+       0.28582,
+       -0.09693,
+       -0.02415,
+       0.95306
+      ]
+     },
+     "positions": {
+      "ogrenci_2:hips": [
+       0.0,
+       0.515,
+       -0.0213
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0.297
+     ]
+    },
+    "stand": {
+     "rotations": {
+      "ogrenci_2:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_2:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "ogrenci_2:hips": [
+       0.0,
+       0.715,
+       0.0
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "raise": {
+     "rotations": {
+      "ogrenci_2:upperarm_l": [
+       -0.41824,
+       0.06269,
+       0.82352,
+       0.37809
+      ],
+      "ogrenci_2:forearm_l": [
+       -0.25516,
+       0.27983,
+       0.13776,
+       0.91521
+      ],
+      "ogrenci_2:hand_l": [
+       -0.0147,
+       0.00551,
+       0.05395,
+       0.99842
+      ]
+     },
+     "positions": {
+      "ogrenci_2:upperarm_l": [
+       0.076,
+       0.028,
+       0.0
+      ]
+     }
+    },
+    "rest": {
+     "rotations": {
+      "ogrenci_2:upperarm_l": [
+       -0.34226,
+       -0.35018,
+       0.42196,
+       0.76301
+      ],
+      "ogrenci_2:forearm_l": [
+       -0.7051,
+       -0.3011,
+       0.04613,
+       0.64035
+      ],
+      "ogrenci_2:hand_l": [
+       0.03581,
+       0.00854,
+       0.05003,
+       0.99807
+      ]
+     },
+     "positions": {
+      "ogrenci_2:upperarm_l": [
+       0.07,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "seat": {
+    "position": [
+     5.0363,
+     0.0,
+     -4.4207
+    ],
+    "height": 0.46,
+    "yaw": -3.1118
+   },
+   "standSpot": {
+    "position": [
+     5.048,
+     0.0,
+     -4.021
+    ],
+    "yaw": -3.1118
+   },
+   "props": {
+    "pencil": "ogrenci_2_pencil",
+    "paper": "ogrenci_2_paper"
+   },
+   "hipHeight": 0.711,
+   "thigh": 0.3185,
+   "shin": 0.3225,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "ogrenci_2_shadow"
   },
   "ogrenci_3": {
    "name": "Zeynep",
    "role": "student",
    "height": 1.27,
    "position": [
-    4.238,
+    4.2375,
     0.0,
-    -3.129
+    -3.1293
    ],
    "headCenter": [
-    4.241,
-    0.952,
-    -3.157
+    4.2503,
+    0.9465,
+    -3.1563
    ],
-   "headNode": "ogrenci_3_head",
+   "headBone": "ogrenci_3:head",
+   "neckBone": "ogrenci_3:neck",
    "pose": "seated",
    "seated": true,
    "facing": {
     "yaw": 3.025,
     "dir": [
-     0.116,
+     0.1163,
      0.0,
-     -0.993
+     -0.9932
     ]
    },
    "maxHeadTurn": 0.4,
@@ -195,46 +1791,547 @@
     "maxZ": -2.893
    },
    "bubbleAnchor": [
-    4.241,
-    1.225,
-    -3.157
+    4.2503,
+    1.2207,
+    -3.1563
    ],
-   "triangles": 7451,
-   "armNodes": {
-    "rest": "ogrenci_3_arm_rest",
-    "up": "ogrenci_3_arm_up",
-    "defaultVisible": "rest"
+   "triangles": 9835,
+   "bones": [
+    "ogrenci_3:hips",
+    "ogrenci_3:spine",
+    "ogrenci_3:chest",
+    "ogrenci_3:neck",
+    "ogrenci_3:head",
+    "ogrenci_3:shoulder_l",
+    "ogrenci_3:upperarm_l",
+    "ogrenci_3:forearm_l",
+    "ogrenci_3:hand_l",
+    "ogrenci_3:shoulder_r",
+    "ogrenci_3:upperarm_r",
+    "ogrenci_3:forearm_r",
+    "ogrenci_3:hand_r",
+    "ogrenci_3:thigh_l",
+    "ogrenci_3:shin_l",
+    "ogrenci_3:foot_l",
+    "ogrenci_3:toe_l",
+    "ogrenci_3:thigh_r",
+    "ogrenci_3:shin_r",
+    "ogrenci_3:foot_r",
+    "ogrenci_3:toe_r",
+    "ogrenci_3:hair_z1_0",
+    "ogrenci_3:hair_z1_1",
+    "ogrenci_3:hair_z1_2",
+    "ogrenci_3:hair_z2_0",
+    "ogrenci_3:hair_z2_1",
+    "ogrenci_3:hair_z2_2"
+   ],
+   "parents": {
+    "ogrenci_3:hips": null,
+    "ogrenci_3:spine": "ogrenci_3:hips",
+    "ogrenci_3:chest": "ogrenci_3:spine",
+    "ogrenci_3:neck": "ogrenci_3:chest",
+    "ogrenci_3:head": "ogrenci_3:neck",
+    "ogrenci_3:shoulder_l": "ogrenci_3:chest",
+    "ogrenci_3:upperarm_l": "ogrenci_3:shoulder_l",
+    "ogrenci_3:forearm_l": "ogrenci_3:upperarm_l",
+    "ogrenci_3:hand_l": "ogrenci_3:forearm_l",
+    "ogrenci_3:shoulder_r": "ogrenci_3:chest",
+    "ogrenci_3:upperarm_r": "ogrenci_3:shoulder_r",
+    "ogrenci_3:forearm_r": "ogrenci_3:upperarm_r",
+    "ogrenci_3:hand_r": "ogrenci_3:forearm_r",
+    "ogrenci_3:thigh_l": "ogrenci_3:hips",
+    "ogrenci_3:shin_l": "ogrenci_3:thigh_l",
+    "ogrenci_3:foot_l": "ogrenci_3:shin_l",
+    "ogrenci_3:toe_l": "ogrenci_3:foot_l",
+    "ogrenci_3:thigh_r": "ogrenci_3:hips",
+    "ogrenci_3:shin_r": "ogrenci_3:thigh_r",
+    "ogrenci_3:foot_r": "ogrenci_3:shin_r",
+    "ogrenci_3:toe_r": "ogrenci_3:foot_r",
+    "ogrenci_3:hair_z1_0": "ogrenci_3:head",
+    "ogrenci_3:hair_z1_1": "ogrenci_3:hair_z1_0",
+    "ogrenci_3:hair_z1_2": "ogrenci_3:hair_z1_1",
+    "ogrenci_3:hair_z2_0": "ogrenci_3:head",
+    "ogrenci_3:hair_z2_1": "ogrenci_3:hair_z2_0",
+    "ogrenci_3:hair_z2_2": "ogrenci_3:hair_z2_1"
    },
+   "chains": [
+    {
+     "name": "ogrenci_3:hair_z1",
+     "kind": "hair",
+     "parent": "ogrenci_3:head",
+     "bones": [
+      "ogrenci_3:hair_z1_0",
+      "ogrenci_3:hair_z1_1",
+      "ogrenci_3:hair_z1_2"
+     ],
+     "tip": [
+      0.0038,
+      -0.0362,
+      0.0163
+     ],
+     "lengths": [
+      0.044,
+      0.0438,
+      0.0399
+     ],
+     "stiffness": 0.14,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.022
+    },
+    {
+     "name": "ogrenci_3:hair_z2",
+     "kind": "hair",
+     "parent": "ogrenci_3:head",
+     "bones": [
+      "ogrenci_3:hair_z2_0",
+      "ogrenci_3:hair_z2_1",
+      "ogrenci_3:hair_z2_2"
+     ],
+     "tip": [
+      -0.0038,
+      -0.0362,
+      0.0163
+     ],
+     "lengths": [
+      0.044,
+      0.0438,
+      0.0399
+     ],
+     "stiffness": 0.14,
+     "drag": 0.22,
+     "gravity": 1.0,
+     "radius": 0.022
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "ogrenci_3:head",
+     "a": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "radius": 0.125
+    },
+    {
+     "bone": "ogrenci_3:chest",
+     "a": [
+      -0.05,
+      0.03,
+      0.0
+     ],
+     "b": [
+      0.05,
+      0.03,
+      0.0
+     ],
+     "radius": 0.07
+    },
+    {
+     "bone": "ogrenci_3:spine",
+     "a": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.086,
+      0.008
+     ],
+     "radius": 0.088
+    },
+    {
+     "bone": "ogrenci_3:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.306,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_3:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.31,
+      -0.004
+     ],
+     "radius": 0.034
+    },
+    {
+     "bone": "ogrenci_3:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.306,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_3:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.31,
+      -0.004
+     ],
+     "radius": 0.034
+    }
+   ],
    "raiseArm": "right",
    "raisedHandTip": [
-    4.541,
-    1.202,
-    -3.16
-   ]
+    4.5059,
+    1.1186,
+    -3.1499
+   ],
+   "defaultPose": "sit",
+   "poses": {
+    "sit": {
+     "rotations": {
+      "ogrenci_3:spine": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_3:chest": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_3:head": [
+       0.00183,
+       0.03485,
+       0.0523,
+       0.99802
+      ],
+      "ogrenci_3:thigh_l": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_3:shin_l": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_3:foot_l": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_3:thigh_r": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_3:shin_r": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_3:foot_r": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_3:upperarm_l": [
+       -0.36011,
+       -0.28863,
+       0.46296,
+       0.75676
+      ],
+      "ogrenci_3:forearm_l": [
+       -0.6404,
+       -0.26688,
+       -0.02617,
+       0.7197
+      ],
+      "ogrenci_3:hand_l": [
+       -0.21997,
+       -0.02014,
+       0.04164,
+       0.97441
+      ],
+      "ogrenci_3:upperarm_r": [
+       -0.36011,
+       0.28863,
+       -0.46296,
+       0.75676
+      ],
+      "ogrenci_3:forearm_r": [
+       -0.6404,
+       0.26688,
+       0.02617,
+       0.7197
+      ],
+      "ogrenci_3:hand_r": [
+       -0.21997,
+       0.02014,
+       -0.04164,
+       0.97441
+      ]
+     },
+     "positions": {
+      "ogrenci_3:hips": [
+       0.0,
+       0.515,
+       -0.0025
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0.304
+     ]
+    },
+    "stand": {
+     "rotations": {
+      "ogrenci_3:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_3:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "ogrenci_3:hips": [
+       0.0,
+       0.69,
+       0.0
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "raise": {
+     "rotations": {
+      "ogrenci_3:upperarm_r": [
+       -0.39828,
+       -0.09649,
+       -0.75624,
+       0.51007
+      ],
+      "ogrenci_3:forearm_r": [
+       -0.36425,
+       -0.23181,
+       -0.18077,
+       0.88369
+      ],
+      "ogrenci_3:hand_r": [
+       -0.03444,
+       -0.00444,
+       -0.05403,
+       0.99793
+      ]
+     },
+     "positions": {
+      "ogrenci_3:upperarm_r": [
+       -0.076,
+       0.028,
+       0.0
+      ]
+     }
+    },
+    "rest": {
+     "rotations": {
+      "ogrenci_3:upperarm_r": [
+       -0.36011,
+       0.28863,
+       -0.46296,
+       0.75676
+      ],
+      "ogrenci_3:forearm_r": [
+       -0.6404,
+       0.26688,
+       0.02617,
+       0.7197
+      ],
+      "ogrenci_3:hand_r": [
+       -0.21997,
+       0.02014,
+       -0.04164,
+       0.97441
+      ]
+     },
+     "positions": {
+      "ogrenci_3:upperarm_r": [
+       -0.07,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "seat": {
+    "position": [
+     4.2375,
+     0.0,
+     -3.1293
+    ],
+    "height": 0.46,
+    "yaw": 3.025
+   },
+   "standSpot": {
+    "position": [
+     4.61,
+     0.0,
+     -3.086
+    ],
+    "yaw": 3.025
+   },
+   "props": {},
+   "hipHeight": 0.686,
+   "thigh": 0.306,
+   "shin": 0.31,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "ogrenci_3_shadow"
   },
   "ogrenci_4": {
    "name": "Ali",
    "role": "student",
    "height": 1.34,
    "position": [
-    5.015,
+    5.0147,
     0.0,
-    -3.111
+    -3.1111
    ],
    "headCenter": [
-    5.022,
-    0.979,
-    -3.194
+    4.9851,
+    0.9772,
+    -3.1879
    ],
-   "headNode": "ogrenci_4_head",
+   "headBone": "ogrenci_4:head",
+   "neckBone": "ogrenci_4:neck",
    "pose": "seated",
    "seated": true,
    "facing": {
     "yaw": -3.0158,
     "dir": [
-     -0.125,
+     -0.1254,
      0.0,
-     -0.992
+     -0.9921
     ]
    },
    "maxHeadTurn": 0.35,
@@ -245,46 +2342,509 @@
     "maxZ": -2.873
    },
    "bubbleAnchor": [
-    5.022,
-    1.281,
-    -3.194
+    4.9851,
+    1.2811,
+    -3.1879
    ],
-   "triangles": 7039,
-   "armNodes": {
-    "rest": "ogrenci_4_arm_rest",
-    "up": "ogrenci_4_arm_up",
-    "defaultVisible": "rest"
+   "triangles": 7528,
+   "bones": [
+    "ogrenci_4:hips",
+    "ogrenci_4:spine",
+    "ogrenci_4:chest",
+    "ogrenci_4:neck",
+    "ogrenci_4:head",
+    "ogrenci_4:shoulder_l",
+    "ogrenci_4:upperarm_l",
+    "ogrenci_4:forearm_l",
+    "ogrenci_4:hand_l",
+    "ogrenci_4:shoulder_r",
+    "ogrenci_4:upperarm_r",
+    "ogrenci_4:forearm_r",
+    "ogrenci_4:hand_r",
+    "ogrenci_4:thigh_l",
+    "ogrenci_4:shin_l",
+    "ogrenci_4:foot_l",
+    "ogrenci_4:toe_l",
+    "ogrenci_4:thigh_r",
+    "ogrenci_4:shin_r",
+    "ogrenci_4:foot_r",
+    "ogrenci_4:toe_r",
+    "ogrenci_4:hair_f1_0"
+   ],
+   "parents": {
+    "ogrenci_4:hips": null,
+    "ogrenci_4:spine": "ogrenci_4:hips",
+    "ogrenci_4:chest": "ogrenci_4:spine",
+    "ogrenci_4:neck": "ogrenci_4:chest",
+    "ogrenci_4:head": "ogrenci_4:neck",
+    "ogrenci_4:shoulder_l": "ogrenci_4:chest",
+    "ogrenci_4:upperarm_l": "ogrenci_4:shoulder_l",
+    "ogrenci_4:forearm_l": "ogrenci_4:upperarm_l",
+    "ogrenci_4:hand_l": "ogrenci_4:forearm_l",
+    "ogrenci_4:shoulder_r": "ogrenci_4:chest",
+    "ogrenci_4:upperarm_r": "ogrenci_4:shoulder_r",
+    "ogrenci_4:forearm_r": "ogrenci_4:upperarm_r",
+    "ogrenci_4:hand_r": "ogrenci_4:forearm_r",
+    "ogrenci_4:thigh_l": "ogrenci_4:hips",
+    "ogrenci_4:shin_l": "ogrenci_4:thigh_l",
+    "ogrenci_4:foot_l": "ogrenci_4:shin_l",
+    "ogrenci_4:toe_l": "ogrenci_4:foot_l",
+    "ogrenci_4:thigh_r": "ogrenci_4:hips",
+    "ogrenci_4:shin_r": "ogrenci_4:thigh_r",
+    "ogrenci_4:foot_r": "ogrenci_4:shin_r",
+    "ogrenci_4:toe_r": "ogrenci_4:foot_r",
+    "ogrenci_4:hair_f1_0": "ogrenci_4:head"
    },
+   "chains": [
+    {
+     "name": "ogrenci_4:hair_f1",
+     "kind": "hair",
+     "parent": "ogrenci_4:head",
+     "bones": [
+      "ogrenci_4:hair_f1_0"
+     ],
+     "tip": [
+      0.0,
+      -0.034,
+      0.056
+     ],
+     "lengths": [
+      0.0655
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "ogrenci_4:head",
+     "a": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "radius": 0.125
+    },
+    {
+     "bone": "ogrenci_4:chest",
+     "a": [
+      -0.05,
+      0.03,
+      0.0
+     ],
+     "b": [
+      0.05,
+      0.03,
+      0.0
+     ],
+     "radius": 0.07
+    },
+    {
+     "bone": "ogrenci_4:spine",
+     "a": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.008
+     ],
+     "radius": 0.088
+    },
+    {
+     "bone": "ogrenci_4:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3235,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_4:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.3275,
+      -0.004
+     ],
+     "radius": 0.034
+    },
+    {
+     "bone": "ogrenci_4:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3235,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_4:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.3275,
+      -0.004
+     ],
+     "radius": 0.034
+    }
+   ],
    "raiseArm": "left",
    "raisedHandTip": [
-    4.777,
-    1.229,
-    -3.177
-   ]
+    4.7779,
+    1.1854,
+    -3.1749
+   ],
+   "defaultPose": "sit",
+   "poses": {
+    "sit": {
+     "rotations": {
+      "ogrenci_4:spine": [
+       0.02094,
+       0.0,
+       0.0,
+       0.99978
+      ],
+      "ogrenci_4:chest": [
+       0.01396,
+       0.0,
+       0.0,
+       0.9999
+      ],
+      "ogrenci_4:head": [
+       0.00273,
+       -0.02597,
+       -0.10268,
+       0.99437
+      ],
+      "ogrenci_4:thigh_l": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_4:shin_l": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_4:foot_l": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_4:thigh_r": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_4:shin_r": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_4:foot_r": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_4:upperarm_l": [
+       -0.38051,
+       -0.3944,
+       0.35208,
+       0.75875
+      ],
+      "ogrenci_4:forearm_l": [
+       -0.60803,
+       -0.33978,
+       0.06266,
+       0.71479
+      ],
+      "ogrenci_4:hand_l": [
+       -0.0611,
+       -4e-05,
+       0.05427,
+       0.99666
+      ],
+      "ogrenci_4:upperarm_r": [
+       -0.59988,
+       -0.05917,
+       0.0764,
+       0.79423
+      ],
+      "ogrenci_4:forearm_r": [
+       -0.67702,
+       0.03094,
+       0.5754,
+       0.45782
+      ],
+      "ogrenci_4:hand_r": [
+       0.01521,
+       -0.01954,
+       -0.11857,
+       0.99264
+      ]
+     },
+     "positions": {
+      "ogrenci_4:hips": [
+       0.0,
+       0.515,
+       0.0271
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0.351
+     ]
+    },
+    "stand": {
+     "rotations": {
+      "ogrenci_4:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_4:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "ogrenci_4:hips": [
+       0.0,
+       0.725,
+       0.0
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "raise": {
+     "rotations": {
+      "ogrenci_4:upperarm_l": [
+       -0.41824,
+       0.06269,
+       0.82352,
+       0.37809
+      ],
+      "ogrenci_4:forearm_l": [
+       -0.25516,
+       0.27983,
+       0.13776,
+       0.91521
+      ],
+      "ogrenci_4:hand_l": [
+       -0.0147,
+       0.00551,
+       0.05395,
+       0.99842
+      ]
+     },
+     "positions": {
+      "ogrenci_4:upperarm_l": [
+       0.076,
+       0.028,
+       0.0
+      ]
+     }
+    },
+    "rest": {
+     "rotations": {
+      "ogrenci_4:upperarm_l": [
+       -0.38051,
+       -0.3944,
+       0.35208,
+       0.75875
+      ],
+      "ogrenci_4:forearm_l": [
+       -0.60803,
+       -0.33978,
+       0.06266,
+       0.71479
+      ],
+      "ogrenci_4:hand_l": [
+       -0.0611,
+       -4e-05,
+       0.05427,
+       0.99666
+      ]
+     },
+     "positions": {
+      "ogrenci_4:upperarm_l": [
+       0.07,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "seat": {
+    "position": [
+     5.0147,
+     0.0,
+     -3.1111
+    ],
+    "height": 0.46,
+    "yaw": -3.0158
+   },
+   "standSpot": {
+    "position": [
+     5.065,
+     0.0,
+     -2.714
+    ],
+    "yaw": -3.0158
+   },
+   "props": {},
+   "hipHeight": 0.721,
+   "thigh": 0.3235,
+   "shin": 0.3275,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "ogrenci_4_shadow"
   },
   "ogrenci_5": {
    "name": "Şeyma",
    "role": "student",
    "height": 1.25,
    "position": [
-    3.62,
+    3.6204,
     0.0,
-    -1.866
+    -1.8659
    ],
    "headCenter": [
-    3.611,
-    0.942,
-    -1.93
+    3.6023,
+    0.9364,
+    -1.9307
    ],
-   "headNode": "ogrenci_5_head",
+   "headBone": "ogrenci_5:head",
+   "neckBone": "ogrenci_5:neck",
    "pose": "seated",
    "seated": true,
    "facing": {
     "yaw": -2.9997,
     "dir": [
-     -0.141,
+     -0.1414,
      0.0,
-     -0.99
+     -0.9899
     ]
    },
    "maxHeadTurn": 0.6,
@@ -295,22 +2855,572 @@
     "maxZ": -1.624
    },
    "bubbleAnchor": [
-    3.611,
-    1.22,
-    -1.93
+    3.6023,
+    1.2133,
+    -1.9307
    ],
-   "triangles": 6050,
-   "armNodes": {
-    "rest": "ogrenci_5_arm_rest",
-    "up": "ogrenci_5_arm_up",
-    "defaultVisible": "rest"
+   "triangles": 6566,
+   "bones": [
+    "ogrenci_5:hips",
+    "ogrenci_5:spine",
+    "ogrenci_5:chest",
+    "ogrenci_5:neck",
+    "ogrenci_5:head",
+    "ogrenci_5:shoulder_l",
+    "ogrenci_5:upperarm_l",
+    "ogrenci_5:forearm_l",
+    "ogrenci_5:hand_l",
+    "ogrenci_5:shoulder_r",
+    "ogrenci_5:upperarm_r",
+    "ogrenci_5:forearm_r",
+    "ogrenci_5:hand_r",
+    "ogrenci_5:thigh_l",
+    "ogrenci_5:shin_l",
+    "ogrenci_5:foot_l",
+    "ogrenci_5:toe_l",
+    "ogrenci_5:thigh_r",
+    "ogrenci_5:shin_r",
+    "ogrenci_5:foot_r",
+    "ogrenci_5:toe_r",
+    "ogrenci_5:hair_t1_0",
+    "ogrenci_5:hair_t2_0",
+    "ogrenci_5:hair_t3_0",
+    "ogrenci_5:hair_t4_0",
+    "ogrenci_5:hair_t5_0"
+   ],
+   "parents": {
+    "ogrenci_5:hips": null,
+    "ogrenci_5:spine": "ogrenci_5:hips",
+    "ogrenci_5:chest": "ogrenci_5:spine",
+    "ogrenci_5:neck": "ogrenci_5:chest",
+    "ogrenci_5:head": "ogrenci_5:neck",
+    "ogrenci_5:shoulder_l": "ogrenci_5:chest",
+    "ogrenci_5:upperarm_l": "ogrenci_5:shoulder_l",
+    "ogrenci_5:forearm_l": "ogrenci_5:upperarm_l",
+    "ogrenci_5:hand_l": "ogrenci_5:forearm_l",
+    "ogrenci_5:shoulder_r": "ogrenci_5:chest",
+    "ogrenci_5:upperarm_r": "ogrenci_5:shoulder_r",
+    "ogrenci_5:forearm_r": "ogrenci_5:upperarm_r",
+    "ogrenci_5:hand_r": "ogrenci_5:forearm_r",
+    "ogrenci_5:thigh_l": "ogrenci_5:hips",
+    "ogrenci_5:shin_l": "ogrenci_5:thigh_l",
+    "ogrenci_5:foot_l": "ogrenci_5:shin_l",
+    "ogrenci_5:toe_l": "ogrenci_5:foot_l",
+    "ogrenci_5:thigh_r": "ogrenci_5:hips",
+    "ogrenci_5:shin_r": "ogrenci_5:thigh_r",
+    "ogrenci_5:foot_r": "ogrenci_5:shin_r",
+    "ogrenci_5:toe_r": "ogrenci_5:foot_r",
+    "ogrenci_5:hair_t1_0": "ogrenci_5:head",
+    "ogrenci_5:hair_t2_0": "ogrenci_5:head",
+    "ogrenci_5:hair_t3_0": "ogrenci_5:head",
+    "ogrenci_5:hair_t4_0": "ogrenci_5:head",
+    "ogrenci_5:hair_t5_0": "ogrenci_5:head"
    },
+   "chains": [
+    {
+     "name": "ogrenci_5:hair_t1",
+     "kind": "hair",
+     "parent": "ogrenci_5:head",
+     "bones": [
+      "ogrenci_5:hair_t1_0"
+     ],
+     "tip": [
+      0.004,
+      -0.07,
+      0.0
+     ],
+     "lengths": [
+      0.0701
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "ogrenci_5:hair_t2",
+     "kind": "hair",
+     "parent": "ogrenci_5:head",
+     "bones": [
+      "ogrenci_5:hair_t2_0"
+     ],
+     "tip": [
+      0.0028,
+      -0.07,
+      -0.0028
+     ],
+     "lengths": [
+      0.0701
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "ogrenci_5:hair_t3",
+     "kind": "hair",
+     "parent": "ogrenci_5:head",
+     "bones": [
+      "ogrenci_5:hair_t3_0"
+     ],
+     "tip": [
+      0.0,
+      -0.07,
+      -0.004
+     ],
+     "lengths": [
+      0.0701
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "ogrenci_5:hair_t4",
+     "kind": "hair",
+     "parent": "ogrenci_5:head",
+     "bones": [
+      "ogrenci_5:hair_t4_0"
+     ],
+     "tip": [
+      -0.0028,
+      -0.07,
+      -0.0028
+     ],
+     "lengths": [
+      0.0701
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "ogrenci_5:hair_t5",
+     "kind": "hair",
+     "parent": "ogrenci_5:head",
+     "bones": [
+      "ogrenci_5:hair_t5_0"
+     ],
+     "tip": [
+      -0.004,
+      -0.07,
+      -0.0
+     ],
+     "lengths": [
+      0.0701
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "ogrenci_5:head",
+     "a": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "b": [
+      0.0,
+      0.1,
+      0.012
+     ],
+     "radius": 0.125
+    },
+    {
+     "bone": "ogrenci_5:chest",
+     "a": [
+      -0.05,
+      0.03,
+      0.0
+     ],
+     "b": [
+      0.05,
+      0.03,
+      0.0
+     ],
+     "radius": 0.07
+    },
+    {
+     "bone": "ogrenci_5:spine",
+     "a": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.082,
+      0.008
+     ],
+     "radius": 0.088
+    },
+    {
+     "bone": "ogrenci_5:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.301,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_5:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.004,
+      -0.305,
+      -0.004
+     ],
+     "radius": 0.034
+    },
+    {
+     "bone": "ogrenci_5:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.301,
+      0.0
+     ],
+     "radius": 0.046
+    },
+    {
+     "bone": "ogrenci_5:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.004,
+      -0.305,
+      -0.004
+     ],
+     "radius": 0.034
+    }
+   ],
    "raiseArm": "right",
    "raisedHandTip": [
-    3.832,
-    1.192,
-    -2.0
-   ]
+    3.8324,
+    1.1416,
+    -1.9866
+   ],
+   "defaultPose": "sit",
+   "poses": {
+    "sit": {
+     "rotations": {
+      "ogrenci_5:spine": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_5:chest": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "ogrenci_5:head": [
+       0.00872,
+       0.00038,
+       -0.04362,
+       0.99901
+      ],
+      "ogrenci_5:thigh_l": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_5:shin_l": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_5:foot_l": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_5:thigh_r": [
+       -0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_5:shin_r": [
+       0.64945,
+       0.0,
+       0.0,
+       0.76041
+      ],
+      "ogrenci_5:foot_r": [
+       0.12187,
+       0.0,
+       0.0,
+       0.99255
+      ],
+      "ogrenci_5:upperarm_l": [
+       -0.46681,
+       -0.30326,
+       0.4162,
+       0.71896
+      ],
+      "ogrenci_5:forearm_l": [
+       -0.51264,
+       -0.27955,
+       -0.0697,
+       0.80882
+      ],
+      "ogrenci_5:hand_l": [
+       0.21177,
+       0.02382,
+       0.01399,
+       0.97693
+      ],
+      "ogrenci_5:upperarm_r": [
+       -0.46681,
+       0.30326,
+       -0.4162,
+       0.71896
+      ],
+      "ogrenci_5:forearm_r": [
+       -0.51264,
+       0.27955,
+       0.0697,
+       0.80882
+      ],
+      "ogrenci_5:hand_r": [
+       0.21177,
+       -0.02382,
+       -0.01399,
+       0.97693
+      ]
+     },
+     "positions": {
+      "ogrenci_5:hips": [
+       0.0,
+       0.515,
+       0.035
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0.336
+     ]
+    },
+    "stand": {
+     "rotations": {
+      "ogrenci_5:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "ogrenci_5:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "ogrenci_5:hips": [
+       0.0,
+       0.68,
+       0.0
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "raise": {
+     "rotations": {
+      "ogrenci_5:upperarm_r": [
+       -0.43672,
+       -0.04263,
+       -0.81056,
+       0.38788
+      ],
+      "ogrenci_5:forearm_r": [
+       -0.25367,
+       -0.24604,
+       -0.12995,
+       0.92641
+      ],
+      "ogrenci_5:hand_r": [
+       -0.0147,
+       -0.00551,
+       -0.05395,
+       0.99842
+      ]
+     },
+     "positions": {
+      "ogrenci_5:upperarm_r": [
+       -0.076,
+       0.028,
+       0.0
+      ]
+     }
+    },
+    "rest": {
+     "rotations": {
+      "ogrenci_5:upperarm_r": [
+       -0.46681,
+       0.30326,
+       -0.4162,
+       0.71896
+      ],
+      "ogrenci_5:forearm_r": [
+       -0.51264,
+       0.27955,
+       0.0697,
+       0.80882
+      ],
+      "ogrenci_5:hand_r": [
+       0.21177,
+       -0.02382,
+       -0.01399,
+       0.97693
+      ]
+     },
+     "positions": {
+      "ogrenci_5:upperarm_r": [
+       -0.07,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "seat": {
+    "position": [
+     3.6204,
+     0.0,
+     -1.8659
+    ],
+    "height": 0.46,
+    "yaw": -2.9997
+   },
+   "standSpot": {
+    "position": [
+     3.249,
+     0.0,
+     -1.813
+    ],
+    "yaw": -2.9997
+   },
+   "props": {},
+   "hipHeight": 0.676,
+   "thigh": 0.301,
+   "shin": 0.305,
+   "ankleHeight": 0.07,
+   "walkable": true,
+   "shadowNode": "ogrenci_5_shadow"
   }
  }
 }

@@ -1,0 +1,1580 @@
+{
+ "version": "35e3076c8a",
+ "units": "m",
+ "coords": "three.js, y up; same origin as sinif3d/room.glb (no transform needed)",
+ "eyeHeight": 1.55,
+ "files": {
+  "shared": "okul_ortak.glb",
+  "stairs": "merdiven.glb",
+  "floors": [
+   "kat_0.glb",
+   "kat_1.glb",
+   "kat_2.glb"
+  ]
+ },
+ "drawRule": "Show roots kat_N + ortak_katN of the current floor and merdiven + ortak_merdiven; hide the other floors' roots.",
+ "floors": [
+  {
+   "id": 0,
+   "name": "Zemin Kat",
+   "y": -3.5,
+   "height": 3.2,
+   "file": "kat_0.glb",
+   "root": "kat_0",
+   "sharedRoot": "ortak_kat0",
+   "walkable": [
+    {
+     "minX": 0.0,
+     "maxX": 28.0,
+     "minZ": -11.3,
+     "maxZ": -8.3,
+     "name": "koridor"
+    },
+    {
+     "minX": 23.8,
+     "maxX": 28.0,
+     "minZ": -11.6,
+     "maxZ": -11.0,
+     "name": "merdiven_onu"
+    },
+    {
+     "minX": 8.6,
+     "maxX": 15.4,
+     "minZ": -8.6,
+     "maxZ": -4.3,
+     "name": "giris_holu"
+    }
+   ],
+   "colliders": [
+    {
+     "name": "radyator_bati",
+     "minX": 0,
+     "maxX": 0.14,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "radyator_dogu",
+     "minX": 27.86,
+     "maxX": 28.0,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "radyator_S_1.3",
+     "minX": 0.78,
+     "maxX": 1.82,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_3.3",
+     "minX": 2.53,
+     "maxX": 4.07,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "tup_S_5.2",
+     "minX": 5.03,
+     "maxX": 5.37,
+     "minZ": -8.52,
+     "maxZ": -8.3
+    },
+    {
+     "name": "saksi_S_8.0",
+     "minX": 7.7,
+     "maxX": 8.3,
+     "minZ": -9.05,
+     "maxZ": -8.3
+    },
+    {
+     "name": "saksi_S_16.1",
+     "minX": 15.8,
+     "maxX": 16.4,
+     "minZ": -9.05,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_19.6",
+     "minX": 18.83,
+     "maxX": 20.37,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "cop_S_22.75",
+     "minX": 22.56,
+     "maxX": 22.94,
+     "minZ": -8.7,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_25.9",
+     "minX": 25.13,
+     "maxX": 26.67,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_N_3.6",
+     "minX": 2.83,
+     "maxX": 4.37,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "radyator_N_6.9",
+     "minX": 6.38,
+     "maxX": 7.42,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "bank_N_10.3",
+     "minX": 9.53,
+     "maxX": 11.07,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "bank_N_13.8",
+     "minX": 13.03,
+     "maxX": 14.57,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "tup_N_20.4",
+     "minX": 20.23,
+     "maxX": 20.57,
+     "minZ": -11.3,
+     "maxZ": -11.08
+    },
+    {
+     "name": "saksi_N_23.2",
+     "minX": 22.9,
+     "maxX": 23.5,
+     "minZ": -11.3,
+     "maxZ": -10.55
+    },
+    {
+     "name": "giris_kapi",
+     "minX": 10.9,
+     "maxX": 13.1,
+     "minZ": -4.3,
+     "maxZ": -4.1
+    },
+    {
+     "name": "vitrin",
+     "minX": 14.95,
+     "maxX": 15.4,
+     "minZ": -7.17,
+     "maxZ": -5.43
+    },
+    {
+     "name": "saksi_giris_9.05",
+     "minX": 8.75,
+     "maxX": 9.35,
+     "minZ": -5.05,
+     "maxZ": -4.45
+    },
+    {
+     "name": "saksi_giris_14.95",
+     "minX": 14.65,
+     "maxX": 15.25,
+     "minZ": -5.05,
+     "maxZ": -4.45
+    },
+    {
+     "name": "merdiven_alti",
+     "minX": 25.9,
+     "maxX": 28.0,
+     "minZ": -11.68,
+     "maxZ": -11.54
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "1. Kat",
+   "y": 0.0,
+   "height": 3.2,
+   "file": "kat_1.glb",
+   "root": "kat_1",
+   "sharedRoot": "ortak_kat1",
+   "walkable": [
+    {
+     "minX": 0.0,
+     "maxX": 28.0,
+     "minZ": -11.3,
+     "maxZ": -8.3,
+     "name": "koridor"
+    },
+    {
+     "minX": 23.8,
+     "maxX": 28.0,
+     "minZ": -11.6,
+     "maxZ": -11.0,
+     "name": "merdiven_onu"
+    },
+    {
+     "minX": 6.36,
+     "maxX": 7.22,
+     "minZ": -8.6,
+     "maxZ": -7.7,
+     "name": "kapi204_gecisi",
+     "requiresOpenDoor": "204"
+    }
+   ],
+   "colliders": [
+    {
+     "name": "radyator_bati",
+     "minX": 0,
+     "maxX": 0.14,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "radyator_dogu",
+     "minX": 27.86,
+     "maxX": 28.0,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "radyator_S_1.3",
+     "minX": 0.78,
+     "maxX": 1.82,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_3.1",
+     "minX": 2.33,
+     "maxX": 3.87,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "askilik_S_5.0",
+     "minX": 4.2,
+     "maxX": 5.8,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "tup_S_8.0",
+     "minX": 7.83,
+     "maxX": 8.17,
+     "minZ": -8.52,
+     "maxZ": -8.3
+    },
+    {
+     "name": "askilik_S_9.6",
+     "minX": 8.8,
+     "maxX": 10.4,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_12.0",
+     "minX": 11.23,
+     "maxX": 12.77,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "radyator_S_16.3",
+     "minX": 15.78,
+     "maxX": 16.82,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_18.6",
+     "minX": 17.83,
+     "maxX": 19.37,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "cop_S_22.2",
+     "minX": 22.01,
+     "maxX": 22.39,
+     "minZ": -8.7,
+     "maxZ": -8.3
+    },
+    {
+     "name": "saksi_S_23.0",
+     "minX": 22.7,
+     "maxX": 23.3,
+     "minZ": -9.05,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_25.9",
+     "minX": 25.13,
+     "maxX": 26.67,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "saksi_N_0.55",
+     "minX": 0.25,
+     "maxX": 0.85,
+     "minZ": -11.3,
+     "maxZ": -10.55
+    },
+    {
+     "name": "bank_N_2.6",
+     "minX": 1.83,
+     "maxX": 3.37,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "askilik_N_7.2",
+     "minX": 6.4,
+     "maxX": 8.0,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "bank_N_10.0",
+     "minX": 9.23,
+     "maxX": 10.77,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "cop_N_11.8",
+     "minX": 11.61,
+     "maxX": 11.99,
+     "minZ": -11.3,
+     "maxZ": -10.9
+    },
+    {
+     "name": "askilik_N_15.0",
+     "minX": 14.2,
+     "maxX": 15.8,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "radyator_N_17.6",
+     "minX": 17.08,
+     "maxX": 18.12,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "tup_N_21.5",
+     "minX": 21.33,
+     "maxX": 21.67,
+     "minZ": -11.3,
+     "maxZ": -11.08
+    },
+    {
+     "name": "saksi_N_23.1",
+     "minX": 22.8,
+     "maxX": 23.4,
+     "minZ": -11.3,
+     "maxZ": -10.55
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "2. Kat",
+   "y": 3.5,
+   "height": 3.2,
+   "file": "kat_2.glb",
+   "root": "kat_2",
+   "sharedRoot": "ortak_kat2",
+   "walkable": [
+    {
+     "minX": 0.0,
+     "maxX": 28.0,
+     "minZ": -11.3,
+     "maxZ": -8.3,
+     "name": "koridor"
+    },
+    {
+     "minX": 23.8,
+     "maxX": 28.0,
+     "minZ": -11.6,
+     "maxZ": -11.0,
+     "name": "merdiven_onu"
+    }
+   ],
+   "colliders": [
+    {
+     "name": "radyator_bati",
+     "minX": 0,
+     "maxX": 0.14,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "radyator_dogu",
+     "minX": 27.86,
+     "maxX": 28.0,
+     "minZ": -10.3,
+     "maxZ": -9.3
+    },
+    {
+     "name": "saksi_S_0.6",
+     "minX": 0.3,
+     "maxX": 0.9,
+     "minZ": -9.05,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_2.9",
+     "minX": 2.13,
+     "maxX": 3.67,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "askilik_S_5.0",
+     "minX": 4.2,
+     "maxX": 5.8,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "radyator_S_8.6",
+     "minX": 8.08,
+     "maxX": 9.12,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "askilik_S_10.7",
+     "minX": 9.9,
+     "maxX": 11.5,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_12.4",
+     "minX": 11.63,
+     "maxX": 13.17,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "cop_S_16.0",
+     "minX": 15.81,
+     "maxX": 16.19,
+     "minZ": -8.7,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_17.8",
+     "minX": 17.03,
+     "maxX": 18.57,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "tup_S_19.8",
+     "minX": 19.63,
+     "maxX": 19.97,
+     "minZ": -8.52,
+     "maxZ": -8.3
+    },
+    {
+     "name": "askilik_S_23.0",
+     "minX": 22.2,
+     "maxX": 23.8,
+     "minZ": -8.44,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_S_25.9",
+     "minX": 25.13,
+     "maxX": 26.67,
+     "minZ": -8.72,
+     "maxZ": -8.3
+    },
+    {
+     "name": "bank_N_2.3",
+     "minX": 1.53,
+     "maxX": 3.07,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "askilik_N_6.6",
+     "minX": 5.8,
+     "maxX": 7.4,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "radyator_N_11.0",
+     "minX": 10.48,
+     "maxX": 11.52,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "bank_N_15.1",
+     "minX": 14.33,
+     "maxX": 15.87,
+     "minZ": -11.3,
+     "maxZ": -10.88
+    },
+    {
+     "name": "askilik_N_19.3",
+     "minX": 18.5,
+     "maxX": 20.1,
+     "minZ": -11.3,
+     "maxZ": -11.16
+    },
+    {
+     "name": "saksi_N_23.0",
+     "minX": 22.7,
+     "maxX": 23.3,
+     "minZ": -11.3,
+     "maxZ": -10.55
+    },
+    {
+     "name": "korkuluk",
+     "minX": 23.8,
+     "maxX": 25.85,
+     "minZ": -11.68,
+     "maxZ": -11.54
+    }
+   ]
+  }
+ ],
+ "stairs": {
+  "file": "merdiven.glb",
+  "root": "merdiven",
+  "sharedRoot": "ortak_merdiven",
+  "paths": [
+   {
+    "from": 0,
+    "to": 1,
+    "segments": [
+     {
+      "type": "ramp",
+      "start": [
+       24.8,
+       -3.5,
+       -11.6
+      ],
+      "end": [
+       24.8,
+       -1.75,
+       -14.3
+      ],
+      "width": 1.8
+     },
+     {
+      "type": "landing",
+      "y": -1.75,
+      "minX": 23.9,
+      "maxX": 27.9,
+      "minZ": -16.1,
+      "maxZ": -14.3
+     },
+     {
+      "type": "ramp",
+      "start": [
+       27.0,
+       -1.75,
+       -14.3
+      ],
+      "end": [
+       27.0,
+       0.0,
+       -11.6
+      ],
+      "width": 1.8
+     }
+    ]
+   },
+   {
+    "from": 1,
+    "to": 2,
+    "segments": [
+     {
+      "type": "ramp",
+      "start": [
+       24.8,
+       0.0,
+       -11.6
+      ],
+      "end": [
+       24.8,
+       1.75,
+       -14.3
+      ],
+      "width": 1.8
+     },
+     {
+      "type": "landing",
+      "y": 1.75,
+      "minX": 23.9,
+      "maxX": 27.9,
+      "minZ": -16.1,
+      "maxZ": -14.3
+     },
+     {
+      "type": "ramp",
+      "start": [
+       27.0,
+       1.75,
+       -14.3
+      ],
+      "end": [
+       27.0,
+       3.5,
+       -11.6
+      ],
+      "width": 1.8
+     }
+    ]
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "101",
+   "label": "101",
+   "floor": 0,
+   "node": "kapi_101",
+   "plate": "kapi_no_101",
+   "state": "soon",
+   "position": [
+    22.0,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    21.55,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "mudur",
+   "label": "Müdür",
+   "floor": 0,
+   "node": "kapi_mudur",
+   "plate": "kapi_no_mudur",
+   "state": "soon",
+   "position": [
+    18.8,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    18.35,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "102",
+   "label": "102",
+   "floor": 0,
+   "node": "kapi_102",
+   "plate": "kapi_no_102",
+   "state": "soon",
+   "position": [
+    15.6,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    15.15,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "ogretmenler",
+   "label": "Öğretmenler Odası",
+   "floor": 0,
+   "node": "kapi_ogretmenler",
+   "plate": "kapi_no_ogretmenler",
+   "state": "soon",
+   "position": [
+    12.0,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    11.55,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "103",
+   "label": "103",
+   "floor": 0,
+   "node": "kapi_103",
+   "plate": "kapi_no_103",
+   "state": "soon",
+   "position": [
+    8.6,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    8.15,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "kutuphane",
+   "label": "Kütüphane",
+   "floor": 0,
+   "node": "kapi_kutuphane",
+   "plate": "kapi_no_kutuphane",
+   "state": "soon",
+   "position": [
+    5.2,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    4.75,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "kantin",
+   "label": "Kantin",
+   "floor": 0,
+   "node": "kapi_kantin",
+   "plate": "kapi_no_kantin",
+   "state": "soon",
+   "position": [
+    2.0,
+    -3.5,
+    -11.3
+   ],
+   "hinge": [
+    1.55,
+    -3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "104",
+   "label": "104",
+   "floor": 0,
+   "node": "kapi_104",
+   "plate": "kapi_no_104",
+   "state": "soon",
+   "position": [
+    6.79,
+    -3.5,
+    -8.3
+   ],
+   "hinge": [
+    7.24,
+    -3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "105",
+   "label": "105",
+   "floor": 0,
+   "node": "kapi_105",
+   "plate": "kapi_no_105",
+   "state": "soon",
+   "position": [
+    17.6,
+    -3.5,
+    -8.3
+   ],
+   "hinge": [
+    18.05,
+    -3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "106",
+   "label": "106",
+   "floor": 0,
+   "node": "kapi_106",
+   "plate": "kapi_no_106",
+   "state": "soon",
+   "position": [
+    21.6,
+    -3.5,
+    -8.3
+   ],
+   "hinge": [
+    22.05,
+    -3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "201",
+   "label": "201",
+   "floor": 1,
+   "node": "kapi_201",
+   "plate": "kapi_no_201",
+   "state": "soon",
+   "position": [
+    20.3,
+    0.0,
+    -11.3
+   ],
+   "hinge": [
+    19.85,
+    0.0,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "202",
+   "label": "202",
+   "floor": 1,
+   "node": "kapi_202",
+   "plate": "kapi_no_202",
+   "state": "soon",
+   "position": [
+    13.2,
+    0.0,
+    -11.3
+   ],
+   "hinge": [
+    12.75,
+    0.0,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "203",
+   "label": "203",
+   "floor": 1,
+   "node": "kapi_203",
+   "plate": "kapi_no_203",
+   "state": "soon",
+   "position": [
+    5.2,
+    0.0,
+    -11.3
+   ],
+   "hinge": [
+    4.75,
+    0.0,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "204",
+   "label": "204",
+   "floor": 1,
+   "node": "kapi_204",
+   "plate": "kapi_no_204",
+   "state": "open",
+   "position": [
+    6.79,
+    0.0,
+    -8.3
+   ],
+   "hinge": [
+    7.24,
+    0.0,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "205",
+   "label": "205",
+   "floor": 1,
+   "node": "kapi_205",
+   "plate": "kapi_no_205",
+   "state": "soon",
+   "position": [
+    14.49,
+    0.0,
+    -8.3
+   ],
+   "hinge": [
+    14.94,
+    0.0,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "206",
+   "label": "206",
+   "floor": 1,
+   "node": "kapi_206",
+   "plate": "kapi_no_206",
+   "state": "soon",
+   "position": [
+    21.0,
+    0.0,
+    -8.3
+   ],
+   "hinge": [
+    21.45,
+    0.0,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "301",
+   "label": "301",
+   "floor": 2,
+   "node": "kapi_301",
+   "plate": "kapi_no_301",
+   "state": "soon",
+   "position": [
+    21.5,
+    3.5,
+    -11.3
+   ],
+   "hinge": [
+    21.05,
+    3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "fen",
+   "label": "Fen Laboratuvarı",
+   "floor": 2,
+   "node": "kapi_fen",
+   "plate": "kapi_no_fen",
+   "state": "soon",
+   "position": [
+    17.2,
+    3.5,
+    -11.3
+   ],
+   "hinge": [
+    16.75,
+    3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "302",
+   "label": "302",
+   "floor": 2,
+   "node": "kapi_302",
+   "plate": "kapi_no_302",
+   "state": "soon",
+   "position": [
+    13.0,
+    3.5,
+    -11.3
+   ],
+   "hinge": [
+    12.55,
+    3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "muzik",
+   "label": "Müzik",
+   "floor": 2,
+   "node": "kapi_muzik",
+   "plate": "kapi_no_muzik",
+   "state": "soon",
+   "position": [
+    8.8,
+    3.5,
+    -11.3
+   ],
+   "hinge": [
+    8.35,
+    3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "303",
+   "label": "303",
+   "floor": 2,
+   "node": "kapi_303",
+   "plate": "kapi_no_303",
+   "state": "soon",
+   "position": [
+    4.4,
+    3.5,
+    -11.3
+   ],
+   "hinge": [
+    3.95,
+    3.5,
+    -11.58
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 3.14159,
+   "openRotationY": 4.79966
+  },
+  {
+   "id": "304",
+   "label": "304",
+   "floor": 2,
+   "node": "kapi_304",
+   "plate": "kapi_no_304",
+   "state": "soon",
+   "position": [
+    6.79,
+    3.5,
+    -8.3
+   ],
+   "hinge": [
+    7.24,
+    3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "305",
+   "label": "305",
+   "floor": 2,
+   "node": "kapi_305",
+   "plate": "kapi_no_305",
+   "state": "soon",
+   "position": [
+    14.49,
+    3.5,
+    -8.3
+   ],
+   "hinge": [
+    14.94,
+    3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  },
+  {
+   "id": "306",
+   "label": "306",
+   "floor": 2,
+   "node": "kapi_306",
+   "plate": "kapi_no_306",
+   "state": "soon",
+   "position": [
+    21.0,
+    3.5,
+    -8.3
+   ],
+   "hinge": [
+    21.45,
+    3.5,
+    -7.98
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 0.9,
+   "height": 2.12,
+   "closedRotationY": 0.0,
+   "openRotationY": 1.65806
+  }
+ ],
+ "room204": {
+  "model": "../sinif3d/room.glb",
+  "floor": 1,
+  "hideNodes": [
+   "door"
+  ],
+  "wallHole": {
+   "note": "room.glb 'shell' has no doorway: discard its fragments inside this box while kapi_204 is open or the corridor is drawn",
+   "minX": 6.34,
+   "maxX": 7.24,
+   "minY": 0.0,
+   "maxY": 2.12,
+   "minZ": -8.05,
+   "maxZ": -7.95
+  },
+  "hideWhenOutsideRoom": [
+   "outside"
+  ],
+  "walkBounds": {
+   "minX": 0.13,
+   "maxX": 7.4,
+   "minZ": -8.0,
+   "maxZ": -0.0
+  },
+  "note": "kapi_204 (in okul_ortak.glb, root ortak_kat1) replaces the room's own door; it swings into the room, hinge on the +x side"
+ },
+ "spawns": {
+  "giris": {
+   "floor": 0,
+   "position": [
+    12.0,
+    -3.5,
+    -5.4
+   ],
+   "lookAt": [
+    12.0,
+    -2.1,
+    -10.0
+   ]
+  },
+  "kat0": {
+   "floor": 0,
+   "position": [
+    24.6,
+    -3.5,
+    -9.8
+   ],
+   "lookAt": [
+    12.0,
+    -2.2,
+    -9.8
+   ]
+  },
+  "kat1": {
+   "floor": 1,
+   "position": [
+    24.6,
+    0.0,
+    -9.8
+   ],
+   "lookAt": [
+    8.0,
+    1.3,
+    -9.8
+   ]
+  },
+  "kat2": {
+   "floor": 2,
+   "position": [
+    24.6,
+    3.5,
+    -9.8
+   ],
+   "lookAt": [
+    8.0,
+    4.8,
+    -9.8
+   ]
+  },
+  "kapi204": {
+   "floor": 1,
+   "position": [
+    6.79,
+    0.0,
+    -10.6
+   ],
+   "lookAt": [
+    6.79,
+    1.3,
+    -8.0
+   ]
+  },
+  "sinif204": {
+   "floor": 1,
+   "position": [
+    6.55,
+    0.0,
+    -7.3
+   ],
+   "lookAt": [
+    3.0,
+    1.0,
+    -1.0
+   ]
+  }
+ },
+ "lamps": [
+  {
+   "position": [
+    2.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    6.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    10.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    14.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    18.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    22.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    26.0,
+    -0.3,
+    -9.8
+   ],
+   "floor": 0
+  },
+  {
+   "position": [
+    2.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    6.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    10.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    14.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    18.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    22.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    26.0,
+    3.2,
+    -9.8
+   ],
+   "floor": 1
+  },
+  {
+   "position": [
+    2.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    6.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    10.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    14.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    18.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    22.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    26.0,
+    6.7,
+    -9.8
+   ],
+   "floor": 2
+  },
+  {
+   "position": [
+    12.0,
+    -0.3,
+    -6.3
+   ],
+   "floor": 0
+  }
+ ]
+}

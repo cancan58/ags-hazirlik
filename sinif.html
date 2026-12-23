@@ -41,7 +41,9 @@ button,a{font:inherit;color:inherit}
 #panel .mut{color:var(--mut);font-size:14px}
 #pClose{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
 #pGo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
-body.panel #joy,body.panel #help,body.talk #joy,body.talk #help{display:none!important}
+#run{left:calc(130px + var(--sl));bottom:calc(18px + var(--sb));min-width:56px;min-height:44px}
+#run[aria-pressed=true]{background:var(--red);color:#fff}
+body.panel #joy,body.panel #help,body.panel #run,body.talk #joy,body.talk #help,body.talk #run{display:none!important}
 .lab.who span{background:var(--red);color:#fff}
 .mark{position:absolute;left:0;top:0;pointer-events:auto;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mark span{display:block;min-width:32px;padding:0 6px 8px;line-height:18px;font-weight:800;font-size:20px;border-radius:12px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -63,6 +65,8 @@ body.panel #joy,body.panel #help,body.talk #joy,body.talk #help{display:none!imp
 
 #view{right:calc(12px + var(--sr));top:calc(12px + var(--st))}
 #qtoggle{right:calc(12px + var(--sr));top:calc(64px + var(--st));min-height:44px;font-size:12px;font-weight:500;background:rgba(251,246,234,.72);box-shadow:none}
+#tenef{right:calc(12px + var(--sr));top:calc(114px + var(--st));min-height:44px;font-size:12px;font-weight:600;background:rgba(251,246,234,.82);box-shadow:none}
+body.split #tenef,body.talk #tenef{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .hand{position:absolute;left:0;top:0;pointer-events:auto;min-height:44px;min-width:44px;padding:0;border:0;background:none;cursor:pointer;white-space:nowrap}
 .hand span{display:inline-block;padding:6px 12px;border-radius:16px;background:#ffd166;color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -76,14 +80,26 @@ body.panel #joy,body.panel #help,body.talk #joy,body.talk #help{display:none!imp
 #reply p{margin:0;font-size:15px;line-height:1.4}
 #reply .mut{color:var(--mut);font-size:13px}
 #reply .ok{min-height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
-body.asking #joy,body.asking #help{display:none!important}
+body.asking #joy,body.asking #help,body.asking #run{display:none!important}
 #view{gap:7px}#view svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lab.near.tap{pointer-events:auto}
 @media(max-height:520px){#reply{width:min(300px,calc(100% - 16px))}.ans{font-size:13px}}
 /* yatay telefonda soru açıkken */
 body.split #reply{width:46%}
-body.split #bubble{width:min(300px,calc(50% - 16px))}
+body.split #bubble{width:min(420px,calc(54% - 24px))}
 body.split #qtoggle{display:none}
+/* ---- okul ---- */
+#where{left:50%;transform:translateX(-50%);bottom:calc(16px + var(--sb));margin:0;pointer-events:none;font-size:13px;min-height:32px;white-space:nowrap;cursor:default}
+#prep{left:50%;transform:translateX(-50%);top:calc(120px + var(--st));margin:0;white-space:nowrap;pointer-events:none}
+#floors{position:fixed;z-index:5;right:calc(12px + var(--sr));top:calc(64px + var(--st));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#floors .pill{position:static;min-width:56px;justify-content:center}
+#knock{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(72px + var(--sb));width:min(380px,calc(100% - 24px));min-height:44px;text-align:left;padding:10px 14px 12px;border:0;border-top:5px solid var(--red);border-radius:16px;background:var(--paper);box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer}
+#knock b{display:block;color:var(--red)}
+.lab.door span{font-size:15px;min-width:44px;text-align:center;border:2px solid var(--red)}
+#pOut{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:2px solid var(--red);background:#fff;font-weight:700;cursor:pointer}
+@media(pointer:coarse){#where{bottom:calc(132px + var(--sb))}#knock{bottom:calc(176px + var(--sb))}}
+@media(max-height:520px){#where{bottom:calc(10px + var(--sb))}#knock{bottom:calc(52px + var(--sb))}#floors{flex-direction:row;top:calc(64px + var(--st))}}
+body.panel #where,body.panel #floors,body.panel #knock{display:none!important}
 
 </style>
 </head>
@@ -95,6 +111,7 @@ body.split #qtoggle{display:none}
 <nav id="keys" aria-label="Sınıfta yapılabilecekler"></nav>
 <div id="labels"></div>
 <div id="joy" hidden aria-hidden="true"><i></i></div>
+<button id="run" class="pill" type="button" aria-pressed="false" hidden>Koş</button>
 <button id="help" class="pill" type="button" aria-pressed="false" hidden>Neye dokunabilirim?</button>
 <section id="panel" role="dialog" aria-labelledby="pTitle" hidden>
  <button id="pClose" type="button" aria-label="Kapat">×</button>
@@ -840,6 +857,645 @@ ogrenci_5:[
  ['Üzülme, merak da etmem.','Şeyma: Bu iki kat üzücü oldu öğretmenim.']],
  'Önce sorup dinlemek, “küçük” görünen derdi de ciddiye aldığını gösterir.']]
 };
+/* ================= Hareket: iskeletli karakterler (klip yok, hepsi hesapla) =================
+   Yürüyüş (yere basan ayak yerinde kalır, iki kemikli bacak çözümü), bekleme, oturan öğrenciler,
+   saç ve etek için yay kemikleri. people.js kullanır; iskelet yoksa hiçbiri devreye girmez.
+   E: {T, reduce, ground(x,z,y), want()} */
+function Anim(E){
+const{T}=E,V=(x,y,z)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
+const X=V(1,0,0),Y=V(0,1,0),Z=V(0,0,1),G=V(0,-9.8,0),TAU=Math.PI*2,H=1/60;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k),near=(a,b,rate,dt)=>a+(b-a)*Math.min(1,rate*dt);
+const q1=Q(),q2=Q(),q3=Q(),v1=V(),v2=V(),v3=V(),v4=V();
+const rot=(out,ax,a)=>out.multiply(q3.setFromAxisAngle(ax,a));
+/* yavaş, yinelenmeyen dalgalanma (-1..1) */
+const noise=(t,s)=>(Math.sin(t*.73+s)+Math.sin(t*1.17+s*2.3)+Math.sin(t*.31+s*4.1))/3;
+const keyName=(o,id)=>{let n=String(o.userData&&o.userData.name||o.name);const c=n.lastIndexOf(':');if(c>=0)return n.slice(c+1);return n.startsWith(id)?n.slice(id.length).replace(/^[_\-.]/,''):n};
+const arr=a=>Array.isArray(a)&&a.every(Number.isFinite)?a:null;
+
+/* ---------- İskelet ---------- */
+function make(node,id,info){
+ const skins=[],found=[];node.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);if(o.isBone)found.push(o)});
+ if(!skins.length||!found.length)return null;
+ const bones=[],by={};
+ for(const o of found){ /* traverse sırası: üst kemik alttan önce gelir */
+  const par=o.parent&&o.parent.isBone?bones.find(b=>b.o===o.parent):null;
+  const b={o,key:keyName(o,id),par,bq:o.quaternion.clone(),bp:o.position.clone(),L:Q(),A:Q(),p:V(),kids:[]};
+  /* karakter uzayında bağlama duruşu */
+  if(par){b.Wb=par.Wb.clone().multiply(b.bq);b.pb=b.bp.clone().applyQuaternion(par.Wb).add(par.pb)}
+  else{const chain=[];for(let n=o.parent;n&&n!==node;n=n.parent)chain.unshift(n);const w=Q(),p=V();for(const n of chain){p.add(v1.copy(n.position).applyQuaternion(w));w.multiply(n.quaternion)}
+   b.off=w.clone();b.Wb=w.clone().multiply(b.bq);b.pb=b.bp.clone().applyQuaternion(w).add(p)}
+  if(par)par.kids.push(b);bones.push(b);by[b.key]=b}
+ if(!by.hips||!by.head)return null;
+ const R={id,node,bones,by,skins,info:info||{},t:Math.random()*40,seed:Math.random()*9,busy:false};
+ const both=n=>[by[n+'_l'],by[n+'_r']];
+ /* bacaklar */
+ const th=both('thigh'),sh=both('shin'),ft=both('foot'),to=both('toe');
+ if(th[0]&&th[1]&&sh[0]&&sh[1]&&ft[0]&&ft[1])R.legs=[0,1].map(i=>{const a=th[i],b=sh[i],c=ft[i];
+  const toeZ=to[i]?to[i].pb.z-c.pb.z:.1;
+  return{a,b,c,toe:to[i],l1:a.pb.distanceTo(b.pb),l2:b.pb.distanceTo(c.pb),d1:b.pb.clone().sub(a.pb).normalize(),d2:c.pb.clone().sub(b.pb).normalize(),
+   side:Math.sign(a.pb.x-by.hips.pb.x)||(i?-1:1),h:c.pb.y,ball:clamp(toeZ,.05,.16),heel:.045,x:c.pb.x,z:c.pb.z-by.hips.pb.z}});
+ if(R.legs)R.legs.forEach(l=>shoe(R,l));
+ R.leg=R.legs?R.legs[0].l1+R.legs[0].l2:.7;R.size=by.head.pb.y/1.31;
+ R.headOff=V(0,.1,0);
+ R.hipOff=V();R.look={yaw:0,pitch:0,tilt:0};R.cpu=0;
+ poses(R);springs(R);
+ /* dokunma: derili ağ yerine boydan boya bir kapsül (ucuz) */
+ const a=V(),b=V(),hit=V();
+ skins.forEach((m,i)=>{m.frustumCulled=false;m.raycast=i?()=>{}:function(rc,out){a.copy(node.position).y+=.1;headWorld(R,b);
+   if(rc.ray.distanceSqToSegment(a,b,null,hit)>(.19*R.size)**2)return;const d=rc.ray.origin.distanceTo(hit);if(d<rc.near||d>rc.far)return;out.push({distance:d,point:hit.clone(),object:this})}});
+ if(R.legs)blobs(R);
+ reset(R);apply(R);return R}
+/* ayakkabının gerçek ölçüsü: ağırlığı ayak/parmak kemiğinde olan köşeler (yarı en r, içe kayma, ön, arka) */
+function shoe(R,l){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+ for(const m of R.skins){const g=m.geometry.attributes,p=g.position,ji=g.skinIndex,w=g.skinWeight;if(!p||!ji||!w||!m.skeleton)continue;
+  const ids=[l.c,l.toe].filter(Boolean).map(b=>m.skeleton.bones.indexOf(b.o));
+  for(let i=0;i<p.count;i++){const ws=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)];let k=0;for(let n=1;n<4;n++)if(ws[n]>ws[k])k=n;const j=[ji.getX,ji.getY,ji.getZ,ji.getW][k].call(ji,i);if(!ids.includes(j))continue;
+   const x=p.getX(i),z=p.getZ(i);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}}
+ const ok=x1>x0&&x1-x0<.3&&Math.abs((x0+x1)/2-l.c.pb.x)<.08;
+ l.r=ok?(x1-x0)/2:.047;l.off=ok?((x0+x1)/2-l.c.pb.x)*l.side:0;l.front=ok?z1-l.c.pb.z:.12;l.back=ok?l.c.pb.z-z0:.055;
+ /* ayağın kendi şeridi: iç kenar orta çizgiden en az 2 cm uzakta */
+ l.lane=l.side*Math.max(Math.abs(l.x)*.95,l.r-l.off+.021)}
+/* iki ayakkabı (yuvarlak uçlu çubuklar) arasındaki boşluk */
+const GAP=.037;
+function segPoint(px,pz,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,k=clamp(((px-ax)*dx+(pz-az)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(px-ax-dx*k,pz-az-dz*k)}
+function sole(l,x,z,yaw){const s=Math.sin(yaw),c=Math.cos(yaw),ox=l.off*l.side,cx=x+c*ox,cz=z-s*ox,a=l.front-l.r,b=l.back-l.r;return[cx+s*a,cz+c*a,cx-s*b,cz-c*b]}
+function gap(la,pa,ya,lb,pb,yb){const a=sole(la,pa.x,pa.z,ya),b=sole(lb,pb.x,pb.z,yb),side=(x,z,s)=>(s[2]-s[0])*(z-s[1])-(s[3]-s[1])*(x-s[0]);
+ const cross=side(a[0],a[1],b)*side(a[2],a[3],b)<0&&side(b[0],b[1],a)*side(b[2],b[3],a)<0;
+ const d=cross?0:Math.min(segPoint(a[0],a[1],...b),segPoint(a[2],a[3],...b),segPoint(b[0],b[1],...a),segPoint(b[2],b[3],...a));return d-la.r-lb.r}
+/* p (yön yaw) öteki ayağa yaklaşırsa kendi yanına kaydırılır: yürürken ayak ötekinin içinden değil çevresinden geçer */
+function apart(l,p,yaw,o,q,qyaw_,heading){const nx=Math.cos(heading)*l.side,nz=-Math.sin(heading)*l.side;
+ const min=GAP+(Math.abs(p.y-q.y)>.05?.012:0);
+ for(let k=0;k<12;k++){const g=gap(l,p,yaw,o,q,qyaw_);if(g>=min)break;const d=Math.max(.006,min-g);p.x+=nx*d;p.z+=nz*d}return p}
+/* ayakta duranın temas gölgesi: modelin iki ayak izli gölgesi yerine ayakları izleyen iki yumuşak leke */
+let blobMat=null;
+function blobs(R){let own=null;R.node.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&/_?shadow$/i.test(o.userData.name||o.name))own=o});
+ if(!blobMat){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(20,12,8,.72)');gr.addColorStop(.55,'rgba(20,12,8,.4)');gr.addColorStop(1,'rgba(20,12,8,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
+  const tx=new T.CanvasTexture(c);blobMat=new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false})}
+ R.own=own;R.blob=R.legs.map(l=>{const m=new T.Mesh(new T.PlaneGeometry(.21,.34),blobMat.clone());m.rotation.order='YXZ';m.rotation.x=-Math.PI/2;m.visible=false;m.raycast=()=>{};m.renderOrder=1;R.node.add(m);return m})}
+function shadows(R,on){if(!R.blob)return;if(R.own){R.own.visible=!on;const s=R.info.poses&&R.info.poses.sit,o=s&&arr(s.shadowOffset);if(o){R.ownAt=R.ownAt||R.own.position.clone();R.own.position.copy(R.ownAt);if(!on){R.own.position.x+=o[0];R.own.position.y+=o[1];R.own.position.z+=o[2]}}}for(const m of R.blob)m.visible=on}
+function headWorld(R,out){const h=R.by.head;return out.copy(R.headOff).applyQuaternion(h.A).add(h.p).applyQuaternion(R.node.quaternion).add(R.node.position)}
+function setHead(R,c){if(!c)return;/* c: baş ortası, dünya */R.node.updateMatrixWorld(true);pose(R);const h=R.by.head;
+ v1.copy(c).sub(R.node.position).applyQuaternion(q1.copy(R.node.quaternion).invert()).sub(h.p).applyQuaternion(q1.copy(h.A).invert());if(v1.length()<.3)R.headOff.copy(v1)}
+
+/* ---------- Duruş kümeleri (people.json poses: {rotations:{kemik:[x,y,z,w]}, positions:{kemik:[x,y,z]}}; yerel değerler) ---------- */
+function poses(R){const src=R.info.poses||{},ref=k=>R.by[String(k).slice(String(k).lastIndexOf(':')+1)];R.poses={};
+ for(const name in src){const set=src[name],out={},at=b=>out[b.key]||(out[b.key]={b});
+  for(const k in set.rotations||{}){const b=ref(k),q=arr(set.rotations[k]);if(!b||!q)continue;const par=b.par?b.par.Wb:b.off;at(b).L=par.clone().multiply(q1.set(q[0],q[1],q[2],q[3]).normalize()).multiply(b.Wb.clone().invert())}
+  for(const k in set.positions||{}){const b=ref(k),p=arr(set.positions[k]);if(!b||b.par||!p)continue;at(b).off=V(p[0],p[1],p[2]).sub(b.bp).applyQuaternion(b.off)}
+  R.poses[name]=out}}
+function reset(R){for(const b of R.bones){b.L.identity();b.st=1}R.hipOff.set(0,0,0)}
+function base(R,set,w){const s=R.poses[set];if(!s)return;for(const k in s){const o=s[k];if(o.L)o.b.L.slerp(o.L,w);if(o.off)R.hipOff.lerp(o.off,w)}}
+/* karakter uzayında yerleri ve dönüşleri hesapla (üstten alta) */
+function pose(R){for(const b of R.bones){if(b.par){b.A.copy(b.par.A).multiply(b.L);b.p.copy(b.pb).sub(b.par.pb).applyQuaternion(b.par.A).add(b.par.p)}else{b.A.copy(b.L);b.p.copy(b.pb).add(R.hipOff)}}}
+/* bir kemiğin dönüşünü karakter uzayında doğrudan ver (altındakiler izler) */
+function aim(b,A){b.A.copy(A);b.L.copy(b.par?q1.copy(b.par.A).invert().multiply(A):A)}
+function follow(b){for(const k of b.kids){k.A.copy(b.A).multiply(k.L);k.p.copy(k.pb).sub(b.pb).applyQuaternion(b.A).add(b.p);follow(k)}}
+function apply(R){for(const b of R.bones){const par=b.par?b.par.Wb:b.off;b.o.quaternion.copy(q1.copy(par).invert()).multiply(b.L).multiply(b.Wb);
+  if(!b.par)b.o.position.copy(v1.copy(R.hipOff).applyQuaternion(q2.copy(b.off).invert())).add(b.bp);
+  else if(b.st)b.o.position.copy(b.bp).multiplyScalar(b.st)}}
+
+/* ---------- İki kemikli bacak çözümü ---------- */
+const STRETCH=1.045,REACH=1.038;
+const AK=Q(),dir=V(),mid=V(),knee=V(),qyaw=Q();
+/* hedef bilek yeri (karakter uzayı), ayak dönüşü yaw, ayak eğimi p (+ topuk havada) */
+function solve(leg,target,yaw,p){
+ const a=leg.a;a.p.copy(a.pb).sub(a.par.pb).applyQuaternion(a.par.A).add(a.par.p);
+ dir.copy(target).sub(a.p);let d=dir.length();const st=clamp(dir.length()/((leg.l1+leg.l2)*.999),1,STRETCH),l1=leg.l1*st,l2=leg.l2*st,max=(l1+l2)*.9995,min=Math.abs(leg.l1-leg.l2)+.05;d=clamp(d,min,max);dir.normalize();
+ const k=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-k*k));
+ qyaw.setFromAxisAngle(Y,yaw);mid.set(0,0,1).applyQuaternion(qyaw);mid.addScaledVector(dir,-mid.dot(dir)).normalize();
+ knee.copy(a.p).addScaledVector(dir,k).addScaledVector(mid,h);
+ /* uyluk */
+ v2.copy(leg.d1).applyQuaternion(qyaw);v3.copy(knee).sub(a.p).normalize();aim(a,AK.setFromUnitVectors(v2,v3).multiply(qyaw));
+ const b=leg.b;b.st=leg.c.st=st;b.p.copy(b.pb).sub(a.pb).multiplyScalar(st).applyQuaternion(a.A).add(a.p);
+ v2.copy(leg.d2).applyQuaternion(a.A);v3.copy(a.p).addScaledVector(dir,d).sub(b.p).normalize();aim(b,AK.setFromUnitVectors(v2,v3).multiply(a.A));
+ const c=leg.c;c.p.copy(c.pb).sub(b.pb).multiplyScalar(st).applyQuaternion(b.A).add(b.p);
+ aim(c,rot(AK.copy(qyaw),X,p));follow(c);
+ /* parmaklar yerde kalır: topuk kalkarken ters döner */
+ if(leg.toe&&p>0){rot(leg.toe.L,X,-p*.85);follow(c)}}
+
+/* ---------- Ayak adımları ---------- */
+/* yerdeki iz (dünya) ve ayak eğiminden bilek yeri (dünya) */
+function ankle(leg,g,p,out){const s=Math.sin(g.yaw),c=Math.cos(g.yaw);let f=0,u=leg.h;
+ if(p>0){const b=leg.ball;f=b-b*Math.cos(p)+leg.h*Math.sin(p);u=b*Math.sin(p)+leg.h*Math.cos(p)}
+ else if(p<0){const hl=leg.heel,a=-p;f=-hl+hl*Math.cos(a)-leg.h*Math.sin(a);u=hl*Math.sin(a)+leg.h*Math.cos(a)}
+ return out.set(g.x+s*f,g.y+u,g.z+c*f)}
+/* evi: kalçanın altı */
+function home(R,leg,root,ahead,dirYaw,out){const c=Math.cos(root.yaw),s=Math.sin(root.yaw),lx=leg.lane,lz=leg.z;
+ out.x=root.x+c*lx+s*lz+Math.sin(dirYaw)*ahead;out.z=root.z-s*lx+c*lz+Math.cos(dirYaw)*ahead;out.y=E.ground(out.x,out.z,root.y);out.yaw=root.yaw+leg.side*.087;return out}
+/* merdivende basamağın ortasına bas: kenara denk gelirse kaydır */
+function tread(out,root,dirYaw){if(Math.abs(out.y-root.y)<.02&&Math.abs(E.ground(out.x+Math.sin(dirYaw)*.1,out.z+Math.cos(dirYaw)*.1,root.y)-out.y)<.03)return out;
+ const s=Math.sin(dirYaw),c=Math.cos(dirYaw),at=d=>E.ground(out.x+s*d,out.z+c*d,root.y);
+ for(const d of[0,.05,-.05,.1,-.1]){const y=at(d);if(Math.abs(at(d+.07)-y)<.03&&Math.abs(at(d-.045)-y)<.03){out.x+=s*d;out.z+=c*d;out.y=y;return out}}
+ return out}
+const spot=()=>({x:0,y:0,z:0,yaw:0});
+const copy=(a,b)=>{a.x=b.x;a.y=b.y;a.z=b.z;a.yaw=b.yaw;return a};
+function gaitInit(R,root){const g=R.gait={v:0,dy:0,phi:0,walk:false,w:0,dirYaw:root.yaw,hipY:null,last:{...root},rate:0,
+  feet:R.legs.map(l=>{const f={plant:spot(),from:spot(),to:spot(),swing:false,s:0,dur:0,lift:0,p:0,p0:0,A0:V(),stair:0};home(R,l,root,0,root.yaw,f.plant);return f})};return g}
+function lift(R,i,f,p){f.swing=true;f.s=0;copy(f.from,f.plant);f.p0=p;ankle(R.legs[i],f.from,p,f.A0)}
+function land(f){f.swing=false;copy(f.plant,f.to);f.dur=0}
+const tgt=V(),A1=V();
+function swingPose(R,i,f,s,height,run=0){const leg=R.legs[i];ankle(leg,f.to,f.to.pitch||0,A1);const k=ease(s);
+ const rise=A1.y-f.A0.y,up=Math.abs(rise)>.05?.012:0;
+ tgt.lerpVectors(f.A0,A1,k);
+ /* parmak ucundan kalkan bilek çabuk alçalır: ayak yere yakın geçer */
+ if(Math.abs(rise)<=.05)tgt.y=lerp(f.A0.y,A1.y,ease(clamp(s*lerp(1.3,1,run),0,1)));
+ /* merdivende ayak önce yukarı, sonra ileri: basamağa takılmaz */
+ if(rise>.05)tgt.y=lerp(f.A0.y,A1.y,ease(clamp(s*1.35,0,1)));else if(rise<-.05)tgt.y=lerp(f.A0.y,A1.y,ease(clamp(s*1.6-.6,0,1)));
+ tgt.y+=Math.sin(Math.PI*clamp(s,0,1))*((up?.012:height)+up)+run*.11*Math.sin(Math.PI*Math.pow(clamp(s,0,1),.7))*R.leg/.72;
+ const end=f.to.pitch||0;const mid_=lerp(.05,.7,run);f.p=s<.45?lerp(f.p0,mid_,s/.45):lerp(mid_,end,(s-.45)/.55);
+ f.plant.yaw=f.from.yaw+wrap(f.to.yaw-f.from.yaw)*k;return tgt}
+
+/* ---------- Yürüyen/duran karakter ---------- */
+/* st: {root:{x,y,z,yaw}, speak, listen, look:{x,y,z}|null, child, calm, still(reduce)} */
+function stand(R,st,dt){
+ const root=st.root,leg=R.legs,g=R.gait||gaitInit(R,root),by=R.by;R.t+=dt;const t=R.t,quiet=st.still||st.calm,kid=st.child?1:0;
+ let mx=root.x-g.last.x,mz=root.z-g.last.z,moved=Math.hypot(mx,mz);const dyaw=wrap(root.yaw-g.last.yaw);
+ if(dt>.6||moved>Math.min(.8,Math.max(.45,4*dt))||Math.abs(root.y-g.last.y)>.6){gaitInit(R,root);R.gait.last={...root};R.reset=true;return stand(R,st,0)}
+ if(dt>0){const v=moved/dt;g.v=near(g.v,Math.min(v,3.2),v<g.v?14:9,dt);g.dy=near(g.dy,(root.y-g.last.y)/dt,6,dt);g.rate=near(g.rate,dyaw/dt,8,dt)}
+ if(moved>1e-4)g.dirYaw=Math.atan2(mx,mz);
+ g.last={...root};
+ const vel=g.v;g.turn=Math.abs(g.rate)>(g.turn?.5:1.1)&&vel<.75&&Math.abs(g.dy)<.05;
+ const walking=!g.turn&&(g.walk?vel>.12&&moved>1e-5:vel>.22&&moved>1e-4);
+ const stairs=Math.abs(g.dy)>.08;
+ /* koşu ayrı bir yürüyüş: eşiği aşınca ~0.3 sn'de karışır, adım evresi kesilmez */
+ g.fast=g.fast?vel>(kid?1.4:1.5):vel>(kid?1.55:1.7);
+ g.run=near(g.run||0,g.fast&&walking&&!stairs?1:0,9,dt);const run=g.run;R.run=run;
+ /* adım boyu (iki adım): öğretmen 1.1 m/sn'de ~112 adım/dk, koşuda ~165; kısa bacak kısa ve sık */
+ const vary=1+(kid?.07*noise(t*2.1,R.seed+3):.012*noise(t*.9,R.seed)),sc=Math.pow(R.leg/.72,kid?.6:1);
+ let L=lerp(clamp(.56+.555*vel,.45,1.25),clamp(1.0+.34*vel,1.3,1.95),run)*sc*vary;if(stairs)L=Math.min(L,.56);
+ const duty=stairs?.515:lerp(.6,.38,run);
+ if(walking&&!g.walk){/* yürüyüşe başla: gerideki ayak ilk adımı atar */
+  const proj=i=>(g.feet[i].plant.x-root.x)*Math.sin(g.dirYaw)+(g.feet[i].plant.z-root.z)*Math.cos(g.dirYaw);
+  const back=g.feet[0].swing?0:g.feet[1].swing?1:proj(0)<proj(1)?0:1,front=1-back;
+  g.phi=(duty*.45+(front?.5:0))%1;g.feet.forEach(f=>f.dur=0);const f=g.feet[back];if(!f.swing)lift(R,back,f,0);f.start=(g.phi+(back?.5:0))%1;f.dur=0;
+  if(g.feet[front].swing)land(g.feet[front])}
+ g.walk=walking;g.w=near(g.w,walking?1:0,walking?7:5,dt);
+ if(walking)g.phi=(g.phi+moved/L)%1;
+ const phi=g.phi;
+ /* ayaklar */
+ const out=[null,null];
+ for(let i=0;i<2;i++){const f=g.feet[i],l=leg[i],ph=(phi+(i?.5:0))%1;
+  if(walking){
+   const swingNow=ph>=duty;
+   if(!f.swing&&swingNow&&(run>.5||!g.feet[1-i].swing)&&ph<.93){lift(R,i,f,f.p);f.start=ph}
+   if(f.swing){
+    /* dur>0: ayakta kalmış "yerinde adım", yürüyüşe katılır */
+    if(f.dur){f.start=Math.min(ph,.9);f.dur=0;if(ph<duty){f.start=duty}}
+    const span=1-f.start,prog=ph>=f.start?(ph-f.start)/Math.max(.05,span):1;
+    f.s=Math.max(f.s,clamp(prog,0,1));
+    /* öteki ayak çok geride kaldıysa bu adım çabuk biter, sıra ona geçer */
+    if(f.rush){f.s=Math.min(1,f.s+dt*11);if(f.s>=1)f.rush=false}
+    if(f.s<.8){const tr=(1-f.s)*span*L/Math.max(vel,.3),ahead=vel*tr+duty*L*(stairs?.42:lerp(.37,.36,run));
+     home(R,l,root,ahead,g.dirYaw,f.to);tread(f.to,root,g.dirYaw);
+     /* inişte en çok bir basamak aşağıya basar */
+     for(let a=ahead-.08;f.to.y<root.y-.22&&a>-.1;a-=.08){home(R,l,root,a,g.dirYaw,f.to);tread(f.to,root,g.dirYaw)}
+     f.to.yaw=root.yaw+l.side*.087;f.to.pitch=stairs?0:lerp(-.26*Math.min(1,vel),-.06,run)}
+    apart(l,f.to,f.to.yaw,leg[1-i],g.feet[1-i].swing?g.feet[1-i].to:g.feet[1-i].plant,(g.feet[1-i].swing?g.feet[1-i].to:g.feet[1-i].plant).yaw,root.yaw);
+    out[i]=swingPose(R,i,f,f.s,stairs?.055:.022+kid*.012,run).clone();
+    if(f.s>=1||ph<duty&&f.s>.5){f.rush=false;land(f);f.p=f.to.pitch||0;out[i]=null}
+   }
+   if(!f.swing){const u=clamp(ph/duty,0,1),hs=stairs?0:lerp(.26*Math.min(1,vel),.06,run);
+    /* topuk vuruşu → düz taban → parmak ucundan kalkış */
+    f.p=ph>=duty?f.p:u<.18?-hs*(1-u/.18):u>.55?Math.pow((u-.55)/.45,1.5)*(stairs?.35:lerp(.6,.95,run)):0;
+    /* çok geride kalırsa hemen kaldır (keskin dönüş) */
+    home(R,l,root,0,g.dirYaw,tmpHome);const far=Math.hypot(f.plant.x-tmpHome.x,f.plant.z-tmpHome.z);if(run<.3&&far>.56&&g.feet[1-i].swing)g.feet[1-i].rush=true;
+    if(run<.3&&far>.66&&!g.feet[1-i].swing){lift(R,i,f,f.p);f.start=ph;f.dur=0;g.phi=(duty-(i?.5:0)+1)%1;f.start=duty}}
+  }else{
+   if(f.swing){/* yarım adımı bitir: ayak evine basar */
+    if(!f.dur){f.dur=clamp((1-f.s)*.34,.12,.34);copy(f.from,f.plant);f.from.x=f.A0.x;f.from.z=f.A0.z;ankle(l,f.to,f.to.pitch||0,A1);f.A0.lerpVectors(f.A0,A1,ease(f.s));f.A0.y+=Math.sin(Math.PI*f.s)*.04;f.p0=f.p;f.s=0}
+    /* dönerken ayak, gövdenin varacağı yöne doğru basar */
+    home(R,l,g.turn?{x:root.x,y:root.y,z:root.z,yaw:root.yaw+clamp(g.rate*.13,-.4,.4)}:root,0,root.yaw,f.to);tread(f.to,root,root.yaw);f.to.pitch=0;f.s+=dt/f.dur;
+    apart(l,f.to,f.to.yaw,leg[1-i],g.feet[1-i].plant,g.feet[1-i].plant.yaw,root.yaw);
+    out[i]=swingPose(R,i,f,Math.min(1,f.s),.035).clone();if(f.s>=1){land(f);f.p=0;out[i]=null}}
+   else f.p=near(f.p,0,10,dt)}}
+ /* dururken ya da yerinde dönerken: evinden uzaklaşan ayak bir adım atar (birer birer) */
+ if(!walking&&!g.feet[0].swing&&!g.feet[1].swing){let worst=-1,bad=1;
+  for(let i=0;i<2;i++){home(R,leg[i],root,0,root.yaw,tmpHome);const f=g.feet[i].plant,o=g.feet[1-i].plant;apart(leg[i],tmpHome,tmpHome.yaw,leg[1-i],o,o.yaw,root.yaw);const e=Math.max(Math.hypot(f.x-tmpHome.x,f.z-tmpHome.z)/.085,Math.abs(wrap(f.yaw-tmpHome.yaw))/.45,Math.abs(f.y-tmpHome.y)/.05);if(e>bad){bad=e;worst=i}}
+  if(worst>=0){const f=g.feet[worst];lift(R,worst,f,f.p);f.dur=g.turn?.17:clamp(.34-.05*bad,.2,.3);home(R,leg[worst],root,0,root.yaw,f.to);f.to.pitch=0;{const o=g.feet[1-worst].plant;apart(leg[worst],f.to,f.to.yaw,leg[1-worst],o,o.yaw,root.yaw)}out[worst]=swingPose(R,worst,f,0,.03).clone()}}
+
+ /* havadaki ayak ötekinin içinden geçmez */
+ {const at=i=>out[i]?{x:out[i].x,z:out[i].z}:ankle(leg[i],g.feet[i].plant,g.feet[i].p,V());
+  for(let i=0;i<2;i++)if(out[i])apart(leg[i],out[i],g.feet[i].plant.yaw,leg[1-i],at(1-i),g.feet[1-i].plant.yaw,root.yaw)}
+ /* ---- gövde ---- */
+ const w=g.w,c1=Math.cos(TAU*phi),sw=Math.sin(TAU*(phi-.05)),hips=by.hips,spine=by.spine,chest=by.chest||spine,neck=by.neck,head=by.head;
+ const amp=quiet?0:1;
+ /* bekleyiş: ağırlık bir bacaktan ötekine */
+ if(!R.shift||t>R.shift.next)R.shift={to:(Math.random()<.5?-1:1)*(.3+Math.random()*.7),x:R.shift?R.shift.x:0,next:t+4+Math.random()*6};
+ R.shift.x=near(R.shift.x,walking?0:R.shift.to,1.3,dt);
+ let idle=(1-w)*amp,shift=R.shift.x*.024*idle;
+ /* adım atarken ağırlık basan ayağa */
+ const sidePush=g.feet[0].swing&&!walking?-leg[0].side:g.feet[1].swing&&!walking?-leg[1].side:0;R.push=near(R.push||0,sidePush*.028,9,dt);
+ if(hips){
+  rot(hips.L,Y,-lerp(.065,.12,run)*c1*w*amp);rot(hips.L,Z,(.028*sw*w+R.shift.x*.022*idle)*amp);rot(hips.L,X,stairs&&g.dy>0?.05*w:0)}
+ const breath=Math.sin(t*(kid?2.2:1.65)+R.seed)*amp,lean=lerp(.006,.13,run)*w+(stairs?(g.dy>0?.11:-.015)*w:0);
+ if(spine){rot(spine.L,Y,lerp(.05,.1,run)*c1*w*amp);rot(spine.L,Z,(-.022*sw*w-R.shift.x*.018*idle)*amp);rot(spine.L,X,lean*.6+.012*noise(t,R.seed)*idle)}
+ if(chest!==spine){rot(chest.L,Y,lerp(.06,.13,run)*c1*w*amp);rot(chest.L,X,lean*.4-.012*w*(1-run)+breath*.013*(1-w*.6))}
+ /* kalça yüksekliği: iki ayağa da uzanabilecek kadar */
+ /* yürüyüşte en alçak an çift basış, koşuda basışın ortası (uçuşta yükselir) */
+ const bob=lerp(-.012-.0075*(1+Math.cos(2*TAU*(phi-.05)))*(kid?1.15:1),-.05+.05*(.5-.5*Math.cos(2*TAU*(phi-duty*.5))),run)*w*amp;
+ let y=root.y+hips.pb.y-.003+bob+(breath*.002)*(1-w)-Math.abs(shift)*.12;
+ const sinY=Math.sin(root.yaw),cosY=Math.cos(root.yaw),sx=(.012*sw*w*amp*(1-run))+shift+R.push;
+ /* ayak bilekleri (dünya → karakter) */
+ const tg=[0,1].map(i=>{const f=g.feet[i];const wpt=out[i]||ankle(leg[i],f.plant,f.p,V());const dx=wpt.x-root.x,dz=wpt.z-root.z;return V(dx*cosY-dz*sinY,wpt.y-root.y,dx*sinY+dz*cosY)});
+ let limit=1e9;
+ for(let i=0;i<2;i++){if(out[i]&&g.feet[i].s<.7&&!stairs)continue;/* havadaki ayak kalçayı aşağı çekmez */
+  const l=leg[i],ho=v1.copy(l.a.pb).sub(hips.pb).applyQuaternion(hips.L),dx=tg[i].x-(hips.pb.x+sx+ho.x),dz=tg[i].z-(hips.pb.z+ho.z),len=(l.l1+l.l2)*REACH;
+  limit=Math.min(limit,tg[i].y+Math.sqrt(Math.max(.01,len*len-dx*dx-dz*dz))-ho.y)}
+ /* merdivende alttaki (geride kalan) ayak topuğunu kaldırıp uzanır: kalça çökmesin */
+ if(walking)for(let i=0;i<2;i++){const l=leg[i],f=g.feet[i];if(f.swing||stairs&&tg[i].y>tg[1-i].y-.08||(f.plant.x-root.x)*Math.sin(g.dirYaw)+(f.plant.z-root.z)*Math.cos(g.dirYaw)>.06)continue;
+  const ho=v1.copy(l.a.pb).sub(hips.pb).applyQuaternion(hips.L),len=(l.l1+l.l2)*REACH,reach=()=>{const dx=tg[i].x-(hips.pb.x+sx+ho.x),dz=tg[i].z-(hips.pb.z+ho.z);return tg[i].y+Math.sqrt(Math.max(.01,len*len-dx*dx-dz*dz))-ho.y};
+  const pm=stairs?.85:lerp(1.2,1.3,run),st_=stairs?.17:.04,tol=stairs?.05:.002;
+  let lim=reach();for(let k=0;k<32&&lim<y-root.y-tol&&f.p<pm;k++){f.p=Math.min(pm,Math.max(0,f.p)+st_);const w=ankle(l,f.plant,f.p,v2),dx=w.x-root.x,dz=w.z-root.z;tg[i].set(dx*cosY-dz*sinY,w.y-root.y,dx*sinY+dz*cosY);lim=reach()}
+  /* yine de yetişmiyorsa bu ayak yerden kesilmeli: öteki basar basmaz (ya da hemen) kalkar */
+  if(run<.3&&lim<y-root.y-(stairs?.14:.09)){const o=g.feet[1-i];if(o.swing)o.rush=true;else{lift(R,i,f,f.p);f.start=(phi+(i?.5:0))%1;out[i]=swingPose(R,i,f,0,.02).clone();continue}}
+  limit=1e9;for(let j=0;j<2;j++){if(out[j]&&g.feet[j].s<.7&&!stairs)continue;const m=leg[j],o=v1.copy(m.a.pb).sub(hips.pb).applyQuaternion(hips.L),dx=tg[j].x-(hips.pb.x+sx+o.x),dz=tg[j].z-(hips.pb.z+o.z),n=(m.l1+m.l2)*REACH;limit=Math.min(limit,tg[j].y+Math.sqrt(Math.max(.01,n*n-dx*dx-dz*dz))-o.y)}}
+ let want=Math.min(y-root.y,limit);R.dbg=[y-root.y,limit,tg.map((t,i)=>[+t.z.toFixed(3),+t.y.toFixed(3),+g.feet[i].p.toFixed(2),+!!out[i]])];
+ g.hipY=g.hipY==null?want:want<g.hipY?near(g.hipY,want,30,dt):near(g.hipY,want,9,dt);
+ g.hipY=Math.max(Math.min(g.hipY,limit),hips.pb.y-.3);
+ R.hipOff.set(sx,g.hipY-hips.pb.y,0);
+ pose(R);
+ for(let i=0;i<2;i++){solve(leg[i],tg[i],wrap(g.feet[i].plant.yaw-root.yaw),g.feet[i].p)}
+ shadows(R,true);
+ for(let i=0;i<2;i++){const m=R.blob[i],f=g.feet[i],fy=(out[i]?E.ground(root.x+tg[i].x*cosY+tg[i].z*sinY,root.z-tg[i].x*sinY+tg[i].z*cosY,root.y):f.plant.y)-root.y,up=clamp((tg[i].y-fy-leg[i].h)/.14,0,1),a=wrap(f.plant.yaw-root.yaw);
+  m.position.set(tg[i].x+Math.sin(a)*.045,fy+.006,tg[i].z+Math.cos(a)*.045);m.rotation.y=a;m.material.opacity=1-.65*up;m.scale.setScalar(1+.35*up)}
+
+ /* ---- kollar ---- */
+ const holding=String(R.info.armHolding||''),sw1=w*clamp(vel/1.05,0,1)*(amp?1:.35)*(stairs?.55:1);
+ const talk=R.talk=near(R.talk||0,st.speak?1:0,5,dt);
+ for(const[k,s]of[['_l',1],['_r',-1]]){const ua=by['upperarm'+k],fa=by['forearm'+k],ha=by['hand'+k],shd=by['shoulder'+k];if(!ua||!fa)continue;
+  const book=holding.startsWith(s>0?'left':'right'),cyc=Math.cos(TAU*(phi-.035))*s;
+  if(shd)rot(shd.L,Z,s*(breath*.008));
+  /* bağlama duruşundaki dirsek bükümü (modelden): hedef açıdan düşülür */
+  const bend=ha?clamp(Math.atan2(ha.pb.z-fa.pb.z,fa.pb.y-ha.pb.y)-Math.atan2(fa.pb.z-ua.pb.z,ua.pb.y-fa.pb.y),0,.7):0;
+  /* yürüyüş: ileri ~16°, geri ~10°, dirsek ~15°; koşu: dirsek ~80°, kitap göğse bastırılır (eksi X = ileri) */
+  const swing=book?0:lerp((cyc<0?.28:.17)*cyc*(kid?1.15:1),.62*cyc-.08,run)*sw1,elbow=book?.03:lerp(lerp(.31,.27+Math.max(0,-cyc)*.08,w),1.4-cyc*.18,run)-bend;
+  rot(ua.L,Z,s*(.035+.012*noise(t*.8,R.seed+s)*(1-w)+(book?0:.05*run)));rot(ua.L,X,swing+.01*noise(t*.6,R.seed+s*2)*(1-w)+(book?-.04:0));
+  rot(fa.L,X,-elbow);
+  if(ha)rot(ha.L,X,-(book?0:.09)*cyc*sw1*(1-run));
+  const tk=talk*(kid?.45:1)*(1-w);
+  if(tk>.01&&!book){/* anlatırken el hareketi (tebeşirli el) */
+   const a=Math.sin(t*4.6)*.5+Math.sin(t*2.3+1)*.5;rot(ua.L,X,(-.42+.12*a)*tk);rot(ua.L,Z,s*.14*tk);rot(fa.L,X,(-1.15+.28*Math.sin(t*5.3))*tk);if(ha)rot(ha.L,Z,.3*Math.sin(t*3.7)*tk)}
+  if(st.hold){/* dengede */rot(ua.L,Z,s*.05)}}
+ /* ---- baş: sabit durur, hafif sallanır, gideceği yere bakar ---- */
+ let ly=0,lp=0,tilt=0;
+ if(st.look){const dx=st.look.x-root.x,dz=st.look.z-root.z,d=Math.hypot(dx,dz);ly=clamp(wrap(Math.atan2(dx,dz)-root.yaw),-1.1,1.1);lp=clamp(-Math.atan2(st.look.y-(root.y+head.pb.y+.06),Math.max(.3,d)),-.35,.5);if(st.listen)tilt=.13}
+ else if(walking){const lead=st.want!=null?wrap(st.want-root.yaw):g.rate*.22;ly=clamp(lead*.9+.05*noise(t*.7,R.seed+5),-.9,.9);lp=stairs?(g.dy<0?.3:.14):.03}
+ else if(!quiet){ly=.16*noise(t*.45,R.seed+7);lp=.05*noise(t*.33,R.seed+9);tilt=.04*noise(t*.27,R.seed+11)}
+ const lk=R.look;lk.yaw=near(lk.yaw,ly,walking?7:4,dt||1);lk.pitch=near(lk.pitch,lp,4,dt||1);lk.tilt=near(lk.tilt,tilt,3,dt||1);
+ headAim(R,lk.yaw,lk.pitch+.022*Math.cos(2*TAU*phi)*w*amp,lk.tilt,.85);
+ R.busy=walking||g.w>.02||g.feet[0].swing||g.feet[1].swing}
+const tmpHome=spot(),HQ=Q(),NQ=Q();
+/* başın karakter uzayındaki dönüşü gövdeden büyük ölçüde bağımsız */
+function headAim(R,yaw,pitch,tilt,steady){const head=R.by.head,neck=R.by.neck;
+ HQ.identity();rot(HQ,Y,yaw);rot(HQ,X,pitch);rot(HQ,Z,tilt);
+ if(neck){NQ.copy(neck.par?neck.par.A:HQ);NQ.slerp(HQ,.45);aim(neck,NQ);neck.p.copy(neck.pb).sub(neck.par.pb).applyQuaternion(neck.par.A).add(neck.par.p);follow(neck)}
+ NQ.copy(head.par.A).slerp(HQ,steady);aim(head,NQ);head.p.copy(head.pb).sub(head.par.pb).applyQuaternion(head.par.A).add(head.par.p);follow(head)}
+
+/* ---------- Oturan öğrenci ---------- */
+/* st: {raise, speak, look, calm, still, write} */
+function sit(R,st,dt){
+ R.t+=dt;const t=R.t,s=R.seed,by=R.by,amp=st.still||st.calm?0:1,root=R.node.position,yaw=R.node.rotation.y;
+ reset(R);base(R,'sit',1);shadows(R,false);
+ if(st.bench){/* banka oturunca yalnız bacaklar: kollar serbest */for(const b of R.bones)if(/arm|hand|shoulder/.test(b.key))b.L.identity()}
+ const up=R.up=near(R.up||0,st.raise?1:0,7,st.still?1:dt);if(up>.002)base(R,'raise',ease(clamp(up,0,1)));
+ if(!R.fid||t>R.fid.next)R.fid={rx:Math.random()*.11-.03,rz:(Math.random()-.5)*.11,ry:(Math.random()-.5)*.2,gy:(Math.random()-.5)*1.5,gp:Math.random()*.25-.1,swing:Math.random()<.4,next:t+2.5+Math.random()*5,c:R.fid?R.fid.c:{rx:0,rz:0,ry:0,gy:0,gp:0,sw:0}};
+ const f=R.fid,c=f.c;for(const k of['rx','rz','ry','gy','gp'])c[k]=near(c[k],f[k]*amp,k[0]==='g'?5:1.6,dt);c.sw=near(c.sw,f.swing&&!st.look?amp:0,2,dt);
+ const spine=by.spine,chest=by.chest||spine,breath=Math.sin(t*2.1+s)*amp;
+ /* Buse yakındaysa ya da konuşuyorsa: baş ve biraz gövde ona döner */
+ let ly=null,lp=0;
+ if(st.look){const h=by.head,dx=st.look.x-root.x,dz=st.look.z-root.z,d=Math.hypot(dx,dz);ly=clamp(wrap(Math.atan2(dx,dz)-yaw),-1.15,1.15);lp=clamp(-Math.atan2(st.look.y-(root.y+1),Math.max(.4,d)),-.45,.2)}
+ R.follow=near(R.follow||0,ly==null?0:1,3.5,dt);if(ly!=null){R.ly=near(R.ly||0,ly,5,dt);R.lp=near(R.lp||0,lp,5,dt)}
+ const k=R.follow;
+ if(spine){rot(spine.L,X,c.rx*.6);rot(spine.L,Z,c.rz);rot(spine.L,Y,c.ry*(1-k)*.6+(R.ly||0)*.16*k)}
+ if(chest!==spine){rot(chest.L,X,c.rx*.4+breath*.016);rot(chest.L,Y,c.ry*(1-k)*.4+(R.ly||0)*.18*k)}
+ for(const[sd,x]of[['_l',1],['_r',-1]]){const shd=by['shoulder'+sd];if(shd)rot(shd.L,Z,x*breath*.012)}
+ /* yazan: eli kâğıtta kısa hamlelerle gezer */
+ const hand=st.write&&up<.1?(String(st.write).startsWith('l')?'_l':'_r'):null,writing=hand&&k<.6&&Math.sin(t*.55+s)>-.45&&amp;
+ if(writing){const fa=by['forearm'+hand],ha=by['hand'+hand];if(fa){rot(fa.L,Y,Math.sin(t*2.4)*.07+Math.sin(t*8.6)*.025);if(ha){rot(ha.L,Y,Math.sin(t*11)*.14);rot(ha.L,X,Math.sin(t*7.3)*.08)}}}
+ /* el kaldırınca hafifçe sallar */
+ if(up>.6&&amp){const sd=R.info.raiseArm==='left'?'_l':'_r',fa=by['forearm'+sd],ha=by['hand'+sd],w=(up-.6)/.4*(.55+.45*Math.max(0,Math.sin(t*1.3+s)));if(fa)rot(fa.L,Z,Math.sin(t*7.5)*.22*w);if(ha)rot(ha.L,Z,Math.sin(t*7.5-.9)*.3*w)}
+ /* ayaklarını sallar */
+ if(c.sw>.01){for(const[sd,ph]of[['_l',0],['_r',2.6]]){const sh=by['shin'+sd];if(sh)rot(sh.L,X,(Math.sin(t*3.4+ph+s)*.22+.05)*c.sw)}}
+ pose(R);
+ const gy=lerp(c.gy,R.ly||0,k),gp=lerp(c.gp+(writing?.26:0),R.lp||0,k)+(st.speak?Math.sin(t*6)*.035*amp:0);
+ const head=by.head;
+ /* duruştaki baş eğimi korunur, üstüne bakış eklenir */
+ const nk=by.neck;if(nk){rot(nk.L,Y,gy*.35);rot(nk.L,X,gp*.35)}
+ rot(head.L,Y,gy*.55);rot(head.L,X,gp*.65);rot(head.L,Z,(noise(t*.7,s)*.07+(k>.5&&!st.speak?.04:0))*amp);
+ /* kalkarken/otururken: oturuştan ayakta duruşa geçiş */
+ if(st.rise>0){const u=ease(clamp(st.rise,0,1));for(const b of R.bones)b.L.slerp(NQ.identity(),u);R.hipOff.multiplyScalar(1-u);rot(by.spine.L,X,Math.sin(Math.PI*u)*.35)}
+ pose(R);R.busy=st.rise!=null||Math.abs(up-(st.raise?1:0))>.02}
+/* ---------- Yay kemikleri (verlet, sabit adım) ---------- */
+/* noktanın kapsüle en yakın yeri v3'e; uzaklığı döner */
+function toSeg(p,A,B){v1.copy(B).sub(A);const l2=v1.lengthSq(),k=l2>1e-8?clamp(v2.copy(p).sub(A).dot(v1)/l2,0,1):0;v3.copy(A).addScaledVector(v1,k);return v3.distanceTo(p)}
+function springs(R){const by=R.by,chains=[],skirts=[],ref=n=>n==null?null:by[String(n).slice(String(n).lastIndexOf(':')+1)];
+ /* people.json: chains [{bones,tip (son kemiğe göre),stiffness,drag,gravity,radius,kind}], capsules [{bone,a,b,radius}] */
+ let caps=(R.info.capsules||[]).map(c=>{const bone=ref(c.bone);return bone&&c.radius>0?{bone,oa:V(...(arr(c.a)||[0,0,0])).applyQuaternion(q1.copy(bone.Wb)),ob:V(...(arr(c.b)||arr(c.a)||[0,0,0])).applyQuaternion(q1.copy(bone.Wb)),r:c.radius}:null}).filter(Boolean);
+ R.caps=caps.map(c=>({...c,leg:/thigh|shin|foot/.test(c.bone.key),hip:c.bone.key==='hips',A:V(),B:V()}));
+ for(const h of R.info.chains||[]){const bones=(h.bones||[]).map(ref).filter(Boolean);if(!bones.length)continue;
+  const last=bones[bones.length-1],tip=arr(h.tip),end=tip?V(...tip).applyQuaternion(last.Wb).add(last.pb):last.pb.clone().add(V(0,-.07,0));
+  const segs=bones.map((b,i)=>(i<bones.length-1?bones[i+1].pb:end).clone().sub(b.pb)),skirt=(h.kind||bones[0].key).startsWith('skirt'),rad=h.radius||.012;
+  const use=R.caps.filter(c=>!c.leg);
+  /* bağlama duruşunda zaten kapsülün içinde olan nokta dışarı itilmez: dururken titremez */
+  const pt=V(),min=bones.map((b,i)=>{pt.copy(b.pb).add(segs[i]);return use.map(c=>Math.min(c.r+rad,toSeg(pt,v4.copy(c.bone.pb).add(c.oa),v2.clone().copy(c.bone.pb).add(c.ob))))});
+  (skirt?skirts:chains).push({bones,skirt,segs,len:segs.map(x=>x.length()),use,min,stiff:h.stiffness??.25,keep:1-clamp(h.drag??.3,0,1)*.4,grav:h.gravity??.6,
+   p:bones.map(()=>V()),o:bones.map(()=>V()),root:V(),was:V(),
+   /* öne sarkan perçem: hırkanın önünde kalır (göğüs uzayında duruş noktaları) */
+   front:!skirt&&by.chest&&end.z-by.chest.pb.z>.04?bones.map((b,i)=>b.pb.clone().add(segs[i])):null})}
+ R.chains=chains;R.skirt=skirtInit(R,skirts)}
+const nodeQ=Q(),invQ=Q(),tp=V(),sg=V(),pv=V(),AQ=Q(),PQ=Q();
+function toWorld(R,c,out){return out.copy(c).applyQuaternion(nodeQ).add(R.node.position)}
+/* p noktası kapsüle m'den yakınsa dışarı itilir */
+function collide(p,cap,m){const d=toSeg(p,cap.A,cap.B);if(d>=m||d<1e-5)return 0;v2.copy(p).sub(v3);p.addScaledVector(v2,(m-d)/d);return m-d}
+function spring(R,dt,off){
+ if(!R.chains.length&&!R.skirt)return false;nodeQ.copy(R.node.quaternion);
+ const reset_=R.reset||dt>.3||off||!R.clock;R.reset=false;R.clock=(R.clock||0)+dt;
+ for(const c of R.caps){toWorld(R,v4.copy(c.oa).applyQuaternion(c.bone.A).add(c.bone.p),c.A);toWorld(R,v4.copy(c.ob).applyQuaternion(c.bone.A).add(c.bone.p),c.B)}
+ let n=0;if(!reset_){R.acc=(R.acc||0)+dt;n=Math.floor(R.acc/H);R.acc-=n*H;if(n>12){n=12;R.acc=0}}
+ let fast=0;
+ for(const ch of R.chains){const first=ch.bones[0],par=first.par,m=ch.bones.length;
+  toWorld(R,first.p,ch.root);
+  if(reset_){ch.was.copy(ch.root);pv.copy(ch.root);PQ.copy(par?par.A:q1.identity());for(let i=0;i<m;i++){pv.add(sg.copy(ch.segs[i]).applyQuaternion(PQ).applyQuaternion(nodeQ));ch.p[i].copy(pv);ch.o[i].copy(pv)}}
+  if(!n&&!reset_){/* bu karede alt adım yok: zincir köküyle birlikte taşınır */sg.copy(ch.root).sub(ch.was);for(let i=0;i<m;i++){ch.p[i].add(sg);ch.o[i].add(sg)}}
+  for(let s=0;s<n;s++){const at=(s+1)/n;tp.lerpVectors(ch.was,ch.root,at);
+   let prev=tp;PQ.copy(par?par.A:q1.identity());
+   /* kökün yürüyüş hızı büyük ölçüde paylaşılır: saç ve etek rüzgârdaymış gibi geride kalmaz, hızlanma ve dönüşte salınır */
+   sg.copy(ch.root).sub(ch.was).multiplyScalar(.7/n);for(let i=0;i<m;i++){ch.p[i].add(sg);ch.o[i].add(sg)}
+   for(let i=0;i<m;i++){const p=ch.p[i],o=ch.o[i],len=ch.len[i],deep=m>1?i/(m-1):0;
+    v1.copy(p).sub(o).multiplyScalar(ch.keep);o.copy(p);p.add(v1).addScaledVector(G,H*H*ch.grav);
+    /* yumuşaklık uca doğru artar */
+    sg.copy(ch.segs[i]).applyQuaternion(PQ).applyQuaternion(nodeQ);
+    v2.copy(prev).add(sg);p.lerp(v2,ch.stiff*lerp(.55,.16,deep));
+    v2.copy(p).sub(prev);p.copy(prev).addScaledVector(v2,len/(v2.length()||1));
+    let hit=0;for(let k=0;k<ch.use.length;k++)hit+=collide(p,ch.use[k],ch.min[i][k]);
+        if(hit){v2.copy(p).sub(prev);p.copy(prev).addScaledVector(v2,len/(v2.length()||1));o.lerp(p,.35)}
+    if(ch.front&&keepFront(R,ch,i,p)){v2.copy(p).sub(prev);p.copy(prev).addScaledVector(v2,len/(v2.length()||1));keepFront(R,ch,i,p);o.lerp(p,.5)}
+    /* bir sonraki halkanın duruş yönü bu halkanın gerçek yönünden */
+    v2.copy(p).sub(prev).applyQuaternion(invQ.copy(nodeQ).invert()).normalize();v3.copy(ch.segs[i]).applyQuaternion(PQ).normalize();PQ.premultiply(AQ.setFromUnitVectors(v3,v2));
+    prev=p;if(s===n-1)fast=Math.max(fast,p.distanceToSquared(o))}}
+  ch.was.copy(ch.root);
+  /* parçacıklardan kemik dönüşleri */
+  invQ.copy(nodeQ).invert();PQ.copy(par?par.A:q1.identity());let prev=ch.root;
+  for(let i=0;i<m;i++){const b=ch.bones[i];v2.copy(ch.p[i]).sub(prev).applyQuaternion(invQ).normalize();v3.copy(ch.segs[i]).applyQuaternion(PQ).normalize();
+   AQ.setFromUnitVectors(v3,v2).multiply(PQ);b.A.copy(AQ);b.L.copy(q1.copy(i?ch.bones[i-1].A:par?par.A:q2.identity()).invert()).multiply(AQ);PQ.copy(AQ);prev=ch.p[i]}
+  follow(first)}
+ const sk=skirt_(R,dt,off,reset_);
+ return fast>(.0006*.0006)*25||sk>.004}
+/* perçem noktası göğüs, omuz ve üst kol kapsüllerinin önüne alınır; geriye hiç itilmez */
+const fp=V(),fa=V(),fb=V(),fq=Q(),CQ=Q();
+function keepFront(R,ch,i,p){const chest=R.by.chest,rest=ch.front[i];CQ.copy(R.node.quaternion).multiply(chest.A);fq.copy(CQ).invert();
+ toWorld(R,chest.p,fp);p.sub(fp).applyQuaternion(fq).add(chest.pb);
+ let need=rest.z+.016*Math.min(1,(i+1)/2);
+ for(const c of R.caps){if(!/chest|shoulder|upperarm|spine/.test(c.bone.key))continue;fa.copy(c.A).sub(fp).applyQuaternion(fq).add(chest.pb);fb.copy(c.B).sub(fp).applyQuaternion(fq).add(chest.pb);
+  const dx=fb.x-fa.x,dy=fb.y-fa.y,l2=dx*dx+dy*dy,k=l2>1e-6?clamp(((p.x-fa.x)*dx+(p.y-fa.y)*dy)/l2,0,1):0,d=Math.hypot(p.x-fa.x-dx*k,p.y-fa.y-dy*k),m=c.r+.026;
+  if(d<m)need=Math.max(need,lerp(fa.z,fb.z,k)+Math.sqrt(m*m-d*d))}
+ const hit=p.z<need;if(hit)p.z=need;p.sub(chest.pb).applyQuaternion(CQ).add(fp);return hit}
+/* ---------- Etek ----------
+   Serbest parçacık değil: her zincir noktası, kalçanın bağlama uzayında duruşundan "dışa" (dr) ve "yana" (dt) kayar.
+   1) sönümlü yay: yürüyüş ve dönüşte hafif gecikme, sınırlı açılma; 2) en son bacaklar: noktaların ve aralarının dışarıda
+   kalması gereken pay hesaplanır, komşu zincirlere ve zincir boyunca yayılır (tek köşe, sivri diz ya da kanat olmaz). */
+const tan=d=>Math.tan(d*Math.PI/180),sv=V(),sh=V(),iq=Q(),hw=V();
+function skirtInit(R,list){const h=R.by.hips.pb;if(!list.length)return null;
+ const ch=list.map(c=>{const root=c.bones[0].pb,n=V(root.x-h.x,0,root.z-h.z).normalize(),side=V(n.z,0,-n.x);
+  const rest=c.bones.map((b,i)=>b.pb.clone().add(c.segs[i]));
+  return{bones:c.bones,segs:c.segs,len:c.len,n,side,rest,ang:Math.atan2(n.x,n.z),depth:rest.map(p=>Math.max(.05,root.y-p.y)),q:rest.map(p=>p.clone()),
+   d:rest.map(()=>[0,0]),v:rest.map(()=>[0,0]),req:rest.map(()=>0)}}).sort((a,b)=>a.ang-b.ang);
+ const S={ch,m:ch[0].bones.length,was:V(),vel:V(),acc:0,yaw:0,rate:0};
+ /* bağlama duruşunda bacaklar zaten içeride: o kadarlık gereksinim sayılmaz */
+ if(R.legs){const legs=R.legs.map(l=>[l.a.pb,l.b.pb,l.c.pb]);for(const c of ch)c.zero=c.rest.map((p,i)=>Math.max(0,need(c,i,legs,h,0)))}
+ return S}
+/* a kalça, b diz, c bilek (bağlama uzayı): i. noktanın (ve üstündeki yarı yolun) yüksekliğinde bacağın c.n yönünde ne kadar gerisinde */
+function need(c,i,legs,h,fat){let out=-1;const p=c.rest[i],up=i?c.rest[i-1]:c.bones[0].pb,have=(p.x-h.x)*c.n.x+(p.z-h.z)*c.n.z;
+ for(const[a,b,e]of legs)for(const f of[0,.33,.66]){const y=lerp(p.y,up.y,f);if(y>a.y+.03)continue;
+  const hi=y>b.y?a:b,lo=y>b.y?b:e,k=clamp((hi.y-y)/Math.max(.06,hi.y-lo.y),0,1);sv.copy(hi).lerp(lo,k);
+  const dx=sv.x-h.x,dz=sv.z-h.z,out_=dx*c.n.x+dz*c.n.z,across=Math.abs(dx*c.side.x+dz*c.side.z);
+  /* yalnız bu zincirin dilimindeki bacak iter: öne giden bacak yandaki zinciri çekiştirmez */
+  const w=clamp((.17-across)/.07,0,1);if(!w)continue;
+  const rad=(y>b.y?.098:.076)+fat,hv=(lerp(p.x,up.x,f)-h.x)*c.n.x+(lerp(p.z,up.z,f)-h.z)*c.n.z;
+  out=Math.max(out,(out_+rad-hv)*w/(1-f*.5))}
+ return out}
+function skirt_(R,dt,off,reset_){const S=R.skirt;if(!S)return 0;const hips=R.by.hips,h=hips.pb,m=S.m,N=S.ch.length;
+ nodeQ.copy(R.node.quaternion);toWorld(R,hips.p,hw);const yaw=R.node.rotation.y;
+ if(reset_){S.was.copy(hw);S.vel.set(0,0,0);S.yaw=yaw;S.rate=0;S.acc=0;for(const c of S.ch)for(let i=0;i<m;i++){c.d[i][0]=c.d[i][1]=c.v[i][0]=c.v[i][1]=0}}
+ else if(dt>0){sh.copy(hw).sub(S.was).divideScalar(dt);if(sh.length()>3)sh.setLength(3);S.vel.lerp(sh,Math.min(1,dt*8));S.rate=near(S.rate,wrap(yaw-S.yaw)/dt,8,dt);S.was.copy(hw);S.yaw=yaw}
+ /* kalçanın hızı, bağlama uzayında */
+ iq.copy(nodeQ).multiply(hips.A).invert();sh.copy(S.vel).applyQuaternion(iq);
+ const flare=Math.min(.035,S.rate*S.rate*.004);let n=0;if(!reset_&&!off){S.acc+=dt;n=Math.floor(S.acc/H);S.acc-=n*H;if(n>12){n=12;S.acc=0}}
+ let move=0;
+ for(const c of S.ch){const tr=-(sh.x*c.n.x+sh.z*c.n.z)*.028,tt=-(sh.x*c.side.x+sh.z*c.side.z)*.022;
+  for(let i=0;i<m;i++){const k=(i+1)/m,d=c.d[i],v=c.v[i],aim0=(tr*k*k+flare*k)*(1-.6*(R.run||0)),aim1=tt*k*k,w=15-4*k;
+   for(let s=0;s<n;s++){v[0]+=((aim0-d[0])*w*w-v[0]*w*.8)*H;v[1]+=((aim1-d[1])*w*w-v[1]*w*.8)*H;d[0]+=v[0]*H;d[1]+=v[1]*H}
+   if(off){d[0]=d[1]=v[0]=v[1]=0}
+   d[0]=clamp(d[0],-.02,.05*k);d[1]=clamp(d[1],-.04*k,.04*k);move=Math.max(move,Math.abs(v[0]),Math.abs(v[1]))}}
+ /* bacaklar en son */
+ if(R.legs){const inv=iq.copy(hips.A).invert(),legs=R.legs.map(l=>[l.a,l.b,l.c].map(b=>b.p.clone().sub(hips.p).applyQuaternion(inv).add(h)));S.legs=legs;
+  for(const c of S.ch)for(let i=0;i<m;i++)c.req[i]=Math.max(0,need(c,i,legs,h,0)-c.zero[i]);
+  /* komşulara yay (2-3 zincir), sonra zincir boyunca düzelt */
+  const raw=S.ch.map(c=>c.req.slice());
+  S.ch.forEach((c,j)=>{for(let i=0;i<m;i++)c.req[i]=Math.max(raw[j][i],.62*raw[(j+1)%N][i],.62*raw[(j+N-1)%N][i],.2*raw[(j+2)%N][i],.2*raw[(j+N-2)%N][i])});
+  for(const c of S.ch){for(let i=m-2;i>=0;i--)c.req[i]=Math.max(c.req[i],c.req[i+1]*c.depth[i]/c.depth[i+1]);for(let i=1;i<m;i++)c.req[i]=Math.max(c.req[i],c.req[i-1]*.95)}}
+ for(const c of S.ch){const root=c.bones[0].pb,fwd=Math.max(0,c.n.z);
+  /* duruştan açı sınırı: önde 35 (yüksek basamakta 45), arkada ve yanda 18 derece; yana kayma 15 */
+  const run=R.run||0,max=c.depth.map((x,i)=>x*tan(lerp(26,17,run)+lerp(i?24:44,20,run)*fwd*fwd));
+  let prev=root;
+  for(let i=0;i<m;i++){const p=c.rest[i],dr=clamp(Math.max(c.d[i][0],c.req[i]+Math.min(0,c.d[i][0])*.0),-.02,max[i]),dt_=clamp(c.d[i][1],-c.depth[i]*tan(15),c.depth[i]*tan(15));
+   const q=c.q[i],len=c.len[i];sv.set(p.x+c.n.x*dr+c.side.x*dt_-prev.x,0,p.z+c.n.z*dr+c.side.z*dt_-prev.z);
+   let hz=Math.hypot(sv.x,sv.z);const lim=len*.9;if(hz>lim){sv.multiplyScalar(lim/hz);hz=lim}
+   q.set(prev.x+sv.x,prev.y-Math.sqrt(len*len-hz*hz),prev.z+sv.z);prev=q}
+  let PQ_=PQ.copy(hips.A),from=root;
+  for(let i=0;i<m;i++){const b=c.bones[i];v2.copy(c.q[i]).sub(from).applyQuaternion(hips.A).normalize();v3.copy(c.segs[i]).applyQuaternion(PQ_).normalize();
+   AQ.setFromUnitVectors(v3,v2).multiply(PQ_);b.A.copy(AQ);b.L.copy(q1.copy(i?c.bones[i-1].A:hips.A).invert()).multiply(AQ);PQ_.copy(AQ);from=c.q[i]}
+  follow(c.bones[0])}
+ return move}
+/* sınama: etek yüzeyinin (noktalar ve araları) bacağın gerisinde kaldığı en büyük miktar (m) ve en büyük açılma açısı (derece) */
+function legOut(R){const S=R.skirt;if(!S||!S.legs)return 0;const h=R.by.hips.pb;let worst=0;
+ for(const c of S.ch)for(let i=0;i<S.m;i++){const p=c.q[i],up=i?c.q[i-1]:c.bones[0].pb;
+  for(const[a,b,e]of S.legs)for(const f of[0,.5]){const y=lerp(p.y,up.y,f);if(y>a.y)continue;const hi=y>b.y?a:b,lo=y>b.y?b:e,k=clamp((hi.y-y)/Math.max(.06,hi.y-lo.y),0,1);sv.copy(hi).lerp(lo,k);
+   const dx=sv.x-h.x,dz=sv.z-h.z;if(Math.abs(dx*c.side.x+dz*c.side.z)>.1||(i===S.m-1&&y<=b.y))continue;
+   const o=dx*c.n.x+dz*c.n.z+(y>b.y?.055:.04)-((lerp(p.x,up.x,f)-h.x)*c.n.x+(lerp(p.z,up.z,f)-h.z)*c.n.z);if(o>worst){worst=o;S.why=[+(c.ang*57.3).toFixed(0),i,f,y>b.y?"thigh":"shin",+(a.y-b.y).toFixed(2),+(dx*c.n.x+dz*c.n.z).toFixed(2),+c.req[i].toFixed(2),+(c.depth[i]).toFixed(2)]}}}
+ return worst}
+function flareOf(R){const S=R.skirt;if(!S)return 0;let w=0;const h=R.by.hips.pb;for(const c of S.ch){const p=c.q[S.m-1],q=c.rest[S.m-1],root=c.bones[0].pb;const o=(p.x-q.x)*c.n.x+(p.z-q.z)*c.n.z;w=Math.max(w,Math.atan2(o,root.y-p.y)*180/Math.PI)}return w}
+/* sınama: uçların kapsüllere ne kadar girdiği (m) */
+function penetration(R){let worst=0;nodeQ.copy(R.node.quaternion);
+ for(const ch of R.chains)for(let i=0;i<ch.p.length;i++)for(let k=0;k<ch.use.length;k++){const c=ch.use[k],d=toSeg(ch.p[i],c.A,c.B);worst=Math.max(worst,ch.min[i][k]-d)}return worst}
+
+/* ---------- Dışarıya ---------- */
+function update(R,st,dt){const t0=performance.now();
+ if(st.sit)sit(R,st,dt);
+ else if(R.legs){reset(R);base(R,'stand',1);stand(R,st,dt)}
+ const moving=spring(R,dt,st.still||st.calm);if(st.still||st.calm)still(R);
+ apply(R);R.cpu=performance.now()-t0;return R.busy||moving}
+/* sade duruş: fizik yok, saç ve etek bağlandığı gibi (etek yine bacağı izler) */
+function still(R){for(const ch of R.chains){for(const b of ch.bones)b.L.identity()}pose(R)}
+function debug(R){const g=R.gait,w=new T.Vector3(),n=R.node;
+ let shoeGap=null;if(g){const q=R.legs.map((l,i)=>{const f=g.feet[i];/* basan ayağın izi yerdeki taban (topuk kalkınca iz büyümez) */
+  if(!f.swing)return{p:{x:f.plant.x,z:f.plant.z},yaw:f.plant.yaw};const a=l.c.p.clone().applyQuaternion(n.quaternion).add(n.position),d=v1.set(0,0,1).applyQuaternion(l.c.A).applyQuaternion(n.quaternion);return{p:a,yaw:Math.atan2(d.x,d.z)}});shoeGap=gap(R.legs[0],q[0].p,q[0].yaw,R.legs[1],q[1].p,q[1].yaw)}
+ return{lim:R.dbg,gap:shoeGap,run:g&&g.run,shoes:R.legs&&R.legs.map(l=>({r:l.r,lane:l.lane,front:l.front,back:l.back,off:l.off})),phi:g&&g.phi,v:g&&g.v,walk:g&&g.walk,cpu:R.cpu,feet:g?R.legs.map((l,i)=>{const f=g.feet[i];
+   /* gerçek kemik konumundan topuk/bilek/parmak (dünya) */
+   const at=(x,y,z)=>w.set(x,y,z).applyQuaternion(l.c.A).add(l.c.p).applyQuaternion(n.quaternion).add(n.position).toArray();
+   return{swing:f.swing,p:f.p,ankle:at(0,0,0),ball:at(0,-l.h,l.ball),heel:at(0,-l.h,-l.heel),sole:at(0,-l.h,0),ground:f.plant.y,plant:[f.plant.x,f.plant.y,f.plant.z]}}):null,
+  bad:R.bones.filter(b=>![b.o.quaternion.x,b.o.quaternion.y,b.o.quaternion.z,b.o.quaternion.w,b.o.position.x,b.o.position.y,b.o.position.z].every(Number.isFinite)).length,
+  knee:R.legs?R.legs.map(l=>{v1.copy(l.b.p).sub(l.a.p).normalize();v2.copy(l.c.p).sub(l.b.p).normalize();v3.copy(v1).cross(v2);v4.set(1,0,0).applyQuaternion(l.a.A);return Math.atan2(v3.dot(v4),v1.dot(v2))}):null,
+  joints:Object.fromEntries(['hips','spine','chest','neck','head','upperarm_l','upperarm_r','forearm_l','forearm_r'].filter(k=>R.by[k]).map(k=>[k,2*Math.acos(Math.min(1,Math.abs(R.by[k].L.w)))])),
+  hipY:R.by.hips.p.y,pen:penetration(R),legOut:legOut(R),flare:flareOf(R),tips:R.chains.map(c=>c.p[c.p.length-1].toArray()).concat(R.skirt?R.skirt.ch.map(c=>c.q[R.skirt.m-1].clone().sub(R.by.hips.pb).applyQuaternion(R.by.hips.A).add(R.by.hips.p).applyQuaternion(n.quaternion).add(n.position).toArray()):[]),chains:R.chains.length+(R.skirt?R.skirt.ch.length:0)}}
+return{make,update,headWorld,setHead,debug,reset:R=>{R.reset=true;R.gait=null}}
+}
+/* ================= İzin isteyen öğrenciler ================= */
+/* [soru, [[Buse'nin cevabı, tepki, gider mi (1/0)]×4], Öğretmence, hedef]. İlk cevap iyi bir öğretmenin vereceğidir.
+   Sınır: soru 110, cevap 70, tepki 110, Öğretmence 110. Hedefler: cesme, askilik, pano, bank, pencere, vitrin, kantin, kutuphane, selam */
+const IZIN={
+ogrenci_1:[ /* Elif */
+['Öğretmenim, su içmeye çıkabilir miyim?',[['Olur, iki dakika, koşmadan.','Elif: İki dakika! Saniyeleri de sayayım mı?',1],['Tabii, mataranı da doldur.','Elif: Matara! Aklıma gelmemişti, teşekkür ederim.',1],['Teneffüste içersin.','Elif: Boğazım teneffüsü bekleyemem diyor ama… peki.',0],['Suyu buraya çağıralım, gelirse içersin.','Elif: Su! Suuu! Gelmiyor öğretmenim.',0]],'Temel ihtiyaca kısa ve net bir sınırla izin vermek, güveni ve düzeni birlikte korur.','cesme'],
+['Öğretmenim, silgimi koridorda düşürdüm, alabilir miyim?',[['Git al, hemen dön. Sana güveniyorum.','Elif: Silgim de size güveniyor öğretmenim.',1],['Arkadaşından ödünç al, teneffüste ararsın.','Elif: Zeynep’inki çilek kokulu, olur!',0],['Peki, gözünü yerden ayırmadan.','Elif: Yere bakarak yürürsem duvarı kim görecek?',1],['Silgi büyüdü artık, yolunu bulur.','Elif: Daha küçücüktü öğretmenim!',0]],'Sorumluluk vermek, eşyasına sahip çıkma alışkanlığını destekler.','bank'],
+['Öğretmenim, panodaki resmimi kontrol edebilir miyim? Düşmüş olabilir.',[['Bir bak gel. Sonra derse birlikte dönelim.','Elif: Düşmüşse ilk yardım yaparım!',1],['Bir dakikan var, koşmadan.','Elif: Bir dakika… Raptiye de götüreyim mi?',1],['Teneffüste birlikte bakalım.','Elif: Siz de geleceksiniz! O zaman beklerim.',0],['Resmin seni ararsa haber veririz.','Elif: Ama resmimin telefonu yok ki.',0]],'Kaygıyı küçümsemeden ne zaman bakılacağını söylemek çocuğu rahatlatır.','pano'],
+['Öğretmenim, 301’e selam götürebilir miyim?',[['Selamı teneffüste götür, ben de bir selam eklerim.','Elif: İki selam! Karıştırmazsam iyi.',0],['Götür gel, selam ağır değil, çabuk olursun.','Elif: Taşıyabilirim, hiç terletmez.',1],['Peki, merdivende dikkat.','Elif: Basamakları sayıp size rapor vereceğim!',1],['Selamı pencereden bağır.','Elif: Selaaam! …Sanırım kantine gitti.',0]],'Ders saatinde zorunlu olmayan işi teneffüse almak, öncelik sırasını örnekler.','selam'],
+['Öğretmenim, kütüphaneye bakabilir miyim? Sorumun cevabı orada olabilir.',[['Bak gel, bulduğunu sınıfa sen anlat.','Elif: Ben mi anlatacağım? Kısa bir cevap bulayım o zaman.',1],['Kapıdan bak, beş dakikada dön.','Elif: Kapıdan cevap görünür mü acaba?',1],['Sorunu yaz, teneffüste birlikte gidelim.','Elif: Yazdım: Neden kütüphanede sessiziz?',0],['Cevap kaçmaz, rafta oturuyor.','Elif: Ya biri ödünç alırsa?',0]],'Merakı araştırmaya yönlendirmek, bilgiye kendisinin ulaşmasını öğretir.','kutuphane'],
+['Öğretmenim, Can amcaya mektup yazdım, pencereden Mayıs geliyor mu bakabilir miyim?',[['Teneffüste bakalım; şimdi mektubuna bir cümle ekle.','Elif: Ekledim: Can amca, size de bir sıra ayırdık.',0],['Bak gel. Mayıs görünürse haber ver.','Elif: Mayıs görünmedi ama bir güvercin selam verdi.',1],['Bir dakika, koşmadan; sonra takvime bakarız.','Elif: Takvim de pencere gibi, yaprakları var!',1],['Can amcayı ben de bekliyorum, sıraya gir.','Elif: Sıra numaram kaç öğretmenim?',0]],'Heyecanı derse bağlamak, onu bastırmadan yönlendirmenin bir yoludur.','pencere']],
+ogrenci_2:[ /* Mert */
+['Öğretmenim, kantine bir bakabilir miyim? Sadece bakacağım!',[['Bakmak teneffüste serbest. Şimdi soruyu bitir.','Mert: Tostlar beni bekler mi acaba…',0],['İki dakika, yalnız gözlerinle alışveriş.','Mert: Gözlerim acıktı bile!',1],['Git bak, dönünce fiyatlarla bir problem kuralım.','Mert: Eyvah, tost bile matematik oldu!',1],['Kantin de sana bakıyor mu?','Mert: Kesin bakıyor, göz göze geleceğiz.',0]],'Kısa bir molayı derse bağlamak motivasyonu korur.','kantin'],
+['Öğretmenim, tuvalete gidebilir miyim?',[['Elbette, hemen git gel.','Mert: Rekor kırmayacağım, söz.',1],['Git, ama koşmak yok.','Mert: Yürüyerek uçacağım!',1],['Teneffüse beş dakika var, dayanabilir misin?','Mert: Dayanırım… galiba… dayanırım!',0],['Önce yedi kere sekizi söyle. Şaka, düşün bakalım.','Mert: Ben şimdi kalayım, sayı bulmak uzun sürer.',0]],'Tuvalet izni ihtiyaçtır; bekletmek ya da şart koşmak doğru değildir.','cesme'],
+['Öğretmenim, ben bitirdim, merdivenleri sayıp gelebilir miyim?',[['Sayma işini teneffüse sakla; sana zor bir soru vereyim.','Mert: Zor soru mu? Basamaklardan zor mu?',0],['Say gel, sonucu tahtaya yazacaksın.','Mert: Tahminim bin! Ya da otuz.',1],['Koşmadan ve tek tek, anlaştık mı?','Mert: İkişer saysam yarım sürer… Peki, tek tek.',1],['Merdivenler sayılmaktan yoruldu.','Mert: Ben de onları dinlendireyim o zaman.',0]],'Erken bitirene anlamlı ek iş sunmak, bekleme süresini öğrenmeye çevirir.','pencere'],
+['Öğretmenim, vitrindeki kupaya bir bakıp geleyim mi? Orada mı hâlâ?',[['Teneffüste hep birlikte bakalım, hikâyesini anlatırım.','Mert: Hikâyesi mi var? Zil, çabuk ol!',0],['Bir bak gel, kupaya dokunmak yok.','Mert: Sadece gözümle cilalayacağım.',1],['İki dakika. Dönünce nasıl kazanılır, konuşalım.','Mert: Çalışarak mı? Tahmin etmiştim…',1],['Kupa izinli, bugün gelmedi.','Mert: Kupalar da mı izin alıyor?',0]],'Yarışma ilgisini çaba ve takım emeğine bağlamak yapıcıdır.','vitrin'],
+['Öğretmenim, Dubai gecesi tatlısı kantine gelmiş mi, bakabilir miyim?',[['Teneffüste bakarsın; şimdi tatlı bir soru çözelim.','Mert: Sorunun içinde fıstık var mı?',0],['Bak gel, ama sipariş ve dedikodu yok.','Mert: Sadece uzaktan koklayacağım!',1],['İki dakika. Gelmişse fiyatını öğren, yüzde hesabı yaparız.','Mert: Yüzde yüz pahalıdır öğretmenim.',1],['O tatlı geceleri gelir, şimdi gündüz.','Mert: Gece okula mı gelsek?',0]],'Güncel merakı günlük hayat problemine dönüştürmek ilgiyi derse taşır.','kantin'],
+['Öğretmenim, Isparta’dan gelen gül fidanı için su getireyim mi?',[['Düşüncen güzel. Teneffüste birlikte sularız.','Mert: Gül de dersi dinlesin o zaman.',0],['Getir gel, yarım bardak yeter, dökmeden.','Mert: Damla dökersem paspas da benden!',1],['Olur, koşmadan. Güller acele sevmez.','Mert: Güller de mi kurallara uyuyor?',1],['Güller de teneffüste susuyor.','Mert: Sessiz olmaları ondan demek.',0]],'Yardım isteğini takdir ederek zamanını belirlemek olumlu davranışı pekiştirir.','cesme']],
+ogrenci_3:[ /* Zeynep */
+['Öğretmenim, montumdan mendil alabilir miyim?',[['Tabii, al gel.','Zeynep: Teşekkür ederim, hapşuruğum da bekliyor.',1],['Al, dönünce ellerini de yıkamayı unutma.','Zeynep: Ellerimi de, mendili değil, değil mi?',1],['Benden bir tane al, yerinden kalkma.','Zeynep: Sizinki de çiçek desenliymiş!',0],['Hapşuruğunu teneffüse erteleyebilir misin?','Zeynep: Ha… ha… erteleyemedim.',0]],'Sağlıkla ilgili küçük ihtiyaçları bekletmeden karşılamak dikkati derse döndürür.','askilik'],
+['Öğretmenim, beslenme çantam askıda mı diye bakabilir miyim?',[['Teneffüste bakarsın, orada güvende.','Zeynep: İçindeki elma yalnız kalacak ama.',0],['Bir bak gel, açmak yok.','Zeynep: Açmadan koklamak serbest mi?',1],['Peki, bir dakikada.','Zeynep: Altmış, elli dokuz, elli sekiz…',1],['Çantan seslenirse duyarız.','Zeynep: Fermuarı ses çıkarıyor, dinliyorum.',0]],'Kaygıyı gideren kısa bir bilgi, çoğu zaman izinden daha etkilidir.','askilik'],
+['Öğretmenim, sessiz bir yerde resmimi bitirebilir miyim? Koridorda bank var.',[['Burada köşede çalış, seni görebileyim.','Zeynep: Köşem hazır, kalemlerim de taşındı.',0],['Banka otur, iki dakika sonra göster.','Zeynep: İki dakikada güneşe yüz de çizerim!',1],['Git ama kapı açık kalsın, sesimi duy.','Zeynep: Sesiniz resmime de geliyor.',1],['Bank dolu, görünmez arkadaşlar oturuyor.','Zeynep: Azıcık kaysınlar o zaman.',0]],'Öğrencinin dikkat ihtiyacını gözetirken güvenliği için gözetimde tutmak gerekir.','bank'],
+['Öğretmenim, hıçkırık tuttu, su içip gelebilir miyim?',[['Tabii, küçük yudumlarla iç gel.','Zeynep: Tamam, hık! Teşekkür… hık!',1],['Git iç, acele etme, hemen dön.','Zeynep: Kaplumbağa hızında, hık!',1],['Suyumu paylaşayım, burada geçsin.','Zeynep: Geçti galiba… hık! Geçmedi.',0],['Hıçkırığa söz verelim, sırayla konuşsun.','Zeynep: Parmak kaldırmadan konuşuyor öğretmenim, hık!',0]],'Küçük bedensel ihtiyaçlara sakin karşılık vermek, çocuğun utanmasını önler.','cesme'],
+['Öğretmenim, manifest yaptım, pencereden tatil geliyor mu bakayım mı?',[['Tatili takvimde bulalım; teneffüste bakarız.','Zeynep: Takvimi de manifestlesem yaprak atlar mı?',0],['Bak gel, tatil görünürse içeri alma, ders var.','Zeynep: Kapıda beklesin o zaman.',1],['Bir dakika. Sonra bugünün planını yapalım.','Zeynep: Plan: ders, teneffüs, tatil!',1],['Manifestin kargoda gecikmiş.','Zeynep: Takip numarası var mı?',0]],'Hayal kurmayı küçük ve somut adımlarla buluşturmak hedef bilinci kazandırır.','pencere'],
+['Öğretmenim, panoya merak köşesi için bir bakabilir miyim?',[['Bak gel, aklına gelen soruyu da getir.','Zeynep: Sizin kadar meraklı olacağım, haber vereyim!',1],['İki dakika, koşmadan.','Zeynep: Merakım koşuyor ama ben yürüyorum.',1],['Teneffüste hep birlikte bakalım.','Zeynep: O zaman merakımı cebime koyayım.',0],['Pano seni merak etsin biraz.','Zeynep: Pano merak ederse ne sorar acaba?',0]],'Merakı açıkça değerli bulduğunu göstermek soru sormayı yaygınlaştırır.','pano']],
+ogrenci_4:[ /* Ali */
+['Öğretmenim, yüzümü yıkayıp gelebilir miyim? Uykum geldi.',[['Git yıka, dönünce tahtada bana yardım et.','Ali: Yardım mı? Uykum hemen kaçtı.',1],['İki dakika, koşmadan.','Ali: Koşamam zaten, uyuyorum.',1],['Ayağa kalk, burada birlikte esneyelim.','Ali: Esneme dersi! En sevdiğim.',0],['Uyku teneffüste dağıtılıyor, sırasını beklesin.','Ali: Ben sıradayım… zzz.',0]],'Hareket ve sorumluluk, dikkati dağılan öğrenciyi derse geri çağırır.','cesme'],
+['Öğretmenim, bankta iki dakika oturabilir miyim? Sıram çok sert.',[['Biraz ayakta çalış, teneffüste dinlenirsin.','Ali: Ayakta uyunur mu, deneyeyim.',0],['İki dakika, sonra enerjiyle dön.','Ali: Bankla anlaştık, beni uyandıracak.',1],['Git otur, ama gözler açık.','Ali: Tek gözüm açık, anlaştık.',1],['Bank da sert, ona da sor.','Ali: O da sıradan yana çıktı.',0]],'Kısa hareket molaları dikkati destekleyebilir; sınırı baştan söylenmelidir.','bank'],
+['Öğretmenim, güneş çıkmış mı diye pencereye bakabilir miyim?',[['Üşüdüysen yerini değiştirelim, gel.','Ali: Güneş alan yer olursa uyurum, söyleyeyim.',0],['Bak gel, radyatöre dokunma.','Ali: Gözümle ısınacağım.',1],['Bir dakika, sonra havayı bize anlat.','Ali: Hava durumu Ali’den: parçalı uykulu.',1],['Güneş bize içeriden bakıyor zaten.','Ali: O zaman el sallayayım.',0]],'İhtiyacın altında yatan nedeni sormak, doğru çözümü bulmayı sağlar.','pencere'],
+['Öğretmenim, askıdaki atkımı alabilir miyim?',[['Al gel, üşüme.','Ali: Atkım da derse katılacak.',1],['Al, ama yastık yapmak yok.','Ali: Aklımdan geçeni nasıl bildiniz?',1],['Pencereyi kapatalım, bir de öyle dene.','Ali: Isındım bile, atkı tatilde.',0],['Atkın uyuyor, uyandırma.','Ali: Ben de sessiz olayım, uyuyayım.',0]],'Rahat bir ortam öğrenmenin ön koşullarındandır.','askilik'],
+['Öğretmenim, kütüphanede sessizce düşünebilir miyim?',[['Burada düşün, sonra ne düşündüğünü anlat.','Ali: Düşündüm: yastık icat edilmeli.',0],['Bir bak gel, bir kitap adı getir.','Ali: En ince kitabın adını getiririm.',1],['İki dakika, uyumak düşünmekten sayılmıyor.','Ali: Kural değişmiş, yazık.',1],['Düşünceler sınıfta daha iyi yetişiyor.','Ali: Sulamak lazım mı?',0]],'Kitaplıkla küçük görevler, okuma ilgisini başlatmak için fırsattır.','kutuphane'],
+['Öğretmenim, Güneş’in şarkısı aklımda, koridorda bir kez mırıldanıp gelebilir miyim?',[['Teneffüste söyle, ben de dinlerim.','Ali: İlk seyircim hazır!',0],['Fısıldayarak, iki dakika.','Ali: Fısıltı konseri, biletler bedava.',1],['Git mırıldan gel, sınıfları uyandırma.','Ali: Ben uyandırmam, ben uyuturum.',1],['Şarkı aklında rahat, dışarıda üşür.','Ali: Haklısınız, orada sıcacık.',0]],'Yaratıcı isteği reddetmek yerine uygun zaman göstermek ilgiyi korur.','pencere']],
+ogrenci_5:[ /* Şeyma */
+['Öğretmenim, kalemim kırıldı, koridorda açıp gelebilir miyim?',[['Sınıftaki kutuya aç, ameliyat burada yapılsın.','Şeyma: Hemşire silgi hazır, hasta sakin.',0],['Git aç gel, kalemine geçmiş olsun.','Şeyma: Ameliyat iyi geçecek, merak etmeyin.',1],['İki dakika, ameliyat uzamasın.','Şeyma: Hemşire silgi de benimle geliyor.',1],['Kalemin mendil istiyor galiba.','Şeyma: Burnu yok ki, ucu var.',0]],'Mizaha sakin bir mizahla karşılık vermek, dersi bozmadan bağı güçlendirir.','bank'],
+['Öğretmenim, midemden konser sesi geliyor, kantine bakabilir miyim?',[['Teneffüs yakın; konser ara versin.','Şeyma: Sayın seyirciler, konser ertelendi!',0],['Bak gel, ne yiyeceğine karar ver, o kadar.','Şeyma: Karar vermek iki yıl sürebilir.',1],['İki dakika. Dönünce konser bitsin.','Şeyma: Orkestra şefiyle görüşeceğim.',1],['Bilet alamadık, kapıda bekle.','Şeyma: Sahne arkasından girerim ben.',0]],'Açlık dikkati etkiler; gerekirse beslenme saatini hatırlatmak yeterlidir.','kantin'],
+['Öğretmenim, saçım soru işareti oldu, düzeltip gelebilir miyim?',[['Soru işareti derse yakışmış, teneffüste düzeltirsin.','Şeyma: Cevabını bulunca ünlem olur.',0],['Git düzelt, iki dakika.','Şeyma: Virgül olmadan dönerim.',1],['Peki, ama nokta kadar sessiz.','Şeyma: Nokta. Sustum. Nokta nokta.',1],['Ben üç noktaya razıyım…','Şeyma: Saçım karar veremedi öğretmenim…',0]],'Öğrencinin kendine dair kaygısını alaya almadan karşılamak gerekir.','cesme'],
+['Öğretmenim, koridordaki saksıya günaydın demeyi unuttum, gidebilir miyim?',[['Teneffüste iyi günler dersin, o da bekler.','Şeyma: Alınmasın diye buradan el sallıyorum.',0],['De gel, çok uzun sohbet etme.','Şeyma: Sadece yapraklarının hâlini hatırını soracağım.',1],['Bir dakika, koşmadan.','Şeyma: Saksı bana “geç kaldın” derse ne diyeyim?',1],['Saksı bugün derste, meşgul.','Şeyma: Fotosentez dersi, anladım.',0]],'Çocuğun hayal gücüne kısa bir alan tanımak, sınıf iklimini yumuşatır.','bank'],
+['Öğretmenim, Pingui’yi koridorda gördüm sanki, bakabilir miyim?',[['Teneffüste hep birlikte iz sürelim.','Şeyma: Ben büyüteci hazırlıyorum!',0],['Bak gel, bulursan derse davet et.','Şeyma: Davetiye: Sayın Pingui, sıranız hazır.',1],['İki dakika, dedektif. Koşmak yok.','Şeyma: Dedektifler koşmaz, parmak ucunda yürür.',1],['Pingui izin kâğıdı almadan gezmez.','Şeyma: O zaman gördüğüm sahte Pingui!',0]],'Oyunlaştırılmış merak, sınırı belli olduğunda öğrenme isteğini artırır.','pencere'],
+['Öğretmenim, Can amca için karşılama dansı hazırladım, koridorda deneyebilir miyim?',[['Dansı teneffüste birlikte deneyelim.','Şeyma: O zaman koreografiye sizi de yazdım!',0],['Pano önünde, iki dakika.','Şeyma: Pano da alkışlasın.',1],['Git provanı yap, merdivene çıkmak yok.','Şeyma: Düz zemin dansı… Yeni bir tür!',1],['Can amcaya sürpriz kalsın, hiç deneme.','Şeyma: Ben bile sürpriz olacağım!',0]],'Güvenlik sınırı net söylenir; istek güvenli bir biçime dönüştürülebilir.','pano']]};
+/* koridorda karşılaşınca */
+const SELAM={ogrenci_1:['Öğretmenim, siz de mi izin aldınız?','Hemen dönecektim, saniyeleri sayıyordum.','Koridorda da soru sorabilir miyim?','Bu kapılar neden numaralı öğretmenim?'],
+ ogrenci_2:['Sadece bakıyordum, hiç koşmadım. Neredeyse.','Merdivenler bitmiyor öğretmenim!','Kantinden değil, kantin tarafından geliyorum.','Yarışıyorduk… kendimle.'],
+ ogrenci_3:['Merhaba öğretmenim, yolumu uzatmadım, az uzattım.','Panodaki resimlere selam verdim.','Burası sınıftan daha yankılı.','Sizi görünce düzgün yürümeye başladım.'],
+ ogrenci_4:['Uyumuyorum, gözlerimi dinlendiriyorum.','Bank beni çağırdı öğretmenim.','Yavaş geliyorum ki koşma sayılmasın.','Günaydın… hâlâ gün, değil mi?'],
+ ogrenci_5:['Ben Şeyma değilim, koridor müfettişiyim.','Saksı size de selam söyledi.','Kayboldum dersem inanır mısınız? Ben inanmadım.','Öğretmenim, bu koridor uzamış mı?']};
+/* ================= Gezinme: izin alan öğrenciler kalkar, okulda bir yere gider, döner =================
+   Yalnız yer ve durum hesaplar (çizmeden de ilerler); duruşu anim.js, görünürlüğü people.js yapar.
+   E: {me, school(), rects(), bounds(), door, floorY, invalidate, holdDoor} */
+function Gez(E){
+const CELL=.08,R=.1,SPEED=.95,RISE=.9;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const agents={},list=[];
+function add(id,seat,stand){const a={id,seat,stand,state:'seat',pos:{x:seat.x,y:seat.y,z:seat.z},face:seat.yaw,want:null,t:0,k:1,path:[],goal:null,v:0,wait:0,limit:0,leave:0,total:0,delay:0,run:0,greeted:0,bench:false,stuck:0};agents[id]=a;list.push(a);return a}
+const inClass=p=>p.z>E.door.z-.02&&Math.abs(p.y-E.floorY())<.6;
+const out=()=>list.filter(a=>a.state!=='seat').length;
+
+/* ---------- Sınıfın içi: sıraların arasından ince ızgara ---------- */
+function free(x,z){const b=E.bounds();return x>=b.minX+R&&x<=b.maxX-R&&z>=b.minZ+R&&z<=b.maxZ-R&&!E.rects().some(r=>x>r.minX-R&&x<r.maxX+R&&z>r.minZ-R&&z<r.maxZ+R)}
+function room(from,to){const b=E.bounds(),nx=Math.ceil((b.maxX-b.minX)/CELL),nz=Math.ceil((b.maxZ-b.minZ)/CELL),g=new Int8Array(nx*nz);
+ const open=n=>g[n]||(g[n]=free(b.minX+(n%nx+.5)*CELL,b.minZ+((n/nx|0)+.5)*CELL)?1:-1),at=n=>({x:b.minX+(n%nx+.5)*CELL,z:b.minZ+((n/nx|0)+.5)*CELL,y:E.floorY()});
+ const near=p=>{let best=-1,bd=1e9;for(let n=0;n<nx*nz;n++){const q=at(n),d=(q.x-p.x)**2+(q.z-p.z)**2;if(d<bd&&open(n)>0){bd=d;best=n}}return best};
+ const s=near(from),t=near(to);if(s<0||t<0)return null;
+ const prev=new Int32Array(nx*nz).fill(-1),q=[s];prev[s]=s;
+ for(let c=0;c<q.length&&prev[t]<0;c++){const n=q[c],i=n%nx,j=n/nx|0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=nx||jj>=nz)continue;const m=jj*nx+ii;
+   if(prev[m]>=0||open(m)<0||di&&dj&&(open(j*nx+ii)<0||open(jj*nx+i)<0))continue;prev[m]=n;q.push(m)}}
+ if(prev[t]<0)return null;const pts=[];for(let c=t;c!==s;c=prev[c])pts.unshift(at(c));
+ /* düz gidilebilen noktaları atla */
+ const clear=(p,q)=>{const n=Math.ceil(dist(p,q)/.04)||1;for(let k=1;k<=n;k++)if(!free(p.x+(q.x-p.x)*k/n,p.z+(q.z-p.z)*k/n))return false;return true};
+ const o=[at(s)];let cur=at(s),k=0;while(k<pts.length){let m=pts.length-1;while(m>k&&!clear(cur,pts[m]))m--;o.push(pts[m]);cur=pts[m];k=m+1}return o}
+const IN=()=>({x:E.door.x,z:E.door.z+.45,y:E.floorY()}),OUT=()=>({x:E.door.x,z:E.door.z-.75,y:E.floorY()});
+/* nereden olursa olsun yol: sınıf içi + kapı + okul */
+function route(from,to){const s=E.school();
+ if(inClass(from)&&inClass(to))return room(from,to);
+ if(!s||!s.ready)return null;
+ if(inClass(from)){const a=room(from,IN()),b=s.path(to.x,to.z,to.y,OUT());return a&&b&&a.concat([IN(),OUT()],b)}
+ if(inClass(to)){const a=s.path(OUT().x,OUT().z,OUT().y,from),b=room(IN(),to);return a&&b&&a.concat([OUT(),IN()],b,[to])}
+ return s.path(to.x,to.z,to.y,from)}
+
+/* ---------- Gidilecek yerler (okul dosyasındaki eşyalardan) ---------- */
+function goals(kind){const s=E.school(),d=s&&s.ready&&s.data();if(!d)return[];const o=[];
+ const wall=(c,f)=>{const south=c.maxZ>-9.5;return{x:(c.minX+c.maxX)/2,z:south?c.minZ-.32:c.maxZ+.32,y:f.y,face:south?0:Math.PI}};
+ for(const f of d.floors)for(const c of f.cols){const n=c.name||'';
+  if(kind==='bank'&&/^bank/.test(n)){const g=wall(c,f);g.sit={x:g.x,z:(c.minZ+c.maxZ)/2,y:f.y,yaw:g.face+Math.PI};o.push(g)}
+  else if(kind==='askilik'&&/^askilik/.test(n))o.push(wall(c,f));
+  else if(kind==='cesme'&&/^(tup|saksi_[NS])/.test(n))o.push(wall(c,f));
+  else if(kind==='pano'&&/^bank_N/.test(n)){const g=wall(c,f);g.x+=1.1;o.push(g)}
+  else if(kind==='vitrin'&&n==='vitrin')o.push({x:c.minX-.35,z:(c.minZ+c.maxZ)/2,y:f.y,face:Math.PI/2})
+  else if(kind==='pencere'&&/^radyator_(bati|dogu)/.test(n))o.push({x:c.minX<1?c.maxX+.35:c.minX-.35,z:(c.minZ+c.maxZ)/2,y:f.y,face:c.minX<1?-Math.PI/2:Math.PI/2})}
+ const label={kantin:'Kantin',kutuphane:'Kütüphane',selam:'301'}[kind];
+ if(label)for(const x of d.doors)if(x.label===label)o.push({x:x.x+x.f.x*.55,z:x.z+x.f.z*.55,y:x.y,face:Math.atan2(-x.f.x,-x.f.z),knock:true});
+ return o}
+const KINDS=['bank','askilik','pano','pencere','vitrin','kantin','kutuphane','cesme','selam'];
+function pick(a,kind){let c=goals(kind);if(!c.length)c=goals('bank');
+ /* aynı yere iki kişi gitmesin; yakın olanlar daha olası */
+ c=c.filter(g=>!list.some(o=>o!==a&&o.goal&&dist(o.goal,g)<.8&&Math.abs(o.goal.y-g.y)<1));
+ c.sort((p,q)=>(dist(p,E.door)+Math.abs(p.y)*6)-(dist(q,E.door)+Math.abs(q.y)*6));return c[Math.floor(Math.random()*Math.min(2,c.length))]||null}
+
+/* ---------- Komutlar ---------- */
+function go(id,kind,delay,stay){const a=agents[id];if(!a||a.state!=='seat')return false;const s=E.school();if(s&&!s.ready)s.load();
+ a.state='wait';a.kind=kind||KINDS[Math.floor(Math.random()*KINDS.length)];a.delay=delay||0;a.t=0;a.total=stay||rnd(60,150);a.leave=0;a.goal=null;E.invalidate();return true}
+function setPath(a,to,then){const p=route(a.pos,to);if(!p)return false;a.path=p.slice();let len=0,c=a.pos;for(const q of p){len+=dist(c,q);c=q}a.limit=len/.45+20;a.t=0;a.then=then;a.state='walk';a.dest=to;return true}
+function home(id){const a=agents[id];if(!a||a.state==='seat')return;a.bench=false;a.run=0;
+ if(a.state==='wait'){a.state='seat';return}
+ if(a.state==='rise'){a.state='lower';a.t=RISE-a.t;return}
+ if(a.state==='lower'||a.then==='lower'&&a.state==='walk')return;
+ if(!setPath(a,a.stand,'lower'))arrive(a,'lower',a.stand);E.invalidate()}
+function follow(id){const a=agents[id];if(!a||a.state==='seat')return;a.bench=false;a.state='follow';a.t=0;a.path=[];a.wait=0;E.invalidate()}
+function arrive(a,then,at){if(at){a.pos={x:at.x,y:at.y,z:at.z}}a.path=[];a.t=0;a.v=0;a.dash=false;
+ if(then==='lower'){a.state='lower';a.face=a.seat.yaw}
+ else{a.state='act';const g=a.goal;a.face=g.face;a.bench=!!g.sit;if(g.sit){a.pos={x:g.sit.x,y:g.sit.y,z:g.sit.z};a.face=g.sit.yaw}a.stay=clamp(a.total-a.leave*2,8,120)}}
+
+/* ---------- Adım ---------- */
+function move(a,dt){const me=E.me,p=a.path[0];if(!p)return;
+ const dx=p.x-a.pos.x,dz=p.z-a.pos.z,l=Math.hypot(dx,dz),s=E.school();
+ const nearMe=Math.abs(me.y-a.pos.y)<1&&dist(me,a.pos)<3;
+ /* ara sıra kısa bir koşu; Buse yakındayken yürür */
+ if(a.run>0)a.run-=dt;else if(!inClass(a.pos)&&!nearMe&&Math.random()<dt*.04)a.run=rnd(1.2,2.5);if(nearMe||inClass(a.pos))a.run=0;
+ /* teneffüste dışarı koşarak çıkılır (sınıfta ve Buse'nin yanında yürünür) */
+ const dash=a.dash&&!inClass(a.pos)&&!nearMe;
+ let v=(dash?2.2:a.run>0?1.9:SPEED)*(1+.14*Math.sin(a.t*1.7+a.seat.x*9)+.07*Math.sin(a.t*4.1));
+ if(a.follow)v=1.5;
+ /* kapıda sırayla: önde ve çok yakında biri varsa bekle (en çok birkaç saniye) */
+ let block=false;for(const o of list)if(o!==a&&o.state!=='seat'&&Math.abs(o.pos.y-a.pos.y)<1){const d=dist(o.pos,a.pos);if(d<.45&&(o.pos.x-a.pos.x)*dx+(o.pos.z-a.pos.z)*dz>0&&(o.id<a.id||o.state!=='walk'))block=true}
+ if(block&&a.wait<2.5){a.wait+=dt;a.v=0;return}if(!block)a.wait=0;
+ a.v+=(v-a.v)*Math.min(1,dt*4);let d=a.v*dt;
+ while(d>0&&a.path.length){const q=a.path[0],ex=q.x-a.pos.x,ez=q.z-a.pos.z,m=Math.hypot(ex,ez);if(m<=d){a.pos.x=q.x;a.pos.z=q.z;a.pos.y=q.y;d-=m;a.path.shift()}
+  else{let ux=ex/m,uz=ez/m;a.pos.x+=ux*d;a.pos.z+=uz*d;if(s&&s.ready&&!inClass(a.pos)){const h=s.height(a.pos.x,a.pos.z,a.pos.y);if(h!=null)a.pos.y=h;
+     /* koridorda Buse'nin ve ötekilerin yanından dolaş */
+     for(const o of[me,...list.filter(o=>o!==a&&o.state!=='seat').map(o=>o.pos)]){const n=dist(o,a.pos);if(n<.55&&n>1e-3&&Math.abs(o.y-a.pos.y)<1&&(o.x-a.pos.x)*ux+(o.z-a.pos.z)*uz>0){const side=(o.x-a.pos.x)*-uz+(o.z-a.pos.z)*ux>0?-1:1,x=a.pos.x-uz*side*d*.9,z=a.pos.z+ux*side*d*.9,hh=s.height(x,z,a.pos.y);if(hh!=null){a.pos.x=x;a.pos.z=z}}}}
+   d=0}}
+ if(l>.02){a.want=Math.atan2(dx,dz);a.face=wrap(a.face+Math.max(-3.5*dt,Math.min(3.5*dt,wrap(a.want-a.face)*Math.min(1,dt*6))))}}
+function step(a,dt){const s=E.school();a.t+=dt;
+ if(a.state==='wait'){if(a.t<a.delay)return;
+  if(!s||s.failed){a.state='seat';return}if(!s.ready){if(a.t>60)a.state='seat';return}
+  a.goal=pick(a,a.kind);if(!a.goal||!route(a.stand,a.goal)){a.state='seat';a.goal=null;return}a.state='rise';a.t=0}
+ else if(a.state==='rise'){a.k=1-clamp(a.t/RISE,0,1);const u=1-a.k;a.pos={x:a.seat.x+(a.stand.x-a.seat.x)*u,y:a.seat.y,z:a.seat.z+(a.stand.z-a.seat.z)*u};a.face=a.seat.yaw;
+  if(a.t>=RISE){a.k=0;if(!setPath(a,a.goal,'act'))arrive(a,'lower',a.stand)}}
+ else if(a.state==='walk'){move(a,dt);if(!a.path.length){a.leave=a.leave||a.t;arrive(a,a.then,a.then==='lower'?a.stand:null)}
+  /* takılırsa: süre dolunca (görünmeden ya da en sonunda) hedefe alınır */
+  else if(a.t>a.limit)arrive(a,a.then,a.dest)}
+ else if(a.state==='act'){if(a.goal.knock&&a.t<2)E.invalidate();if(a.t>a.stay){const g=a.goal;if(a.bench){a.bench=false;a.pos={x:g.x,y:g.y,z:g.z}}if(!setPath(a,a.stand,'lower'))arrive(a,'lower',a.stand)}}
+ else if(a.state==='follow'){const me=E.me,fx=Math.sin(me.face),fz=Math.cos(me.face),far=dist(a.pos,me)>1.25||Math.abs(a.pos.y-me.y)>.5;a.wait-=dt;
+  if(far&&(a.wait<=0||!a.path.length)){a.wait=.7;const to={x:me.x-fx*.95,z:me.z-fz*.95,y:me.y};let p=route(a.pos,to);if(!p)p=route(a.pos,{x:me.x,z:me.z,y:me.y});a.path=p?p.slice():[]}
+  if(!far){a.path=[];a.v=0;a.want=null;a.face=wrap(a.face+wrap(Math.atan2(me.x-a.pos.x,me.z-a.pos.z)-a.face)*Math.min(1,dt*4))}
+  else{const w=a.wait;a.wait=0;a.follow=true;move(a,dt);a.follow=false;a.wait=w}
+  if(a.t>300)home(a.id)}
+ else if(a.state==='lower'){a.k=clamp(a.t/RISE,0,1);const u=1-a.k;a.pos={x:a.seat.x+(a.stand.x-a.seat.x)*u,y:a.seat.y,z:a.seat.z+(a.stand.z-a.seat.z)*u};a.face=a.seat.yaw;
+  if(a.t>=RISE){a.state='seat';a.k=1;a.goal=null;a.pos={x:a.seat.x,y:a.seat.y,z:a.seat.z}}}}
+function update(dt){if(!out())return false;dt=Math.min(1,dt);let near=false;
+ while(dt>1e-4){const d=Math.min(.1,dt);dt-=d;for(const a of list)if(a.state!=='seat')step(a,d)}
+ for(const a of list)if(a.state!=='seat'&&a.state!=='wait'&&Math.abs(a.pos.y-E.floorY())<.6&&Math.hypot(a.pos.x-E.door.x,a.pos.z-E.door.z)<1.15){E.holdDoor();near=true}
+ return near}
+return{add,go,home,follow,update,agents,inClass,out,get:id=>agents[id],route,goals,
+ /* sınama: hemen hedefte / yerinde */
+ reset(){for(const a of list){a.state='seat';a.pos={x:a.seat.x,y:a.seat.y,z:a.seat.z};a.face=a.seat.yaw;a.k=1;a.path=[];a.goal=null;a.bench=false}}}
+}
 /* ================= Sınıftakiler: Buse Öğretmen ve öğrenciler ================= */
 /* Oda göründükten sonra sinif3d/people.glb yüklenir; dosya yoksa sınıf aynen çalışır.
    E: room.js'ten gelen ortak şeyler. */
@@ -850,8 +1506,18 @@ const nameOf=id=>id==='buse'?'Buse Öğretmen':PUPILS[id].name;
 const list=[],by={};let timer=0,ticks=0,lastTick=0,clock=0,talk=null,turnId=null,lastFocus=null;
 const v=new T.Vector3(),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const head=$('labels');
+/* iskeletli karakterler (varsa) kare kare hesaplanır; yoksa aşağıdaki eski yol çalışır */
+const anim=Anim({T,reduce,ground:E.ground});
+const clockReal=()=>performance.now();let now_=clockReal,lastAnim=0,animMs=0,glance=null,glanceAt=0,animN=0;
+/* gezinme: izin alan öğrenciler (yer ve durum gez.js'te) */
+const gez=Gez({me,school:E.school,rects:E.rects,bounds:E.bounds,door:E.door,floorY:()=>E.floor(),invalidate:()=>E.invalidate(),holdDoor:()=>{const s=E.school();if(s)s.hold()}});
+let roamAt=0,greetAt=0,break_=false,tenefB=null;
+const away_=P=>!!P.agent&&P.agent.state!=='seat';
+/* gezen öğrenci şu an çizilen bir yerde mi */
+function shown(P){const a=P.agent,s=E.school();if(gez.inClass(a.pos))return E.classOn();return!!s&&s.ready&&s.shows(a.pos.y)}
 
 /* ---------- people.json: farklı yazımlara dayanıklı ---------- */
+const v3_=o=>{const p=o&&o.position;return Array.isArray(p)&&p.every(Number.isFinite)?{x:p[0],y:p[1],z:p[2]}:null};
 const vec=p=>{if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))return new T.Vector3(p[0],p[1],p[2]);return p&&[p.x,p.y,p.z].every(Number.isFinite)?new T.Vector3(p.x,p.y,p.z):null};
 function entry(J,id){if(!J)return{};const src=J.people||J.nodes||J.characters||J;
  const e=Array.isArray(src)?src.find(x=>x&&(x.node===id||x.id===id||x.name===id)):src[id];
@@ -870,21 +1536,29 @@ function setup(gltf,J){
    n.color.multiply(E.grade);done.set(m,n);return n};
   o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material);o.frustumCulled=false});
  for(const id of IDS){const node=root.getObjectByName(id);if(!node)continue;const j=entry(J,id);
-  const hn=node.getObjectByName(id+'_head');
+  const rig=anim.make(node,id,j);if(rig){if(id!=='buse'){anim.update(rig,{sit:true,still:true},0);rig.reset=true}
+   /* derisiz parçalar (gölge, kalem, kâğıt) dokunulmaz; kalem yazan ele takılır */
+   node.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh)o.raycast=()=>{}});node.updateMatrixWorld(true);
+   const pen=j.props&&root.getObjectByName(j.props.pencil),hand=rig.by.hand_r;if(pen&&hand)hand.o.attach(pen)}
+  /* kalem ve kâğıt sırada kalır: kalkınca elde ya da havada taşınmaz */
+  const props=rig&&j.props?Object.values(j.props).map(n=>root.getObjectByName(n)).filter(Boolean):[];
+  const hn=rig?null:node.getObjectByName(id+'_head');
   const hbox=new T.Box3().setFromObject(hn||node),box=new T.Box3().setFromObject(node);
-  const hc=vec(j.head||j.head_center||j.headCenter||j.headCentre)||hbox.getCenter(new T.Vector3());
-  if(!hn&&!j.head)hc.y=box.max.y-.13;
+  const hc=vec(j.head||j.head_center||j.headCenter||j.headCentre)||(rig?anim.headWorld(rig,new T.Vector3()):hbox.getCenter(new T.Vector3()));
+  if(rig)anim.setHead(rig,hc);else if(!hn&&!j.head)hc.y=box.max.y-.13;
   /* baktığı yön: dosyada varsa o; yoksa öğretmen sınıfa (+z), öğrenci tahtaya (−z) */
   let yaw=id==='buse'?0:Math.PI;const f=j.facing||j.forward||j.dir,dir=Array.isArray(f)?f:f&&f.dir;
   if(Array.isArray(dir)&&dir.length>1)yaw=Math.atan2(dir[0],dir[dir.length-1]);else if(f&&Number.isFinite(f.yaw))yaw=f.yaw;else if(Number.isFinite(j.yaw))yaw=j.yaw;
-  const P={id,name:nameOf(id),node,head:hn,hc,headY:hc.y,r:clamp(hn?Math.max(hbox.max.x-hbox.min.x,hbox.max.y-hbox.min.y)/2:.13,.09,.2),
+  const P={id,name:nameOf(id),node,rig,j,head:hn,hc,headY:hc.y,r:clamp(rig?(id==='buse'?.145:.115)*rig.size:hn?Math.max(hbox.max.x-hbox.min.x,hbox.max.y-hbox.min.y)/2:.13,.09,.2),
    yaw,turn:0,morph:[],sy:node.scale.y,phase:list.length*1.7,blinkAt:1+Math.random()*4,rest:null,
    max:Math.min(35*Math.PI/180,j.maxHeadTurn>0?j.maxHeadTurn:9),
    anchor:vec(j.bubbleAnchor||j.bubble||j.bubble_anchor||j.anchor),collider:E.rect(j.collider&&(j.collider.rect||j.collider)||j.rect)};
   if(hn){const up=new T.Vector3(0,1,0).applyQuaternion(hn.parent.getWorldQuaternion(new T.Quaternion()).invert()).normalize();P.rest={q:hn.quaternion.clone(),up}}
   node.traverse(o=>{if(o.isMesh){o.userData.objKey='p:'+id;E.targets.push(o);const d=o.morphTargetDictionary;if(d&&(d.blink!=null||d.talk!=null))P.morph.push(o)}});
-  own(P);for(const x of P.meshes)E.targets.includes(x)||E.targets.push(x);
-  if(id==='buse'){P.collider=null;const a=node.getObjectByName('buse_arm_r');P.arm=a&&{o:a,q:a.quaternion.clone()};
+  P.props=props;own(P);for(const x of P.meshes)E.targets.includes(x)||E.targets.push(x);
+  const at=v3_(j.seat),to=v3_(j.standSpot);if(rig&&rig.legs&&id!=='buse'&&at&&to){at.yaw=j.seat.yaw;at.y=node.position.y;to.y=at.y;P.agent=gez.add(id,at,to)}
+  if(id==='buse'&&rig){P.collider=null}
+  else if(id==='buse'){P.collider=null;const a=node.getObjectByName('buse_arm_r');P.arm=a&&{o:a,q:a.quaternion.clone()};
     const sw=(o,d)=>o&&o.maxSwingRad>0?o.maxSwingRad:d;P.legSwing=sw(j.legNodes,.35);P.armSwing=sw(j.armNode,.35);P.legs=['buse_leg_l','buse_leg_r'].map(n=>{const o=node.getObjectByName(n);return o&&{o,q:o.quaternion.clone()}}).filter(Boolean)}
   else{P.up=node.getObjectByName(id+'_arm_up');P.rest_=node.getObjectByName(id+'_arm_rest');raise(P,false)}
   if(!P.collider&&id!=='buse'){const c=box.getCenter(new T.Vector3()),h=.22;P.collider={minX:c.x-h,maxX:c.x+h,minZ:c.z-h,maxZ:c.z+h}}
@@ -898,6 +1572,7 @@ function setup(gltf,J){
  const pupils=list.filter(p=>p.id!=='buse');
  if(pupils.length){turnId=pupils[ostate().turn%pupils.length].id;
   const m=el('button','mark',null,{type:'button','aria-label':by[turnId].name+' bir şey söylemek istiyor'});m.appendChild(el('span','','…'));m.hidden=true;m.onclick=()=>open(turnId);head.appendChild(m);mark=m}
+ if(list.some(p=>p.agent)&&!tenefB){tenefB=el('button','pill','Teneffüs!',{type:'button',id:'tenef'});tenefB.onclick=teneffus;$('qtoggle').after(tenefB)}
  $('qtoggle').hidden=false;label();later(4000+Math.random()*2000);E.invalidate()}
 let mark=null;
 
@@ -906,29 +1581,64 @@ const axis=new T.Vector3(1,0,0),lq=new T.Quaternion();
 /* kendi malzemesi: tek tek saydamlaşabilsin */
 function own(P){const map=new Map(),one=m=>{let n=map.get(m);if(!n){n=m.clone();n.userData={op:m.opacity,tp:m.transparent};map.set(m,n)}return n};P.meshes=[];P.node.traverse(o=>{if(!o.isMesh)return;o.material=Array.isArray(o.material)?o.material.map(one):one(o.material);P.meshes.push(o)});P.mats=[...map.values()];P.o=1}
 function opacity(P,o){if(o===P.o)return;P.o=o;for(const m of P.mats){const tp=o<1||m.userData.tp;if(m.transparent!==tp){m.transparent=tp;m.needsUpdate=true}m.opacity=m.userData.op*o}P.node.visible=o>.03;for(const x of P.meshes)x.userData.faded=o<.5}
-function avatar(ph,stride,lean){const P=by.buse;if(!P)return;
- P.node.position.set(me.x,E.floor()+(reduce?0:Math.abs(Math.sin(ph))*.028*stride),me.z);P.node.rotation.set(.04*stride*(reduce?0:1),me.face,lean||0,'YXZ');
+/* her çizimden önce: iskeletliler ilerletilir */
+function animate(){if(!list.some(P=>P.rig))return;const t=now_(),dt=lastAnim?Math.max(0,Math.min(.5,(t-lastAnim)/1000)):0;lastAnim=t;const t0=performance.now();let busy=false,n=0;animN++;
+ const speaker=talk&&talk.P;
+ for(const P of list){const R=P.rig;if(!R)continue;const g=away_(P)?P.agent:null;
+  if(g){P.node.position.set(g.pos.x,g.pos.y,g.pos.z);P.node.rotation.set(0,g.face,0)}else if(P.wasOut){P.wasOut=false;P.node.position.set(P.agent.seat.x,P.agent.seat.y,P.agent.seat.z);P.node.rotation.set(0,P.agent.seat.yaw,0);R.reset=true;R.gait=null}
+  for(const o of P.props||[])o.visible=!g;
+  if(g){P.wasOut=true;if(!P.node.visible)P.hc.set(g.pos.x,g.pos.y+(R.info.height||1.3)-.14,g.pos.z)}
+  if(!P.node.visible||(away&&P.id!=='buse'&&!g))continue;
+  if(P.id==='buse'){P.node.position.set(me.x,me.y,me.z);P.node.rotation.set(0,me.face,0)}
+  /* görünmeyen hesaplanmaz; uzaktaki yarı hızda */
+  if(!E.filming()&&!(onScreen(P.hc,160)||onScreen(v.copy(P.node.position).setY(P.node.position.y+.4),160))){P.skipped=(P.skipped||0)+dt;R.reset=true;if(P.id!=='buse'){R.gait=null;P.hc.set(P.node.position.x,g?g.pos.y+(R.info.height||1.3)-.14:P.hc.y,P.node.position.z);continue}}
+  if(P.id!=='buse'&&dt&&camera.position.distanceTo(P.hc)>4.2){P.owe=(P.owe||0)+dt;if((animN+list.indexOf(P))%2)continue}
+  const step=(P.owe||0)+dt;P.owe=0;
+  /* zaman geçmediyse (aynı ana ikinci çizim) duruş olduğu gibi kalır */
+  if(!step&&!R.reset){anim.headWorld(R,P.hc);continue}
+  let st;
+  if(P.id==='buse'){
+   let look=null,listen=false;
+   if(speaker&&speaker!==P){look=speaker.hc;listen=true}
+   else if(!speaker){/* ara sıra yakındaki bir öğrenciye ya da kapıya göz atar */
+    if(t>glanceAt){glanceAt=t+4000+Math.random()*5000;const c=list.filter(o=>o!==P&&o.node.visible&&Math.hypot(o.hc.x-me.x,o.hc.z-me.z)<3.2);glance=c.length&&Math.random()<.75?{p:c[Math.floor(Math.random()*c.length)].hc,end:t+1600}:null}
+    if(glance&&t<glance.end)look=glance.p}
+   st={root:{x:me.x,y:me.y,z:me.z,yaw:me.face},want:me.want,speak:speaker===P,listen,look,calm:calmed,still:reduce}}
+  else if(g&&!(g.state==='rise'||g.state==='lower'||g.state==='act'&&g.bench)){const d=Math.hypot(me.x-g.pos.x,me.z-g.pos.z),sp=speaker===P;
+   if(P.sitting){P.sitting=false;R.gait=null;R.reset=true}
+   st={root:{x:g.pos.x,y:g.pos.y,z:g.pos.z,yaw:g.face},want:g.state==='walk'||g.state==='follow'?g.want:null,child:true,speak:sp,look:sp||d<2?v4.set(me.x,me.y+1.36,me.z):null,calm:calmed,still:reduce}}
+  else{const d=Math.hypot(me.x-P.hc.x,me.z-P.hc.z),sp=speaker===P;
+   if(!P.sitting){P.sitting=true;R.reset=true}
+   st={rise:g&&g.state!=='act'?1-g.k:null,bench:!!g&&g.state==='act',sit:true,raise:!!P.raised,speak:sp,look:sp||d<2.6?v4.set(me.x,me.y+1.36,me.z):null,write:P.j.props&&P.j.props.pencil?'right':null,calm:calmed,still:reduce}}
+  if(anim.update(R,st,step))busy=true;n++;
+  anim.headWorld(R,P.hc)}
+ if(n){animMs=animMs*.95+(performance.now()-t0)*.05}
+ if(busy&&!reduce)E.invalidate()}
+const v4=new T.Vector3();
+function avatar(ph,stride,lean){animate();const P=by.buse;if(!P||P.rig)return;
+ P.node.position.set(me.x,me.y+(reduce?0:Math.abs(Math.sin(ph))*.028*stride),me.z);P.node.rotation.set(.04*stride*(reduce?0:1),me.face,lean||0,'YXZ');
  P.legs.forEach((l,i)=>l.o.quaternion.copy(l.q).multiply(lq.setFromAxisAngle(axis,(i?-1:1)*Math.sin(ph)*P.legSwing*stride)));
  if(P.arm)P.arm.o.quaternion.copy(P.arm.q).multiply(lq.setFromAxisAngle(axis,Math.sin(ph)*P.armSwing*stride));/* sağ kol sol bacakla birlikte */
- P.hc.set(me.x,E.floor()+P.headY,me.z)}
+ P.hc.set(me.x,me.y+P.headY,me.z)}
 /* occ: kamera, Buse'nin noktaları; araya giren öğrenci saydamlaşır. me_: Buse'nin görünürlüğü */
 const seg=new T.Vector3(),rel=new T.Vector3();
 function between(c,t,p){seg.set(t[0]-c.x,t[1]-c.y,t[2]-c.z);rel.copy(p).sub(c);const l2=seg.lengthSq()||1,k=rel.dot(seg)/l2;if(k<0||k>.93)return 9;return rel.addScaledVector(seg,-k).length()}
 function fade(occ,me_){if(by.buse)opacity(by.buse,me_);
- for(const P of list){if(P.id==='buse')continue;let o=1;
+ const on=E.classOn();for(const P of list){if(P.id==='buse')continue;if(away_(P)?!shown(P):!on){opacity(P,0);continue}let o=1;
   if(occ){const c=occ.cam,dc=Math.hypot(c.x-P.hc.x,c.z-P.hc.z);let d=9;for(const t of occ.pts)for(const dy of[0,-.22,-.44])d=Math.min(d,between(c,t,v.copy(P.hc).setY(P.hc.y+dy)));
    o=clamp((d-.2)/.22,.16,1);if(c.distanceTo(P.hc)<.95)o=Math.min(o,clamp((c.distanceTo(P.hc)-.6)/.35,0,1));if(occ.intro&&dc<1.3)o=Math.min(o,clamp((dc-.9)/.4,0,1))}
   opacity(P,Math.round(o*25)/25)}}
-function raise(P,on){if(P.up)P.up.visible=on;if(P.rest_)P.rest_.visible=!on}
+function raise(P,on){P.raised=on;if(P.up)P.up.visible=on;if(P.rest_)P.rest_.visible=!on}
 
 /* ---------- Canlılık: en çok saniyede 20 kare, yalnız kişiler görünürken ---------- */
 const onScreen=(p,pad)=>{const s=E.project(p);return s.front&&s.x>-pad&&s.x<innerWidth+pad&&s.y>-pad&&s.y<innerHeight+pad};
 const inView=()=>list.some(P=>P.node.visible&&onScreen(P.hc,80));
-function wake(){if(timer||reduce||document.hidden||E.dead()||!list.length||!inView())return;timer=setTimeout(tick,50)}
+function wake(){if(timer||calmed||reduce||document.hidden||E.dead()||!list.length||!inView())return;timer=setTimeout(tick,50)}
+let away=false,calmed=false;
 function tick(){timer=0;if(document.hidden||E.dead()||E.lost())return;
  const now=performance.now(),dt=Math.min(.12,lastTick?(now-lastTick)/1000:.05);lastTick=now;clock+=dt;ticks++;
- for(const P of list){
-  P.node.scale.y=P.sy*(1+.004*Math.sin(clock*1.7+P.phase));
+ for(const P of list){if(away&&P.id!=='buse')continue;
+  if(!P.rig)P.node.scale.y=P.sy*(1+.004*Math.sin(clock*1.7+P.phase));
   let blink=0;if(clock>=P.blinkAt){blink=1;if(clock>P.blinkAt+.14)P.blinkAt=clock+2.5+Math.random()*4}
   const speaking=talk&&talk.P===P,say=speaking?Math.abs(Math.sin(clock*9))*(.55+.45*Math.sin(clock*3.1)):0;
   for(const m of P.morph){const d=m.morphTargetDictionary;if(d.blink!=null)m.morphTargetInfluences[d.blink]=blink;if(d.talk!=null)m.morphTargetInfluences[d.talk]=Math.max(0,say)}
@@ -947,9 +1657,35 @@ function say(){const P=talk.P;document.querySelector('.bRow').hidden=false;
 function open(id){const P=by[id];if(!P)return;E.closePanel();E.stop();
  if(!talk)lastFocus=document.activeElement;close(true);
  if(pending&&pending.P===P){openQuestion();return}
+ if(away_(P)&&P.agent.state!=='wait'){meet(P);return}
  talk={P};
  if(id===turnId&&mark){const st=ostate();st.turn++;osave(st);mark.remove();mark=null;turnId=null}
  bub.hidden=false;bub.style.maxHeight='';document.body.classList.add('talk');say();lookAt(P);place();bMore.focus({preventScroll:true});E.invalidate()}
+
+/* ---------- Koridorda karşılaşma ve teneffüs ---------- */
+const selam=P=>{const a=SELAM[P.id]||['Merhaba öğretmenim!'];return a[(P.selam=((P.selam??Math.floor(Math.random()*a.length))+1))%a.length]};
+function meet(P){talk={P,q:true};const g=P.agent,follows=g.state==='follow';
+ bub.hidden=false;bub.style.maxHeight='';bName.textContent=P.name;$('bDays').hidden=true;bText.textContent=selam(P);document.querySelector('.bRow').hidden=true;bGo.hidden=true;
+ rep.hidden=false;document.body.classList.add('talk','asking');rTitle.textContent='Nereye?';rBody.textContent='';rBody.className='opts';
+ const btn=(t,f)=>{const b=el('button','ans',t,{type:'button'});b.onclick=()=>{f();close();E.invalidate()};rBody.appendChild(b)};
+ btn('Hadi sınıfa',()=>gez.home(P.id));if(!follows)btn('Benimle gel',()=>gez.follow(P.id));btn(follows?'Benimle kal':'Devam et',()=>{});
+ if(!E.bird())lookAt(P,true);else room_();place();rBody.firstChild.focus({preventScroll:true});E.invalidate()}
+function roam(){const t=now_(),dt=roamAt?clamp((t-roamAt)/1000,0,1):0;roamAt=t;const near=gez.update(dt);let seen=false;
+ for(const P of list)if(away_(P)){const g=P.agent;if(shown(P)&&g.state!=='wait')seen=true;
+  /* yanından geçerken selamlaşırlar */
+  if(!talk&&!pending&&g.state!=='follow'&&now_()>greetAt&&now_()>(g.greeted||0)&&Math.abs(g.pos.y-me.y)<.6&&!gez.inClass(g.pos)&&Math.hypot(g.pos.x-me.x,g.pos.z-me.z)<1.7){g.greeted=now_()+40000;greetAt=now_()+8000;hello(P,selam(P),4000)}}
+ if(break_&&!gez.out())endBreak();
+ if(tenefB){const on=E.classOn()&&!away;tenefB.hidden=!on&&!(break_&&gez.out())}
+ return seen||near}
+/* kare çizilmezken de gezenler ilerler */
+setInterval(()=>{if(E.dead()||document.hidden||!gez.out())return;if(now_===clockReal&&clockReal()-roamAt>400){roam();E.invalidate()}},300);
+function hello(P,text,ms){talk={P};bub.hidden=false;bub.style.maxHeight='';document.body.classList.add('talk');bName.textContent=P.name;$('bDays').hidden=true;bText.textContent=text;document.querySelector('.bRow').hidden=true;bGo.hidden=true;
+ $('sr').textContent=P.name+': '+text;setTimeout(()=>{if(talk&&talk.P===P&&bText.textContent===text)close()},ms);E.invalidate()}
+function teneffus(){if(break_){endBreak();for(const P of list)if(P.agent)gez.home(P.id);if(talk&&talk.q)close();return}
+ const s=E.school();if(!s||s.failed)return;break_=true;lower();if(talk)close();clearTimeout(qTimer);
+ list.filter(P=>P.agent&&!away_(P)).forEach((P,i)=>{if(gez.go(P.id,null,.3+i*1.6,200+Math.random()*60))gez.get(P.id).dash=true});tenefB.textContent='Zil çaldı';
+ const P=list.find(p=>p.agent);if(P)hello(P,'Teneffüüüs!',2500);E.invalidate()}
+function endBreak(){break_=false;if(tenefB)tenefB.textContent='Teneffüs!';later(8000+Math.random()*6000)}
 
 /* ---------- Parmak kaldıran öğrenci ve Buse'nin dört cevabı ---------- */
 const rep=$('reply'),rTitle=$('rTitle'),rBody=$('rBody'),QKEY='ags_sorular';
@@ -959,15 +1695,21 @@ const qsave=o=>{try{localStorage.setItem(QKEY,JSON.stringify(o))}catch(e){}};
 let wait=0;const later=ms=>{clearTimeout(qTimer);wait=ms;qTimer=setTimeout(ask,ms)};
 /* sıradaki soru: 40'ı da sorulmadan hiçbiri yinelenmez; aynı öğrenci üst üste gelmez */
 /* her iki sorudan biri özel (ikili içinde yeri rastgele); iki liste ayrı ayrı biter */
-const textOf=q=>(q.ozel?SORULAR_OZEL:SORULAR)[q.id][q.i];
-function nextQuestion(){const st=qstate(),ids=list.filter(p=>p.id!=='buse'&&SORULAR[p.id]).map(p=>p.id);
+const textOf=q=>(q.izin?IZIN:q.ozel?SORULAR_OZEL:SORULAR)[q.id][q.i];
+const canRoam=()=>{const s=E.school();return!!s&&!s.failed&&!break_&&gez.out()<2};
+function nextQuestion(){const st=qstate(),ids=list.filter(p=>p.id!=='buse'&&SORULAR[p.id]&&!away_(p)).map(p=>p.id);
+ if(!ids.length)return null;
+ /* kabaca her üç sorudan biri izin isteği */
+ if(st.c%3===2&&canRoam()){const all=ids.filter(id=>by[id].agent&&IZIN[id]).flatMap(id=>IZIN[id].map((q,i)=>({id,i,izin:true,k:'i:'+id+':'+i})));
+  let pool=all.filter(x=>!st.seen.includes(x.k));if(!pool.length){st.seen=st.seen.filter(k=>!k.startsWith('i:')||!ids.includes(k.split(':').slice(-2)[0]));qsave(st);pool=all}const o=pool.filter(x=>x.id!==lastAsker);if(o.length)pool=o;
+  if(pool.length)return pool[Math.floor(Math.random()*pool.length)]}
  if(!(st.c>=0))st.c=0;if(st.c%2===0||!(st.slot===0||st.slot===1)){st.slot=Math.floor(Math.random()*2);qsave(st)}
  const ozel=st.c%2===st.slot,src=ozel?SORULAR_OZEL:SORULAR;
  const all=ids.flatMap(id=>(src[id]||[]).map((q,i)=>({id,i,ozel,k:(ozel?'o:':'')+id+':'+i})));let pool=all.filter(x=>!st.seen.includes(x.k));
- if(!pool.length){st.seen=st.seen.filter(k=>k.startsWith('o:')!==ozel);qsave(st);pool=all}const other=pool.filter(x=>x.id!==lastAsker);if(other.length)pool=other;
+ if(!pool.length){st.seen=st.seen.filter(k=>k.startsWith('i:')||k.startsWith('o:')!==ozel||!ids.includes(k.split(':').slice(-2)[0]));qsave(st);pool=all}const other=pool.filter(x=>x.id!==lastAsker);if(other.length)pool=other;
  return pool[Math.floor(Math.random()*pool.length)]}
 function ask(){clearTimeout(qTimer);if(E.dead()||pending||qstate().off)return;
- if(document.hidden||E.panel()||talk){later(4000);return}
+ if(away||document.hidden||E.panel()||talk){later(4000);return}
  const q=nextQuestion();if(!q)return;const P=by[q.id];lastAsker=q.id;pending={P,q};raise(P,true);
  handBtn=el('button','hand',null,{type:'button','data-p':P.id,'aria-label':P.name+' parmak kaldırdı: Öğretmenim!'});handBtn.appendChild(el('span','','Öğretmenim!'));handBtn.hidden=true;handBtn.onclick=()=>open(P.id);head.appendChild(handBtn);
  if(P.key)P.key.textContent=P.name+' parmak kaldırdı';$('sr').textContent=P.name+' parmak kaldırdı.';
@@ -987,7 +1729,9 @@ function answer(k){const{P,q}=pending,Q=textOf(q),st=qstate();st.seen.push(q.k);
  const m=/^(Elif|Mert|Zeynep|Ali|Şeyma): (.*)$/.exec(Q[1][k][1]),who=m&&list.find(x=>x.name===m[1])||P;bName.textContent=m?m[1]:P.name;bText.textContent=m?m[2]:Q[1][k][1];rTitle.textContent=note?'Not':'Öğretmence';rBody.textContent='';rBody.className='';
  rBody.appendChild(el('p','',note?Q[2].slice(5):Q[2]));rBody.appendChild(el('p','mut',`Bugün ${st.n} öğrenciyi sakinleştirdin.`));
  const b=el('button','ok','Tamam',{type:'button'});b.onclick=()=>close();rBody.appendChild(b);
- lower();talk={P:who,q:true};later(25000+Math.random()*15000);place();b.focus({preventScroll:true});E.invalidate()}
+ lower();talk={P:who,q:true};later(25000+Math.random()*15000);
+ if(q.izin&&Q[1][k][2])gez.go(P.id,Q[3],reduce?.2:2.2);
+ place();b.focus({preventScroll:true});E.invalidate()}
 function toggle(){const st=qstate();st.off=!st.off;qsave(st);if(st.off){clearTimeout(qTimer);if(talk&&talk.q)close();lower()}else later(3000);label()}
 function label(){const off=qstate().off,b=$('qtoggle');b.textContent=off?'Sorular kapalı':'Sorular açık';b.setAttribute('aria-pressed',String(!off))}
 $('qtoggle').onclick=toggle;
@@ -1009,9 +1753,9 @@ function faceRect(P){if(!P.node.visible)return null;const s=E.project(P.hc);if(!
  const d=Math.max(.2,camera.position.distanceTo(P.hc)),r=P.r*1.15/d/Math.tan(camera.fov*Math.PI/360)*innerHeight/2;
  return{x:s.x,y:s.y,l:s.x-r,r:s.x+r,t:s.y-r,b:s.y+r}}
 /* takipte Buse'nin ekranda kapladığı gövde */
-function body(){const P=by.buse;if(!P||!P.node.visible||E.view()!=='follow')return null;const a=faceRect(P),f=E.project(v.set(me.x,E.floor()+.05,me.z));if(!a||!f.front)return null;
+function body(){const P=by.buse;if(!P||!P.node.visible||E.view()!=='follow')return null;const a=faceRect(P),f=E.project(v.set(me.x,me.y+.05,me.z));if(!a||!f.front)return null;
  const half=(a.r-a.l)*.62;return{l:a.x-half,r:a.x+half,t:a.t,b:Math.max(f.y,a.b),x:a.x,y:a.y}}
-const pills=()=>['back','view','qtoggle','joy','help'].map(i=>$(i)).filter(e=>!e.hidden).map(e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom}});
+const pills=()=>['back','view','qtoggle','tenef','joy','run','help'].map(i=>$(i)).filter(e=>e&&!e.hidden).map(e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom}});
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* at: yanında duracağı yüz; avoid: örtmemesi gereken yerler */
 function fit(box,at,avoid,dockFirst,beside){box.style.maxHeight='';const W=innerWidth,H=innerHeight;let w=box.offsetWidth,h=box.offsetHeight;
@@ -1030,7 +1774,9 @@ function fixed(){const W=innerWidth,H=innerHeight;document.body.classList.add('s
  rep.style.maxHeight=H-72+'px';rep.style.transform=`translate(${W-rep.offsetWidth-8}px,64px)`;bub.style.maxHeight=Math.round(H*.45)+'px';bub.style.transform='translate(8px,62px)';
  if(E.splitY()==null)E.split(0);
  const dy=E.splitY(),tops=[faceRect(talk.P),by.buse&&faceRect(by.buse)].filter(Boolean).map(r=>r.t-dy);
- if(tops.length)E.split(clamp(62+bub.offsetHeight+10-Math.min(...tops),0,H*.3))}
+ if(!tops.length)return;const top=Math.min(...tops),shift=clamp(62+bub.offsetHeight+14-top,0,H*.34);E.split(shift);
+ /* kaydırma yetmezse balon kısalır (içi kayar): Buse'nin ve soranın başı hep açık kalır */
+ bub.style.maxHeight=Math.round(clamp(top+shift-62-12,72,H*.45))+'px'}
 function place(){if(!talk)return;if(talk.q&&E.view()==='follow'&&innerHeight<480){fixed();return}unsplit();const f=faceRect(talk.P);
  if(!talk.q){fit(bub,f,[f]);return}
  const view=E.view();rep.classList.toggle('wide',innerWidth>=560&&view==='eye');
@@ -1044,29 +1790,227 @@ function room_(){if(!talk||!talk.q||!E.bird()||!by.buse){return}E.shift(0);rep.c
  if(need>0&&need<=room)E.shift(need)}
 
 /* her çizimden sonra: düğmeleri ve balonu yerine koy */
+/* sınıftan çıkınca sorular ve düğmeler bekler; uzun süre sonra dönünce biri sorar */
+function setAway(on,sec){away=on;if(on){if(talk)close();lower();clearTimeout(qTimer);return}
+ later(8000+Math.random()*6000);if(sec>=60){const ps=list.filter(p=>p.id!=='buse'&&!away_(p));if(ps.length)greet(ps[Math.floor(Math.random()*ps.length)])}}
+function greet(P){talk={P};bub.hidden=false;bub.style.maxHeight='';document.body.classList.add('talk');bName.textContent=P.name;$('bDays').hidden=true;bText.textContent='Öğretmenim, neredeydiniz?';document.querySelector('.bRow').hidden=true;bGo.hidden=true;
+ $('sr').textContent=P.name+': Öğretmenim, neredeydiniz?';setTimeout(()=>{if(talk&&talk.P===P&&bText.textContent==='Öğretmenim, neredeydiniz?')close()},7000);E.invalidate()}
+function calm(){calmed=true;sleep()}
 function after(labelsOn,busy){const bird=E.bird();
  let near=null,bd=2.1;const fx=Math.sin(me.face),fz=Math.cos(me.face);
- for(const P of list){if(P.id==='buse')continue;const dx=P.hc.x-me.x,dz=P.hc.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.7){bd=d;near=P}}
+ for(const P of list){if(P.id==='buse'||away_(P)&&!P.node.visible||Math.abs(P.hc.y-me.y-1)>1.2)continue;const dx=P.hc.x-me.x,dz=P.hc.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.7){bd=d;near=P}}
  const spot=(b,p,dy,edge)=>{const s=E.project(p);if(!edge&&(!s.front||s.x<0||s.x>innerWidth||s.y<0||s.y>innerHeight))return false;b.hidden=false;const w=b.offsetWidth;
   let x=s.x,y=s.y+dy;if(edge&&!s.front){x=s.x<innerWidth/2?innerWidth:0;y=innerHeight/2}
   /* gövdenin üstüne gelirse yanına kayar */
   const m=body(),ly=cl(y,edge?116:60,innerHeight-(edge?180:124));if(m&&x+w/2>m.l&&x-w/2<m.r&&ly+44>m.t&&ly<m.b){const right=x>=m.x;x=right?m.r+w/2+4:m.l-w/2-4;if(x+w/2>innerWidth-4)x=m.l-w/2-4;else if(x-w/2<4)x=m.r+w/2+4}
   b.style.transform=`translate(${Math.round(cl(x-w/2,4,innerWidth-w-4))}px,${Math.round(cl(y,edge?116:60,innerHeight-(edge?180:124)))}px)`;return true};
- for(const P of list){let show=!busy&&!talk&&(labelsOn||P===near)&&!(pending&&pending.P===P);
+ for(const P of list){let show=!busy&&!talk&&(labelsOn||P===near)&&!(pending&&pending.P===P)&&!(P.id!=='buse'&&(away_(P)?!P.node.visible:away));
   if(P.id==='buse'&&E.view()==='eye'){/* gözünden bakarken Buse görünmez: yardım açıkken altta sabit düğme */
    show=!busy&&!talk&&labelsOn;if(show){P.btn.hidden=false;P.btn.style.transform=`translate(${Math.round((innerWidth-P.btn.offsetWidth)/2)}px,${innerHeight-112}px)`}else P.btn.hidden=true;continue}
   if(!show||!spot(P.btn,v.copy(P.hc).setY(P.hc.y-P.r-.1),0))P.btn.hidden=true}
  if(pending&&handBtn){const P=pending.P;if(busy||talk)handBtn.hidden=true;else spot(handBtn,P.anchor||v.copy(P.hc).setY(P.hc.y+P.r+.1),-44,true)}
- if(mark){const P=by[turnId];const at=P.anchor||v.copy(P.hc).setY(P.hc.y+P.r+.08);if(busy||talk||pending||!spot(mark,at,-44))mark.hidden=true}
+ if(mark){const P=by[turnId];if(away_(P))mark.hidden=true;else{const at=P.anchor||v.copy(P.hc).setY(P.hc.y+P.r+.08);if(away||busy||talk||pending||!spot(mark,at,-44))mark.hidden=true}}
  /* "Öğretmenim!" balonunun üstüne başka düğme binmesin */
  if(handBtn&&!handBtn.hidden){const h=handBtn.getBoundingClientRect();for(const P of list){if(P.btn.hidden)continue;const r=P.btn.getBoundingClientRect();if(r.left<h.right&&r.right>h.left&&r.top<h.bottom&&r.bottom>h.top)P.btn.hidden=true}}
  place();wake();
  return near}
-return{load,after,open,close,sleep,avatar,fade,ask,has:id=>!!by[id],
+return{load,after,open,close,sleep,avatar,fade,ask,away:setAway,calm,has:id=>!!by[id],roam,gez,teneffus,
+ /* sınama kancaları */
+ clock:fn=>{now_=fn||clockReal;lastAnim=0;roamAt=0},anim:id=>by[id]&&by[id].rig?anim.debug(by[id].rig):null,get animMs(){return animMs},rig:id=>by[id]&&by[id].rig,
  get talking(){return talk?talk.P.id:null},
- debug:()=>({loaded:list.length,wait,pending:pending?{id:pending.P.id,k:pending.q.k}:null,arms:list.filter(P=>P.up).map(P=>[P.id,P.up.visible,P.rest_&&P.rest_.visible]),avatar:by.buse?{visible:by.buse.node.visible,opacity:by.buse.o,arm:by.buse.arm?by.buse.arm.o.quaternion.x:null,pos:by.buse.node.position.toArray(),face:by.buse.node.rotation.y,legs:by.buse.legs.map(l=>l.o.quaternion.x)}:null,running:!!timer,ticks,turn:turnId,talking:talk?talk.P.id:null,
+ debug:()=>({loaded:list.length,wait,pending:pending?{id:pending.P.id,k:pending.q.k}:null,arms:list.filter(P=>P.up||P.rig&&P.id!=='buse').map(P=>P.up?[P.id,P.up.visible,P.rest_&&P.rest_.visible]:[P.id,!!P.raised,!P.raised]),avatar:by.buse?{visible:by.buse.node.visible,opacity:by.buse.o,arm:by.buse.arm?by.buse.arm.o.quaternion.x:null,pos:by.buse.node.position.toArray(),face:by.buse.node.rotation.y,legs:(by.buse.legs||[]).map(l=>l.o.quaternion.x)}:null,running:!!timer,ticks,turn:turnId,talking:talk?talk.P.id:null,
   list:list.map(P=>({id:P.id,o:P.o,vis:P.node.visible,head:P.hc.toArray(),r:P.r,turn:P.turn,yaw:P.yaw,collider:P.collider,morph:P.morph.map(m=>Object.fromEntries(Object.entries(m.morphTargetDictionary).map(([k,i])=>[k,m.morphTargetInfluences[i]])))[0]||null,
    face:(()=>{E.aim();return faceRect(P)})()}))})}
+}
+/* ================= Okul: koridor, üç kat, merdiven, numaralı kapılar =================
+   okul3d/okul.json yoksa hiçbir şey değişmez: sınıf eskisi gibi çalışır.
+   E: room.js'ten gelen ortak şeyler. */
+/* Kapının arkasından gelen cevaplar. Düzeltme listesi buradan çıkar; her satır "yakında" demeli, sınır 110 karakter. */
+const KAPI_SOZLERI=[
+'Bu sınıf hâlâ boyanıyor. Boya kokusu bedava. Sınıf yakında.',
+'“Kim o?” “Sıra.” “Hangi sıra?” “Henüz gelmeyen.” Bu sınıf yakında.',
+'İçeriden ses: “Öğretmenim, biz daha çizilmedik!” Yakında.',
+'Not: Sandalyeler yolda. Biri otobüsü kaçırmış. Sınıf yakında açılacak.',
+'Tak tak. Tebeşir cevap verdi: “Tahta gelmeden konuşmam.” Yakında.',
+'Kapıda not: “Vızvız içeride prova yapıyor. Rahatsız etmeyin.” Sınıf yakında.',
+'İçeriden: “Yoklama aldık, kimse yok. Ben de yokum.” Bu sınıf yakında.',
+'Kapının arkasında bir silgi “Az kaldı!” diye bağırıyor. Sınıf yakında.',
+'Not: Zeynep burayı cetvelle ölçüyor. Bitince açılacak, yani yakında.',
+'İçeriden horlama geliyor. Ali erken yerleşmiş. Sınıf yakında.',
+'Mert anahtarı bir tost karşılığında vereceğini söylüyor. Pazarlık sürüyor, sınıf yakında.',
+'Elif sordu: “Neden kapalı?” Kapı: “Yakında açılınca anlatırım.”'];
+const OZEL_KAPILAR=[
+[/müdür/i,'Müdür Bey toplantıda: konu, zilin neden hep teneffüste çaldığı. Oda yakında.'],
+[/öğretmen/i,'Öğretmenler odasında çay demleniyor. Bardak bulununca açılacak: yakında.'],
+[/kütüphane/i,'Şşşt! Kitaplar alfabetik sıraya giriyor. Z harfi gecikti. Kütüphane yakında.'],
+[/kantin/i,'Kantinden tost kokusu geliyor, tost henüz çizilmedi. Kantin yakında.'],
+[/fen|laboratuvar/i,'İçeriden “pof!” sesi geldi. Herkes iyi, kaşlar sayılıyor. Laboratuvar yakında.'],
+[/müzik/i,'Bir blok flüt aynı notayı arıyor. Bulunca kapı açılacak: yakında.']];
+function Okul(E){
+const{T,me,reduce,scene}=E;
+const DIR='okul3d/',RAD=E.RAD,CELL=.2;
+let data=null,state='yok',failed=false;const floors={},loading={};let shared=[];
+const door={open:0,want:0,hold:0};let awaySince=0,outside=false,knockT=0,jiggle=null,line=-1,pendingExit=false,fading=false,classDoor=null,lastWhere='';
+const v3=new T.Vector3(),UP=new T.Vector3(0,1,0);
+const num=(...a)=>a.find(x=>typeof x==='number');
+const vec=p=>Array.isArray(p)?{x:p[0],y:p.length>2?p[1]:0,z:p[p.length-1]}:p&&Number.isFinite(p.x)?{x:p.x,y:p.y||0,z:p.z}:null;
+
+/* ---------- okul.json: farklı yazımlara dayanıklı okuma ---------- */
+function ramp(r){const f=vec(r.from||r.start),t=vec(r.to||r.end);
+ if(f&&t){const w=(r.width||1.5)/2,ax=Math.abs(t.x-f.x)>Math.abs(t.z-f.z)?'x':'z';
+  const rc=ax==='x'?{minX:Math.min(f.x,t.x),maxX:Math.max(f.x,t.x),minZ:f.z-w,maxZ:f.z+w}:{minZ:Math.min(f.z,t.z),maxZ:Math.max(f.z,t.z),minX:f.x-w,maxX:f.x+w};
+  return{...rc,axis:ax,a:f[ax],b:t[ax],ya:f.y,yb:t.y}}
+ const rc=E.rect(r.rect||r);if(!rc)return null;const y0=num(r.y0,r.yStart,r.y_start,r.y),y1=num(r.y1,r.yEnd,r.y_end,y0),ax=r.axis||(y0===y1?'x':rc.maxX-rc.minX>rc.maxZ-rc.minZ?'x':'z');
+ if(y0==null)return null;const lo=ax==='x'?rc.minX:rc.minZ,hi=ax==='x'?rc.maxX:rc.maxZ,rev=r.up===('-'+ax);return{...rc,axis:ax,a:rev?hi:lo,b:rev?lo:hi,ya:y0,yb:y1}}
+function parse(J){const fl=(J.floors||[]).map((f,k)=>({k,y:num(f.y,f.height,f.floorY,k*3.5),ceil:num(f.ceiling,f.ceil,3.2),name:f.name||(k?k+'. Kat':'Zemin'),file:f.file||`kat_${k}.glb`,
+  shared:f.sharedRoot||`ortak_kat${k}`,walk:(f.walk||f.walkable||f.areas||[]).filter(a=>!a.requiresOpenDoor).map(a=>E.rect(a.rect||a)).filter(Boolean),cols:(f.colliders||(J.colliders&&J.colliders[k])||[]).map(a=>{const r=E.rect(a.rect||a);if(r)r.name=a.name;return r}).filter(Boolean)}));
+ const S=J.stairs||J.ramps||[],st=Array.isArray(S)?S:S.paths||[],ramps=[].concat(...st.map(s=>s.segments||s.ramps||[s])).map(ramp).filter(Boolean);
+ const scol=[].concat(J.stairColliders||J.stair_colliders||[],...st.map(s=>s.colliders||[])).map(c=>{const r=E.rect(c.rect||c);return r&&{...r,y0:num(c.y0,c.minY,-99),y1:num(c.y1,c.maxY,99)}}).filter(Boolean);
+ const doors=(J.doors||[]).map(d=>{const p=vec(d.position||d.pos),k=num(d.floor,0),f=vec(d.facing||d.dir)||(Number.isFinite(d.yaw)?{x:Math.sin(d.yaw),y:0,z:Math.cos(d.yaw)}:{x:0,y:0,z:1});
+  if(!p||!fl[k])return null;const id=String(d.id??d.label);return{id,label:String(d.label??id),k,x:p.x,z:p.z,y:fl[k].y,f,classroom:d.state==='open'||d.state==='classroom'||d.classroom===true,node:d.node||'kapi_'+id,turn:Number.isFinite(d.openRotationY)?d.openRotationY-d.closedRotationY:-1.7}}).filter(Boolean);
+ if(!fl.length||!fl.some(f=>f.walk.length))return null;
+ /* sınıfın bulunduğu kat: yüksekliği sınıf zeminiyle aynı olan */
+ const home=Math.max(0,fl.findIndex(f=>Math.abs(f.y-E.floorY())<.3)),files=J.files||{};
+ /* iki merdiven kolu arasındaki boşluk kamera için havadır (yoksa sahanlıkta kamera Buse'nin içine sıkışır) */
+ const xs=ramps.filter(r=>r.ya!==r.yb),mid=xs.length?(Math.min(...xs.map(r=>r.minX))+Math.max(...xs.map(r=>r.maxX)))/2:0;
+ for(const r of xs)r.air={...r,minX:r.minX-(r.minX>mid?.25:0),maxX:r.maxX+(r.maxX<mid?.25:0)};
+ return{floors:fl,ramps,scol,doors,home,ortak:files.shared||J.shared||'okul_ortak.glb',stair:files.stairs||J.stairModel||'merdiven.glb',stairShared:(S&&S.sharedRoot)||'ortak_merdiven',spawns:J.spawns||{}}}
+
+/* ---------- Yürünebilir yüzeyler ---------- */
+const inR=(r,x,z)=>x>=r.minX-1e-4&&x<=r.maxX+1e-4&&z>=r.minZ-1e-4&&z<=r.maxZ+1e-4;
+/* [yükseklik, tavan payı] listesi */
+function surf(x,z,cam){const out=[];for(const f of data.floors)for(const r of f.walk)if(inR(r,x,z)){out.push([f.y,f.ceil-.35]);break}
+ for(const r of data.ramps)if(inR(cam&&r.air||r,x,z)){const t=Math.max(0,Math.min(1,((r.axis==='x'?x:z)-r.a)/((r.b-r.a)||1)));out.push([r.ya+(r.yb-r.ya)*t,2.85])}
+ if(inR(E.bounds(),x,z))out.push([E.floorY(),2.74]);
+ /* sınıf kapısının eşiği: kamera yalnız kapı açıkken geçer, lentonun altından */
+ const d=E.door;if(x>=d.minX&&x<=d.maxX&&z>=d.z-.55&&z<=d.z+.45&&(!cam||door.open>.5))out.push([E.floorY(),1.95]);
+ return out}
+function height(x,z,y){let h=null;for(const[s]of surf(x,z))if(Math.abs(s-y)<=.4&&(h==null||Math.abs(s-y)<Math.abs(h-y)))h=s;if(h==null)return null;
+ for(const[dx,dz]of[[RAD,0],[-RAD,0],[0,RAD],[0,-RAD]])if(!surf(x+dx,z+dz).some(([s])=>Math.abs(s-h)<=.45))return null;
+ const hit=r=>x>r.minX-RAD&&x<r.maxX+RAD&&z>r.minZ-RAD&&z<r.maxZ+RAD;
+ for(const f of data.floors)if(h>f.y-.3&&h<f.y+f.ceil-.3&&f.cols.some(hit))return null;
+ if(data.scol.some(r=>h>=r.y0-.1&&h<=r.y1+.1&&hit(r)))return null;
+ if(z>E.door.z&&Math.abs(h-E.floorY())<.5&&E.rects().some(hit))return null;
+ return h}
+/* merdivende basılan basamak: ışın aşağı atılır (yalnız adım planlanırken) */
+const gray=new T.Raycaster(),go=new T.Vector3(),gd=new T.Vector3(0,-1,0);
+function ground(x,z,y){const f=data.floors.find(f=>Math.abs(f.y-y)<.02);
+ if(f&&!data.ramps.some(r=>inR(r,x,z)&&r.ya!==r.yb))return f.y;
+ if(shared[1]){gray.set(go.set(x,y+.6,z),gd);gray.far=1.3;const h=gray.intersectObject(shared[1],true);if(h.length)return h[0].point.y}
+ let best=y,bd=.45;for(const[s]of surf(x,z))if(Math.abs(s-y)<bd){bd=Math.abs(s-y);best=s}return best}
+/* kamera: binanın içindeki hava (duvar, döşeme ve tavandan uzakta) */
+const valid=(x,y,z)=>[[0,0],[.18,0],[-.18,0],[0,.18],[0,-.18]].every(([dx,dz])=>surf(x+dx,z+dz,true).some(([h,top])=>y>=h+.25&&y<=h+top));
+function march(o,d,max){let t=0;while(t<max){const n=Math.min(max,t+.05);if(!valid(o[0]+d[0]*n,o[1]+d[1]*n,o[2]+d[2]*n))break;t=n}return t}
+
+/* ---------- Yol bulma (katlar ve merdiven dahil) ---------- */
+function clear(a,b){const n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.05)||1;let h=a.y;for(let k=1;k<=n;k++){h=height(a.x+(b.x-a.x)*k/n,a.z+(b.z-a.z)*k/n,h);if(h==null)return false}return Math.abs(h-b.y)<.2}
+function path(tx,tz,ty,from){const o=from||me,start={x:o.x,z:o.z,y:o.y,p:null},seen=new Map(),q=[start];let best=start,bd=1e9;
+ const score=n=>Math.hypot(n.x-tx,n.z-tz)+3*Math.abs(n.y-ty);
+ const visit=(i,j,h)=>{const k=i+','+j;let l=seen.get(k);if(!l)seen.set(k,l=[]);if(l.some(x=>Math.abs(x-h)<.6))return false;l.push(h);return true};
+ visit(0,0,o.y);
+ for(let c=0;c<q.length&&c<60000;c++){const n=q[c],s=score(n);if(s<bd){bd=s;best=n}if(bd<.15)break;
+  const i=n.i||0,j=n.j||0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const x=o.x+(i+di)*CELL,z=o.z+(j+dj)*CELL,h=height(x,z,n.y);
+   if(h==null||(di&&dj&&(height(n.x+di*CELL,n.z,n.y)==null||height(n.x,n.z+dj*CELL,n.y)==null))||!visit(i+di,j+dj,h))continue;q.push({x,z,y:h,i:i+di,j:j+dj,p:n})}}
+ if(best===start)return null;const pts=[];for(let n=best;n.p;n=n.p)pts.unshift(n);
+ const out=[];let cur=start,k=0;while(k<pts.length){let m=Math.min(pts.length-1,k+25);while(m>k&&!clear(cur,pts[m]))m--;out.push({x:pts[m].x,z:pts[m].z,y:pts[m].y});cur=pts[m];k=m+1}return out}
+
+/* ---------- Yükleme ve boşaltma ---------- */
+const gltf=f=>new Promise((res,rej)=>new T.GLTFLoader().load(DIR+f,g=>res(g.scene),undefined,rej));
+function paint(root){const done=new Map();root.traverse(o=>{if(!o.isMesh)return;const conv=m=>{let n=done.get(m);if(n)return n;
+   if(m.isMeshBasicMaterial)n=m;else{n=new T.MeshBasicMaterial({color:m.color,map:m.map,vertexColors:m.vertexColors,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.side});m.dispose()}
+   /* akşam: pencerelerin dışı sınıftaki gibi laciverte döner */
+   n.color.multiply(E.night&&/outside|bahce/i.test(m.name)?E.night:E.grade);done.set(m,n);return n};o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material)})}
+function add(root){paint(root);scene.add(root);root.updateMatrixWorld(true);root.traverse(o=>{if(o.isMesh)E.targets.push(o)});return root}
+function drop(root){const inside=new Set();root.traverse(o=>inside.add(o));for(let i=E.targets.length-1;i>=0;i--)if(inside.has(E.targets[i]))E.targets.splice(i,1);
+ scene.remove(root);root.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})})}
+/* kuşbakışı için kesilmiş kopya: tavan ve kameraya yakın (güney) duvar kalkar, yoksa koridorun içi görünmez */
+function cutsFor(root,f){const list=[],a=new T.Vector3(),top=f.y+f.ceil-.6,south=f.walk[0].maxZ-.05;root.traverse(o=>{if(!o.isMesh||!o.geometry.index&&!o.geometry.attributes.position)return;const g=o.geometry,pos=g.attributes.position,ix=g.index,len=ix?ix.count:pos.count,keep=[];
+  /* güney duvarda asılı duranlar (mont, pano, askılık) duvarla birlikte kalkar, havada kalmasın */
+  const box=new T.Box3().setFromObject(o),hang=box.min.z>=south-.3&&box.max.z<south+.7&&box.max.y>f.y+.9;
+  for(let i=0;i<len;i+=3){const t=[0,1,2].map(j=>ix?ix.getX(i+j):i+j);let high=true,near=true,up=false;for(const v of t){a.fromBufferAttribute(pos,v).applyMatrix4(o.matrixWorld);if(a.y<top)high=false;if(a.z<south)near=false;if(a.y>f.y+.05)up=true}if(!high&&!(near&&up)&&!hang)keep.push(...t)}
+  if(keep.length<len){const cut=g.clone();cut.setIndex(keep);list.push({o,full:g,cut})}});return list}
+function loadFloor(k){if(floors[k]||!data.floors[k])return Promise.resolve();if(loading[k])return loading[k];
+ return loading[k]=gltf(data.floors[k].file).then(r=>{delete loading[k];if(E.dead())return;add(r);const own=shared.map(s=>s.getObjectByName(data.floors[k].shared)).find(Boolean)||null,fl=floors[k]={root:r,own,door:null,cuts:cutsFor(r,data.floors[k]).concat(own?cutsFor(own,data.floors[k]):[])};
+  for(const d of data.doors)if(d.k===k){const n=r.getObjectByName(d.node)||shared.map(s=>s.getObjectByName(d.node)).find(Boolean);if(!n)continue;d.obj=n;d.q=d.q||n.quaternion.clone();
+   if(d.classroom){classDoor=d;E.ownDoor(false);n.traverse(o=>{o.userData.objKey='door'});
+    /* kasası, kanattan hemen sonra gelen düğüm */
+    const sib=n.parent.children,next=sib[sib.indexOf(n)+1];fl.door=[n];if(next&&/^kasa/.test(next.name))fl.door.push(next)}else n.traverse(o=>{o.userData.objKey='d:'+d.id})}
+  E.invalidate()},e=>{delete loading[k];console.warn('sinif: kat yüklenemedi',k);throw e})}
+/* ortak dosya bir kez yüklenir (parçaları paylaşımlı); boşaltılan yalnız katın kendi dosyası */
+function unload(k){const f=floors[k];if(!f)return;f.cuts.forEach(c=>{c.o.geometry=c.full;c.cut.dispose()});for(const d of data.doors)if(d.k===k){if(d===classDoor){classDoor=null;E.ownDoor(true)}d.obj=null}if(f.own)f.own.visible=false;drop(f.root);delete floors[k]}
+function load(){if(state!=='yok'||failed)return;state='yükleniyor';
+ fetch(DIR+'okul.json').then(r=>r.ok?r.json():null).then(J=>{data=J&&parse(J);if(!data)throw new Error('okul.json yok');
+  return Promise.all([gltf(data.ortak).catch(()=>null),gltf(data.stair).catch(()=>null)])}).then(([o,m])=>{if(E.dead())return;
+  if(o){shared=[add(o)];for(const f of data.floors){const g=o.getObjectByName(f.shared);if(g)g.visible=false}}if(m){shared.push(add(m))}return loadFloor(data.home).then(()=>{state='hazır';ui();E.openDoorway();E.invalidate()})}).catch(e=>{failed=true;state='yok';data=null;prep(false);console.warn('sinif: okul yüklenemedi',e&&e.message)})}
+
+/* ---------- Ekran parçaları ---------- */
+let where,chooser,note,wait,labels=[];
+function ui(){if(where)return;
+ where=el('p','pill','',{id:'where'});where.hidden=true;note=el('button','',null,{type:'button',id:'knock'});note.hidden=true;note.onclick=()=>{note.hidden=true};
+ chooser=el('div','',null,{id:'floors',role:'group','aria-label':'Kat seç'});chooser.hidden=true;
+ data.floors.forEach(f=>{const b=el('button','pill',f.k?String(f.k):'Zemin',{type:'button','data-k':f.k,'aria-label':f.name});b.onclick=()=>goFloor(f.k);chooser.appendChild(b)});
+ [where,chooser,note].forEach(x=>document.body.appendChild(x));
+ labels=data.doors.filter(d=>!d.classroom).map(d=>{const b=el('button','lab door',null,{type:'button',tabindex:'-1','data-d':d.id});b.appendChild(el('span','',d.label));b.hidden=true;b.onclick=()=>knock(d.id);$('labels').appendChild(b);return{d,b}})}
+function prep(on){if(!wait){if(!on)return;wait=el('p','pill','Koridor hazırlanıyor…',{id:'prep',role:'status'});document.body.appendChild(wait)}wait.hidden=!on}
+function say(d,text){note.textContent='';note.appendChild(el('b','',d.label));note.appendChild(el('span','',text));note.hidden=false;$('sr').textContent=d.label+': '+text;clearTimeout(knockT);knockT=setTimeout(()=>{note.hidden=true},8000)}
+function textFor(d){const s=OZEL_KAPILAR.find(([re])=>re.test(d.label));if(s)return s[1];line=(line+1+(line<0?Math.floor(Math.random()*KAPI_SOZLERI.length):0))%KAPI_SOZLERI.length;return KAPI_SOZLERI[line]}
+function knock(id){const d=data&&data.doors.find(x=>x.id===id);if(!d||d.classroom)return;
+ /* uzaktaysa önce kapının önüne yürür */
+ if(Math.abs(me.y-d.y)>1||Math.hypot(me.x-d.x,me.z-d.z)>2.6){E.walkTo(d.x+d.f.x*.6,d.z+d.f.z*.6,d.y,()=>knock(id));return}
+ say(d,textFor(d));if(d.obj&&!reduce)jiggle={d,t:0};E.invalidate()}
+
+/* ---------- Kat seçici ---------- */
+function spawn(k){const s=data.spawns,q=Array.isArray(s)?s.find(x=>x.floor===k):s['kat'+k]||s['kat_'+k]||s[k],p=q&&vec(q.position||q);
+ if(p&&height(p.x,p.z,data.floors[k].y)!=null)return p;const r=data.floors[k].walk[0];return{x:(r.minX+r.maxX)/2,z:(r.minZ+r.maxZ)/2}}
+function goFloor(k){if(state!=='hazır'||fading||!data.floors[k])return;fading=true;E.stop();note.hidden=true;$('fade').classList.add('on');
+ loadFloor(k).then(()=>setTimeout(()=>{const p=spawn(k);me.x=p.x;me.z=p.z;me.y=data.floors[k].y;fading=false;E.placed();$('fade').classList.remove('on')},reduce?0:170),()=>{fading=false;$('fade').classList.remove('on')})}
+
+/* ---------- Her karede ---------- */
+const inClass=()=>me.z>E.door.z-.02&&Math.abs(me.y-E.floorY())<.6;
+function needed(){const hit=data.floors.filter(f=>Math.abs(f.y-me.y)<.3).map(f=>f.k);if(hit.length)return hit;
+ const above=data.floors.findIndex(f=>f.y>me.y);return above<0?[data.floors.length-1]:above?[above-1,above]:[0]}
+function update(dt){let more=false;const d=E.door,near=Math.abs(me.y-E.floorY())<.6?Math.hypot(me.x-d.x,me.z-d.z):99;
+ /* sınıf kapısı: yaklaşınca açılır, uzaklaşınca kapanır */
+ if(door.hold>0){door.hold-=dt;door.want=1;more=true}else if(near<1.35)door.want=1;else if(near>2.3)door.want=0;
+ if(state!=='hazır'){prep(!failed&&state==='yükleniyor'&&door.want===1);return false}
+ prep(false);
+ if(door.open!==door.want){door.open=reduce?door.want:door.want>door.open?Math.min(1,door.open+dt/.55):Math.max(0,door.open-dt/.55);more=true}
+ const e=door.open*door.open*(3-2*door.open);if(classDoor&&classDoor.obj)classDoor.obj.quaternion.setFromAxisAngle(UP,classDoor.turn*e).multiply(classDoor.q);
+ const inside=inClass(),need=needed(),home=data.home;
+ for(const k of need)if(!floors[k])loadFloor(k).catch(()=>{});
+ for(const k in floors)if(!need.includes(+k)&&!(inside&&+k===home))unload(+k);
+ const cls=inside||door.open>0&&Math.abs(me.y-E.floorY())<1.2,corr=!inside||door.open>0;E.showClass(cls,corr);$('qtoggle').hidden=!inside||!E.hasPeople();
+ const bird=E.view()==='bird',top=Math.max(...need.filter(k=>data.floors[k].y<=me.y+.9),need[0]);
+ /* yalnız bulunduğu kat çizilir (merdivende iki kat); içerideyken kapı kapalıysa ortaktan sadece sınıf kapısı */
+ for(const k in floors){const f=floors[k],on=corr&&need.includes(+k)&&(!bird||+k<=top),only=!on&&inside&&f.door;f.root.visible=on;
+  if(f.own){f.own.visible=on||!!only;for(const c of f.own.children)c.visible=on||!!only&&f.door.includes(c)}
+  const cut=bird&&+k===top&&!inside;f.cuts.forEach(c=>c.o.geometry=cut?c.cut:c.full)}
+ /* merdiven modeli ve ona ait ortak parçalar */
+ const st=corr&&!(bird&&inside);for(const s of shared){const g=s.getObjectByName(data.stairShared);if(g)g.visible=st}if(shared[1])shared[1].visible=st;
+ /* sınıftan ayrılış ve dönüş */
+ if(outside===inside){outside=!inside;if(outside){awaySince=performance.now();E.away(true,0)}else E.away(false,(performance.now()-awaySince)/1000)}
+ if(jiggle){jiggle.t+=dt;const j=jiggle,a=j.t<.6?Math.sin(j.t*38)*.05*(1-j.t/.6):0;if(j.d.obj)j.d.obj.quaternion.setFromAxisAngle(UP,a).multiply(j.d.q);if(j.t>=.6)jiggle=null;else more=true}
+ return more}
+/* yer yazısı ve kapı numaraları */
+function after(help,busy){if(state!=='hazır')return;const inside=inClass();chooser.hidden=inside||busy;where.hidden=inside||busy;
+ if(inside&&!note.hidden&&me.z>E.door.z+1)note.hidden=true;
+ let close=null,cd=1.9;for(const{d,b}of labels){const dist=Math.hypot(me.x-d.x,me.z-d.z),same=Math.abs(me.y-d.y)<.6;if(same&&dist<cd){cd=dist;close=d}
+  let show=!busy&&!inside&&same&&!!floors[d.k]&&(help||dist<1.9);if(show){const p=E.project(v3.set(d.x+d.f.x*.08,d.y+1.75,d.z+d.f.z*.08));show=p.front&&p.x>0&&p.x<innerWidth&&p.y>40&&p.y<innerHeight-60&&valid2(d);
+   if(show){b.hidden=false;b.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-b.offsetWidth-4,p.x-b.offsetWidth/2)))}px,${Math.round(p.y-22)}px)`}}
+  if(!show)b.hidden=true}
+ if(!inside){const f=data.floors.find(f=>Math.abs(f.y-me.y)<.3),text=!f?'Merdiven':f.name+' · '+(close?close.label+' önü':'Koridor');if(text!==lastWhere){lastWhere=text;where.textContent=text}}}
+/* kapı kameraya dönükse numarası yazılır */
+const valid2=d=>(E.camera.position.x-d.x)*d.f.x+(E.camera.position.z-d.z)*d.f.z>0;
+function leave(){door.hold=6;const go=()=>E.walkTo(E.door.x,E.door.z-1.4,E.floorY());if(state==='hazır')go();else{pendingExit=true;prep(state==='yükleniyor');const t=setInterval(()=>{if(state==='hazır'){clearInterval(t);if(pendingExit){pendingExit=false;go()}}else if(failed)clearInterval(t)},200)}E.invalidate()}
+/* gezen öğrenciler için: veri, kapıyı açık tutma, o yüksekliğin katı çiziliyor mu */
+const hold=()=>{door.hold=Math.max(door.hold,.5)},shows=y=>Object.keys(floors).some(k=>floors[k].root.visible&&y>data.floors[k].y-1.9&&y<data.floors[k].y+1.9);
+return{load,update,after,height,ground,march,valid,path,knock,leave,goFloor,hold,shows,data:()=>data,get failed(){return failed},
+ get ready(){return state==='hazır'},get failed(){return failed},inClass,
+ /* kamera kapı boşluğuna yalnız kendisi kapının ağzındayken girer; sınıfın içinde yürürken eskisi gibi odada kalır */
+ threshold:()=>door.open>0&&Math.abs(me.x-E.door.x)<1.2&&me.z<E.door.z+1.2,
+ outside:()=>state==='hazır'&&!inClass(),open:()=>door.open,peek:()=>{door.hold=3;E.invalidate()},cancel:()=>{pendingExit=false},
+ debug:()=>({state,failed,door:door.open,floors:Object.keys(floors).map(Number),loading:Object.keys(loading).map(Number),outside,where:lastWhere,note:note&&!note.hidden?note.textContent:'',
+  doors:data?data.doors.map(d=>({id:d.id,label:d.label,k:d.k,x:d.x,y:d.y,z:d.z,f:[d.f.x,d.f.z],classroom:!!d.classroom,node:!!d.obj})):[],levels:data?data.floors.map(f=>({y:f.y,walk:f.walk,name:f.name})):[],ramps:data?data.ramps:[]})}
 }
 /* ================= Gezilebilen sınıf (sinif.html) ================= */
 /* Sınıf hep bütünüyle açıktır. Sayfa dışarıya hiçbir şey göndermez; kayıtlı veriyi okur,
@@ -1143,7 +2087,8 @@ const OBJ={
    b.appendChild(el('p','',`${ROZET.length} rozetten ${have.length} tanesi senin.`));if(have.length){const ul=el('ul');have.forEach(n=>{const li=el('li');li.appendChild(el('b','','★',{'aria-hidden':'true'}));li.appendChild(el('span','',n));ul.appendChild(li)});b.appendChild(ul)}
    return['Rozetlere git',site('#netler?bolum=rozet')]}},
  door:{label:'Kapı',nodes:['door'],
-  panel(b){b.appendChild(el('p','','Ders çalışmaya dönmek ister misin?'));return['Siteye dön',site('')]}}
+  panel(b){b.appendChild(el('p','','Ders çalışmaya dönmek ister misin?'));
+   if(school&&!school.failed){const go=el('button','ok','Koridora çık',{type:'button',id:'pOut'});go.onclick=()=>{closePanel();school.leave()};b.appendChild(go)}return['Siteye dön',site('')]}}
 };
 
 /* ---------- Panel ---------- */
@@ -1158,10 +2103,10 @@ $('pClose').onclick=closePanel;
 /* ---------- Yedek görünüm ---------- */
 let dead=false;
 function fail(why){if(dead)return;dead=true;console.warn('sinif:',why);closePanel();
- ['load','joy','help','view','qtoggle','labels','keys'].forEach(i=>$(i).hidden=true);$('stage').textContent='';
+ ['load','joy','run','help','view','qtoggle','labels','keys'].forEach(i=>$(i).hidden=true);$('stage').textContent='';
  $('failText').textContent='Üç boyutlu sınıf bu cihazda açılamadı. İşte sınıfının resmi:';const im=$('failImg');im.onerror=()=>{im.hidden=true};im.src=`sinif/${pad(STAGE)}.webp`;$('fail').hidden=false}
 
-let invalidate=()=>{},closeTalk=()=>{},people=null;
+let invalidate=()=>{},closeTalk=()=>{},people=null,school=null;
 try{main()}catch(e){fail(e)}
 
 function main(){
@@ -1174,13 +2119,15 @@ const scene=new T.Scene();scene.background=new T.Color(0x1c1712);
 const bgEye=new T.Color(0x1c1712),camera=new T.PerspectiveCamera(65,1,.05,60);camera.rotation.order='YXZ';
 const hour=new Date().getHours(),evening=hour>=18||hour<6;
 const bgBird=new T.Color(evening?0x1d2a44:0x9dab97);
-const EYE=1.5,RAD=.24,CELL=.15,SPEED=1.35;
-const me={x:0,z:0,yaw:0,pitch:-.06,face:0};
+/* gövdeyi yumuşak döndür: keskin dönüşte (60 dereceden büyük) daha yavaş, kısa adımlara zaman kalsın */
+const turn=(a,want,dt)=>{const d=Math.atan2(Math.sin(want-a),Math.cos(want-a)),max=Math.abs(d)>1.05?2.7:4.5;return a+Math.max(-max,Math.min(max,d*5.5))*dt};
+const EYE=1.5,RAD=.24,CELL=.15,SPEED=1.1,RUN=2.6;
+const me={x:0,z:0,y:0,yaw:0,pitch:-.06,face:0};
 /* bakış: 'follow' (arkadan takip, varsayılan), 'eye' (Buse'nin gözünden), 'bird' (kuşbakışı); tr kuşbakışı oranı (0..1) */
 const VIEWS=['follow','eye','bird'];
 /* arkadan takip geldiğinde eski seçim bir kez sıfırlanır */
 try{if(!localStorage.getItem('ags_bakis_v2')){localStorage.removeItem('ags_bakis');localStorage.setItem('ags_bakis_v2','1')}}catch(e){}
-let view=get('ags_bakis','follow');if(!VIEWS.includes(view))view='follow';let tr=view==='bird'?1:0,walkPh=0,stride=0,lean=0,brisk=false;
+let view=get('ags_bakis','follow');if(!VIEWS.includes(view))view='follow';let tr=view==='bird'?1:0,walkPh=0,stride=0,lean=0,brisk=false,runOn=false,spd=0,dirX=0,dirZ=0,stairT=0;
 /* takip kamerası: az yönü, pitch yukarıdan bakış açısı, dist istenen uzaklık; d ve pe engellere göre olanı */
 const fc={az:Math.PI,pitch:.36,dist:2.3,d:2.3,pe:.36,h:1.12,off:.42};
 let intro=null,lastDrag=-1e9,mix=1;const from={p:new T.Vector3(),q:new T.Quaternion(),fov:60};
@@ -1191,13 +2138,18 @@ const track=x=>{extra.push(x);return x};
 
 /* ---------- Çizim: yalnız bir şey değişince ---------- */
 let raf=0,last=0,lost=false;const frameTimes=[];let frames=0;
-invalidate=()=>{if(!raf&&ready&&!document.hidden&&!lost&&!dead)raf=requestAnimationFrame(frame)};
-function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;
+let manual=false,simT=0,film=null;
+invalidate=()=>{if(!manual&&!raf&&ready&&!document.hidden&&!lost&&!dead)raf=requestAnimationFrame(frame)};
+/* ortalama kare süresi 3 sn boyunca 45 ms'yi aşarsa bir basamak iner */
+let ratio=2,qSum=0,qN=0,calm=false;const fixedQ=localStorage.getItem('ags_kalite')==='sabit';
+function quality(ms){if(fixedQ||calm)return;qSum+=Math.min(ms,250);qN++;if(qSum<3000)return;const slow=qSum/qN>45;qSum=qN=0;if(!slow)return;
+ const now=renderer.getPixelRatio();if(now>1.01){ratio=now>1.51?1.5:1;resize()}else{calm=true;if(people)people.calm()}}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(ratio,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;
  framed=null;if(ready)aim();invalidate()}
-function frame(now){raf=0;if(dead||lost||document.hidden)return;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;
+function frame(now){raf=0;if(dead||lost||document.hidden)return;const dt=Math.min(.05,last?(now-last)/1000:.016);if(last)quality(now-last);last=now;
  const more=update(dt);const t0=performance.now();draw();frameTimes.push(performance.now()-t0);if(frameTimes.length>240)frameTimes.shift();frames++;
  if(more)invalidate();else last=0}
-function draw(){scene.background.copy(bgEye).lerp(bgBird,tr);aim();highlight();fades();if(people)people.avatar(walkPh,stride,lean);renderer.render(scene,camera);placeLabels();if(people&&people.after(labelsOn,!!openKey))nearLab.hidden=true}
+function draw(){scene.background.copy(bgEye).lerp(bgBird,tr);aim();highlight();fades();if(film){camera.position.set(...film.p);camera.lookAt(...film.t);if(camera.fov!==film.fov){camera.fov=film.fov;camera.updateProjectionMatrix()}}if(film)camera.updateMatrixWorld();if(people)people.avatar(walkPh,stride,lean);renderer.render(scene,camera);placeLabels();if(people&&people.after(labelsOn,!!openKey))nearLab.hidden=true;if(school)school.after(labelsOn,!!openKey)}
 
 /* ---------- Çarpışma ve yol ---------- */
 const free=(x,z)=>x>=bounds.minX+RAD&&x<=bounds.maxX-RAD&&z>=bounds.minZ+RAD&&z<=bounds.maxZ-RAD&&!rects.some(r=>x>r.minX-RAD&&x<r.maxX+RAD&&z>r.minZ-RAD&&z<r.maxZ+RAD);
@@ -1216,10 +2168,14 @@ function findPath(tx,tz){const{nx,nz,a}=grid;const s=nearestCell(me.x,me.z);if(s
  const pts=[];for(let c=g;c>=0&&c!==s;c=prev[c])pts.unshift({x:cx(c%nx),z:cz((c/nx)|0)});
  if(exact&&Math.hypot(cx(g%nx)-tx,cz((g/nx)|0)-tz)<CELL)pts.push({x:tx,z:tz});if(!pts.length)return null;
  const out=[];let cur={x:me.x,z:me.z},k=0;while(k<pts.length){let m=pts.length-1;while(m>k&&!clearLine(cur,pts[m]))m--;out.push(pts[m]);cur=pts[m];k=m+1}return out}
-function walkTo(x,z){const p=findPath(x,z);if(!p)return false;
- if(reduce){const end=p[p.length-1];$('fade').classList.add('on');setTimeout(()=>{me.x=end.x;me.z=end.z;invalidate();$('fade').classList.remove('on')},180);return true}
+let arrive=null;
+/* sınıfın dışı söz konusuysa yol okuldan (katlar, merdiven), değilse sınıfın ızgarasından bulunur */
+const beyond=(z,y)=>school&&school.ready&&(school.outside()||z<bounds.minZ-.05||y>floorY+.5);
+function walkTo(x,z,y,done){const p=beyond(z,y??me.y)?school.path(x,z,y??me.y):findPath(x,z);if(!p)return false;arrive=done||null;
+ if(reduce){const end=p[p.length-1];$('fade').classList.add('on');setTimeout(()=>{me.x=end.x;me.z=end.z;if(end.y!=null)me.y=end.y;invalidate();$('fade').classList.remove('on');const a=arrive;arrive=null;if(a)a()},180);return true}
  path=p;last=0;invalidate();return true}
-function step(dx,dz){const n=Math.ceil(Math.hypot(dx,dz)/.05)||1;for(let k=0;k<n;k++){if(free(me.x+dx/n,me.z))me.x+=dx/n;if(free(me.x,me.z+dz/n))me.z+=dz/n}}
+function step(dx,dz){const n=Math.ceil(Math.hypot(dx,dz)/.05)||1;for(let k=0;k<n;k++){if(school&&school.ready){let h=school.height(me.x+dx/n,me.z,me.y);if(h!=null){me.x+=dx/n;me.y=h}h=school.height(me.x,me.z+dz/n,me.y);if(h!=null){me.z+=dz/n;me.y=h}continue}
+  if(free(me.x+dx/n,me.z))me.x+=dx/n;if(free(me.x,me.z+dz/n))me.z+=dz/n}}
 
 /* ---------- Hareket ---------- */
 const keys=new Set();let jx=0,jy=0;const anim=[];
@@ -1227,22 +2183,34 @@ function update(dt){let more=false;const x0=me.x,z0=me.z,face0=me.face;
  let f=(keys.has('up')?1:0)-(keys.has('down')?1:0)-jy,s=(keys.has('right')?1:0)-(keys.has('left')?1:0)+jx;
  /* yönler kameraya göre */
  const ry=view==='bird'?bird.az:view==='follow'?fc.az:me.yaw;
- const mag=Math.min(1,Math.hypot(f,s));brisk=view==='follow'&&mag>0&&(keys.has('fast')||Math.hypot(jx,jy)>.97);
- if(f||s){path=null;const l=Math.hypot(f,s),sn=Math.sin(ry),cs=Math.cos(ry),ux=(-sn*f+cs*s)/l,uz=(-cs*f-sn*s)/l;more=true;
-  if(view==='follow'){/* önce o yöne döner, sonra yürür: yan yan kaymaz */
-   const want=Math.atan2(ux,uz);me.face=wrapA(me.face+wrapA(want-me.face)*Math.min(1,dt*11));
-   const v=SPEED*(brisk?1.6:1)*mag*dt*Math.max(0,Math.cos(wrapA(want-me.face)));step(Math.sin(me.face)*v,Math.cos(me.face)*v)}
-  else{const v=SPEED*(view==='bird'?1.25:1)*dt*mag;step(ux*v,uz*v)}}
- else if(path){let d=SPEED*(view==='bird'?1.25:1)*dt;while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l<=d){me.x=p.x;me.z=p.z;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;d=0}}if(!path.length)path=null;else more=true}
+ const mag=Math.min(1,Math.hypot(f,s));brisk=keys.has('fast')||runOn;
+ /* hız yumuşak açılır (~0.35 sn) ve kapanır (~0.3 sn); merdivende yalnız hızlı yürüyüş */
+ const top=brisk?(stairT>0?1.45:RUN):SPEED,ease_=v=>{spd=reduce?v:spd<v?Math.min(v,spd+top/.35*dt):Math.max(v,spd-Math.max(top,spd)/.3*dt)},y0=me.y;
+ me.want=null;if(path&&path.length){const p=path[0];if(Math.hypot(p.x-me.x,p.z-me.z)>.15)me.want=Math.atan2(p.x-me.x,p.z-me.z)}
+ if(f||s){path=null;const l=Math.hypot(f,s),sn=Math.sin(ry),cs=Math.cos(ry),ux=(-sn*f+cs*s)/l,uz=(-cs*f-sn*s)/l;more=true;ease_(top*mag);
+  if(view==='follow'){/* önce o yöne döner, sonra yürür: yan yan kaymaz; keskin dönüşte yavaşlar */
+   const want=me.want=Math.atan2(ux,uz);me.face=wrapA(turn(me.face,want,dt));
+   const v=spd*dt*Math.max(0,Math.cos(wrapA(want-me.face)))**2;dirX=Math.sin(me.face);dirZ=Math.cos(me.face);step(dirX*v,dirZ*v)}
+  else{dirX=ux;dirZ=uz;step(ux*spd*dt,uz*spd*dt)}}
+ else if(path){let rem=0,c=me;for(const p of path){rem+=Math.hypot(p.x-c.x,p.z-c.z);c=p}ease_(Math.min(top,Math.sqrt(2*3.6*rem)+.12));
+  /* yol arkada kaldıysa önce döner, sonra yürür */
+  const q0=path[0],head=Math.atan2(q0.x-me.x,q0.z-me.z),off=view==='follow'&&Math.hypot(q0.x-me.x,q0.z-me.z)>.04?Math.abs(wrapA(head-me.face)):0;
+  if(off){me.face=wrapA(turn(me.face,head,dt));more=true}
+  let d=spd*dt*(off>.5?Math.max(0,Math.cos(off))**2:1);while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l>1e-4){dirX=dx/l;dirZ=dz/l}if(l<=d){me.x=p.x;me.z=p.z;if(p.y!=null)me.y=p.y;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;if(school&&school.ready){const h=school.height(me.x,me.z,me.y);if(h!=null)me.y=h}d=0}}if(!path.length){path=null;spd=0;if(arrive){const a=arrive;arrive=null;a()}}else more=true}
+ else if(spd>0){/* bırakınca son adımı tamamlayıp durur */
+  ease_(0);if(spd>0){step(dirX*spd*dt,dirZ*spd*dt);more=true}}
+ stairT=Math.abs(me.y-y0)>.001?.4:Math.max(0,stairT-dt);
  const mx=me.x-x0,mz=me.z-z0,moved=Math.hypot(mx,mz);
  if(view==='eye'){me.face=me.yaw+Math.PI;stride=0;lean=0}
- else{if(moved>1e-4){if(!(view==='follow'&&(f||s))){const want=Math.atan2(mx,mz);me.face=wrapA(me.face+wrapA(want-me.face)*Math.min(1,dt*10))}
+ else{if(moved>1e-4){if(!(view==='follow'&&(f||s||path))){me.face=wrapA(turn(me.face,Math.atan2(mx,mz),dt))}
     if(!reduce){walkPh+=moved*7;stride=Math.min(1,stride+dt*6)}
     /* sürüklemiyorsa kamera kısa bir beklemeden sonra arkasına süzülür (kameraya doğru yürürken değil) */
     if(view==='follow'&&!reduce&&!down&&!intro&&performance.now()-lastDrag>900&&(path||f>-.2)){fc.az=wrapA(fc.az+wrapA(me.face+Math.PI-fc.az)*Math.min(1,dt*(path||f>.2?2:.8)));more=true}}
   else if(stride>0){stride=Math.max(0,stride-dt*6);more=more||stride>0}
   const roll=view==='follow'&&stride>0&&!reduce?clamp(-wrapA(me.face-face0)/Math.max(dt,.001)*.025,-.09,.09):0;
   lean+=(roll-lean)*Math.min(1,dt*8);if(Math.abs(lean)<.002&&!roll)lean=0;else more=true}
+ if(people&&people.roam())more=true;
+ if(school&&school.update(dt))more=true;
  for(let i=anim.length-1;i>=0;i--){if(anim[i](dt))more=true;else anim.splice(i,1)}
  if(view==='follow'&&followStep(dt))more=true;
  return more}
@@ -1254,24 +2222,36 @@ const ROOM={min:[.25,.25,-7.8],max:[7.2,2.74,-.15]};const talls=[];
 function hitBox(o,d,b,pad){let a=0,z=1e9;for(let i=0;i<3;i++){const lo=b.min[i]-pad,hi=b.max[i]+pad;if(Math.abs(d[i])<1e-6){if(o[i]<lo||o[i]>hi)return 1e9;continue}let t0=(lo-o[i])/d[i],t1=(hi-o[i])/d[i];if(t0>t1){const t=t0;t0=t1;t1=t}a=Math.max(a,t0);z=Math.min(z,t1);if(a>z)return 1e9}return a}
 /* 1.2 m'den yakında bakış yüze kayar: 0 = normal, 1 = yüz yüze */
 const yakin=()=>clamp((1.2-fc.dist)/.6,0,1);
-function pivot(){const o=[clamp(me.x,ROOM.min[0],ROOM.max[0]),floorY+fc.h+(1.35-fc.h)*yakin(),clamp(me.z,ROOM.min[2],ROOM.max[2])],r=[Math.cos(fc.az),0,-Math.sin(fc.az)];
+const indoors=()=>!school||!school.ready||school.inClass()&&!school.threshold();
+function pivot(){if(!indoors()){const o=inside([me.x,me.y+fc.h+(1.35-fc.h)*yakin(),me.z]),r=[Math.cos(fc.az),0,-Math.sin(fc.az)];let off=fc.off*Math.min(1,fc.dist/2.3,fc.d/2.3)*(1-yakin());off=Math.max(0,school.march(o,r,off));return[o[0]+r[0]*off,o[1],o[2]+r[2]*off]}
+ const o=[clamp(me.x,ROOM.min[0],ROOM.max[0]),floorY+fc.h+(1.35-fc.h)*yakin(),clamp(me.z,ROOM.min[2],ROOM.max[2])],r=[Math.cos(fc.az),0,-Math.sin(fc.az)];
  let off=fc.off*Math.min(1,fc.dist/2.3,fc.d/2.3)*(1-yakin());/* yaklaşınca omuz payı da küçülür: dar ekranda Buse kadrajdan çıkmaz */for(let i=0;i<3;i+=2)if(Math.abs(r[i])>1e-6)off=Math.min(off,((r[i]>0?ROOM.max[i]:ROOM.min[i])-o[i])/r[i]);
  for(const b of talls)off=Math.min(off,hitBox(o,r,b,.12)-.02);off=Math.max(0,off);return[o[0]+r[0]*off,o[1],o[2]+r[2]*off]}
+/* duvar dibinde bakış noktası kameranın payının dışında kalırsa en yakın açık yere alınır */
+function inside(o){if(school.valid(...o))return o;for(const d of[.08,.16,.24,.34])for(const[x,z]of[[d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,d],[d,-d],[-d,-d]])if(school.valid(o[0]+x,o[1],o[2]+z))return[o[0]+x,o[1],o[2]+z];return o}
 const dirOf=pe=>[Math.sin(fc.az)*Math.cos(pe),Math.sin(pe),Math.cos(fc.az)*Math.cos(pe)];
-function walls(o,d){let t=1e9;for(let i=0;i<3;i++)if(Math.abs(d[i])>1e-6)t=Math.min(t,((d[i]>0?ROOM.max[i]:ROOM.min[i])-o[i])/d[i]);return Math.max(0,t)}
+function walls(o,d){if(!indoors())return school.march(o,d,fc.dist);let t=1e9;for(let i=0;i<3;i++)if(Math.abs(d[i])>1e-6)t=Math.min(t,((d[i]>0?ROOM.max[i]:ROOM.min[i])-o[i])/d[i]);return Math.max(0,t)}
 function allowed(o,pe){const d=dirOf(pe);let t=Math.min(fc.dist,walls(o,d));for(const b of talls)t=Math.min(t,hitBox(o,d,b,.12));return Math.max(.05,t)}
 /* duvara dayanınca önce yukarı kalkar, o da yetmezse yaklaşır */
 function followGoal(){const o=pivot(),need=Math.min(fc.dist,people&&people.talking?.95:1.45),/* konuşurken omuz üstünden yakın kalır: konuşan kadrajda olsun */base=fc.pitch*(1-.8*yakin());let pe=base,d=allowed(o,pe);
- for(let p=base+.1;d<need&&p<1.16;p+=.1){const q=allowed(o,p);if(q>d+.02){d=q;pe=p}}return{pe,d}}
+ for(let p=base+.1;d<need&&p<(indoors()?1.16:1.22);p+=.1){const q=allowed(o,p);if(q>d+.02){d=q;pe=p}}return{pe,d}}
 function followSnap(){fc.d=fc.dist;fc.d=followGoal().d;const g=followGoal();fc.pe=g.pe;fc.d=g.d}
+/* dar sahanlıkta kamera Buse'nin içine sıkışmasın: en yakın açık yana döner */
+function freeSide(dt){const az=fc.az;let turn=0;
+ for(let k=1;k<=12&&!turn;k++)for(const s of[1,-1]){fc.az=az+s*k*.26;const o=pivot();if([fc.pitch,.8,1.15].some(p=>allowed(o,p)>=1.2)){turn=s*k*.26;break}}
+ fc.az=turn?wrapA(az+turn*Math.min(1,dt*9)):az;return !!turn}
 function followStep(dt){let more=false;
  if(stride>.1&&fc.dist<1.6&&!intro){fc.dist=Math.min(1.6,fc.dist+dt*1.4);more=true}/* yürüyünce geri açılır */
  if(intro){more=true;if(people&&people.has('buse')){/* süre kare kare sayılır: yavaş ilk kare açılışı yutmasın */
     const now=performance.now();intro.t+=intro.last?Math.min(100,now-intro.last):0;intro.last=now;const t=intro.t;
     if(t>1500){const q=Math.min(1,(t-1500)/1400),k=q*q*(3-2*q),a=intro.a,b=intro.b;for(const n in b)fc[n]=a[n]+(b[n]-a[n])*k;if(q>=1)intro=null}}
   else more=false}
- const g=followGoal();if(reduce||intro){fc.pe=g.pe;fc.d=g.d;return more}
+ let g=followGoal();
+ if(!intro&&!indoors()&&g.d<1.1&&!down&&performance.now()-lastDrag>900&&freeSide(dt)){more=true;g=followGoal()}
+ if(reduce||intro){fc.pe=g.pe;fc.d=g.d;return more}
  fc.pe+=(g.pe-fc.pe)*Math.min(1,dt*6);fc.d+=(g.d-fc.d)*Math.min(1,dt*(g.d<fc.d?16:4));
+ /* yumuşatma sırasında da kamera duvarın içinden geçmez */
+ if(!indoors()){const a=allowed(pivot(),fc.pe);if(a<.6&&g.d>a){fc.pe=g.pe;fc.d=g.d}else fc.d=Math.min(fc.d,a)}
  if(Math.abs(g.pe-fc.pe)<.004)fc.pe=g.pe;else more=true;if(Math.abs(g.d-fc.d)<.004)fc.d=g.d;else more=true;return more}
 function startIntro(){const a=me.face+.42,b={az:me.face+Math.PI,dist:2.3,pitch:.36,h:1.12,off:.42};while(b.az-a>Math.PI*1.5)b.az-=Math.PI*2;while(b.az<a)b.az+=Math.PI*2;
  if(reduce){Object.assign(fc,b);followSnap();return}
@@ -1284,7 +2264,7 @@ function skipIntro(){if(!intro)return;Object.assign(fc,intro.b);intro=null;follo
 /* kamerayla Buse arasına giren eşya ve öğrenciler saydamlaşır */
 const faders=[];
 function fades(){const c=camera.position,follow=view==='follow'||mix<1;
- const h=[me.x,floorY+1.38,me.z],m=[me.x,floorY+.85,me.z],dh=Math.hypot(c.x-h[0],c.y-h[1],c.z-h[2]);
+ const h=[me.x,me.y+1.38,me.z],m=[me.x,me.y+.85,me.z],dh=Math.hypot(c.x-h[0],c.y-h[1],c.z-h[2]);
  for(const f of faders){let o=1;if(view==='follow')for(const t of[h,m]){const d=[t[0]-c.x,t[1]-c.y,t[2]-c.z],l=Math.hypot(...d);if(hitBox([c.x,c.y,c.z],d.map(x=>x/l),f,0)<l-.1)o=.18}
   if(o!==f.o){f.o=o;f.mats.forEach(mm=>{const tp=o<1||mm.userData.tp;if(mm.transparent!==tp){mm.transparent=tp;mm.needsUpdate=true}mm.opacity=mm.userData.op*o});f.meshes.forEach(x=>x.userData.faded=o<.5)}}
  if(people)people.fade(follow&&view!=='eye'?{cam:c,pts:[h,m],intro:!!intro}:null,clamp((dh-(.62-.28*yakin()))/(.26-.12*yakin()),0,1))}
@@ -1308,9 +2288,16 @@ const eyeCam={p:new T.Vector3(),q:new T.Quaternion()},birdCam={p:new T.Vector3()
 /* takip görüşü: dik ekranda biraz geniş açı */
 const followFov=()=>camera.aspect<1?68:56;
 function pose(out){
- if(view==='eye'){out.p.set(me.x,floorY+EYE,me.z);rotCam.rotation.set(me.pitch,me.yaw,0);out.q.copy(rotCam.quaternion);return eyeFov()}
- if(view==='follow'){const o=pivot(),d=dirOf(fc.pe);let l=Math.min(fc.d,walls(o,d));for(const b of talls)l=Math.min(l,hitBox(o,d,b,.06));
-  out.p.set(o[0]+d[0]*l,o[1]+d[1]*l,o[2]+d[2]*l);rotCam.rotation.set(-fc.pe,fc.az,0);out.q.copy(rotCam.quaternion);return followFov()}
+ if(view==='eye'){out.p.set(me.x,me.y+EYE,me.z);rotCam.rotation.set(me.pitch,me.yaw,0);out.q.copy(rotCam.quaternion);return eyeFov()}
+ if(view==='follow'){let o=pivot(),pe=fc.pe,d=dirOf(pe),l=Math.min(fc.d,walls(o,d));for(const b of talls)l=Math.min(l,hitBox(o,d,b,.06));
+  /* dar köşede kamera Buse'nin içine girmesin: önce açık bir eğim, o da yoksa tepeden bakış */
+  if(!indoors()&&l<.7){const g=followGoal();if(g.d>l){o=pivot();pe=g.pe;d=dirOf(pe);l=Math.min(g.d,walls(o,d))}
+   if(l<.5&&school.valid(me.x,me.y+2.6,me.z)){out.p.set(me.x,me.y+2.6,me.z);rotCam.rotation.set(-1.45,fc.az,0);out.q.copy(rotCam.quaternion);return followFov()}
+   /* kamera yaklaştıkça omuz payı da gerçek mesafeye göre küçülür: dar ekranda Buse kadrajdan çıkmaz */
+   const k=clamp((l-.4),0,1);if(k<1){o=inside([me.x+(o[0]-me.x)*k,o[1],me.z+(o[2]-me.z)*k]);l=Math.min(l,walls(o,d))}}
+  out.p.set(o[0]+d[0]*l,o[1]+d[1]*l,o[2]+d[2]*l);/* dar koridorda kamera yükselince bakış biraz ileriye kalkar: önündeki de görünsün */
+  rotCam.rotation.set(-(indoors()?pe:pe-Math.max(0,pe-.72)*.6*clamp((l-.7)/.8,0,1)),fc.az,0);out.q.copy(rotCam.quaternion);return followFov()}
+ if(school&&school.outside()){const d=9.5*bird.zoom,c=Math.cos(bird.tilt);out.p.set(me.x+d*c*Math.sin(bird.az),me.y+.8+d*Math.sin(bird.tilt),me.z+d*c*Math.cos(bird.az));rotCam.rotation.set(-bird.tilt,bird.az,0);out.q.copy(rotCam.quaternion);return camera.aspect<1?60:46}
  const f=frameBird(),d=f.d*bird.zoom,n=Math.max(0,Math.min(1,(1-bird.zoom)/.4));/* yakınlaştıkça Buse'yi izler */
  const tx=f.x+(me.x-f.x)*n,tz=f.z+(me.z-f.z)*n-bird.shift,c=Math.cos(bird.tilt);
  out.p.set(tx+d*c*Math.sin(bird.az),floorY+.5+d*Math.sin(bird.tilt),tz+d*c*Math.cos(bird.az));rotCam.rotation.set(-bird.tilt,bird.az,0);out.q.copy(rotCam.quaternion);return f.fov}
@@ -1323,13 +2310,39 @@ function aim(){let fov=pose(eyeCam);
  camera.position.copy(eyeCam.p);camera.quaternion.copy(eyeCam.q);if(camera.fov!==fov||!camera.userData.a||camera.userData.a!==camera.aspect){camera.fov=fov;camera.userData.a=camera.aspect;camera.updateProjectionMatrix()}camera.updateMatrixWorld()}
 
 /* kuşbakışında tavan ve ön duvar kesilir; lambalar ve flamalar gizlenir */
-const cuts=[],hidden=[];let cutOn=false;
+const cuts=[],hidden=[];let cutOn=false,classOn=true,roomRoot=null,chalkMesh=null;
+const DOOR={x:6.79,z:-8,minX:6.34,maxX:7.24};
+function showClass(v,corr){if(byName.outside)byName.outside.visible=!corr||me.z>DOOR.z;if(v===classOn)return;classOn=v;roomRoot.visible=v;if(chalkMesh)chalkMesh.visible=v;hidden.forEach(o=>o.visible=v&&!cutOn)}
+/* kapı: room.glb'deki düz kapının kanadı ayrılır, menteşesinden döner */
+let leaf=null;
+function splitDoor(){const n=byName.door;if(!n)return;let m=null;n.traverse(o=>{if(o.isMesh&&!m)m=o});if(!m||!m.geometry.index)return;
+ const g=m.geometry,pos=g.attributes.position,ix=g.index,a=new T.Vector3(),inner=[],outer=[];
+ for(let i=0;i<ix.count;i+=3){const t=[ix.getX(i),ix.getX(i+1),ix.getX(i+2)];const own=t.every(v=>{a.fromBufferAttribute(pos,v).applyMatrix4(m.matrixWorld);return a.x>DOOR.minX-.005&&a.x<DOOR.maxX+.005&&a.y<floorY+2.125});(own?inner:outer).push(...t)}
+ if(!inner.length)return;const gi=g.clone();gi.setIndex(inner);const go=g.clone();go.setIndex(outer);extra.push(gi,go);m.geometry=go;
+ leaf=new T.Mesh(gi,m.material);leaf.name='door_leaf';leaf.userData.objKey='door';m.userData.objKey='door';
+ m.updateWorldMatrix(true,false);m.matrixWorld.decompose(leaf.position,leaf.quaternion,leaf.scale);scene.add(leaf);targets.push(leaf)}
+/* koridor gelince sınıfın kendi kanadı gizlenir, yerine okul modelinin menteşeli kapısı döner */
+function ownDoor(on){if(leaf)leaf.visible=on}
+/* kuzey duvarında kapı boşluğu: duvar üçgenleri dikdörtgenden kırpılır */
+let doorway=false;
+function holed(g){const src=g.index?g.toNonIndexed():g.clone(),names=Object.keys(src.attributes),at=names.map(n=>src.attributes[n]),sizes=at.map(a=>a.itemSize),out=names.map(()=>[]),pos=names.indexOf('position');
+ const vert=i=>at.map(a=>{const v=[];for(let k=0;k<a.itemSize;k++)v.push(k===0?a.getX(i):k===1?a.getY(i):k===2?a.getZ(i):a.getW(i));return v});
+ const clip=(poly,axis,lim,keepLess)=>{const res=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],pv=p[pos][axis],qv=q[pos][axis],pin=keepLess?pv<=lim:pv>=lim,qin=keepLess?qv<=lim:qv>=lim;
+   if(pin)res.push(p);if(pin!==qin){const t=(lim-pv)/(qv-pv);res.push(p.map((a,j)=>a.map((x,k)=>x+(q[j][k]-x)*t)))}}return res};
+ const emit=poly=>{for(let i=1;i+1<poly.length;i++)for(const v of[poly[0],poly[i],poly[i+1]])v.forEach((a,j)=>out[j].push(...a))};
+ const top=floorY+2.12;
+ for(let i=0;i<at[pos].count;i+=3){const t=[vert(i),vert(i+1),vert(i+2)];
+  if(!t.every(v=>Math.abs(v[pos][2]-DOOR.z)<.06)){emit(t);continue}
+  emit(clip(t,0,DOOR.minX,true));emit(clip(t,0,DOOR.maxX,false));emit(clip(clip(clip(t,0,DOOR.minX,false),0,DOOR.maxX,true),1,top,false))}
+ const res=src.clone();res.setIndex(null);names.forEach((n,j)=>res.setAttribute(n,new(at[j].constructor)(new(at[j].array.constructor)(out[j]),sizes[j],at[j].normalized)));src.dispose();extra.push(res);return res}
+function openDoorway(){if(doorway||!byName.shell)return;doorway=true;
+ byName.shell.traverse(o=>{if(!o.isMesh)return;const c=cuts.find(c=>c.o===o);if(c){const full=holed(c.full),cut=holed(c.cut);o.geometry=o.geometry===c.cut?cut:full;c.full=full;c.cut=cut}else o.geometry=holed(o.geometry)})}
 function prepCut(){const a=new T.Vector3();
  for(const nm of['shell','trim']){const n=byName[nm];if(n)n.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,pos=g.attributes.position,ix=g.index,len=ix?ix.count:pos.count,keep=[];
    for(let i=0;i<len;i+=3){const t=[0,1,2].map(j=>ix?ix.getX(i+j):i+j);let ceil=true,front=true;for(const v of t){a.fromBufferAttribute(pos,v).applyMatrix4(o.matrixWorld);if(a.y<floorY+3.05)ceil=false;if(a.z<-.12)front=false}if(!ceil&&!front)keep.push(...t)}
    const cut=g.clone();cut.setIndex(keep);extra.push(cut);cuts.push({o,full:g,cut})})}
  for(const nm of['lamp_1','lamp_2','lamp_3','lamp_4','bunting','outside']){const n=byName[nm];if(n&&n.visible)hidden.push(n)}}
-function setCut(){const on=view==='bird'||tr>0;if(on===cutOn)return;cutOn=on;cuts.forEach(c=>c.o.geometry=on?c.cut:c.full);hidden.forEach(o=>o.visible=!on)}
+function setCut(){const on=view==='bird'||tr>0;if(on===cutOn)return;cutOn=on;cuts.forEach(c=>c.o.geometry=on?c.cut:c.full);hidden.forEach(o=>o.visible=!on&&classOn)}
 function setView(v){if(!VIEWS.includes(v)||v===view)return;try{localStorage.setItem('ags_bakis',JSON.stringify(v))}catch(e){}
  skipIntro();closePanel();closeTalk();path=null;keys.clear();aim();from.p.copy(camera.position);from.q.copy(camera.quaternion);from.fov=camera.fov;
  if(view==='eye')me.face=me.yaw+Math.PI;
@@ -1349,16 +2362,16 @@ function pick(x,y){aim();ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setF
 let hover=null,near=null,litKey=null;
 function setLit(k){if(k===litKey)return;const tint=(key,on)=>{const it=items[key];if(it)it.mats.forEach(m=>{m.color.copy(m.userData.base);if(on)m.color.multiplyScalar(1.28)})};tint(litKey,false);tint(k,true);litKey=k}
 function highlight(){/* yakındaki ve bakılan nesne */
- near=null;let bd=1.7;const fx=view==='follow'?Math.sin(me.face):-Math.sin(me.yaw),fz=view==='follow'?Math.cos(me.face):-Math.cos(me.yaw);for(const k in items){if(view==='bird')break;if(k==='desks')continue;const a=items[k].anchor,dx=a.x-me.x,dz=a.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.55){bd=d;near=k}}
+ near=null;let bd=school&&school.outside()?0:1.7;const fx=view==='follow'?Math.sin(me.face):-Math.sin(me.yaw),fz=view==='follow'?Math.cos(me.face):-Math.cos(me.yaw);for(const k in items){if(view==='bird')break;if(k==='desks')continue;const a=items[k].anchor,dx=a.x-me.x,dz=a.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.55){bd=d;near=k}}
  setLit(hover||near)}
 const v3=new T.Vector3();let labelsOn=false;const labs={};let nearLab;
 function project(p){v3.copy(p).project(camera);return{x:(v3.x+1)/2*innerWidth,y:(1-v3.y)/2*innerHeight,front:v3.z<1&&v3.z>-1}}
 function placeLabels(){const used=[];
- for(const k in labs){const L=labs[k],p=project(items[k].anchor);const vis=labelsOn&&!openKey&&p.front&&p.x>-20&&p.x<innerWidth+20&&p.y>-20&&p.y<innerHeight+20;L.hidden=!vis;if(!vis)continue;
+ for(const k in labs){const L=labs[k],p=project(items[k].anchor);const vis=labelsOn&&!openKey&&!(school&&school.outside())&&p.front&&p.x>-20&&p.x<innerWidth+20&&p.y>-20&&p.y<innerHeight+20;L.hidden=!vis;if(!vis)continue;
   const w=L.offsetWidth,x=Math.max(4,Math.min(innerWidth-w-4,p.x-w/2));let y=Math.max(60,Math.min(innerHeight-120,p.y-44));
   for(let n=0;n<8;n++){const o=used.find(u=>x<u.x+u.w&&x+w>u.x&&Math.abs(y-u.y)<34);if(!o)break;y=o.y+35}
   used.push({x,y,w});L.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
- const c=!labelsOn&&!openKey?(hover||near):null,k=items[c]?c:null;nearLab.hidden=!k;if(k){const p=project(items[k].anchor);if(!p.front){nearLab.hidden=true;return}nearLab.firstChild.textContent=OBJ[k].label;nearLab.dataset.near=k;nearLab.classList.toggle('tap',view==='follow');const w=nearLab.offsetWidth;nearLab.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x-w/2)))}px,${Math.round(Math.max(60,Math.min(innerHeight-120,p.y-44)))}px)`}}
+ const c=!labelsOn&&!openKey&&!(school&&school.outside())?(hover||near):null,k=items[c]?c:null;nearLab.hidden=!k;if(k){const p=project(items[k].anchor);if(!p.front){nearLab.hidden=true;return}nearLab.firstChild.textContent=OBJ[k].label;nearLab.dataset.near=k;nearLab.classList.toggle('tap',view==='follow');const w=nearLab.offsetWidth;nearLab.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x-w/2)))}px,${Math.round(Math.max(60,Math.min(innerHeight-120,p.y-44)))}px)`}}
 
 /* ---------- Girdi ---------- */
 let down=null,pending=null;
@@ -1381,18 +2394,23 @@ canvas.addEventListener('click',()=>{const t=pending;pending=null;if(t)tap(t.x,t
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
 let hoverT=0,hx=0,hy=0;
 function hoverAt(x,y){hx=x;hy=y;if(hoverT)return;hoverT=setTimeout(()=>{hoverT=0;if(down)return;const h=pick(hx,hy),k=h&&h.key&&(items[h.key]||/^p:/.test(h.key))?h.key:null;canvas.classList.toggle('over',!!k);if(k!==hover){hover=k;invalidate()}},90)}
-function tap(x,y){const h=pick(x,y);if(h&&h.key&&items[h.key]){path=null;openPanel(h.key);return}
+function tap(x,y){const h=pick(x,y);
+ if(h&&h.key&&/^d:/.test(h.key)){closePanel();closeTalk();school.knock(h.key.slice(2));return}
+ if(h&&h.key==='door'&&school&&school.ready){if(school.outside()){walkTo(DOOR.x,DOOR.z+1.2,floorY);return}school.peek()}
+ if(h&&h.key&&items[h.key]){path=null;openPanel(h.key);return}
  if(h&&h.key&&/^p:/.test(h.key)){people.open(h.key.slice(2));return}
  closePanel();closeTalk();
  /* yere dokunma: görünen noktaya, eşyaya gelirse yanına yürü */
- if(h){walkTo(h.point.x,h.point.z);return}
- const hitY=(floorY-ray.ray.origin.y)/ray.ray.direction.y;if(hitY>0)walkTo(ray.ray.origin.x+ray.ray.direction.x*hitY,ray.ray.origin.z+ray.ray.direction.z*hitY)}
+ if(h){const g=school&&school.ready?school.height(h.point.x,h.point.z,h.point.y):null;walkTo(h.point.x,h.point.z,g??me.y);return}
+ const hitY=(me.y-ray.ray.origin.y)/ray.ray.direction.y;if(hitY>0)walkTo(ray.ray.origin.x+ray.ray.direction.x*hitY,ray.ray.origin.z+ray.ray.direction.z*hitY,me.y)}
 const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'fast',ShiftRight:'fast'};
 addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeTalk();return}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyV'){if(ready&&!e.repeat)nextView();return}const k=KEYS[e.code];if(!k||!ready)return;if(k==='fast'){keys.add(k);return}e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();closeTalk();invalidate()});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)keys.delete(k)});
-const still=()=>{pts.clear();keys.clear();jx=jy=0;down=null;joyId=null;knob.style.transform=''};
+const still=()=>{pts.clear();keys.clear();spd=0;jx=jy=0;down=null;joyId=null;knob.style.transform=''};
 addEventListener('blur',()=>still());
 const joy=$('joy'),knob=joy.firstChild;let joyId=null;
+/* dokunmatikte koşu düğmesi: joystick itişi tek başına koşturmaz */
+$('run').addEventListener('click',()=>{runOn=!runOn;$('run').setAttribute('aria-pressed',runOn);$('run').textContent=runOn?'Yürü':'Koş';invalidate()});
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=34;if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=Math.abs(dx)<5?0:dx/m;jy=Math.abs(dy)<5?0:dy/m;invalidate()}
 joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;last=0;closePanel();closeTalk();try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
@@ -1477,19 +2495,27 @@ function setup(gltf,shellTex,col){
  for(const nm of['cupboard','bookshelf']){const n=byName[nm];if(!n||!shown(n))continue;const b=new T.Box3().setFromObject(n),box={min:b.min.toArray(),max:b.max.toArray()};talls.push(box);
   const own=new Map(),meshes=[];n.traverse(o=>{if(!o.isMesh)return;meshes.push(o);let m=own.get(o.material);if(!m){m=nm==='cupboard'?o.material.clone():o.material;m.userData.op=m.opacity;m.userData.tp=m.transparent;own.set(o.material,m)}o.material=m});
   faders.push({min:box.min,max:box.max,mats:[...own.values()],meshes,o:1})}
- prepCut();setCut();
+ roomRoot=root;me.y=floorY;splitDoor();prepCut();setCut();
  /* etiketler ve klavye listesi */
  for(const key in items){const b=el('button','lab',null,{type:'button',tabindex:'-1','data-o':key});b.appendChild(el('span','',OBJ[key].label));b.hidden=true;b.onclick=()=>openPanel(key);$('labels').appendChild(b);labs[key]=b;
   const k=el('button','',OBJ[key].label,{type:'button','data-o':key});k.onclick=()=>openPanel(key);$('keys').appendChild(k)}
  nearLab=el('button','lab near',null,{type:'button',tabindex:'-1'});nearLab.onclick=()=>{const k=nearLab.dataset.near;if(k)openPanel(k)};nearLab.appendChild(el('span',''));nearLab.hidden=true;$('labels').appendChild(nearLab);
  $('help').hidden=false;$('help').onclick=()=>{labelsOn=!labelsOn;$('help').setAttribute('aria-pressed',String(labelsOn));closePanel();closeTalk();invalidate()};
  $('view').hidden=false;viewButton();$('view').onclick=nextView;
- joy.hidden=!coarse;$('load').hidden=true;ready=true;fc.az=me.face+Math.PI;if(view==='follow')startIntro();resize();
+ joy.hidden=!coarse;$('run').hidden=!coarse;$('load').hidden=true;ready=true;fc.az=me.face+Math.PI;if(view==='follow')startIntro();resize();
  /* kişiler oda göründükten sonra gelir */
- people=People({T,scene,camera,me,reduce,grade,targets,rect,project,aim,closePanel,invalidate:()=>invalidate(),bird:()=>view==='bird',view:()=>view,face,split,splitY:()=>splitY,floor:()=>floorY,panel:()=>openKey,
+ people=People({T,scene,camera,me,reduce,grade,ground:groundAt,targets,rect,project,aim,closePanel,invalidate:()=>invalidate(),bird:()=>view==='bird',view:()=>view,face,split,splitY:()=>splitY,floor:()=>floorY,classOn:()=>classOn,panel:()=>openKey,
   shift:px=>{const d=frameBird().d*bird.zoom;bird.shift=Math.max(0,px/innerHeight*2*d*Math.tan(camera.fov*Math.PI/360)/Math.sin(bird.tilt));aim()},
-  dead:()=>dead,lost:()=>lost,eye:()=>floorY+EYE,stop:()=>{path=null;keys.clear()},block,turnTo});
- closeTalk=()=>people.close();people.load()}
+  dead:()=>dead,lost:()=>lost,eye:()=>me.y+EYE,stop:()=>{path=null;keys.clear()},block,turnTo,school:()=>school,rects:()=>rects,bounds:()=>bounds,door:DOOR,filming:()=>!!film});
+ closeTalk=()=>people.close();people.load();
+ startSchool(grade)}
+/* ayağın bastığı yer: merdivende basamağın kendisi, düz yerde kat döşemesi */
+const groundAt=(x,z,y)=>school&&school.ready&&(!school.inClass()||z<DOOR.z-.05)?school.ground(x,z,y):Math.abs(y-floorY)<.05?floorY:y;
+function startSchool(grade){school=Okul({T,scene,me,camera,reduce,grade,night:evening?new T.Color().setRGB(.34,.4,.6,T.SRGBColorSpace):null,targets,rect,project,dead:()=>dead,invalidate:()=>invalidate(),RAD,door:DOOR,bounds:()=>bounds,rects:()=>rects,floorY:()=>floorY,view:()=>view,
+  ownDoor,openDoorway,showClass,hasPeople:()=>!!(people&&people.has('buse')),walkTo,stop:()=>{path=null;arrive=null;keys.clear()},placed:()=>{if(view==='follow'){skipIntro();fc.az=me.face+Math.PI;followSnap()}last=0;invalidate()},
+  away:(on,sec)=>{if(people)people.away(on,sec);if(on)closePanel()}});
+ /* sınıf göründükten sonra, arka planda */
+ setTimeout(()=>{if(!dead)school.load()},1200)}
 
 /* kişilerin engelleri: tahta, kitaplık ya da kapı yolunu kesen engel eklenmez */
 function reach(){const{nx,nz,a}=grid,seen=new Uint8Array(nx*nz),s=nearestCell(me.x,me.z),q=[s];seen[s]=1;
@@ -1520,7 +2546,7 @@ function chalk(node,center){const box=new T.Box3().setFromObject(node),n=facing(
  lines.forEach(([tx,p],i)=>{const q=p*k;if(i===2){y+=gap*k;g.fillRect(392,y-gap*k/2-2,240,3)}g.font=font(q);g.fillText(tx,512,y+q*.55,964);y+=q*1.08});
  const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const mesh=new T.Mesh(track(new T.PlaneGeometry(w,h)),track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false})));
- mesh.position.copy(c);const a=n.x?'x':'z';mesh.position[a]=(n[a]>0?box.max[a]:box.min[a])+n[a]*.012;mesh.rotation.y=Math.atan2(n.x,n.z);mesh.userData.objKey='board';mesh.name='chalk_canvas';scene.add(mesh)}
+ mesh.position.copy(c);const a=n.x?'x':'z';mesh.position[a]=(n[a]>0?box.max[a]:box.min[a])+n[a]*.012;mesh.rotation.y=Math.atan2(n.x,n.z);mesh.userData.objKey='board';mesh.name='chalk_canvas';chalkMesh=mesh;scene.add(mesh)}
 /* akşam lambaları: tavana yakın yumuşak ışık lekeleri */
 function lamps(b){const cv=document.createElement('canvas');cv.width=64;cv.height=128;const g=cv.getContext('2d');g.setTransform(1,0,0,2,0,0);const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,232,180,.95)');r.addColorStop(.35,'rgba(255,205,130,.4)');r.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
  const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;const geo=track(new T.PlaneGeometry(.75,1.7)),mat=track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));mat.userData.lamp=true;
@@ -1533,10 +2559,13 @@ addEventListener('pagehide',e=>{still();if(people)people.sleep();if(e.persisted)
  scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}});extra.forEach(x=>x.dispose&&x.dispose());renderer.dispose()});
 
 /* test ve ölçüm için */
-window.__oda={stage:STAGE,evening,get view(){return view},get tr(){return tr},setView,get cam(){aim();return{p:camera.position.toArray(),fov:camera.fov,az:fc.az,d:fc.d,dist:fc.dist,pitch:fc.pitch,pe:fc.pe,intro:!!intro,mix,brisk,split:splitY}},skipIntro,orbit(o){skipIntro();Object.assign(fc,o);followSnap();lastDrag=performance.now();invalidate()},get bird(){return{...bird,cut:cutOn}},ask:()=>people.ask(),get people(){return people&&people.debug()},talk:id=>people.open(id),tips:()=>({PUPILS,BUSE_LINES,TIP_MAX,text:tipText,next:nextTip}),sorular:()=>({SORULAR,SORULAR_OZEL}),get ready(){return ready},get pos(){return{...me}},set(p){Object.assign(me,p);path=null;if(view==='follow'&&p.yaw!=null&&p.face==null){me.face=wrapA(p.yaw+Math.PI);fc.az=p.yaw}if(view==='follow'){skipIntro();followSnap()}invalidate()},free:(x,z)=>free(x,z),walkTo,get walking(){return!!path},
+window.__oda={stage:STAGE,evening,get view(){return view},get tr(){return tr},setView,get cam(){aim();return{p:camera.position.toArray(),fov:camera.fov,az:fc.az,d:fc.d,dist:fc.dist,pitch:fc.pitch,pe:fc.pe,intro:!!intro,mix,brisk,split:splitY}},skipIntro,orbit(o){skipIntro();Object.assign(fc,o);followSnap();lastDrag=performance.now();invalidate()},get bird(){return{...bird,cut:cutOn}},ask:()=>people.ask(),get people(){return people&&people.debug()},talk:id=>people.open(id),tips:()=>({PUPILS,BUSE_LINES,TIP_MAX,text:tipText,next:nextTip}),sorular:()=>({SORULAR,SORULAR_OZEL}),get ready(){return ready},get pos(){return{...me}},set(p){Object.assign(me,p);path=null;arrive=null;spd=0;if(view==='follow'&&p.yaw!=null&&p.face==null){me.face=wrapA(p.yaw+Math.PI);fc.az=p.yaw}if(view==='follow'){skipIntro();followSnap()}invalidate()},free:(x,z)=>free(x,z),walkTo,get okul(){return school&&school.debug()},school:()=>school,get quality(){return{ratio:renderer.getPixelRatio(),calm}},slow(ms,n){for(let i=0;i<n;i++)quality(ms)},get walking(){return!!path},
+ /* sınama: zamanı elle ilerlet, istenen yerden bak */
+ manual(on){manual=on;if(on){cancelAnimationFrame(raf);raf=0;simT=performance.now();if(people){people.clock(()=>simT);people.sleep()}}else{if(people)people.clock(null);film=null;last=0;invalidate()}},
+ sim(dt,n=1,render=true){for(let i=0;i<n;i++){simT+=dt*1000;update(dt);if(render&&i===n-1)draw();else if(people){aim();people.avatar()}}},film(f){film=f},keys,izin:(id,k,s)=>people.gez.go(id,k,0,s),gez:()=>people.gez,teneffus:()=>people.teneffus(),get animMs(){return people?people.animMs:0},anim:id=>people.anim(id),rig:id=>people.rig(id),
  get frames(){return frames},frameTimes,objects:()=>Object.keys(items),open:openPanel,get panel(){return openKey},screen:k=>(aim(),project(items[k].box.getCenter(new T.Vector3()))),project:(x,y,z)=>(aim(),project(new T.Vector3(x,y,z))),pick:(x,y)=>{const h=pick(x,y);return h&&{key:h.key,name:h.object.name}},
  visible:n=>!!byName[n]&&shown(byName[n]),node:n=>byName[n],info:()=>renderer.info,lose:()=>{const x=renderer.getContext().getExtension('WEBGL_lose_context');x&&x.loseContext();return x},rects:()=>rects,bounds:()=>bounds,
- bench(n){const a=[];const gl=renderer.getContext(),px=new Uint8Array(4);for(let i=0;i<n;i++){me.yaw+=.05;const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a.push(performance.now()-t)}me.yaw-=.05*n;draw();return a}};
+ bench(n){const a=[];/* yalnız ölçüm */const gl=renderer.getContext(),px=new Uint8Array(4);for(let i=0;i<n;i++){me.yaw+=.05;const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a.push(performance.now()-t)}me.yaw-=.05*n;draw();return a}};
 }
 
 }
