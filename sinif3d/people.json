@@ -1,0 +1,316 @@
+{
+ "units": "m",
+ "up": "y",
+ "yawNote": "yaw about +y; 0 faces +z",
+ "people": {
+  "buse": {
+   "name": "Buse",
+   "role": "teacher",
+   "height": 1.53,
+   "position": [
+    5.12,
+    0.0,
+    -7.12
+   ],
+   "headCenter": [
+    5.12,
+    1.386,
+    -7.12
+   ],
+   "headNode": "buse_head",
+   "pose": "standing",
+   "seated": false,
+   "facing": {
+    "yaw": -0.2443,
+    "dir": [
+     -0.242,
+     0.0,
+     0.97
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": 4.848,
+    "maxX": 5.384,
+    "minZ": -7.341,
+    "maxZ": -6.87
+   },
+   "bubbleAnchor": [
+    5.12,
+    1.651,
+    -7.12
+   ],
+   "triangles": 15063,
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "walkable": true,
+   "legNodes": {
+    "left": "buse_leg_l",
+    "right": "buse_leg_r",
+    "pivotHeight": 0.6,
+    "swingAxis": "x",
+    "maxSwingRad": 0.35
+   },
+   "armNode": {
+    "right": "buse_arm_r",
+    "pivot": [
+     -0.138,
+     1.178,
+     -0.012
+    ],
+    "swingAxis": "x",
+    "maxSwingRad": 0.35,
+    "holds": "chalk"
+   }
+  },
+  "ogrenci_1": {
+   "name": "Elif",
+   "role": "student",
+   "height": 1.28,
+   "position": [
+    4.17,
+    0.0,
+    -4.374
+   ],
+   "headCenter": [
+    4.17,
+    0.957,
+    -4.379
+   ],
+   "headNode": "ogrenci_1_head",
+   "pose": "seated",
+   "seated": true,
+   "facing": {
+    "yaw": -3.1158,
+    "dir": [
+     -0.026,
+     0.0,
+     -1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": 3.921,
+    "maxX": 4.415,
+    "minZ": -4.74,
+    "maxZ": -4.158
+   },
+   "bubbleAnchor": [
+    4.17,
+    1.225,
+    -4.379
+   ],
+   "triangles": 6783,
+   "armNodes": {
+    "rest": "ogrenci_1_arm_rest",
+    "up": "ogrenci_1_arm_up",
+    "defaultVisible": "rest"
+   },
+   "raiseArm": "right",
+   "raisedHandTip": [
+    4.397,
+    1.207,
+    -4.423
+   ]
+  },
+  "ogrenci_2": {
+   "name": "Mert",
+   "role": "student",
+   "height": 1.32,
+   "position": [
+    5.036,
+    0.0,
+    -4.421
+   ],
+   "headCenter": [
+    5.035,
+    0.969,
+    -4.453
+   ],
+   "headNode": "ogrenci_2_head",
+   "pose": "seated",
+   "seated": true,
+   "facing": {
+    "yaw": -3.1118,
+    "dir": [
+     -0.03,
+     0.0,
+     -1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": 4.786,
+    "maxX": 5.282,
+    "minZ": -4.788,
+    "maxZ": -4.204
+   },
+   "bubbleAnchor": [
+    5.035,
+    1.238,
+    -4.453
+   ],
+   "triangles": 7776,
+   "armNodes": {
+    "rest": "ogrenci_2_arm_rest",
+    "up": "ogrenci_2_arm_up",
+    "defaultVisible": "rest"
+   },
+   "raiseArm": "left",
+   "raisedHandTip": [
+    4.807,
+    1.219,
+    -4.461
+   ]
+  },
+  "ogrenci_3": {
+   "name": "Zeynep",
+   "role": "student",
+   "height": 1.27,
+   "position": [
+    4.238,
+    0.0,
+    -3.129
+   ],
+   "headCenter": [
+    4.241,
+    0.952,
+    -3.157
+   ],
+   "headNode": "ogrenci_3_head",
+   "pose": "seated",
+   "seated": true,
+   "facing": {
+    "yaw": 3.025,
+    "dir": [
+     0.116,
+     0.0,
+     -0.993
+    ]
+   },
+   "maxHeadTurn": 0.4,
+   "collider": {
+    "minX": 3.975,
+    "maxX": 4.518,
+    "minZ": -3.515,
+    "maxZ": -2.893
+   },
+   "bubbleAnchor": [
+    4.241,
+    1.225,
+    -3.157
+   ],
+   "triangles": 7451,
+   "armNodes": {
+    "rest": "ogrenci_3_arm_rest",
+    "up": "ogrenci_3_arm_up",
+    "defaultVisible": "rest"
+   },
+   "raiseArm": "right",
+   "raisedHandTip": [
+    4.541,
+    1.202,
+    -3.16
+   ]
+  },
+  "ogrenci_4": {
+   "name": "Ali",
+   "role": "student",
+   "height": 1.34,
+   "position": [
+    5.015,
+    0.0,
+    -3.111
+   ],
+   "headCenter": [
+    5.022,
+    0.979,
+    -3.194
+   ],
+   "headNode": "ogrenci_4_head",
+   "pose": "seated",
+   "seated": true,
+   "facing": {
+    "yaw": -3.0158,
+    "dir": [
+     -0.125,
+     0.0,
+     -0.992
+    ]
+   },
+   "maxHeadTurn": 0.35,
+   "collider": {
+    "minX": 4.731,
+    "maxX": 5.279,
+    "minZ": -3.498,
+    "maxZ": -2.873
+   },
+   "bubbleAnchor": [
+    5.022,
+    1.281,
+    -3.194
+   ],
+   "triangles": 7039,
+   "armNodes": {
+    "rest": "ogrenci_4_arm_rest",
+    "up": "ogrenci_4_arm_up",
+    "defaultVisible": "rest"
+   },
+   "raiseArm": "left",
+   "raisedHandTip": [
+    4.777,
+    1.229,
+    -3.177
+   ]
+  },
+  "ogrenci_5": {
+   "name": "Şeyma",
+   "role": "student",
+   "height": 1.25,
+   "position": [
+    3.62,
+    0.0,
+    -1.866
+   ],
+   "headCenter": [
+    3.611,
+    0.942,
+    -1.93
+   ],
+   "headNode": "ogrenci_5_head",
+   "pose": "seated",
+   "seated": true,
+   "facing": {
+    "yaw": -2.9997,
+    "dir": [
+     -0.141,
+     0.0,
+     -0.99
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": 3.332,
+    "maxX": 3.888,
+    "minZ": -2.256,
+    "maxZ": -1.624
+   },
+   "bubbleAnchor": [
+    3.611,
+    1.22,
+    -1.93
+   ],
+   "triangles": 6050,
+   "armNodes": {
+    "rest": "ogrenci_5_arm_rest",
+    "up": "ogrenci_5_arm_up",
+    "defaultVisible": "rest"
+   },
+   "raiseArm": "right",
+   "raisedHandTip": [
+    3.832,
+    1.192,
+    -2.0
+   ]
+  }
+ }
+}

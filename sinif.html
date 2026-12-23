@@ -41,7 +41,17 @@ button,a{font:inherit;color:inherit}
 #panel .mut{color:var(--mut);font-size:14px}
 #pClose{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
 #pGo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
-body.panel #joy,body.panel #help{display:none!important}
+body.panel #joy,body.panel #help,body.talk #joy,body.talk #help{display:none!important}
+.lab.who span{background:var(--red);color:#fff}
+.mark{position:absolute;left:0;top:0;pointer-events:auto;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mark span{display:block;min-width:32px;padding:0 6px 8px;line-height:18px;font-weight:800;font-size:20px;border-radius:12px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#bubble{position:fixed;z-index:6;left:0;top:0;width:min(330px,calc(100% - 16px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--paper);border-radius:18px;border-top:5px solid var(--red);box-shadow:0 8px 30px rgba(0,0,0,.45);padding:10px 14px 12px}
+#bubble h2{margin:0 0 2px;font-size:16px;color:var(--red);line-height:1.3}
+#bubble p{margin:0 0 6px}
+#bDays{color:var(--mut);font-size:14px}
+.bRow{display:flex;gap:8px;margin-top:8px}
+.bRow button{flex:1;min-height:44px;padding:0 8px;border-radius:12px;border:1.5px solid #d9cfb8;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+#bGo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
 @media(max-height:520px){#panel{left:auto;transform:none;right:calc(10px + var(--sr));width:min(360px,56vw);max-height:calc(100dvh - 20px - var(--st) - var(--sb))}}
 #fade{position:fixed;inset:0;z-index:2;background:#1c1712;opacity:0;pointer-events:none;transition:opacity .16s}
 #fade.on{opacity:1}
@@ -51,11 +61,37 @@ body.panel #joy,body.panel #help{display:none!important}
 #fail a{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
 @media(prefers-reduced-motion:reduce){#fade{transition-duration:.12s}}
 
+#view{right:calc(12px + var(--sr));top:calc(12px + var(--st))}
+#qtoggle{right:calc(12px + var(--sr));top:calc(64px + var(--st));min-height:44px;font-size:12px;font-weight:500;background:rgba(251,246,234,.72);box-shadow:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.hand{position:absolute;left:0;top:0;pointer-events:auto;min-height:44px;min-width:44px;padding:0;border:0;background:none;cursor:pointer;white-space:nowrap}
+.hand span{display:inline-block;padding:6px 12px;border-radius:16px;background:#ffd166;color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#reply{position:fixed;z-index:6;left:0;top:0;width:min(360px,calc(100% - 16px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:#fff;border:2px solid var(--red);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.45);padding:8px 10px 10px}
+#reply.wide{width:min(600px,calc(100% - 16px))}
+#reply h2{margin:0 44px 4px 2px;font-size:14px;color:var(--red);line-height:1.3;min-height:30px;display:flex;align-items:center}
+#rClose{position:absolute;right:2px;top:0;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--mut)}
+#rBody{display:grid;gap:6px}
+#reply.wide #rBody.opts{grid-template-columns:1fr 1fr}
+.ans{min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid #d9cfb8;background:var(--paper);text-align:left;font-size:14px;line-height:1.3;cursor:pointer}
+#reply p{margin:0;font-size:15px;line-height:1.4}
+#reply .mut{color:var(--mut);font-size:13px}
+#reply .ok{min-height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+body.asking #joy,body.asking #help{display:none!important}
+#view{gap:7px}#view svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab.near.tap{pointer-events:auto}
+@media(max-height:520px){#reply{width:min(300px,calc(100% - 16px))}.ans{font-size:13px}}
+/* yatay telefonda soru açıkken */
+body.split #reply{width:46%}
+body.split #bubble{width:min(300px,calc(50% - 16px))}
+body.split #qtoggle{display:none}
+
 </style>
 </head>
 <body>
 <main id="stage" aria-label="Sınıf"></main>
 <a id="back" class="pill" href="index.html">Siteye dön</a>
+<button id="view" class="pill" type="button" hidden></button>
+<button id="qtoggle" class="pill" type="button" hidden></button>
 <nav id="keys" aria-label="Sınıfta yapılabilecekler"></nav>
 <div id="labels"></div>
 <div id="joy" hidden aria-hidden="true"><i></i></div>
@@ -66,6 +102,19 @@ body.panel #joy,body.panel #help{display:none!important}
  <div id="pBody" aria-live="polite"></div>
  <a id="pGo" href="index.html"></a>
 </section>
+<div id="bubble" role="dialog" aria-labelledby="bName" hidden>
+ <h2 id="bName"></h2>
+ <p id="bDays" hidden></p>
+ <p id="bText" aria-live="polite"></p>
+ <div class="bRow"><button id="bMore" type="button">Başka söyle</button><button id="bBye" type="button">Teşekkürler</button></div>
+ <a id="bGo" href="index.html" hidden></a>
+</div>
+<div id="reply" role="group" aria-labelledby="rTitle" hidden>
+ <button id="rClose" type="button" aria-label="Sonra cevaplarım">×</button>
+ <h2 id="rTitle"></h2>
+ <div id="rBody" aria-live="polite"></div>
+</div>
+<p id="sr" class="sr" aria-live="polite"></p>
 <div id="fade"></div>
 <div id="load" role="status"><p id="loadText">Sınıf hazırlanıyor…</p><div class="bar"><i id="loadBar"></i></div></div>
 <div id="fail" hidden><p id="failText"></p><img id="failImg" alt="Sınıfın resmi" width="1600" height="1000"><a href="index.html">Siteye dön</a></div>
@@ -101,38 +150,928 @@ const K=[["Sözel yetenek","15 soru",["Sözcükte anlam","Cümlede anlam","Anlat
 ["Eğitim bilimleri ve TMES","30 soru",["Eğitimin tarihi, felsefi, toplumsal, ekonomik ve politik temelleri","Öğretim yöntem ve teknikleri","Sınıf yönetimi","Program okuryazarlığı","Ölçme ve değerlendirme","Öğrenme psikolojisi","Gelişim psikolojisi","Rehberlik","Eğitim ve öğretim teknolojileri","Türk Millî Eğitim Sisteminin genel yapısı","Türkiye Yüzyılı Maarif Modeli"]],
 ["Mevzuat","8 soru",["Anayasa ve insan hakları hukuku","1739 Millî Eğitim Temel Kanunu","222 İlköğretim ve Eğitim Kanunu","7528 Öğretmenlik Mesleği Kanunu"]]];
 const ROZET=["İlk deneme", "Zorlu yol", "Karışık", "40 net", "50 net", "60 net", "3 gün seri", "7 gün seri", "30 gün seri", "Defter avcısı", "Mini maratoncu", "Yarı yol", "Konular tamam", "Hız ustası", "Kavram dedektifi", "Meydan okuyucu", "Düellocu"],OZETLER=["4-0", "4-1", "4-2", "4-3", "4-4", "4-5", "4-6", "4-7", "4-8", "4-9", "4-10", "5-0", "5-1", "5-2", "5-3"];
-/* ================= Sınıf puanı ve ortak hesaplar (index.html ve sinif.html bu dosyayı birlikte kullanır) ================= */
-/* get(anahtar, varsayılan): kayıtlı veriyi okuyan işlev. Burada hiçbir şey yazılmaz. */
+/* ================= Ortak hesap (index.html ve sinif.html bu dosyayı birlikte kullanır) ================= */
 const PUAN=(()=>{
-const TH=[0,30,90,180,320,500,720,980,1280,1620,2000,2450,2950,3500],LAST=TH.length-1;
-const PT={task:10,topic:15,ozet:10,deneme:60,focus:5};
-const DAYCAP=600; /* günlükte bir günde en fazla bu kadar dakika puana sayılır (yazım hatasına karşı) */
-function points(get){
- const obj=k=>{const o=get(k,{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
- const arr=k=>{const a=get(k,[]);return Array.isArray(a)?a:[]};
- const tasks=Object.values(obj('ags_todaylog')).reduce((s,l)=>s+(Array.isArray(l)?Math.min(3,l.length):0),0);
- const topics=Object.values(obj('ags_topics')).filter(Boolean).length;
- const ozet=Object.values(obj('ags_ozet_read')).filter(Boolean).length;
- /* deneme: netler tablosu + tabloda silinmiş olsa da bitmiş site denemeleri */
- const site=new Set(arr('ags_done').filter(x=>x!=='k').map(x=>'site'+x));let mixed=0,manual=0;
- new Set(arr('ags_denemeler').map(x=>String(x&&x.id))).forEach(id=>{if(id.startsWith('sitek'))mixed++;else if(id.startsWith('site'))site.add(id);else manual++});
- const deneme=site.size+Math.max(mixed,+get('ags_mixcount',0)||0)+manual;
- const mins=Object.values(obj('ags_diary')).reduce((s,e)=>s+Math.min(DAYCAP,Math.max(0,e&&+e.m||0)),0);
- return tasks*PT.task+topics*PT.topic+ozet*PT.ozet+deneme*PT.deneme+Math.floor(mins/25)*PT.focus}
-const stageOf=p=>{let s=0;while(s<LAST&&p>=TH[s+1])s++;return s};
-const clamp=n=>Math.min(LAST,Math.max(0,n|0));
-/* ulaşılmış aşama: hiç geri gitmez */
-const reached=get=>{const st=get('ags_sinif',null);return Math.max(stageOf(points(get)),clamp(st&&st.max))};
 /* aralıklı tekrar: bugün sırası gelen kartlar (yeni kartlar günde en fazla 20) */
 const NEWCAP=20;
 function queue(d,k,newUsed,valid){const rev=[],nw=[];
  Object.keys(d||{}).forEach(id=>{const c=d[id];if(!c||c.due>k)return;if(valid&&!valid(id,c))return;(c.r>0?rev:nw).push(id)});
  const by=(a,b)=>d[a].due<d[b].due?-1:d[a].due>d[b].due?1:d[a].box-d[b].box;rev.sort(by);nw.sort(by);
  return[...rev,...nw.slice(0,Math.max(0,NEWCAP-newUsed))]}
-return{TH,LAST,PT,NEWCAP,points,stageOf,clamp,reached,queue}
+return{NEWCAP,queue}
 })();
+/* ================= Öğrencilerin ve Buse Öğretmen'in sözleri ================= */
+/* Her öğrencinin teması ve 12 tavsiyesi var. Düz satır: [metin, gidilecek yer].
+   İşlevli satır gerçek kayda bakar; veri yoksa null döner ve o tavsiye atlanır. Sınır: 160 karakter. */
+const TIP_MAX=160,EXAM_DAY=new Date(2027,4,8);
+const daysLeft=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.round((EXAM_DAY-d)/864e5)};
+const dueCount=()=>{const d=get('ags_srs',{}),log=get('ags_srs_day',null),k=ymd(new Date());return PUAN.queue(d,k,log&&log.date===k?log.new||0:0).length};
+const weakTopic=()=>{const w=get('ags_weak',null),k=w&&Array.isArray(w.keys)?w.keys:[];for(const x of k){const n=topicName(x);if(n)return n}return''};
+const openTask=()=>{const t=tasks(),x=t&&t.find(y=>y&&!y.done&&y.label);return x?String(x.label):''};
+/* son denemenin yanlış ve boşu: site denemesinin cevap sayısı ile netinden (net = doğru − yanlış/4) */
+function lastBalance(){const l=get('ags_denemeler',[]);if(!Array.isArray(l)||!l.length)return null;
+ let x=null;for(const e of l)if(e&&(!x||String(e.date)>=String(x.date)))x=e;if(!x)return null;
+ const m=/^site(k)?(\d+)$/.exec(String(x.id));if(!m)return null;
+ const ex=get('ags_exam'+(m[1]?'k':m[2]),null);if(!ex||!ex.done||!ex.ans||(m[1]&&String(ex.t0)!==m[2]))return null;
+ const n=Object.values(ex.ans).filter(v=>v!=null).length,y=(n-Number(x.t))*.8,r=Math.round(y);
+ if(!(Math.abs(y-r)<.05)||r<0||r>n||n>80)return null;return{y:r,b:80-n}}
+
+const SRS=['Tekrar kartlarını aç','index.html#konular?tekrar=1'],OZT=['Özetlere git','index.html#konular'],DNM=['Denemeye git','index.html#deneme'],
+ DFT=['Yanlış defterini aç','index.html#deneme?defter=1'],ODK=['Odak sayacını aç','index.html#plan?odak=1'],GNL=['Günlüğe git','index.html#gunluk'],GRV=['Görevlere git','index.html#plan?bolum=gorev'];
+
+const PUPILS={
+ogrenci_1:{name:'Elif',tips:[
+ ['Öğretmenim, kitabı kapatıp az önce okuduğunuzu sesli anlatın. Takıldığınız yer, yeniden bakacağınız yer olur.',OZT],
+ ['Dün çalıştığınız konudan üç şeyi bakmadan yazar mısınız, öğretmenim? Sonra notunuzla karşılaştırın.'],
+ ['Öğretmenim, bir konuyu aynı gün beş kez okumak yerine günlere yayın. Bugün, iki gün sonra, bir hafta sonra gibi.',SRS],
+ ['Kartın arkasına hemen bakmayın, öğretmenim. Önce cevabı içinizden söyleyin, sonra çevirin.',SRS],
+ ['Öğretmenim, karıştırdığınız iki kavramı yan yana yazın. Sonra farkını tek cümleyle söyleyin.',OZT],
+ ['Her kavrama sınıftan bir örnek uydurun, öğretmenim. Örneği hatırlayınca tanım da peşinden geliyor.'],
+ ['Öğretmenim, yatmadan önce bugünün başlıklarını kısaca aklınızdan geçirin. Uzatmayın, sonra güzelce uyuyun.'],
+ ['Boş bir kâğıda konunun küçük haritasını bakmadan çizin, öğretmenim. Eksik dalları sonra başka renkle ekleyin.',OZT],
+ ['Öğretmenim, liste ezberlerken baş harflerden komik bir cümle kurun. Komik olunca unutması zor oluyor.'],
+ ['Her özetin sonunda kendinize iki soru yazın, öğretmenim. Birkaç gün sonra onları bakmadan cevaplayın.',OZT],
+ ['Öğretmenim, konuyu karşınızda ben varmışım gibi anlatın. Anlatamadığınız yeri işaretleyip ona yeniden bakın.'],
+ [()=>{const n=dueCount();return n>0?`Öğretmenim, bugün tekrar bekleyen ${n} kartınız var. Birkaçını şimdi çevirelim mi?`:null},SRS]]},
+ogrenci_2:{name:'Mert',tips:[
+ ['Öğretmenim, takıldığınız soruya işaret koyup geçin. Kolayları toplayınca ona sakin kafayla dönersiniz.',DNM],
+ ['Dört yanlış bir doğruyu götürüyor, öğretmenim. Hiç fikriniz yoksa boş kalsın, birkaç şıkkı eleyebiliyorsanız işaretlemeye değer.',DNM],
+ ['Soru kökündeki “değildir”, “yoktur” gibi sözlerin altını çizin, öğretmenim. Ben hep orada yanılıyorum!'],
+ ['Öğretmenim, şıklara bakmadan önce cevabı kafanızda tahmin edin. Çeldiriciler o zaman daha az şaşırtıyor.'],
+ ['Yanlışınızın yanına nedenini yazın, öğretmenim: bilgi mi, dikkat mi, süre mi? Hepsinin çaresi ayrı.',DFT],
+ ['Öğretmenim, yanlış defterinden beş soruyu yeniden çözelim mi? Cevabın yanında nedenini de söyleyin.',DFT],
+ ['Bugün karışık konulardan on soru çözün, öğretmenim. Sorunun hangi bilgiyi istediğini bulmak da iyi alıştırma.',DNM],
+ ['Öğretmenim, 80 soruya 110 dakika var. Bir soru çok vakit alıyorsa işaretleyip ilerleyin, sonra dönersiniz.',DNM],
+ ['Denemeyi gerçek sınav gibi çözün, öğretmenim: telefon uzakta, süre açık. Sınav günü daha tanıdık gelir.',DNM],
+ ['Öğretmenim, denemeden sonra yalnız nete bakmayın. Yanlış ve boşlardan üçünü seçip iyice inceleyin.',DFT],
+ [()=>{const t=weakTopic();return t?`Öğretmenim, “${t}” biraz uğraştırmış gibi. Bugün ondan birkaç soru çözelim mi?`:null},OZT],
+ [()=>{const z=lastBalance();if(!z||!(z.y+z.b))return null;const{y,b}=z;
+   return b>y?`Öğretmenim, son denemede ${b} boş, ${y} yanlış vardı. Boşlardan şık eleyebildiklerinize bir daha bakalım mı?`
+    :y>b?`Öğretmenim, son denemede ${y} yanlış, ${b} boş vardı. Soruyu bir kez daha okumak bazılarını kurtarabilir.`
+    :`Öğretmenim, son denemede ${y} yanlış, ${b} boş vardı. İkisinden de birer tane seçip inceleyelim mi?`},DFT]]},
+ogrenci_3:{name:'Zeynep',tips:[
+ ['Öğretmenim, güne üç küçük hedef yazın. “Coğrafya” yerine “akarsuları okuyup on soru” gibi olsun.',GRV],
+ ['Yarının ilk işini bu akşamdan seçin, öğretmenim. Sabah düşünmeden başlarsınız.'],
+ ['Öğretmenim, masaya oturunca yalnız o işin kitabı açık kalsın. Diğerleri sırasını beklesin.'],
+ ['Haftada yarım saati boş bırakın, öğretmenim. Yetişmeyen işler oraya taşınır, planınız da dağılmaz.'],
+ ['Öğretmenim, zor konuyu en dinç olduğunuz saate koyun. Kolay tekrarlar yorgun saatlere de sığar.'],
+ ['Akşam günlüğe iki satır yazın, öğretmenim: ne bitti, yarın nereden devam? Ben de ödev defterime yazıyorum.',GNL],
+ ['Öğretmenim, bütün günü tek derse vermeyin, iki üç dersi sırayla çalışın. Aradaki farkları görmek de öğretiyor.'],
+ ['Başlamak zor gelirse işi on dakikalık yapın, öğretmenim. Sayacı açıp yalnız ilk sayfaya bakın.',ODK],
+ ['Öğretmenim, çalışmayı bir alışkanlığa bağlayın: “kahvaltıdan sonra bir özet” gibi. Hatırlaması kolay olur.',OZT],
+ ['Plan aksarsa hepsini yarına yığmayın, öğretmenim. En önemlisini seçin, kalanını günlere dağıtın.'],
+ [()=>{const t=openTask();return t?`Öğretmenim, “${t}” hâlâ listede. Onu yapıp yanına tik atalım mı?`:null},GRV],
+ [()=>{const n=daysLeft();return n>0?`Öğretmenim, sınava ${n} gün var. Bu hafta bakacağınız iki konuyu şimdi seçelim mi?`:null},OZT]]},
+ogrenci_4:{name:'Ali',tips:[
+ ['Öğretmenim, yirmi beş dakika çalışıp beş dakika ayağa kalkın. Sayaç size haber verir.',ODK],
+ ['Molada ekrana değil pencereden dışarıya bakın, öğretmenim. Gözleriniz de teneffüse çıksın.'],
+ ['Öğretmenim, kalkıp bir bardak su alın. Gidip gelirken bacaklarınız da açılmış olur.'],
+ ['Gece uzun uzun oturmak yerine vaktinde yatın, öğretmenim. Uyku, öğrendiklerinizin yerleşmesine yardım eder.'],
+ ['Öğretmenim, her gün aşağı yukarı aynı saatte yatıp kalkmayı deneyin. Sabah başlamak kolaylaşabilir.'],
+ ['Kısa bir yürüyüşe çıkın, öğretmenim. İsterseniz yolda bugün okuduklarınızı kendinize anlatın.'],
+ ['Öğretmenim, omuzlarınızı üç kez geriye çevirin, bir de kocaman gerinin. Ben sırada hep yapıyorum!'],
+ ['Çalışırken telefon başka odada dinlensin, öğretmenim. Molada kavuşursunuz.',ODK],
+ ['Öğretmenim, çok acıkmadan küçük bir şeyler yiyin. Karnım guruldarken ben hiçbir şey anlamıyorum.'],
+ ['Yatmadan önceki yarım saati sakin geçirin, öğretmenim. Yeni konu açmayın, pijama vakti.'],
+ ['Öğretmenim, aynı satırı üç kez okuyorsanız mola vakti gelmiştir. Beş dakika kalkıp öyle dönün.',ODK],
+ [()=>{const n=daysLeft();return n>0?`Öğretmenim, sınava ${n} gün var, yol daha sürüyor. Dinlenme saatini de ders gibi plana yazın.`:null}]]},
+ogrenci_5:{name:'Şeyma',tips:[
+ ['Öğretmenim, heyecanlanınca yavaşça nefes alın, daha da yavaş verin. Üç kez yapıp sonra ilk soruya bakın.'],
+ ['Bugün öğrendiğiniz bir şeyi bana söyleyin, öğretmenim. Küçük de olsa sayılır!'],
+ ['Öğretmenim, aklınıza takılan şeyi bir kâğıda yazıp kenara koyun. Sonra önünüzdeki tek soruya dönün.'],
+ ['Kendinizle bir öğrencinizle konuşur gibi konuşun, öğretmenim. Ona ne kadar nazik olurdunuz, düşünün.'],
+ ['Öğretmenim, yorgun bir günse hedefi küçültün. Birkaç kart çevirmek de o gün için güzel bir iş.',SRS],
+ ['Kendinizi başkasıyla değil, geçen haftaki hâlinizle karşılaştırın, öğretmenim. Sizin yolunuz size ait.'],
+ ['Öğretmenim, düşük gelen bir deneme sizi anlatmaz. Sadece sırada hangi konuya bakacağınızı gösterir.',DFT],
+ ['İlk dersinizi hayal edin, öğretmenim: kapıdan giriyorsunuz, biz bakıyoruz. Bugünkü küçük adım oraya gidiyor.'],
+ ['Öğretmenim, içiniz sıkılırsa sevdiğiniz birine iki cümleyle anlatın. Söyleyince biraz hafifleyebilir.'],
+ ['Bir soruyu bilemezseniz omuz silkip geçin, öğretmenim. Sıradaki soru yepyeni bir şans.',DNM],
+ ['Öğretmenim, bitirdiğiniz her işin yanına küçük bir yıldız çizin. Ben yıldızlara bayılırım!',GNL],
+ [()=>{const n=daysLeft();return n>0?`Öğretmenim, sınava ${n} gün var, hepsini bugün düşünmeniz gerekmiyor. Bugünlük tek bir küçük iş seçin.`:null},GRV]]}
+};
+
+const BUSE_LINES=[
+ 'Bugün tek bir konuyu iyice anlamak, beş konuya göz gezdirmekten daha çok işine yarayabilir.',
+ 'Bildiklerini arada bir kitaba bakmadan yokla.',
+ 'Yarın nereden başlayacağını bu akşamdan not et.',
+ 'Yorulduysan ara ver, masa seni bekler.',
+ 'Yanlış yaptığın soru, sırada neye bakacağını gösteriyor.',
+ 'Küçük ve bitirilebilir bir hedef seç.',
+ 'Bir konuyu öğrencilerine anlatacağın gibi kendine anlat.',
+ 'Bugün farklı bir bölümden de birkaç soru çöz.',
+ 'Plan yaparken uykuna da yer ayır.',
+ 'Bir oturumda tek bir işe odaklan.',
+ 'Zorlandığın konuya kısa ama sık dön.',
+ 'İlerlemeni görmek için çalışma günlüğüne iki satır yaz.',
+ 'Her gün aynı tempoda olmayabilirsin, bu çok normal.',
+ 'Başlamak için isteğin gelmesini bekleme, ilk sayfayı açman yeter.',
+ 'Gün sonunda yalnız kalanları değil, bitirdiklerini de say.'];
+
+/* ---------- Sıra ve hafıza (ags_ogrenci) ---------- */
+const OKEY='ags_ogrenci';
+const ostate=()=>{const s=get(OKEY,null),o=s&&typeof s==='object'&&!Array.isArray(s)?s:{};if(!o.seen||typeof o.seen!=='object')o.seen={};if(!o.last||typeof o.last!=='object')o.last={};o.turn=o.turn|0;o.buse=o.buse|0;return o};
+const osave=o=>{try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){}};
+const tipText=t=>{const s=typeof t[0]==='function'?t[0]():t[0];return s&&s.length<=TIP_MAX?s:null};
+/* görülmemişlerden biri; hepsi görüldüyse yeni tur (az önce söylenen hemen yinelenmez) */
+function nextTip(id){const st=ostate(),all=PUPILS[id].tips.map((t,i)=>({i,text:tipText(t),go:t[1]})).filter(x=>x.text);
+ let seen=Array.isArray(st.seen[id])?st.seen[id]:[],pool=all.filter(x=>!seen.includes(x.i));
+ if(!pool.length){seen=[];pool=all.length>1?all.filter(x=>x.i!==st.last[id]):all}
+ const t=pool[Math.floor(Math.random()*pool.length)];st.seen[id]=[...seen,t.i];st.last[id]=t.i;osave(st);return t}
+function nextBuse(){const st=ostate(),t=BUSE_LINES[st.buse%BUSE_LINES.length];st.buse=(st.buse+1)%BUSE_LINES.length;osave(st);return t}
+/* ================= Öğrencilerin sinir bozucu soruları ================= */
+/* [soru, [[Buse'nin cevabı, tepki] x4], Öğretmence]. İLK cevap iyi bir öğretmenin vereceğidir; ekranda sıra karışır.
+   Sınır: soru 110, cevap 70, tepki 110, Öğretmence 110 karakter. */
+const SORULAR={
+ogrenci_1:[ /* Elif: her şeyi soran, unutmaktan korkan */
+['Öğretmenim, bunu dün anlattınız ama ben unuttum. Baştan anlatır mısınız?',[
+ ['Olur. Aklında kalan bir şey söyle, oradan birlikte devam edelim.','Elif: Bir tane var! Galiba iki tane! Meğer hepsi gitmemiş.'],
+ ['Dün dinleseydin unutmazdın.','Elif: Dinledim ki… Sadece kafam erken çıkmış.'],
+ ['Tabii, kırk dakikayı aynen tekrar ediyorum.','Ali: Aaa, yine mi? Ben bunu ezbere biliyorum artık!'],
+ ['Kitapta yazıyor, evde okursun.','Elif: Kitabım da unutmuş olabilir öğretmenim.']],
+ 'Bildiğinden yola çıkıp ipucu vermek, iskele kurmaktır (Vygotsky).'],
+['Öğretmenim, bu sınavda çıkacak mı?',[
+ ['Çıkabilir de çıkmayabilir de. İşine nerede yarayacağını bulalım.','Elif: Markette mi yarayacak? Tamam, merak ettim şimdi.'],
+ ['Hayır, o yüzden hiç dinlemene gerek yok.','Mert: Yaşasın! Herkes kalemini bıraksın!'],
+ ['Evet! Her şey çıkacak, her şey!','Elif: Sıranın rengi de mi? Hemen yazıyorum!'],
+ ['Soru sormak da sınavda çıkacak, not al.','Elif: Ciddi misiniz? Kaç puanlık?']],
+ 'Konuyu gerçek hayata bağlamak, yalnız not için çalışmaktan daha kalıcı bir istek uyandırır.'],
+['Öğretmenim, “neden” diye on kere sorsam kızar mısınız?',[
+ ['Kızmam. Güzel olanları panoya yazıp birlikte araştıralım.','Elif: Birinci neden: Pano neden mantardan yapılıyor?'],
+ ['On birincide kızarım.','Elif: O zaman onuncudan sonra baştan sayarım.'],
+ ['Neden soruyorsun?','Elif: Neden “neden soruyorsun” diye sordunuz?'],
+ ['Sorular teneffüse kalsın, hepsi.','Ali: Teneffüsüm doldu öğretmenim, yer yok!']],
+ 'Merakı desteklerken soruya bir yer ve zaman göstermek, dersin akışını da korur.'],
+['Öğretmenim, başlığı kırmızıyla mı yazalım?',[
+ ['Hangi rengi seçersen seç, başlık belli olsun yeter.','Elif: O zaman mor! Başlığım kral gibi oldu.'],
+ ['Kırmızı. Başka renk olursa sayfa geçersiz.','Zeynep: Ben maviyle yazmıştım! Defterim bitti mi şimdi?'],
+ ['Gökkuşağı gibi, her harf ayrı renk.','Elif: Bir harf, bir kalem… Zil çalmadan yetişmez!'],
+ ['Sen bilirsin, ben bilmem, kalem bilir.','Elif: Kalemime sordum, cevap vermedi.']],
+ 'Küçük konularda seçim hakkı tanımak, çocuğa sorumluluk almayı öğretir.'],
+['Öğretmenim, ben sizin söylediğinizin tersini kitapta gördüm!',[
+ ['Güzel yakalamışsın. Gel kitaba birlikte bakıp kontrol edelim.','Elif: Ben dedektif oldum! Büyüteç de lazım mı?'],
+ ['Kitap yanlış, ben hiç yanılmam.','Elif: Kitap da aynısını söylüyor gibi duruyor öğretmenim.'],
+ ['Sen o sayfayı kapat, kafan karışmasın.','Mert: Hangi sayfaymış? Ben de merak ettim!'],
+ ['Olabilir. Sıradaki konuya geçiyoruz.','Elif: Ama benim kafam bu konuda kaldı.']],
+ 'Öğretmenin “birlikte bakalım” diyebilmesi, öğrenciye araştırmayı model olarak gösterir.'],
+['Öğretmenim, herkes anladı, bir tek ben anlamadım galiba.',[
+ ['Sorman çok iyi. Bir de başka bir örnekle deneyelim.','Mert: Şey… Aslında ben de anlamamıştım.'],
+ ['Evet, bir tek sen. Diğerleri uzman oldu.','Elif: Ali de mi? Ali uyuyordu ama!'],
+ ['Boş ver, sonra kendiliğinden anlarsın.','Elif: Ne zaman? Bir saat belli mi?'],
+ ['Daha dikkatli bakınca anlaşılıyor.','Elif: Gözlerimi kocaman açtım, hâlâ aynı.']],
+ 'Öğrenciler aynı yoldan ve hızda öğrenmez; farklı örnek, bireysel farklılıkları gözetir.'],
+['Öğretmenim, siz de küçükken ödev yapar mıydınız?',[
+ ['Yapardım, bazen zorlanırdım. Ufak parçalara bölünce kolaylaşırdı.','Elif: Siz bile mi? O zaman ben de bölerim, on iki parçaya!'],
+ ['Hiç yapmazdım, gizli kalsın.','Mert: Duydunuz mu? Öğretmenim bizden!'],
+ ['Ben her ödevi iki kere yapardım.','Elif: İkincisini bana verseydiniz keşke.'],
+ ['Benim çocukluğum derse dahil değil.','Elif: Peki ek ders olunca anlatır mısınız?']],
+ 'Kendi zorlandığı yeri ve çözümünü anlatan öğretmen, örnek alınacak bir model olur.'],
+['Öğretmenim, ya yarın her şeyi unutursam?',[
+ ['Unutmak normal. Bugün sonunda üç şeyi birlikte tekrar edelim.','Elif: Üç şeyi unutmam! Dördüncüsüne söz veremem.'],
+ ['Unutursan baştan başlarız, yıllarca.','Elif: Yıllarca mı? Beslenme çantam yetmez!'],
+ ['Unutma o zaman.','Elif: Bunu unutmamayı da unutmamam lazım.'],
+ ['Alnına yaz, aynaya bakınca görürsün.','Zeynep: Aynada ters okunur öğretmenim!']],
+ 'Aralıklı tekrar unutmayı yavaşlatır; kaygıyı somut bir plan yatıştırır.']],
+ogrenci_2:[ /* Mert: yarışmacı, hareketli, pazarlıkçı */
+['Öğretmenim, ben bitirdim! Şimdi ne yapayım?',[
+ ['Harika. Şu zor soruyu dene ya da kendin yeni bir soru yaz.','Mert: Soruyu ben mi yazıyorum? Cevabını kimse bilemeyecek!'],
+ ['Hiçbir şey yapma, kıpırdama da.','Mert: Nefes almak serbest mi öğretmenim?'],
+ ['Aynısını beş kere daha yaz.','Mert: Bir daha asla erken bitirmeyeceğim.'],
+ ['Sıraları say, bitince pencereleri say.','Mert: Saydım! Şimdi tavandaki lambalar mı?']],
+ 'Erken bitirene derinleştirici iş vermek, bireysel hız farkını gözetmektir.'],
+['Öğretmenim, maç yapalım mı? Bu ders zaten bitmek üzere!',[
+ ['Önce şu işi bitirelim; sonunda iki dakikalık bilgi yarışı var.','Mert: Yarış mı? Bitirdim sayın, hemen bitiriyorum!'],
+ ['Hayır! Bir daha maç lafı duymayacağım.','Mert: Peki “müsabaka” desem olur mu?'],
+ ['Tamam, sıraları kale yapın.','Zeynep: Sıram kale olmasın, defterim üstünde!'],
+ ['Belki. Bakarız. Olabilir.','Mert: “Olabilir” dedi! Herkes hazırlansın!']],
+ 'Sevilen etkinliği, bitirilmesi gereken işin ardına koymak güçlü bir pekiştireçtir.'],
+['Öğretmenim, ben bildim! Ben! Ben! Ben!',[
+ ['Gördüm. Parmağını bekletmen güzel olur, sıra sana da gelecek.','Mert: Bekliyorum… Çok bekliyorum… Sessizce patlıyorum.'],
+ ['Sen bildikçe sana soru sormayacağım.','Mert: O zaman bilmiyorum! Hiç bilmiyorum!'],
+ ['Kim en çok bağırırsa o söylesin.','Ali: BEN DE BİLİYORUM! Neyi biliyorduk?'],
+ ['Kimseyi duymuyorum, zil bekliyorum.','Mert: Ben zil sesi yapayım mı?']],
+ 'Kuralı sakince hatırlatıp beklemeyi fark etmek, istenen davranışı pekiştirir.'],
+['Öğretmenim, kalemim yok… defterim de yok.',[
+ ['Şimdilik yedekten al. Yarın için birlikte bir hatırlatma bulalım.','Mert: Elime yazarım! Elim hep yanımda.'],
+ ['Sen niye geldin o zaman?','Mert: Servis getirdi öğretmenim.'],
+ ['Havaya yaz, ben okurum.','Mert: Yazdım. Okuyun bakalım, ne yazdım?'],
+ ['Yine mi? Herkes Mert’e bir baksın.','Mert: Bakın bakın, kalemsiz adam burada.']],
+ 'Sorunu herkesin önünde büyütmeden çözüp sorumluluğu öğrenciyle paylaşmak işe yarar.'],
+['Öğretmenim, ödevimi kedim yedi.',[
+ ['Aç kalmış demek. Ne kadarını yapmıştın? Yarın getirebilir misin?','Mert: Şey… Kedi daha çok boş yerlerini yedi. Yarın getiririm.'],
+ ['Yarın kedini de getir, o anlatsın.','Mert: O da derste uyur öğretmenim.'],
+ ['Yalan söyleme, senin kedin bile yok.','Mert: Komşunun kedisi! Uzaktan geldi!'],
+ ['Olur öyle, ödevin canı sağ olsun.','Ali: Benim de balığım yuttu öğretmenim!']],
+ 'Suçlamadan işe dönmek ve net bir süre vermek, hem ilişkiyi hem sorumluluğu korur.'],
+['Öğretmenim, Ali benden daha kolay soru aldı. Haksızlık!',[
+ ['Herkesin çalıştığı basamak farklı. Sana da bir üst basamak var.','Mert: Üst basamak mı? Ben asansör istiyorum!'],
+ ['Haklısın, Ali’ninkini zorlaştırıyorum.','Ali: Ben ne yaptım şimdi? Uyuyordum.'],
+ ['Hayat haksızlıklarla dolu, çöz hadi.','Mert: Bunu da deftere yazayım mı?'],
+ ['İkiniz de soru çözmeyin, kavga bitsin.','Mert: Yaşasın! Haksızlık güzelmiş.']],
+ 'Bireysel farklılıklara göre görev vermek adaletsizlik değildir; herkesi bir adım ileri taşır.'],
+['Öğretmenim, sandalyemle iki ayak üstünde durabiliyorum, bakın!',[
+ ['Dört ayağı da yerde olsun; düşersin diye endişeleniyorum.','Mert: Tamam… Zaten en iyi numaramı yarın yapacaktım.'],
+ ['Vay! Tek ayakta da yapabilir misin?','Ali: Ben de deneyeyim mi? Sandalyem hazır!'],
+ ['Sen yaramazın tekisin.','Mert: Tek değilim, sandalyem de var.'],
+ ['(Görmemiş gibi yap.)','Mert: Öğretmenim bakmadınız! Daha yükseğe kaldırayım mı?']],
+ 'Güvenlik riski görmezden gelinmez; suçlamadan, ben diliyle net söylenir (Gordon).'],
+['Öğretmenim, bu soruyu çözersem teneffüs iki katı olsun mu?',[
+ ['Teneffüs aynı kalsın; ama çözümünü tahtada sen anlatabilirsin.','Mert: Tahta benim mi yani? Tebeşiri de alırım!'],
+ ['Anlaştık, yarım gün teneffüs.','Zeynep: Ben planımı neye göre yaptım o zaman!'],
+ ['Çözemezsen teneffüs yok.','Mert: O zaman soruyu görmemiş olayım.'],
+ ['Sen önce bir adını yaz bakalım.','Mert: Yazdım! Yarım teneffüs eder mi?']],
+ 'Kuralı pazarlığa açmadan uygun bir sorumluluk sunmak, güç çekişmesine girmeyi önler.']],
+ogrenci_3:[ /* Zeynep: düzenli, kuralcı, ayrıntıcı */
+['Öğretmenim, sayfanın ortasından mı başlayalım, en üstten mi?',[
+ ['Üstten başlayalım. Tahtaya küçük bir örnek çiziyorum, bak.','Zeynep: Örnekte iki satır boşluk var. Cetvelle ölçebilir miyim?'],
+ ['Nereden istersen, sayfa senin.','Zeynep: Ama hangisinden istemeliyim?'],
+ ['Sondan başa doğru yaz.','Ali: Ben zaten hep öyle yapıyorum!'],
+ ['Bunu da mı soruyorsun?','Zeynep: Bir de kenar boşluğunu soracaktım…']],
+ 'Kısa ve görülebilir bir örnek yönergeyi netleştirir; dersin akıcılığı bozulmaz.'],
+['Öğretmenim, Ali sırasını benim tarafıma iki parmak itmiş!',[
+ ['Rahatsız olmuşsun. Ona ne istediğini sakin bir cümleyle söyle.','Zeynep: Ali, sıran taşınca yazamıyorum. Ali: Ha, pardon.'],
+ ['İki parmaktan bir şey olmaz.','Zeynep: Yarın üç olur, sonra bütün sınıf!'],
+ ['Sen de onunkini dört parmak it.','Ali: Sıra savaşı mı? Uyandım!'],
+ ['İkiniz de ayakta durun.','Zeynep: Ama ben itilen taraftım!']],
+ 'Duyguyu duyup çözümü öğrencilere bırakmak; aktif dinleme ve “sorun kimde” ayrımı (Gordon).'],
+['Öğretmenim, ödev vermeyi unuttunuz!',[
+ ['Hatırlattığın için sağ ol. Bugünkü küçük görevi birlikte yazalım.','Zeynep: Yazdım! Mert, bana öyle bakma, küçükmüş.'],
+ ['Unutmadım, senin için üç katını veriyorum.','Zeynep: Bir daha hatırlatmam gerekiyor mu, düşüneceğim.'],
+ ['Sus sus, kimse duymasın.','Mert: Duydum! Ben de duymamış olayım.'],
+ ['Ödevden bana ne, zil çaldı.','Zeynep: Zil çalmadı öğretmenim, saatinizi kontrol edelim.']],
+ 'Ödevin amacı ve süresi belli olmalı; aceleyle değil, herkesin anladığı biçimde verilir.'],
+['Öğretmenim, planda “matematik” yazıyordu ama siz hikâye anlatıyorsunuz!',[
+ ['Haklısın, bu hikâyede bir problem saklı. Bulabilir misin?','Zeynep: Buldum: Ayşe’nin elmaları! Plan kurtuldu.'],
+ ['Planı ben yaparım, sen karışma.','Zeynep: Ben de sadece saati tutuyordum…'],
+ ['Eyvah! Hemen sil baştan yapalım.','Mert: Hikâyenin sonu ne olacaktı peki?'],
+ ['Plan dediğin zaten tutmaz.','Zeynep: Benim tutuyor! Rengiyle, saatiyle.']],
+ 'Geçişin nedenini belli etmek, etkinliği hedefe bağlar ve dersin sürekliliğini korur.'],
+['Öğretmenim, silgimi kim aldıysa söylesin, yoksa ders yapamam.',[
+ ['Şimdilik yedek silgiyle devam et, teneffüste birlikte bakalım.','Zeynep: Yedek silgi kare değil ama… Peki, deneyeceğim.'],
+ ['Herkes çantasını boşaltsın, hemen!','Ali: Çantamdan geçen haftanın simidi çıkarsa karışmam.'],
+ ['Silgisiz yaz, hata yapma.','Zeynep: Hiç mi? Bu çok büyük bir sorumluluk.'],
+ ['Silgin gezmeye çıkmıştır.','Zeynep: İzin almadan mı? Hiç silgime göre değil.']],
+ 'Küçük sorunu dersi durdurmadan çözmek, sınıfın akışını korur (Kounin, akıcılık).'],
+['Öğretmenim, Mert kurala uymadı: konuşmadan önce parmak kaldırmadı.',[
+ ['Kuralı önemsemen güzel. Ben gördüm, sen işine dönebilirsin.','Zeynep: Gördünüz mü? Her şeyi mi? Silgiyi de mi?'],
+ ['Sen sınıf başkanı ol, herkesi yaz.','Mert: Liste mi tutacak? İstifa ediyorum!'],
+ ['Mert, bütün gün ayakta kalacaksın.','Zeynep: Ben o kadar ağır olsun istememiştim.'],
+ ['Şikâyet etme, kendi işine bak.','Zeynep: Kural da benim işim sanıyordum.']],
+ 'Sınıfta olanın farkında olduğunu göstermek, Kounin’in “her şeyden haberdar olma” ilkesidir.'],
+['Öğretmenim, yazım bir satır kaydı. Sayfayı yırtıp baştan yazabilir miyim?',[
+ ['Bir satır kayınca yazın değerini kaybetmez. Devam edebilirsin.','Zeynep: Peki… Ama o satıra küçük bir yıldız koyacağım.'],
+ ['Yırt, defterin tamamını da yırt.','Zeynep: Defterin tamamı mı? İçinde haritam vardı!'],
+ ['Bir daha kayarsa sıfır.','Zeynep: Elim titremeye başladı bile.'],
+ ['Kaymış mı? Sen yazarken dünya dönüyor.','Ali: Dönüyor mu? Başım döndü şimdi.']],
+ 'Hatayı olağan karşılamak, kusursuz olma kaygısını azaltır ve işe devam ettirir.'],
+['Öğretmenim, dersin bitmesine yedi dakika kaldı. Yetişecek miyiz?',[
+ ['Takip etmen güzel. Önce en önemli kısmı bitirelim, kalanı yarın.','Zeynep: En önemliye yıldız koyuyorum. Altı dakika kırk saniye!'],
+ ['Yetişeceğiz, iki kat hızlı konuşuyorum.','Ali: Ben de iki kat hızlı uyuyorum.'],
+ ['Saate bakmak yasak.','Zeynep: O zaman içimden sayarım. Bir, iki, üç…'],
+ ['Yetişmezse teneffüste kalırız.','Mert: Zeynep! Saatini sakla artık!']],
+ 'Öncelik seçmek, zamanı yönetmenin yoludur; yetişmeyeni sıkıştırmak öğrenmeyi zorlaştırır.']],
+ogrenci_4:[ /* Ali: uykulu, acıkmış, tuvalet ve teneffüs */
+['Öğretmenim, tuvalete gidebilir miyim? (Bu üçüncü.)',[
+ ['Git gel. Dönünce bir şey mi var, birlikte konuşalım.','Ali: Aslında bir şey yok… Bacaklarım sıkılmış.'],
+ ['Hayır, üç hakkın bitti.','Ali: Dördüncü hak için dilekçe mi yazayım?'],
+ ['Sen orada mı yaşıyorsun?','Ali: Yok öğretmenim, sadece ziyaret.'],
+ ['Herkes aynı anda gitsin, bitsin bu iş.','Zeynep: Sıraya gireceksek listeyi ben tutarım!']],
+ 'İzin verip nedenini sonra sakince konuşmak; davranışın altındaki ihtiyacı aramaktır.'],
+['Öğretmenim, ne zaman teneffüs?',[
+ ['On dakika var. Bu bölümü bitirince ayağa kalkıp esneyeceğiz.','Ali: Esneme mi? Onda çok iyiyim, hazırım.'],
+ ['Sen sordukça uzuyor.','Ali: O zaman içimden soracağım. Ne zaman?'],
+ ['Teneffüs iptal edildi.','Mert: NE? Top ne olacak öğretmenim?'],
+ ['Zil çalınca.','Ali: Zil ne zaman çalınca?']],
+ 'Belli bir süre ve kısa hareket molası, dikkati toparlamaya yardım eder.'],
+['Öğretmenim, uyumuyorum, sadece gözlerimi dinlendiriyorum.',[
+ ['Gözlerin dinlendiyse ayağa kalkıp şu kâğıtları dağıtır mısın?','Ali: Dağıtırım. Bacaklarım da uyanıyor, haber veriyorum.'],
+ ['Kalk! Herkes Ali’ye baksın!','Ali: Günaydın herkese…'],
+ ['İyi uykular, ışığı da kapatayım mı?','Ali: Olur, bir de masal anlatır mısınız?'],
+ ['Kulakların da dinlenmesin.','Ali: Onlar nöbetçi öğretmenim.']],
+ 'Utandırmadan küçük bir görev vermek, dikkati derse geri çeker.'],
+['Öğretmenim, karnım öyle bir guruldadı ki duydunuz mu?',[
+ ['Duydum. Teneffüste yersin; şimdi şu soruyu birlikte bitirelim.','Ali: Karnım kabul etti. Bir soruluk süresi varmış.'],
+ ['Duyduk! Bütün okul duydu!','Ali: Müdür Bey de mi? Eyvah.'],
+ ['Karnına söyle, parmak kaldırsın.','Ali: Kaldırdı. “Peynirli” diyor.'],
+ ['Çıkar yemeğini, ders dursun.','Mert: Benim de karnım! Benim de!']],
+ 'Kısa kabul edip derse dönmek, küçük bir kesintinin yayılmasını önler.'],
+['Öğretmenim, sınıfa bir sinek girdi. Onunla ilgilenebilir miyim?',[
+ ['Camı açayım, sinek yolunu bulsun. Sen kaldığın satırdan devam et.','Ali: Güle güle sinek. Ben satırımı arıyorum.'],
+ ['Haydi hep birlikte yakalayalım!','Mert: Sıraların üstünden gidiyorum!'],
+ ['Sinekle arkadaşlık yasak.','Ali: Ama adını Vızvız koymuştum.'],
+ ['Sineği de yoklamaya yaz.','Zeynep: Soyadı ne olacak öğretmenim?']],
+ 'İki işi birlikte yürütmek (sineği çözerken dersi sürdürmek) Kounin’in eşzamanlı ilgilenmesidir.'],
+['Öğretmenim, ben bunu yapamam. Çok uzun.',[
+ ['İlk iki satırı birlikte yapalım, sonrasını sen dene.','Ali: İki satır bitti… Üçüncüyü yanlışlıkla ben yaptım!'],
+ ['Yaparsın yaparsın, sızlanma.','Ali: Sızlanmıyorum, uzun uzun bakıyorum.'],
+ ['Tamam, yapma.','Ali: Gerçekten mi? Yarın da yapamayabilirim.'],
+ ['Elif yaptı, sen niye yapamıyorsun?','Ali: Elif uyumuyor ki öğretmenim.']],
+ 'İşi parçalayıp ilk adımda destek vermek iskeledir; destek sonra azaltılır.'],
+['Öğretmenim, esneyince herkes esniyor. Deney yapabilir miyim?',[
+ ['Merakını sevdim. Teneffüste say, sonucu yarın bize anlat.','Ali: Bilim insanı Ali! Şimdilik esnemeyi tutuyorum.'],
+ ['Bir daha esnersen sıfır.','Ali: Haaa… pardon, bu kaçtı.'],
+ ['Yap bakalım, ders nasıl olsa bitti.','Zeynep: Ders bitmedi! Planım var!'],
+ ['Esnemek bu sınıfta yasaktır.','Mert: İçe doğru esnemek serbest mi?']],
+ 'İlgiyi reddetmeden uygun zamana ertelemek, hem merakı hem ders akışını korur.'],
+['Öğretmenim, bugün ilk kez parmak kaldırdım. Ne soracağımı unuttum.',[
+ ['Parmak kaldırman çok güzel. Hatırlayınca yine kaldır.','Ali: Hatırladım! …Yok, o dünkü rüyamdı. Yine de kaldıracağım.'],
+ ['Bir dahakine aklında soru varken kaldır.','Ali: Aklım da parmağım gibi ayrı çalışıyor.'],
+ ['Bütün sınıfı boşuna beklettin.','Ali: Peki, elim bir daha yukarı çıkmaz.'],
+ ['O zaman ben sorayım: yedi kere sekiz?','Ali: Unuttuğum soru bundan kolaydı kesin.']],
+ 'Zayıf görünen katılım çabasını fark edip olumlu pekiştirmek, onun yinelenmesini sağlar.']],
+ogrenci_5:[ /* Şeyma: duygulu, kaygılı, şikâyetçi, sevecen */
+['Öğretmenim, Mert bana baktı!',[
+ ['Bakmak seni rahatsız ettiyse ona söyle: “Bakınca dikkatim dağılıyor.”','Şeyma: Mert, dikkatim dağılıyor. Mert: Ben saate bakıyordum ki!'],
+ ['Sen de ona bak, ödeşin.','Mert: Göz kırpan kaybeder!'],
+ ['Mert! Gözlerini kapat!','Mert: Kapattım. Şimdi tahtayı kim okuyacak?'],
+ ['Baksın, bakmak bedava.','Şeyma: Ama bu seferki uzun bakmaydı.']],
+ 'Ben dili, suçlamadan duyguyu ve etkisini anlatmayı öğretir (Gordon).'],
+['Öğretmenim, siz en çok beni mi seviyorsunuz, Elif’i mi?',[
+ ['Her birinize ayrı değer veriyorum. Senin soruların da hoşuma gidiyor.','Şeyma: Ayrı ayrı mı? O zaman benimki ayrı güzel.'],
+ ['Tabii ki seni, kimseye söyleme.','Şeyma: ELİF! Duydun mu?'],
+ ['Sessiz olanı daha çok.','Şeyma: … (Tam dört saniye sustu.) Oldu mu?'],
+ ['Saçma sorular sorma.','Şeyma: Peki… Bunu günlüğüme yazacağım.']],
+ 'Ayrım yapmadan her çocuğa değer verdiğini göstermek, ait olma ihtiyacını karşılar.'],
+['Öğretmenim, sınavdan korkuyorum, karnıma kelebek doldu.',[
+ ['Heyecanlanman olağan. Gel, ilk soruyu birlikte nefes alıp okuyalım.','Şeyma: Kelebeklerin yarısı oturdu. Öbürleri soruya bakıyor.'],
+ ['Korkacak bir şey yok, abartma.','Şeyma: Kelebekler öyle düşünmüyor.'],
+ ['Korkmalısın, çok zor bir sınav.','Ali: Benim karnıma da geldi, onlar acıkmış.'],
+ ['Kelebekleri sonra konuşuruz.','Şeyma: O zamana kadar çoğalırlarsa?']],
+ 'Duyguyu küçümsemeden yansıtmak aktif dinlemedir; ardından küçük bir adım gelir.'],
+['Öğretmenim, resmimi beğendiniz mi? Güzel deyin ama gerçekten deyin.',[
+ ['Gökyüzünü boyarken gösterdiğin sabrı sevdim. Sen en çok neresini?','Şeyma: Bulutu! Aslında o bir koyun ama olsun.'],
+ ['Güzel güzel, sonraki.','Şeyma: Bakmadan güzel dediniz!'],
+ ['Harika, dünyanın en iyi ressamısın!','Mert: O zaman benimki evrenin en iyisi!'],
+ ['Koyunun üç bacaklı olmuş.','Şeyma: Dördüncüsü arkada dinleniyor.']],
+ 'Genel övgü yerine belirli çabayı söylemek, daha anlamlı bir olumlu pekiştireçtir.'],
+['Öğretmenim, en yakın arkadaşım bugün başka biriyle oturmak istiyor.',[
+ ['Buna üzülmüşsün. Teneffüste anlatmak ister misin?','Şeyma: İsterim. Ama kısa sürmeyebilir, hazırlıklı olun.'],
+ ['Sen de başka arkadaş bul.','Şeyma: Nereden? Kırtasiyeden mi?'],
+ ['Büyüyünce bunlara gülersin.','Şeyma: Büyüyene kadar kim oturacak yanıma?'],
+ ['Hemen onu buraya çağırıp barıştırıyorum!','Şeyma: Herkesin önünde mi? Yerin altına gireceğim!']],
+ 'Önce duyguyu dinlemek, hemen çözüm ya da öğüt vermekten iyidir (Gordon, aktif dinleme).'],
+['Öğretmenim, ben bu gruba girmek istemiyorum.',[
+ ['Seni ne zorluyor? Grupta sana bir görev seçelim.','Şeyma: Yazıcı olursam girerim. Mor kalemim hazır.'],
+ ['İstemek yok, gireceksin.','Şeyma: Giriyorum ama içimden girmiyorum.'],
+ ['Peki, sen köşede tek çalış.','Şeyma: Köşe de istemiyordum aslında…'],
+ ['Bütün gruplar dağılsın o zaman.','Zeynep: Ama biz başlığı yazmıştık bile!']],
+ 'Nedenini sorup anlamlı bir rol vermek, katılımı zorlamadan artırır.'],
+['Öğretmenim, yanlış cevap verirsem herkes güler diye söylemiyorum.',[
+ ['Bu sınıfta yanlış, birlikte öğrendiğimiz yerdir. Hazır olunca söyle.','Şeyma: Hazırım galiba… Yedi? Gülmeyin! Gülmediler!'],
+ ['Gülen olursa hepinize sıfır.','Mert: Ben gülmedim, hıçkırdım!'],
+ ['Gülsünler, ne olacak.','Şeyma: Bana olacak öğretmenim.'],
+ ['O zaman hep doğru cevap ver.','Şeyma: Doğru olduğunu söylemeden nasıl bileceğim?']],
+ 'Hataya güvenli bir sınıf iklimi, korkmadan katılmayı ve denemeyi destekler.'],
+['Öğretmenim, sürekli öksürür gibi yapıyorum ki bana bakın. Gördünüz mü?',[
+ ['Şimdi seni dinliyorum. Bir dahakine parmağını kaldırman yeter.','Şeyma: Parmak daha az yorucuymuş, boğazım kurtuldu.'],
+ ['Kes şunu, dersi bölüyorsun.','Şeyma: Öhö… Bu gerçekti, yemin ederim.'],
+ ['Öksürme yarışı yapalım!','Ali: Öhö! Öhö! Ben öndeyim!'],
+ ['Sana bakmayacağım işte.','Şeyma: O zaman hapşırmayı deneyeceğim.']],
+ 'Dikkat çekme amacını görüp uygun yolu göstermek gerekir (Dreikurs); o yola ilgi verilir.']]
+};
+
+/* ================= ÖZEL SORULAR (Buse'ye özel şakalar) =================
+   Bu bölümü istediğin gibi düzenleyebilirsin. Biçim yukarıdakiyle aynı: [soru, [[cevap, tepki] x4], kapanış].
+   Kapanış "Not: " ile başlarsa ekranda "Öğretmence" yerine "Not" yazar. Yaklaşık her iki sorudan biri buradan gelir.
+   Sınır: soru 110, cevap 70, tepki 110, kapanış 110 karakter. */
+const SORULAR_OZEL={
+ogrenci_1:[
+['Öğretmenim, silgim gül kokuyor. Isparta’dan mı gelmiş?',[
+ ['Kokusu güzelmiş. Nereden geldiğini kutusuna bakıp öğrenelim.','Elif: Kutuda “gül kokulu” yazıyor. Isparta’sını ben ekledim.'],
+ ['Kesin. Kendisi trenle geldi.','Elif: Bileti var mıymış peki?'],
+ ['Silgiyi koklama, kullan.','Elif: Kullanırsam kokusu biter diye korkuyorum.'],
+ ['Gül reçeli sürmüş olmasın?','Elif: Ben sadece biraz… Yok yok, sürmedim.']],
+ 'Not: Isparta deyince akla önce gül gelir. Silgiler henüz resmî olarak sayılmıyor.'],
+['Öğretmenim, bu siteyi Can amca mı yaptı, siz mi yaptırdınız?',[
+ ['Can amca yaptı; bana da çalışmak kaldı.','Elif: Yani en zor kısmı size kalmış öğretmenim!'],
+ ['Ben yaptırdım, her tuşunu ayrı ayrı istedim.','Elif: Parmak kaldıran tuşu da mı? Demek suç sizde!'],
+ ['Site kendi kendine büyüdü.','Zeynep: Sulayan kimmiş, plana yazayım.'],
+ ['Bilmem, ben sadece “Başka söyle”ye basıyorum.','Elif: Ben başka söyleyeyim o zaman: Can amca yapmış!']],
+ 'Not: Siteyi Can yaptı. Derslerin tarafı ise sende, Buse Öğretmen.'],
+['Öğretmenim, siz bizden çok soru soruyorsunuz. Sıra bizde değil mi?',[
+ ['Haklısın, merak bulaşıcı. Şimdi sen sor, birlikte araştıralım.','Elif: İlk sorum: Siz neden bu kadar meraklısınız?'],
+ ['Ben öğretmenim, soru hakkım sınırsız.','Elif: Sınırsız mı? Ben de öğretmen olacağım!'],
+ ['Sıra sizde ama önce bir şey sorabilir miyim?','Mert: Yine sordu! Yakaladık öğretmenim!'],
+ ['Kim demiş? Ne zaman demiş? Neden demiş?','Elif: Bu üç oldu. Sayıyorum.']],
+ 'Merakını gösteren ve “birlikte bakalım” diyen öğretmen, öğrenciye model olur.'],
+['Öğretmenim, Güneş dinleyince sınıfta güneş gözlüğü takmam gerekir mi?',[
+ ['Gözlüğe gerek yok; kulakların açık olsun yeter.','Elif: Kulak gözlüğü diye bir şey yokmuş demek.'],
+ ['Tabii, hem de şapka.','Ali: Ben şapkayla daha güzel uyurum!'],
+ ['Perdeyi çekelim, şarkı fazla parlak.','Zeynep: Perde planda yoktu öğretmenim!'],
+ ['Güneş kremi de sürelim.','Elif: Kulaklarıma da mı?']],
+ 'Not: Şarkıcı Güneş ile gökteki güneş karışırsa önce pencereye bakın.'],
+['Öğretmenim, Can amca da ödev yapıyor mu? Yapmıyorsa neden? Yapıyorsa neden?',[
+ ['Bilmiyorum. Uydurmak yerine listeye yazalım, gelince sorarsın.','Elif: Listeye yazdım. Altına da “neden” yazdım. Altı tane.'],
+ ['Yapıyor, her gece otuz sayfa.','Mert: Otuz mu? Zavallı Can amca, ona teneffüs verin!'],
+ ['Büyükler ödev yapmaz, rahatla.','Elif: O zaman yarın büyüyorum. Saat kaçta olur?'],
+ ['Onun ödevini de kedi yemiş.','Mert: Benim kedim mi? Oraya kadar gitmiş!']],
+ 'Not: Can amca’nın defteri henüz incelenemedi. Soruşturma sürüyor.'],
+['Öğretmenim, Can amca burada yokken röportaj yapıyorum. Siz o olur musunuz?',[
+ ['Ben ancak kendim olabilirim. Sorularını sakla, ona sorarsın.','Elif: Peki siz siz olarak neden o olamıyorsunuz?'],
+ ['Olurum. Ben Can amca, sor bakalım.','Elif: Can amca, neden sesiniz öğretmenime benziyor?'],
+ ['Sandalyeye sor, o da boş duruyor.','Elif: Sandalye cevap vermedi. Demek ketum biri.'],
+ ['Röportaj bitti, yayınlandı bile.','Zeynep: Yayın planda yoktu!']],
+ 'Not: İlk röportaj konuksuz yapıldı. Konuk henüz habersiz.'],
+['Öğretmenim, Pingui neden buzdolabında duruyor? Üşümüyor mu? Adı da penguen gibi.',[
+ ['Orası onun evi gibi. Merak ettiysen neden soğukta durur, bakalım.','Elif: Atkı örmeme gerek kalmadı mı yani? Başlamıştım!'],
+ ['Üşüyor tabii, montunu giydir.','Elif: Mont büyük geldi. İçinde kayboldu!'],
+ ['O penguen okulundan mezun.','Elif: Diploması nerede? Neden asmamış?'],
+ ['Cevabı Pingui’ye sor, yemeden önce.','Ali: Yemeden önce mi? Ben hep sonra soruyorum.']],
+ 'Not: Pingui soğukta durur. Şikâyeti bugüne kadar duyulmadı.'],
+['Öğretmenim, gül kokulu silgim silgiliği gül bahçesi yaptı. Sulayayım mı?',[
+ ['Silgi su istemez. Ama kokusu kalsın diye kapağını kapatabilirsin.','Elif: Kapattım. İçeride gizli bahçe oldu!'],
+ ['Sula, yarın fidan çıkar.','Elif: Silgi fidanı! Zeynep’e bir tane ayırırım.'],
+ ['Gübre de ver, büyüsün.','Zeynep: Sıramın yanında tarla istemiyorum!'],
+ ['Silgiliğe “Isparta” yaz, olsun bitsin.','Elif: Yazdım. Otobüsler burada duracak mı?']],
+ 'Not: Silgilik bahçesinden henüz hasat alınamadı. Koku serbest, sulama yasak.'],
+['Öğretmenim, manifest ile Güneş yarışsa kim kazanır? Neden? Hakem siz olun.',[
+ ['Hakemliği bırakıyorum: İkisi de dinlenir, kavga çıkmaz.','Elif: Hakem kaçtı! Neden kaçtı?'],
+ ['Güneş kazanır, sabah erken kalkıyor.','Elif: O gökteki güneş öğretmenim! Karıştırdınız!'],
+ ['manifest kazanır, kalabalıklar.','Elif: O zaman Güneş’in tarafına ben geçiyorum, bir kişi.'],
+ ['Kazanan Ali, çünkü yarışmıyor.','Ali: Kupamı yastığın yanına koyun.']],
+ 'Not: Yarış berabere bitti. Hakem tarafsızlığını koruyor.'],
+['Öğretmenim, siz neden bu kadar meraklısınız? Küçükken merak mı yuttunuz?',[
+ ['Yutmadım, biriktirdim. Sen de başlamışsın, baksana.','Elif: Eyvah, bende de mi var? Bulaşıcı mı? Neden?'],
+ ['Evet, bir kaşık, sabah aç karnına.','Elif: Eczaneden mi alınıyor? Çilekli var mı?'],
+ ['Merak etme, merak ettiğimi merak etme.','Elif: Şimdi üç kat merak ettim.'],
+ ['Bunu neden merak ediyorsun?','Elif: Soruya soru! İşte yakaladım, meraklısınız!']],
+ 'Not: Merak yutulmaz, büyütülür. Yan etkisi: bitmeyen “neden”.']],
+ogrenci_2:[
+['Öğretmenim, Can amca Mayıs’ta gelince bize de bir şey getirecek mi?',[
+ ['Onu bilemem, adına söz veremem. Gelince sorarız.','Mert: Ben şimdiden sıraya girdim, birinci benim!'],
+ ['Kesin, herkese birer bisiklet.','Mert: BİSİKLET! Ben garaj hazırlayayım!'],
+ ['Sana boş bir kutu getirir.','Mert: Olur, kutuyla da oyun oynanır.'],
+ ['Sen ona ne götüreceksin?','Mert: Şey… Bir adet ben? Yeter herhalde.']],
+ 'Not: Can amca’nın çantası henüz bir sır. Sınavdan sonra öğreniriz.'],
+['Öğretmenim, Can amca gelince top oynamayı biliyor mu diye sorabilir miyim?',[
+ ['Sorarsın. Kibarca sorarsan cevabı da güzel olur.','Mert: “Sayın Can amca, kaleye geçer misiniz?” Oldu mu?'],
+ ['Biliyordur, hemen kaleye koyun.','Mert: Zavallı, daha gelmeden kaleci oldu.'],
+ ['O yoldan yorgun gelir, rahat bırakın.','Mert: Yorgunsa hakem olsun!'],
+ ['Sor sor, yüz tane sor.','Zeynep: Yüz soru için bir liste açıyorum.']],
+ 'Not: Maç kadrosu 9 Mayıs’tan sonra açıklanır. Önce sınavlar.'],
+['Öğretmenim, Dubai gecesi tatlısı ödülü kazanmak için kaç soru çözmem lazım?',[
+ ['Tatlı keyif için; soruyu ise öğrenmek için çözelim. Beşle başla.','Mert: Beş soru! Bir de tatlının adını ezberledim.'],
+ ['Bin soru, bir kaşık.','Mert: Kaşık büyük olursa anlaşırız.'],
+ ['O tatlı bana ait, kimse göz koymasın.','Mert: Göz koymadım, sadece kaşık koyacaktım!'],
+ ['Soru çözmeden de olur.','Ali: O zaman ben de kazandım!']],
+ 'Ödül küçük ve ara sıra olunca hoştur; asıl amaç işi sevmeyi beslemektir.'],
+['Öğretmenim, sınıfı geçmeyi manifestlesem çalışmama gerek kalır mı?',[
+ ['Hayal etmek güzel; yanına bugünkü küçük bir adımı da koy.','Mert: Manifest artı bir soru. Tamam, anlaştık.'],
+ ['Gözünü kapat, iyice manifestle.','Mert: Kapattım… Cevaplar hâlâ görünmüyor.'],
+ ['Kalmaz, hepimiz manifestleyip çıkalım.','Zeynep: Ama benim defterim hazırdı!'],
+ ['Manifest grubunu çağır, onlar çözsün.','Mert: Numaraları bende yok öğretmenim.']],
+ 'Hedefi somut adıma çevirmek, “ben yapabilirim” duygusunu (öz-yeterlik) güçlendirir.'],
+['Öğretmenim, Can amca kaleye geçsin. Gol yerse ceza olarak ödevimi yapsın mı?',[
+ ['Kaleyi teklif edebilirsin ama ödevin sahibi yine sensin.','Mert: Peki ödevim kaleye geçsin, ben golü ona atayım!'],
+ ['Yapsın, üstüne seninkini de temize çeksin.','Mert: Yazısı güzel mi? Deneme çekimi isterim!'],
+ ['Sözleşme yap, imzalasın.','Zeynep: Sözleşmeyi ben yazarım. Madde bir: eldiven.'],
+ ['Gol atamazsan sen onunkini yaparsın.','Mert: Antrenman! Herkes bahçeye! …Ali, sen direk ol.']],
+ 'Not: Kaleci adayının henüz haberi yok. Transfer görüşmesi sınavdan sonra.'],
+['Öğretmenim, kazı kazandan Can’dan kahve çıkarsa ben içemem, yerine gazoz olur mu?',[
+ ['Ödül benim kartımın, kurallar belli. Sana alkış verebilirim.','Mert: İki alkış olsun! …Üç! Son teklifim!'],
+ ['Olur, iki kasa isteyelim.','Mert: Kamyon nereye park edecek öğretmenim?'],
+ ['Kahveyi koklaman serbest.','Mert: Uzaktan mı yakından mı? Pazarlık edelim.'],
+ ['Büyüyünce konuşuruz.','Mert: Yarın biraz büyürüm, teneffüsten sonra bakın.']],
+ 'Not: Kazı kazan ödülleri devredilemez. Mert’in pazarlığı ise devam ediyor.'],
+['Öğretmenim, Dubai gecesi tatlısını kazanırsanız ben tadım uzmanı olabilir miyim?',[
+ ['Uzmanlık çalışma ister: önce şu soruyu tart, sonucunu söyle.','Mert: Tarttım: soru ağır, tatlı hafif. Uzmanlığım belli!'],
+ ['Olursun, maaşın da bir kırıntı.','Mert: Kırıntı büyük mü? Zam ne zaman?'],
+ ['Uzman zaten var: Ali, rüyasında.','Ali: Rüyada çok tattım. Hepsi güzeldi, hiç doymadım.'],
+ ['O tadım kapalı gişe.','Mert: Bilet satan kim? Zeynep, sen mi?']],
+ 'Not: Tadım uzmanlığı için başvuru alınmıyor. Kaşıklar yerine dönsün.'],
+['Öğretmenim, ödevimi kedim yedi, üstüne Pingui resmi çizmiştim. Suç resimde mi?',[
+ ['Kedin sanatsever demek. Yarın resimsiz bir kopya getir.','Mert: Resimsiz olunca kedi küserse sorumlusu ben değilim.'],
+ ['Suç kedide, ifadesini alalım.','Mert: “Miyav” dedi, başka bir şey demiyor.'],
+ ['Bir dahakine brokoli çiz.','Mert: Brokoliyi ben bile istemem, dâhice!'],
+ ['Kediye de ödev verelim.','Zeynep: Kedinin numarası kaç? Listeye ekleyeceğim.']],
+ 'Not: Kedi Pingui’yi göremedi, resmini yedi. İştah iyi, ödev eksik.'],
+['Öğretmenim, maçtan önce “gol, gol” diye manifestlersem antrenmana gerek kalır mı?',[
+ ['Manifest yap, sonra üç pas çalış. Top lafı dinlemez.','Mert: Topla konuştum, gerçekten dinlemiyor.'],
+ ['Kalmaz, kaleci de manifestini duyar.','Mert: Kaleci de “kurtar, kurtar” diyorsa ne olacak?'],
+ ['Bağırarak yap, daha çok tutar.','Ali: GOL! …Affedersiniz, yanlış yerde uyandım.'],
+ ['manifest’i takıma al.','Mert: Kaç kişiler? Yedek kulübesi yetmez!']],
+ 'Not: Hayal ısınmaya sayılmaz. Gol için ayak da gerekiyor.'],
+['Öğretmenim, Eğirdir Gölü’nde maç yapılır mı? Yapılırsa top mu yüzer biz mi?',[
+ ['Maç karada güzel. Gölü haritada bulan ilk pası atar.','Mert: Buldum! Haritanın üstüne top koyabilir miyim?'],
+ ['İkiniz de yüzersiniz, balıklar hakem.','Mert: Balık düdüğü nasıl çalacak? Fokur fokur mu?'],
+ ['Top yüzer, hemen deneyelim.','Mert: Denek kim? Ben gönüllüyüm, can simidi nerede?'],
+ ['Gölü boşaltıp saha yaparız.','Zeynep: Kovaları saydım. Yetmiyor. Bayağı yetmiyor.']],
+ 'Not: Eğirdir Isparta’da bir göldür, saha değildir. Toplar kıyıda kalsın.']],
+ogrenci_3:[
+['Öğretmenim, Mayıs’ta Can amca Isparta’ya gelince ne yapacaksınız? Plana yazacağım.',[
+ ['Sınavdan sonra bakarız; gezilecek yer listesine sen de yardım et.','Zeynep: Bir: gül. İki: göl. Üç: benim listem.'],
+ ['Dakika dakika plan yapacağım, sen tut.','Zeynep: Kronometrem hazır öğretmenim!'],
+ ['Hiçbir şey, oturup saate bakacağız.','Zeynep: O zaman saati ben seçeyim.'],
+ ['Onu dersin ortasında konuşalım, uzun uzun.','Mert: Yaşasın, ders bitti!']],
+ 'Not: Gezi planı sınavdan sonra. Zeynep’in listesi ise şimdiden üç sayfa.'],
+['Öğretmenim, Can amca gelince ders çalışma planınızı kontrol edecek mi?',[
+ ['Plan benim sorumluluğum; o gelmeden sınavım bitmiş olacak.','Zeynep: O zaman kontrol bende. Aferin, devam.'],
+ ['Edecek, hemen her şeyi saklayın.','Mert: Ben kendimi saklıyorum!'],
+ ['Ona yeni bir plan yaptırırız.','Zeynep: Benim planım ne olacak peki?'],
+ ['Plan mı? Hangi plan?','Zeynep: Öğretmenim… Bayılacağım.']],
+ 'Kendi planını sahiplenmek, öğrenmeyi kendisi yöneten birinin işidir.'],
+['Öğretmenim, gül reçelini beslenme saatinde mi sayfa arasında mı saklayalım?',[
+ ['Reçel beslenme kutusunda, gül yaprağı istersen kitap arasında.','Zeynep: İkisine de etiket yapıştırıyorum, karışmasın.'],
+ ['Sayfa arasına sür, kitap tatlansın.','Zeynep: Kitabım! Yapışık sayfa okunmaz!'],
+ ['Bana ver, ben saklarım.','Ali: Ben de saklarım. Karnımda.'],
+ ['Fark etmez, reçel yolunu bulur.','Zeynep: Reçelin planı yok mu yani?']],
+ 'Not: Isparta’nın gül reçeli meşhurdur. Sayfa arası tarifi ise denenmemiştir.'],
+['Öğretmenim, bugün yirmi üç soru sordunuz. Bu meraklılık planda var mı?',[
+ ['Planda yok ama iyi soru dersi güzelleştirir. Sen de ekle.','Zeynep: Ekledim: “Merak saati, sınırsız.”'],
+ ['Yirmi dört olsun: Sen niye saydın?','Zeynep: Yirmi dört. Yazdım öğretmenim.'],
+ ['Tamam, bir daha hiç soru sormuyorum, olur mu?','Zeynep: Bu da soru! Yirmi beş!'],
+ ['O sayı yanlış, baştan sayalım mı? Emin misin?','Zeynep: Yirmi yedi… Cetvelim yetmeyecek.']],
+ 'Merakla sorulan açık uçlu soru, öğrenciyi düşünmeye çağırır.'],
+['Öğretmenim, Can amca için karşılama töreni planladım: 47 madde. Onaylar mısınız?',[
+ ['Emeğin büyük. Üçe indirelim: merhaba, gülümseme, bir bardak su.','Zeynep: Üç mü? O zaman suyu santimle ölçeceğim.'],
+ ['Onaylandı, elli yapalım.','Zeynep: Kırk sekiz: halı. Kırk dokuz: halının halısı.'],
+ ['Bando da ekle.','Mert: Davul bende! Sıra da davul, bakın: güm!'],
+ ['O daha yolu bilmiyor, bekle.','Zeynep: Yolu da çizdim. Kırk yedinci madde oydu.']],
+ 'Not: Tören provası ileri bir tarihe alındı. Madde sayısı hâlâ artıyor.'],
+['Öğretmenim, Can amca’dan sesli mesaj gelirse kaç saniye olmalı? Kural koyalım.',[
+ ['İçinden geldiği kadar. Saniyesini sen tut, kuralı koyma.','Zeynep: Peki. Kronometre hazır. Milisaniyeyi de alıyorum.'],
+ ['Tam altmış, bir fazla olursa geri yollarız.','Zeynep: İade fişini ben keserim.'],
+ ['Üç saat, ders yerine dinleriz.','Ali: Ninni gibi olur, ben hazırım.'],
+ ['Saniye yerine santim ölç.','Zeynep: Ses kaç santim? Cetvelim şaşırdı.']],
+ 'Not: Sesli mesajın boyu cetvelle ölçülemiyor. Zeynep denemeyi sürdürüyor.'],
+['Öğretmenim, Isparta listem yine bir sayfa uzadı. Gül reçelini kaçıncı sıraya yazayım?',[
+ ['Gönlünden kaçsa oraya. Liste senin, reçel kimseyi kırmaz.','Zeynep: Birinciye yazdım. Gül küstü, onu da birinci yaptım.'],
+ ['Sıfırıncı sıraya.','Zeynep: Sıfırıncı mı? Yeni bir sayfa açmam lazım. Açtım.'],
+ ['Listeyi yak, ezberden gez.','Zeynep: Yedeği var. Yedeğin de yedeği var.'],
+ ['Kurayla seçelim.','Mert: Ben çektim: “Top.” Kim yazdı bunu? Ben!']],
+ 'Not: Liste bugün itibarıyla dört sayfa. Gezi henüz sıfır dakika.'],
+['Öğretmenim, Dubai gecesi tatlısını beşe bölsek herkese kaç milimetre düşer?',[
+ ['Güzel kesir sorusu. Önce kâğıttan bir tatlı çizip bölelim.','Zeynep: Kâğıt tatlım eşit oldu. Ali yine de yalamak istiyor.'],
+ ['Altıya böl, ben de varım.','Zeynep: Hesap bozuldu! Baştan, iletkiyle!'],
+ ['Bölme, hepsini Ali’ye verelim.','Şeyma: Yani ben hiç mi yokum? HİÇ Mİ?'],
+ ['Göz kararı olur.','Zeynep: Göz kararı mı? O kararı ben imzalamam.']],
+ 'Ortadaki gerçek bir nesne ya da çizim, kesirleri somutlaştırır (somut işlemler dönemi).'],
+['Öğretmenim, merak ettiğiniz şeyleri listeledim. Birinci sayfa “her şey”. Doğru mu?',[
+ ['Neredeyse. Silgin ayrı bir maddeyi hak ediyor bence.','Zeynep: Silgim! Beni merak ettiniz! İkinci sayfayı açıyorum.'],
+ ['Eksik: “her şeyin her şeyi” de olacak.','Zeynep: Onu alt başlık yaptım, kırmızıyla.'],
+ ['O listeyi de merak ettim, ver bakayım.','Zeynep: Bunu da yazmam lazım. Liste kendini yutuyor!'],
+ ['Yanlış, hiçbir şeyi merak etmiyorum. Sahi mi?','Zeynep: “Sahi mi” dediniz. Madde bin bir.']],
+ 'Not: Listenin sonu henüz görülmedi. Cildi ayrıca yapılacak.'],
+['Öğretmenim, Pingui’leri saydım: sizde kaç tane olmalı ki çalışma planına uysun?',[
+ ['Plan soru sayar, Pingui saymaz. O keyif hanesine girsin.','Zeynep: “Keyif hanesi” açtım. Altına cetvelle çizgi çektim.'],
+ ['Soru başına bir tane.','Mert: Yüz soru çözelim! Hayatımda ilk kez istiyorum!'],
+ ['Sayma, say say biter.','Zeynep: Saymazsam kim sayacak? Kimse mi? Dehşet!'],
+ ['Plana “sınırsız” yaz.','Zeynep: Sınırsız diye bir rakam yok öğretmenim.']],
+ 'Not: Zeynep’in Pingui tablosu hazır. İçi boş, çizgileri kusursuz.']],
+ogrenci_4:[
+['Öğretmenim, rüyamda Dubai gecesi tatlısı gördüm. Ödev sayılır mı?',[
+ ['Güzel rüya. Ödev için de uyanıkken iki satır yazalım.','Ali: Rüyayı yazsam olur mu? İki satırı kaymaklı olacak.'],
+ ['Sayılır, rüyana on puan.','Ali: Bu akşam erkenden yatıp ödev yapacağım!'],
+ ['Bana da getirdin mi?','Ali: Rüyada bitmişti öğretmenim, özür dilerim.'],
+ ['Sayılmaz, rüyanda defter yoktu.','Ali: Vardı ama altına tabak koymuştum.']],
+ 'Not: Rüyadaki tatlı teslim edilemiyor. Defterdekiler geçerli.'],
+['Öğretmenim, Dubai gecesi tatlısı mı daha tatlı, teneffüs mü?',[
+ ['İkisi de güzel. Önce bu satırı bitirelim, teneffüs yakın.','Ali: Teneffüsü kaşıkla yiyemiyorum ama olsun.'],
+ ['Tatlı. Teneffüsü iptal edelim.','Mert: HAYIR! Öğretmenim oy kullanalım!'],
+ ['Teneffüste tatlı yenirse ikisi birden.','Ali: Bu, hayatımın en iyi dersi.'],
+ ['Bunu çok ciddi düşünmem lazım.','Ali: Ben de. Gözlerimi kapatıp düşünüyorum.']],
+ 'Not: Bilimsel karşılaştırma için iki tarafı da denemek gerekir. Sonra, teneffüste.'],
+['Öğretmenim, Can amca Eğirdir Gölü’ne giderse beni de götürür mü?',[
+ ['Onun adına söz veremem. Ama gölü haritada birlikte bulabiliriz.','Ali: Buldum! Yorulmadan gittim bile.'],
+ ['Götürür, mayonu şimdiden giy.','Ali: Pijamamın üstüne mi?'],
+ ['Sen uyursun, göl seni beklemez.','Ali: Göl bir yere gitmiyor ki öğretmenim.'],
+ ['Kürek çekersen belki.','Ali: O zaman ben haritada kalayım.']],
+ 'Not: Eğirdir Gölü Isparta’dadır. Ali’nin kayığı ise henüz defterde.'],
+['Öğretmenim, manifest’in şarkısını rüyamda duydum. Uyurken ders de dinlenir mi?',[
+ ['Uyku dinlenmek için; dersi uyanıkken, kısa kısa dinleyelim.','Ali: Peki. Uyanıklığımı kısa tutuyorum o zaman.'],
+ ['Dinlenir, yastığına kitap koy.','Ali: Koydum, sabah boynum tutuldu.'],
+ ['Manifestle, sabah her şeyi bil.','Ali: Sabah sadece kahvaltıyı biliyordum.'],
+ ['Rüyada şarkı yasak.','Ali: Rüyama söylerim, sesini kıssın.']],
+ 'Not: İyi uyku, gün içinde öğrenilenlerin yerleşmesine yardım eder; ders kaydı yapmaz.'],
+['Öğretmenim, Can amca öğle uykusu yarışmasına katılır mı? Rakibi benim.',[
+ ['Gelince sorarsın. O zamana kadar uyanık kalma antrenmanı yap.','Ali: Antrenman çok yorucu. Biraz uyuyayım da başlarım.'],
+ ['Katılır, yastığını şimdiden yolla.','Ali: Kargoya verirsem ben neyle uyuyacağım?'],
+ ['Şampiyon sensin, rakip aramaya gerek yok.','Ali: Madalyamı yastık yapabilir miyim?'],
+ ['Yarışma sessiz olacak, horlayan elenir.','Zeynep: Desibel ölçeri ben tutarım!']],
+ 'Not: Yarışma tarihi belli değil. Ali ısınma turuna şimdiden başladı.'],
+['Öğretmenim, Dubai gecesi tatlısının adında “gece” var. Uyuduktan sonra mı yenir?',[
+ ['Adı gece ama sen uyanıkken ye. Uyurken çatal tutulmaz.','Ali: Tutulur. Ben kalem tutarak uyuyorum.'],
+ ['Evet, rüyada servis ediliyor.','Ali: Hemen yatıyorum. Uyandırmayın, sipariş verdim.'],
+ ['Gündüz yersen adı kızar.','Ali: Perdeyi çekelim, gece sansın.'],
+ ['Onu Dubai’ye sor.','Ali: Dubai uyanık mı şimdi? Ayıp olmasın.']],
+ 'Not: Tatlılar saati okuyamaz. Ali’nin perde planı reddedildi.'],
+['Öğretmenim, rüyamda Pingui’lerin kralı oldum. Beni ödüllendirir misiniz?',[
+ ['Tebrikler majesteleri. Ödülünüz: tahtaya bir cümle yazmak.','Ali: Krallar kendisi yazmaz… Peki, bir kelime.'],
+ ['Sana bir buzdolabı tahtı verelim.','Ali: İçinde uyunur mu? Serin serin.'],
+ ['Krallık iptal, ders var.','Ali: Halkım çok üzülecek. Hepsi paketli.'],
+ ['Halkından bana da yolla.','Ali: Halkımı yediremem. …Bir tanesini düşünürüm.']],
+ 'Not: Krallık rüya sınırları içinde geçerlidir. Uyanınca görev defterdir.'],
+['Öğretmenim, “uyuyorum” diye manifestledim, hemen tuttu. manifest bu mu?',[
+ ['Tutması kolay olanı seçmişsin. Şimdi “bir satır okurum”u dene.','Ali: Manifestledim… Satır uzadı. Bu daha zor tutuyor.'],
+ ['Evet, sen bu işin profesörüsün.','Ali: Profesörlüğümü yatarak alabilir miyim?'],
+ ['Bir daha yap, hepimiz görelim.','Ali: Hııı… (Tuttu.)'],
+ ['Güneş’in şarkısıyla uyandıralım.','Ali: Uyandırmayın, ikinci kıtada rüya başlıyor.']],
+ 'Not: Uyku manifestsiz de gelir. Ödev ise manifestle gelmiyor.'],
+['Öğretmenim, Eğirdir Gölü uyuyor mu? Hiç kıpırdamadan yatıyormuş gibi.',[
+ ['Göl uyumaz; rüzgâr çıkınca kıpırdar. Sen de kıpırda bakalım.','Ali: Rüzgâr çıkınca haber verin, ben de çıkarım.'],
+ ['Uyuyor, sessiz ol.','Ali: Şşş! Herkes sussun, göl uyuyor. Ben nöbetçiyim.'],
+ ['Gölü uyandır, ders başladı!','Mert: GÖL! KALK! …Duymadı. Daha bağırayım mı?'],
+ ['Göle yastık götür.','Ali: Büyük yastık lazım. Benimkini vermem.']],
+ 'Göle “uyuyor” demek canlandırmacılıktır (animizm); Piaget’nin işlem öncesi döneminde görülür.'],
+['Öğretmenim, siz her şeyi merak ediyorsunuz. Uyurken ne gördüğümü de mi?',[
+ ['Ettim doğrusu. Ama önce uyanıkken ne gördüğünü söyle: tahtada?','Ali: Tahtada… bir bulut. Yok, o rüyadan kalma.'],
+ ['Hepsini anlat, dersi iptal ettim.','Zeynep: İPTAL Mİ? Planım bayıldı!'],
+ ['Biliyorum: yastık.','Ali: Nasıl bildiniz? Rüyamda da siz vardınız, soru soruyordunuz.'],
+ ['Merak etmiyorum, uyu.','Ali: Bu cümleyi yıllardır bekliyordum.']],
+ 'Not: Meraklı öğretmen rüyada da soru soruyormuş. Mesai dışı.']],
+ogrenci_5:[
+['Öğretmenim, sınıfa lavanta koysak sınav heyecanım Isparta’ya geri döner mi?',[
+ ['Kokusu hoş olabilir. Heyecan gelince birlikte nefes de alalım.','Şeyma: Lavantayı kokluyorum, heyecana el sallıyorum.'],
+ ['Döner, otobüs biletini alalım.','Şeyma: Gidiş dönüş olmasın lütfen.'],
+ ['Heyecan lavantayı çok sever, kalır.','Şeyma: Eyvah, evini bulmuş olur!'],
+ ['Sınıfı komple lavanta yapalım.','Zeynep: Sıraları nereye koyacağız?']],
+ 'Not: Isparta’nın lavanta tarlaları meşhurdur. Heyecan için küçük bir adım da iyi gelir.'],
+['Öğretmenim, Can amca sizin arkadaşınız. Ben de arkadaşınız olabilir miyim?',[
+ ['Ben senin öğretmeninim; seni dinlemek için her zaman buradayım.','Şeyma: Öğretmen olmanız daha iyi. Bir sürü şey anlatacağım.'],
+ ['Sıra numarası al, bekle.','Şeyma: Kaç numarayım? Ağlamayacağım.'],
+ ['Gül getirirsen olur.','Şeyma: Resmini çizsem sayılır mı?'],
+ ['Olmaz, kontenjan dolu.','Şeyma: Yedek listeye yazın bari.']],
+ 'Sıcak ama öğretmen olduğunu koruyan bir yakınlık, güven verir.'],
+['Öğretmenim, Güneş’in şarkısını açarsak dışarıda hava da açar mı?',[
+ ['Hava bizi dinlemez ama keyfimiz açabilir. Önce şu satır.','Şeyma: Keyfim parçalı bulutlu, birazdan açar.'],
+ ['Açar, sesi sonuna kadar.','Ali: Uyandım! Sabah mı oldu?'],
+ ['Yağmur yağarsa suç Güneş’in.','Şeyma: Güneş’e küstüm o zaman. İki dakika.'],
+ ['Hava durumuna soralım.','Mert: Ben camdan bakıp sunarım!']],
+ 'Not: Güneş iki türlü: biri söyler, biri ısıtır. İkisi de ödev yapmaz.'],
+['Öğretmenim, siz her şeyi merak ediyorsunuz. Benim resmimi de merak ettiniz mi?',[
+ ['Ettim. Bana anlatır mısın, en çok neresiyle uğraştın?','Şeyma: Hepsini anlatacağım. Oturun, uzun sürecek.'],
+ ['Merak ettim: Kedi neden mor? Neden uçuyor? Neden?','Şeyma: O kedi değil öğretmenim, annem.'],
+ ['Merak listemde sıra dolu.','Şeyma: Ben de merak listenizi merak ettim.'],
+ ['Sonucu bana yazılı bildir.','Şeyma: Resimle bildirsem olur mu?']],
+ 'Meraklı ve açık uçlu bir soru, çocuğa dinlendiğini hissettirir.'],
+['Öğretmenim, Can amca’ya karşılama şiiri yazdım ama ağlamadan okuyamıyorum!',[
+ ['Ağlamak serbest, mendil benden. İstersen resmini de ekle.','Şeyma: Resimde de ağlıyorum. Mendil çizmeyi unutmuşum!'],
+ ['Ağlama, gülerek oku.','Şeyma: Güldüm… Gülerken de ağladım. Daha beter oldu!'],
+ ['Şiiri Mert okusun.','Mert: “Ey Can amca, kaleye gel…” Bu benim şiirim oldu!'],
+ ['Kısalt: “Merhaba.”','Şeyma: O kadar duygumu tek kelimeye mi? TEK mi?']],
+ 'Not: Şiir on iki kıta. Kâğıt ıslandığı için sekizi okunuyor.'],
+['Öğretmenim, Can amca’nın size sesli mesajı varmış! Ya bana yoksa? Hiç mi yok?',[
+ ['O ödül benim kartımdan. Sana da buradan canlı “günaydın” var.','Şeyma: Canlı mı? Sesli mesajdan iyiymiş! Bir daha söyleyin.'],
+ ['Yok, hiç yok, asla yok.','Şeyma: Üç kere yok! Duydunuz mu sınıf? ÜÇ!'],
+ ['Benimkini sana dinletirim, her gün.','Şeyma: Her gün mü? Ya teneffüste? Ya hafta sonu?'],
+ ['Ali’ye de yok, üzülme.','Ali: Ne yok? Ben bir şey mi kaçırdım?']],
+ 'Not: Şeyma’nın dramı birinci perdede. Arada mendil dağıtılacak.'],
+['Öğretmenim, Dubai gecesi tatlısını bensiz yerseniz ben ne olurum? Düşünün!',[
+ ['Yine en sevdiğim soru soran olursun. Peçeteni de unutmam.','Şeyma: Peçete mi? Yalnız peçete mi? …Peki, desenli olsun.'],
+ ['Bir şey olmazsın, biz tok oluruz.','Şeyma: Günlüğüme yazıyorum: “Kara Salı.”'],
+ ['O an seni düşünerek yerim.','Şeyma: Düşünmek doyurmuyor ki öğretmenim!'],
+ ['Gözünü kapat, görmezsin.','Şeyma: Kapattım. Çiğneme sesi geliyor! Daha kötü!']],
+ 'Not: Tatlı ortada yok, gözyaşı hazır. Şeyma önden gidiyor.'],
+['Öğretmenim, manifest mi Güneş mi? Birini seçersem öbürü küser mi? Uyuyamam!',[
+ ['İkisini de dinleyebilirsin. Müzikte küslük defteri tutulmuyor.','Şeyma: Ben bir tane açmıştım… Kapatıyorum, mor kalemle.'],
+ ['Küser, hem de çok.','Şeyma: Telafi mektubu yazacağım. İki zarf, gözyaşlı.'],
+ ['Kura çek, suç kuranın olsun.','Zeynep: Kurayı katlamak da mı bende? Cetvelle mi?'],
+ ['Hiçbirini seçme, sinek sesi dinle.','Ali: Vızvız albüm mü çıkarmış? Haberim yoktu!']],
+ 'Not: Dinlemek seçim sınavı değildir. İki şık da işaretlenebilir.'],
+['Öğretmenim, Isparta’ya güller bensiz açarsa bana haber verirler mi?',[
+ ['Gül telefon etmez. Ama resmini çizip buraya asabilirsin.','Şeyma: Çizdiğim gül solarsa? Silgiyle mi sularım?'],
+ ['Her gül tek tek arayacak.','Şeyma: Telefonum yok! Güller boşuna çalacak!'],
+ ['Haber vermezler, çok meşguller.','Şeyma: Meşgul gül… Ben de onları aramayacağım o zaman.'],
+ ['Elif’in silgisine sor, akrabaymış.','Elif: Neden akraba? Kim söyledi? Ben mi?']],
+ 'Not: Isparta gülleriyle meşhurdur. Haber servisleri ise yoktur.'],
+['Öğretmenim, neye üzüldüğümü merak etmediniz. Merak etmediğinizi merak ettim!',[
+ ['Şimdi ettim, hem de çok. Anlat: küçük mü büyük mü üzüntü?','Şeyma: Orta boy. Kalemimin ucu kırıldı. Ama mor olanın!'],
+ ['Ettim ama sıraya koydum, numara on yedi.','Şeyma: On yedi mi? Sırada üzüntüm büyür!'],
+ ['Merak etmemeyi deniyorum.','Elif: Neden? Nasıl gidiyor? Başarabildiniz mi?'],
+ ['Üzülme, merak da etmem.','Şeyma: Bu iki kat üzücü oldu öğretmenim.']],
+ 'Önce sorup dinlemek, “küçük” görünen derdi de ciddiye aldığını gösterir.']]
+};
+/* ================= Sınıftakiler: Buse Öğretmen ve öğrenciler ================= */
+/* Oda göründükten sonra sinif3d/people.glb yüklenir; dosya yoksa sınıf aynen çalışır.
+   E: room.js'ten gelen ortak şeyler. */
+function People(E){
+const{T,scene,camera,me,reduce}=E;
+const IDS=['buse','ogrenci_1','ogrenci_2','ogrenci_3','ogrenci_4','ogrenci_5'];
+const nameOf=id=>id==='buse'?'Buse Öğretmen':PUPILS[id].name;
+const list=[],by={};let timer=0,ticks=0,lastTick=0,clock=0,talk=null,turnId=null,lastFocus=null;
+const v=new T.Vector3(),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const head=$('labels');
+
+/* ---------- people.json: farklı yazımlara dayanıklı ---------- */
+const vec=p=>{if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))return new T.Vector3(p[0],p[1],p[2]);return p&&[p.x,p.y,p.z].every(Number.isFinite)?new T.Vector3(p.x,p.y,p.z):null};
+function entry(J,id){if(!J)return{};const src=J.people||J.nodes||J.characters||J;
+ const e=Array.isArray(src)?src.find(x=>x&&(x.node===id||x.id===id||x.name===id)):src[id];
+ const out=Object.assign({},e||{});const pick=(o)=>o&&(Array.isArray(o)?o.find(x=>x&&(x.name===id||x.node===id||x.id===id)):o[id]);
+ if(!out.collider)out.collider=pick(J.colliders);if(!out.head)out.head=pick(J.heads||J.head_centres||J.head_centers);if(!out.bubble)out.bubble=pick(J.anchors||J.bubbles||J.bubble_anchors);return out}
+
+/* ---------- Yükleme ---------- */
+function load(){
+ const json=fetch('sinif3d/people.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ new T.GLTFLoader().load('sinif3d/people.glb',g=>json.then(J=>{if(E.dead())return;try{setup(g,J)}catch(e){console.warn('sinif: kişiler yüklenemedi',e)}}),undefined,()=>console.warn('sinif: people.glb yok'))}
+function setup(gltf,J){
+ const root=gltf.scene;scene.add(root);root.updateMatrixWorld(true);
+ const done=new Map();
+ root.traverse(o=>{if(!o.isMesh)return;const conv=m=>{let n=done.get(m);if(n)return n;
+   if(m.isMeshBasicMaterial)n=m;else{n=new T.MeshBasicMaterial({color:m.color,map:m.map,vertexColors:m.vertexColors,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.side});m.dispose()}
+   n.color.multiply(E.grade);done.set(m,n);return n};
+  o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material);o.frustumCulled=false});
+ for(const id of IDS){const node=root.getObjectByName(id);if(!node)continue;const j=entry(J,id);
+  const hn=node.getObjectByName(id+'_head');
+  const hbox=new T.Box3().setFromObject(hn||node),box=new T.Box3().setFromObject(node);
+  const hc=vec(j.head||j.head_center||j.headCenter||j.headCentre)||hbox.getCenter(new T.Vector3());
+  if(!hn&&!j.head)hc.y=box.max.y-.13;
+  /* baktığı yön: dosyada varsa o; yoksa öğretmen sınıfa (+z), öğrenci tahtaya (−z) */
+  let yaw=id==='buse'?0:Math.PI;const f=j.facing||j.forward||j.dir,dir=Array.isArray(f)?f:f&&f.dir;
+  if(Array.isArray(dir)&&dir.length>1)yaw=Math.atan2(dir[0],dir[dir.length-1]);else if(f&&Number.isFinite(f.yaw))yaw=f.yaw;else if(Number.isFinite(j.yaw))yaw=j.yaw;
+  const P={id,name:nameOf(id),node,head:hn,hc,headY:hc.y,r:clamp(hn?Math.max(hbox.max.x-hbox.min.x,hbox.max.y-hbox.min.y)/2:.13,.09,.2),
+   yaw,turn:0,morph:[],sy:node.scale.y,phase:list.length*1.7,blinkAt:1+Math.random()*4,rest:null,
+   max:Math.min(35*Math.PI/180,j.maxHeadTurn>0?j.maxHeadTurn:9),
+   anchor:vec(j.bubbleAnchor||j.bubble||j.bubble_anchor||j.anchor),collider:E.rect(j.collider&&(j.collider.rect||j.collider)||j.rect)};
+  if(hn){const up=new T.Vector3(0,1,0).applyQuaternion(hn.parent.getWorldQuaternion(new T.Quaternion()).invert()).normalize();P.rest={q:hn.quaternion.clone(),up}}
+  node.traverse(o=>{if(o.isMesh){o.userData.objKey='p:'+id;E.targets.push(o);const d=o.morphTargetDictionary;if(d&&(d.blink!=null||d.talk!=null))P.morph.push(o)}});
+  own(P);for(const x of P.meshes)E.targets.includes(x)||E.targets.push(x);
+  if(id==='buse'){P.collider=null;const a=node.getObjectByName('buse_arm_r');P.arm=a&&{o:a,q:a.quaternion.clone()};
+    const sw=(o,d)=>o&&o.maxSwingRad>0?o.maxSwingRad:d;P.legSwing=sw(j.legNodes,.35);P.armSwing=sw(j.armNode,.35);P.legs=['buse_leg_l','buse_leg_r'].map(n=>{const o=node.getObjectByName(n);return o&&{o,q:o.quaternion.clone()}}).filter(Boolean)}
+  else{P.up=node.getObjectByName(id+'_arm_up');P.rest_=node.getObjectByName(id+'_arm_rest');raise(P,false)}
+  if(!P.collider&&id!=='buse'){const c=box.getCenter(new T.Vector3()),h=.22;P.collider={minX:c.x-h,maxX:c.x+h,minZ:c.z-h,maxZ:c.z+h}}
+  list.push(P);by[id]=P}
+ if(!list.length)return;
+ E.block(list.filter(p=>p.collider).map(p=>p.collider));
+ /* düğmeler: yakındayken "… ile konuş", sırası gelende "…" işareti; klavye listesi */
+ for(const P of list){const label=P.id==='buse'?'Buse Öğretmen':P.name+' ile konuş';
+  const b=el('button','lab who',null,{type:'button',tabindex:'-1','data-p':P.id});b.appendChild(el('span','',label));b.hidden=true;b.onclick=()=>open(P.id);head.appendChild(b);P.btn=b;
+  const k=el('button','',label,{type:'button','data-p':P.id});k.onclick=()=>open(P.id);$('keys').appendChild(k);P.key=k}
+ const pupils=list.filter(p=>p.id!=='buse');
+ if(pupils.length){turnId=pupils[ostate().turn%pupils.length].id;
+  const m=el('button','mark',null,{type:'button','aria-label':by[turnId].name+' bir şey söylemek istiyor'});m.appendChild(el('span','','…'));m.hidden=true;m.onclick=()=>open(turnId);head.appendChild(m);mark=m}
+ $('qtoggle').hidden=false;label();later(4000+Math.random()*2000);E.invalidate()}
+let mark=null;
+
+/* Buse'nin kendisi: gözünden bakarken gizli, kuşbakışında ziyaretçinin yerinde durur ve yürür */
+const axis=new T.Vector3(1,0,0),lq=new T.Quaternion();
+/* kendi malzemesi: tek tek saydamlaşabilsin */
+function own(P){const map=new Map(),one=m=>{let n=map.get(m);if(!n){n=m.clone();n.userData={op:m.opacity,tp:m.transparent};map.set(m,n)}return n};P.meshes=[];P.node.traverse(o=>{if(!o.isMesh)return;o.material=Array.isArray(o.material)?o.material.map(one):one(o.material);P.meshes.push(o)});P.mats=[...map.values()];P.o=1}
+function opacity(P,o){if(o===P.o)return;P.o=o;for(const m of P.mats){const tp=o<1||m.userData.tp;if(m.transparent!==tp){m.transparent=tp;m.needsUpdate=true}m.opacity=m.userData.op*o}P.node.visible=o>.03;for(const x of P.meshes)x.userData.faded=o<.5}
+function avatar(ph,stride,lean){const P=by.buse;if(!P)return;
+ P.node.position.set(me.x,E.floor()+(reduce?0:Math.abs(Math.sin(ph))*.028*stride),me.z);P.node.rotation.set(.04*stride*(reduce?0:1),me.face,lean||0,'YXZ');
+ P.legs.forEach((l,i)=>l.o.quaternion.copy(l.q).multiply(lq.setFromAxisAngle(axis,(i?-1:1)*Math.sin(ph)*P.legSwing*stride)));
+ if(P.arm)P.arm.o.quaternion.copy(P.arm.q).multiply(lq.setFromAxisAngle(axis,Math.sin(ph)*P.armSwing*stride));/* sağ kol sol bacakla birlikte */
+ P.hc.set(me.x,E.floor()+P.headY,me.z)}
+/* occ: kamera, Buse'nin noktaları; araya giren öğrenci saydamlaşır. me_: Buse'nin görünürlüğü */
+const seg=new T.Vector3(),rel=new T.Vector3();
+function between(c,t,p){seg.set(t[0]-c.x,t[1]-c.y,t[2]-c.z);rel.copy(p).sub(c);const l2=seg.lengthSq()||1,k=rel.dot(seg)/l2;if(k<0||k>.93)return 9;return rel.addScaledVector(seg,-k).length()}
+function fade(occ,me_){if(by.buse)opacity(by.buse,me_);
+ for(const P of list){if(P.id==='buse')continue;let o=1;
+  if(occ){const c=occ.cam,dc=Math.hypot(c.x-P.hc.x,c.z-P.hc.z);let d=9;for(const t of occ.pts)for(const dy of[0,-.22,-.44])d=Math.min(d,between(c,t,v.copy(P.hc).setY(P.hc.y+dy)));
+   o=clamp((d-.2)/.22,.16,1);if(c.distanceTo(P.hc)<.95)o=Math.min(o,clamp((c.distanceTo(P.hc)-.6)/.35,0,1));if(occ.intro&&dc<1.3)o=Math.min(o,clamp((dc-.9)/.4,0,1))}
+  opacity(P,Math.round(o*25)/25)}}
+function raise(P,on){if(P.up)P.up.visible=on;if(P.rest_)P.rest_.visible=!on}
+
+/* ---------- Canlılık: en çok saniyede 20 kare, yalnız kişiler görünürken ---------- */
+const onScreen=(p,pad)=>{const s=E.project(p);return s.front&&s.x>-pad&&s.x<innerWidth+pad&&s.y>-pad&&s.y<innerHeight+pad};
+const inView=()=>list.some(P=>P.node.visible&&onScreen(P.hc,80));
+function wake(){if(timer||reduce||document.hidden||E.dead()||!list.length||!inView())return;timer=setTimeout(tick,50)}
+function tick(){timer=0;if(document.hidden||E.dead()||E.lost())return;
+ const now=performance.now(),dt=Math.min(.12,lastTick?(now-lastTick)/1000:.05);lastTick=now;clock+=dt;ticks++;
+ for(const P of list){
+  P.node.scale.y=P.sy*(1+.004*Math.sin(clock*1.7+P.phase));
+  let blink=0;if(clock>=P.blinkAt){blink=1;if(clock>P.blinkAt+.14)P.blinkAt=clock+2.5+Math.random()*4}
+  const speaking=talk&&talk.P===P,say=speaking?Math.abs(Math.sin(clock*9))*(.55+.45*Math.sin(clock*3.1)):0;
+  for(const m of P.morph){const d=m.morphTargetDictionary;if(d.blink!=null)m.morphTargetInfluences[d.blink]=blink;if(d.talk!=null)m.morphTargetInfluences[d.talk]=Math.max(0,say)}
+  if(P.rest&&P.id!=='buse'){const dx=me.x-P.hc.x,dz=me.z-P.hc.z,max=P.max;
+   const want=speaking||Math.hypot(dx,dz)<3?clamp(wrapA(Math.atan2(dx,dz)-P.yaw),-max,max):0;
+   P.turn+=(want-P.turn)*Math.min(1,dt*4);
+   P.head.quaternion.setFromAxisAngle(P.rest.up,P.turn).multiply(P.rest.q)}}
+ E.invalidate()}
+function sleep(){clearTimeout(timer);timer=0;lastTick=0}
+
+/* ---------- Konuşma balonu ---------- */
+const bub=$('bubble'),bName=$('bName'),bText=$('bText'),bMore=$('bMore'),bBye=$('bBye'),bGo=$('bGo');
+function say(){const P=talk.P;document.querySelector('.bRow').hidden=false;
+ if(P.id==='buse'){const n=daysLeft();bName.textContent='Buse Öğretmen';$('bDays').textContent=n>0?`Sınava ${n} gün kaldı.`:n===0?'Sınav bugün. Kolay gelsin!':'8 Mayıs sınavı geride kaldı.';$('bDays').hidden=false;bText.textContent=nextBuse();bGo.hidden=true}
+ else{const t=nextTip(P.id);bName.textContent=P.name;$('bDays').hidden=true;bText.textContent=t.text;bGo.hidden=!t.go;if(t.go){bGo.textContent=t.go[0];bGo.href=t.go[1]}}}
+function open(id){const P=by[id];if(!P)return;E.closePanel();E.stop();
+ if(!talk)lastFocus=document.activeElement;close(true);
+ if(pending&&pending.P===P){openQuestion();return}
+ talk={P};
+ if(id===turnId&&mark){const st=ostate();st.turn++;osave(st);mark.remove();mark=null;turnId=null}
+ bub.hidden=false;bub.style.maxHeight='';document.body.classList.add('talk');say();lookAt(P);place();bMore.focus({preventScroll:true});E.invalidate()}
+
+/* ---------- Parmak kaldıran öğrenci ve Buse'nin dört cevabı ---------- */
+const rep=$('reply'),rTitle=$('rTitle'),rBody=$('rBody'),QKEY='ags_sorular';
+let pending=null,qTimer=0,handBtn=null,lastAsker='';
+const qstate=()=>{const s=get(QKEY,null),o=s&&typeof s==='object'&&!Array.isArray(s)?s:{};if(!Array.isArray(o.seen))o.seen=[];const d=ymd(new Date());if(o.day!==d){o.day=d;o.n=0}o.n=o.n|0;o.off=!!o.off;return o};
+const qsave=o=>{try{localStorage.setItem(QKEY,JSON.stringify(o))}catch(e){}};
+let wait=0;const later=ms=>{clearTimeout(qTimer);wait=ms;qTimer=setTimeout(ask,ms)};
+/* sıradaki soru: 40'ı da sorulmadan hiçbiri yinelenmez; aynı öğrenci üst üste gelmez */
+/* her iki sorudan biri özel (ikili içinde yeri rastgele); iki liste ayrı ayrı biter */
+const textOf=q=>(q.ozel?SORULAR_OZEL:SORULAR)[q.id][q.i];
+function nextQuestion(){const st=qstate(),ids=list.filter(p=>p.id!=='buse'&&SORULAR[p.id]).map(p=>p.id);
+ if(!(st.c>=0))st.c=0;if(st.c%2===0||!(st.slot===0||st.slot===1)){st.slot=Math.floor(Math.random()*2);qsave(st)}
+ const ozel=st.c%2===st.slot,src=ozel?SORULAR_OZEL:SORULAR;
+ const all=ids.flatMap(id=>(src[id]||[]).map((q,i)=>({id,i,ozel,k:(ozel?'o:':'')+id+':'+i})));let pool=all.filter(x=>!st.seen.includes(x.k));
+ if(!pool.length){st.seen=st.seen.filter(k=>k.startsWith('o:')!==ozel);qsave(st);pool=all}const other=pool.filter(x=>x.id!==lastAsker);if(other.length)pool=other;
+ return pool[Math.floor(Math.random()*pool.length)]}
+function ask(){clearTimeout(qTimer);if(E.dead()||pending||qstate().off)return;
+ if(document.hidden||E.panel()||talk){later(4000);return}
+ const q=nextQuestion();if(!q)return;const P=by[q.id];lastAsker=q.id;pending={P,q};raise(P,true);
+ handBtn=el('button','hand',null,{type:'button','data-p':P.id,'aria-label':P.name+' parmak kaldırdı: Öğretmenim!'});handBtn.appendChild(el('span','','Öğretmenim!'));handBtn.hidden=true;handBtn.onclick=()=>open(P.id);head.appendChild(handBtn);
+ if(P.key)P.key.textContent=P.name+' parmak kaldırdı';$('sr').textContent=P.name+' parmak kaldırdı.';
+ if(mark)mark.hidden=true;
+ /* yanıtsız kalırsa bir süre sonra elini indirir; ceza yok */
+ qTimer=setTimeout(function drop(){if(talk&&talk.P===P){qTimer=setTimeout(drop,10000);return}lower();later(25000+Math.random()*15000)},60000);
+ E.invalidate()}
+function lower(){if(!pending)return;const P=pending.P;raise(P,false);if(handBtn)handBtn.remove();handBtn=null;pending=null;if(P.key)P.key.textContent=P.name+' ile konuş';E.invalidate()}
+function openQuestion(){const{P,q}=pending,Q=textOf(q);talk={P,q:true};
+ bub.hidden=false;bub.style.maxHeight='';bName.textContent=P.name;$('bDays').hidden=true;bText.textContent=Q[0];document.querySelector('.bRow').hidden=true;bGo.hidden=true;
+ rep.hidden=false;document.body.classList.add('talk','asking');rTitle.textContent='Buse Öğretmen, sen ne dersin?';rBody.textContent='';rBody.className='opts';
+ const order=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ for(const k of order){const b=el('button','ans',Q[1][k][0],{type:'button','data-k':k});b.onclick=()=>answer(k);rBody.appendChild(b)}
+ if(!E.bird())lookAt(P,true);else room_();place();rBody.firstChild.focus({preventScroll:true});E.invalidate()}
+function answer(k){const{P,q}=pending,Q=textOf(q),st=qstate();st.seen.push(q.k);st.n++;st.c=(st.c|0)+1;qsave(st);
+ const note=Q[2].startsWith('Not: ');/* tepki bir sınıf arkadaşındansa balon onun başına geçer */
+ const m=/^(Elif|Mert|Zeynep|Ali|Şeyma): (.*)$/.exec(Q[1][k][1]),who=m&&list.find(x=>x.name===m[1])||P;bName.textContent=m?m[1]:P.name;bText.textContent=m?m[2]:Q[1][k][1];rTitle.textContent=note?'Not':'Öğretmence';rBody.textContent='';rBody.className='';
+ rBody.appendChild(el('p','',note?Q[2].slice(5):Q[2]));rBody.appendChild(el('p','mut',`Bugün ${st.n} öğrenciyi sakinleştirdin.`));
+ const b=el('button','ok','Tamam',{type:'button'});b.onclick=()=>close();rBody.appendChild(b);
+ lower();talk={P:who,q:true};later(25000+Math.random()*15000);place();b.focus({preventScroll:true});E.invalidate()}
+function toggle(){const st=qstate();st.off=!st.off;qsave(st);if(st.off){clearTimeout(qTimer);if(talk&&talk.q)close();lower()}else later(3000);label()}
+function label(){const off=qstate().off,b=$('qtoggle');b.textContent=off?'Sorular kapalı':'Sorular açık';b.setAttribute('aria-pressed',String(!off))}
+$('qtoggle').onclick=toggle;
+function close(keep){if(!talk)return;for(const m of talk.P.morph){const d=m.morphTargetDictionary;if(d.talk!=null)m.morphTargetInfluences[d.talk]=0}
+ talk=null;bub.hidden=true;rep.hidden=true;document.body.classList.remove('talk','asking');unsplit();E.shift(0);
+ if(keep===true){E.invalidate();return}
+ if(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}else if(document.activeElement)document.activeElement.blur();E.invalidate()}
+bBye.onclick=()=>close();$('rClose').onclick=()=>close();bMore.onclick=()=>{say();place();E.invalidate()};
+/* konuşan ekranda rahat görünmüyorsa ona dön */
+function lookAt(P,ask){if(E.bird()||(P.id==='buse'))return;const s=E.project(P.hc),W=innerWidth,H=innerHeight;
+ if(!ask&&s.front&&s.x>W*.12&&s.x<W*.88&&s.y>H*.16&&s.y<H*.72)return;
+ if(E.view()==='follow'){E.face(P);return}
+ const dx=P.hc.x-me.x,dz=P.hc.z-me.z,d=Math.hypot(dx,dz);
+ /* soruda alttaki cevap paneline yer açılsın: baş ekranın ortasından yukarıda dursun */
+ const off=ask?(W>H?.16:.05)*camera.fov*Math.PI/180:d<1.6?.14:.04;
+ E.turnTo(Math.atan2(-dx,-dz),clamp(Math.atan2(P.hc.y-E.eye(),d)-off,-.75,.6))}
+/* balon yüzü hiç örtmez: üstüne, altına, yanına; olmazsa ekranın kenarına */
+function faceRect(P){if(!P.node.visible)return null;const s=E.project(P.hc);if(!s.front)return null;
+ const d=Math.max(.2,camera.position.distanceTo(P.hc)),r=P.r*1.15/d/Math.tan(camera.fov*Math.PI/360)*innerHeight/2;
+ return{x:s.x,y:s.y,l:s.x-r,r:s.x+r,t:s.y-r,b:s.y+r}}
+/* takipte Buse'nin ekranda kapladığı gövde */
+function body(){const P=by.buse;if(!P||!P.node.visible||E.view()!=='follow')return null;const a=faceRect(P),f=E.project(v.set(me.x,E.floor()+.05,me.z));if(!a||!f.front)return null;
+ const half=(a.r-a.l)*.62;return{l:a.x-half,r:a.x+half,t:a.t,b:Math.max(f.y,a.b),x:a.x,y:a.y}}
+const pills=()=>['back','view','qtoggle','joy','help'].map(i=>$(i)).filter(e=>!e.hidden).map(e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom}});
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* at: yanında duracağı yüz; avoid: örtmemesi gereken yerler */
+function fit(box,at,avoid,dockFirst,beside){box.style.maxHeight='';const W=innerWidth,H=innerHeight;let w=box.offsetWidth,h=box.offsetHeight;
+ const X=x=>cl(x,8,W-w-8),Y=y=>cl(y,8,H-h-8),bad=(x,y,l)=>l.some(f=>f&&x<f.r&&x+w>f.l&&y<f.b&&y+h>f.t),ok=([x,y],l)=>x>=8&&x+w<=W-8&&y>=8&&y+h<=H-8&&!bad(x,y,l);
+ const by=at?[[X(at.x-w/2),at.t-h-12],[X(at.x-w/2),at.b+12],[at.r+12,Y(at.y-h/2)],[at.l-12-w,Y(at.y-h/2)]]:[],dock=[[X((W-w)/2),H-h-10],[X((W-w)/2),64],[W-w-8,Y(120)],[8,Y(120)],[W-w-8,H-h-10],[8,H-h-10]];
+ /* beside: başının hizasında, gövdenin solunda ya da sağında */
+ const side=beside&&at?[[at.l-14-w,Y(at.y-60)],[at.r+14,Y(at.y-60)],[at.l-14-w,Y(H-h-10)],[at.r+14,Y(H-h-10)]]:[];
+ const c=dockFirst?dock:side.concat(by,dock),all=avoid.concat(pills());let p=c.find(q=>ok(q,all));
+ if(!p){/* dar yer: en geniş boşluğa sığdır, içi kayar */
+  const faces=avoid.filter(Boolean),top=faces.length?Math.min(...faces.map(f=>f.t)):H/2,bot=faces.length?Math.max(...faces.map(f=>f.b)):H/2,below=H-bot-16,above=top-16;
+  box.style.maxHeight=Math.max(120,below,above)+'px';h=box.offsetHeight;p=[X((W-w)/2),below>=above?H-h-8:8]}
+ box.style.transform=`translate(${Math.round(p[0])}px,${Math.round(p[1])}px)`;return{l:p[0],t:p[1],r:p[0]+w,b:p[1]+h}}
+/* kısa (yatay telefon) ekranda takipte sabit düzen: cevaplar sağda, soru sol üstte, Buse ile soran sol yarıda */
+function unsplit(){document.body.classList.remove('split');E.split(null)}
+function fixed(){const W=innerWidth,H=innerHeight;document.body.classList.add('split');rep.classList.remove('wide');
+ rep.style.maxHeight=H-72+'px';rep.style.transform=`translate(${W-rep.offsetWidth-8}px,64px)`;bub.style.maxHeight=Math.round(H*.45)+'px';bub.style.transform='translate(8px,62px)';
+ if(E.splitY()==null)E.split(0);
+ const dy=E.splitY(),tops=[faceRect(talk.P),by.buse&&faceRect(by.buse)].filter(Boolean).map(r=>r.t-dy);
+ if(tops.length)E.split(clamp(62+bub.offsetHeight+10-Math.min(...tops),0,H*.3))}
+function place(){if(!talk)return;if(talk.q&&E.view()==='follow'&&innerHeight<480){fixed();return}unsplit();const f=faceRect(talk.P);
+ if(!talk.q){fit(bub,f,[f]);return}
+ const view=E.view();rep.classList.toggle('wide',innerWidth>=560&&view==='eye');
+ /* kuşbakışında ve geniş ekranda takipte cevap balonu Buse'nin başının yanında; dar ekranda altta */
+ /* dar ekranda alttaki panel yalnız yüzlerden kaçar, eteğin üstüne gelebilir */
+ const narrow=view==='follow'&&innerWidth<700,me_=view==='follow'&&!narrow?body():view!=='eye'&&by.buse?faceRect(by.buse):null;
+ const r=fit(rep,me_,[f,me_],view==='eye'||narrow,view==='follow');fit(bub,f,[f,me_,r])}
+/* kuşbakışında cevap balonu Buse'nin başının üstüne sığsın diye görüntü biraz aşağı kayar */
+function room_(){if(!talk||!talk.q||!E.bird()||!by.buse){return}E.shift(0);rep.classList.remove('wide');rep.style.maxHeight='';
+ const m=faceRect(by.buse),p=faceRect(talk.P);if(!m)return;const need=rep.offsetHeight+(innerWidth<700?150:40)-m.t,room=p?innerHeight-24-p.b:0;
+ if(need>0&&need<=room)E.shift(need)}
+
+/* her çizimden sonra: düğmeleri ve balonu yerine koy */
+function after(labelsOn,busy){const bird=E.bird();
+ let near=null,bd=2.1;const fx=Math.sin(me.face),fz=Math.cos(me.face);
+ for(const P of list){if(P.id==='buse')continue;const dx=P.hc.x-me.x,dz=P.hc.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.7){bd=d;near=P}}
+ const spot=(b,p,dy,edge)=>{const s=E.project(p);if(!edge&&(!s.front||s.x<0||s.x>innerWidth||s.y<0||s.y>innerHeight))return false;b.hidden=false;const w=b.offsetWidth;
+  let x=s.x,y=s.y+dy;if(edge&&!s.front){x=s.x<innerWidth/2?innerWidth:0;y=innerHeight/2}
+  /* gövdenin üstüne gelirse yanına kayar */
+  const m=body(),ly=cl(y,edge?116:60,innerHeight-(edge?180:124));if(m&&x+w/2>m.l&&x-w/2<m.r&&ly+44>m.t&&ly<m.b){const right=x>=m.x;x=right?m.r+w/2+4:m.l-w/2-4;if(x+w/2>innerWidth-4)x=m.l-w/2-4;else if(x-w/2<4)x=m.r+w/2+4}
+  b.style.transform=`translate(${Math.round(cl(x-w/2,4,innerWidth-w-4))}px,${Math.round(cl(y,edge?116:60,innerHeight-(edge?180:124)))}px)`;return true};
+ for(const P of list){let show=!busy&&!talk&&(labelsOn||P===near)&&!(pending&&pending.P===P);
+  if(P.id==='buse'&&E.view()==='eye'){/* gözünden bakarken Buse görünmez: yardım açıkken altta sabit düğme */
+   show=!busy&&!talk&&labelsOn;if(show){P.btn.hidden=false;P.btn.style.transform=`translate(${Math.round((innerWidth-P.btn.offsetWidth)/2)}px,${innerHeight-112}px)`}else P.btn.hidden=true;continue}
+  if(!show||!spot(P.btn,v.copy(P.hc).setY(P.hc.y-P.r-.1),0))P.btn.hidden=true}
+ if(pending&&handBtn){const P=pending.P;if(busy||talk)handBtn.hidden=true;else spot(handBtn,P.anchor||v.copy(P.hc).setY(P.hc.y+P.r+.1),-44,true)}
+ if(mark){const P=by[turnId];const at=P.anchor||v.copy(P.hc).setY(P.hc.y+P.r+.08);if(busy||talk||pending||!spot(mark,at,-44))mark.hidden=true}
+ /* "Öğretmenim!" balonunun üstüne başka düğme binmesin */
+ if(handBtn&&!handBtn.hidden){const h=handBtn.getBoundingClientRect();for(const P of list){if(P.btn.hidden)continue;const r=P.btn.getBoundingClientRect();if(r.left<h.right&&r.right>h.left&&r.top<h.bottom&&r.bottom>h.top)P.btn.hidden=true}}
+ place();wake();
+ return near}
+return{load,after,open,close,sleep,avatar,fade,ask,has:id=>!!by[id],
+ get talking(){return talk?talk.P.id:null},
+ debug:()=>({loaded:list.length,wait,pending:pending?{id:pending.P.id,k:pending.q.k}:null,arms:list.filter(P=>P.up).map(P=>[P.id,P.up.visible,P.rest_&&P.rest_.visible]),avatar:by.buse?{visible:by.buse.node.visible,opacity:by.buse.o,arm:by.buse.arm?by.buse.arm.o.quaternion.x:null,pos:by.buse.node.position.toArray(),face:by.buse.node.rotation.y,legs:by.buse.legs.map(l=>l.o.quaternion.x)}:null,running:!!timer,ticks,turn:turnId,talking:talk?talk.P.id:null,
+  list:list.map(P=>({id:P.id,o:P.o,vis:P.node.visible,head:P.hc.toArray(),r:P.r,turn:P.turn,yaw:P.yaw,collider:P.collider,morph:P.morph.map(m=>Object.fromEntries(Object.entries(m.morphTargetDictionary).map(([k,i])=>[k,m.morphTargetInfluences[i]])))[0]||null,
+   face:(()=>{E.aim();return faceRect(P)})()}))})}
+}
 /* ================= Gezilebilen sınıf (sinif.html) ================= */
-/* Bu sayfa hiçbir şey kaydetmez ve dışarıya hiçbir şey göndermez; yalnız kayıtlı veriyi okur. */
+/* Sınıf hep bütünüyle açıktır. Sayfa dışarıya hiçbir şey göndermez; kayıtlı veriyi okur,
+   yalnız kendi ayarlarını saklar: tavsiye sırası (ags_ogrenci), sorular (ags_sorular) ve bakış (ags_bakis).
+   Ziyaretçi Buse'dir: ya onun gözünden gezer ya da kuşbakışı onu yürütür. */
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt,at)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(at)for(const k in at)e.setAttribute(k,at[k]);return e};
@@ -140,7 +1079,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-const STAGE=PUAN.reached(get);
+const STAGE=13; /* dosyalardaki en son aşama */
 const userName=String((get('ags_user',null)||{}).name||'').replace(/\s+/g,' ').trim().slice(0,30);
 
 /* ---------- Siteden gelen veriler ---------- */
@@ -183,33 +1122,33 @@ let factI=Math.floor(Math.random()*FACTS.length);
 /* ---------- Nesne panelleri ---------- */
 const site=h=>'index.html'+h;
 const OBJ={
- board:{label:'Tahta',nodes:['board_surface','board'],min:2,
+ board:{label:'Tahta',nodes:['board_surface','board'],
   panel(b){b.appendChild(el('p','mut','Bugünün konusu'));b.appendChild(el('p','',todayTopic()));return['Konulara git',site('#konular')]}},
- teacher:{label:'Öğretmen masası',nodes:['teacher_desk','apple_flowers'],min:3,
+ teacher:{label:'Öğretmen masası',nodes:['teacher_desk','apple_flowers'],
   panel(b){const t=tasks();if(!t)b.appendChild(el('p','','Bugünün görevleri ana sayfayı açınca hazırlanır.'));
    else{b.appendChild(el('p','mut',`${t.filter(x=>x.done).length}/3 görev tamam`));const ul=el('ul');t.forEach(x=>{const li=el('li',x.done?'done':'');li.appendChild(el('b','',x.done?'✓':'○',{'aria-label':x.done?'Bitti':'Bekliyor'}));li.appendChild(el('span','',x.label));ul.appendChild(li)});b.appendChild(ul)}
    return['Görevlere git',site('#plan?bolum=gorev')]}},
- desks:{label:'Sıralar ve defterler',nodes:['notebooks','desks_front','desks_rest'],min:4,
+ desks:{label:'Sıralar ve defterler',nodes:['notebooks','desks_front','desks_rest'],
   panel(b){const d=get('ags_srs',{}),log=get('ags_srs_day',null),n=PUAN.queue(d,ymd(new Date()),log&&log.date===ymd(new Date())?log.new||0:0).length;
    b.appendChild(el('p','',n?`Bugün ${n} tekrar kartı seni bekliyor.`:'Bugün tekrar kartı yok.'));return['Tekrara git',site('#konular?tekrar=1')]}},
- shelf:{label:'Kitaplık',nodes:['bookshelf'],min:7,
+ shelf:{label:'Kitaplık',nodes:['bookshelf'],
   panel(b){const r=get('ags_ozet_read',{})||{},read=OZETLER.filter(k=>r[k]).length,nx=OZETLER.find(k=>!r[k]);
    b.appendChild(el('p','',`${OZETLER.length} konu özetinden ${read} tanesini okudun.`));if(nx)b.appendChild(el('p','mut','Sırada: '+topicName(nx)));return['Konulara git',site('#konular')]}},
- globe:{label:'Küre',nodes:['globe'],min:8,
+ globe:{label:'Küre',nodes:['globe'],
   panel(b){b.appendChild(el('p','',FACTS[factI++%FACTS.length]));b.appendChild(el('p','mut','Yeni bilgi için küreye yine dokun.'));return['Konulara git',site('#konular')]}},
- clock:{label:'Saat',nodes:['clock','clock_hour','clock_minute'],min:8,
+ clock:{label:'Saat',nodes:['clock','clock_hour','clock_minute'],
   panel(b){const d=new Date();b.appendChild(el('p','',`Saat ${pad(d.getHours())}:${pad(d.getMinutes())}. Bir odak oturumuna ne dersin?`));return['Odak sayacını aç',site('#plan?odak=1')]}},
- board2:{label:'Pano',nodes:['bulletin'],min:9,
+ board2:{label:'Pano',nodes:['bulletin'],
   panel(b){const e=get('ags_badges',[]),have=ROZET.filter(n=>Array.isArray(e)&&e.includes(n));
    b.appendChild(el('p','',`${ROZET.length} rozetten ${have.length} tanesi senin.`));if(have.length){const ul=el('ul');have.forEach(n=>{const li=el('li');li.appendChild(el('b','','★',{'aria-hidden':'true'}));li.appendChild(el('span','',n));ul.appendChild(li)});b.appendChild(ul)}
    return['Rozetlere git',site('#netler?bolum=rozet')]}},
- door:{label:'Kapı',nodes:['door'],min:0,
+ door:{label:'Kapı',nodes:['door'],
   panel(b){b.appendChild(el('p','','Ders çalışmaya dönmek ister misin?'));return['Siteye dön',site('')]}}
 };
 
 /* ---------- Panel ---------- */
 let openKey=null,lastFocus=null;
-function openPanel(key){const o=OBJ[key];if(!o)return;if(!openKey)lastFocus=document.activeElement;openKey=key;
+function openPanel(key){const o=OBJ[key];if(!o)return;closeTalk();if(!openKey)lastFocus=document.activeElement;openKey=key;
  $('pTitle').textContent=o.label;const b=$('pBody');b.textContent='';const[t,h]=o.panel(b);const a=$('pGo');a.textContent=t;a.href=h;
  $('panel').hidden=false;$('panel').scrollTop=0;document.body.classList.add('panel');if(o.tap)o.tap();a.focus({preventScroll:true});invalidate()}
 function closePanel(){if(!openKey)return;openKey=null;$('panel').hidden=true;document.body.classList.remove('panel');
@@ -219,10 +1158,10 @@ $('pClose').onclick=closePanel;
 /* ---------- Yedek görünüm ---------- */
 let dead=false;
 function fail(why){if(dead)return;dead=true;console.warn('sinif:',why);closePanel();
- ['load','joy','help','labels','keys'].forEach(i=>$(i).hidden=true);$('stage').textContent='';
+ ['load','joy','help','view','qtoggle','labels','keys'].forEach(i=>$(i).hidden=true);$('stage').textContent='';
  $('failText').textContent='Üç boyutlu sınıf bu cihazda açılamadı. İşte sınıfının resmi:';const im=$('failImg');im.onerror=()=>{im.hidden=true};im.src=`sinif/${pad(STAGE)}.webp`;$('fail').hidden=false}
 
-let invalidate=()=>{};
+let invalidate=()=>{},closeTalk=()=>{},people=null;
 try{main()}catch(e){fail(e)}
 
 function main(){
@@ -232,10 +1171,21 @@ try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'})}c
 renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.SRGBColorSpace;
 const canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');$('stage').appendChild(canvas);
 const scene=new T.Scene();scene.background=new T.Color(0x1c1712);
-const camera=new T.PerspectiveCamera(65,1,.05,60);camera.rotation.order='YXZ';
+const bgEye=new T.Color(0x1c1712),camera=new T.PerspectiveCamera(65,1,.05,60);camera.rotation.order='YXZ';
 const hour=new Date().getHours(),evening=hour>=18||hour<6;
+const bgBird=new T.Color(evening?0x1d2a44:0x9dab97);
 const EYE=1.5,RAD=.24,CELL=.15,SPEED=1.35;
-const me={x:0,z:0,yaw:0,pitch:-.06};let floorY=0,bounds=null,rects=[],grid=null,path=null,ready=false;
+const me={x:0,z:0,yaw:0,pitch:-.06,face:0};
+/* bakış: 'follow' (arkadan takip, varsayılan), 'eye' (Buse'nin gözünden), 'bird' (kuşbakışı); tr kuşbakışı oranı (0..1) */
+const VIEWS=['follow','eye','bird'];
+/* arkadan takip geldiğinde eski seçim bir kez sıfırlanır */
+try{if(!localStorage.getItem('ags_bakis_v2')){localStorage.removeItem('ags_bakis');localStorage.setItem('ags_bakis_v2','1')}}catch(e){}
+let view=get('ags_bakis','follow');if(!VIEWS.includes(view))view='follow';let tr=view==='bird'?1:0,walkPh=0,stride=0,lean=0,brisk=false;
+/* takip kamerası: az yönü, pitch yukarıdan bakış açısı, dist istenen uzaklık; d ve pe engellere göre olanı */
+const fc={az:Math.PI,pitch:.36,dist:2.3,d:2.3,pe:.36,h:1.12,off:.42};
+let intro=null,lastDrag=-1e9,mix=1;const from={p:new T.Vector3(),q:new T.Quaternion(),fov:60};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const bird={az:0,tilt:55*Math.PI/180,zoom:1,shift:0};let floorY=0,bounds=null,rects=[],grid=null,path=null,ready=false;
 const extra=[];/* sonradan atılacak (dispose) kaynaklar */
 const track=x=>{extra.push(x);return x};
 
@@ -243,12 +1193,11 @@ const track=x=>{extra.push(x);return x};
 let raf=0,last=0,lost=false;const frameTimes=[];let frames=0;
 invalidate=()=>{if(!raf&&ready&&!document.hidden&&!lost&&!dead)raf=requestAnimationFrame(frame)};
 function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;
- /* dik ekranda yatay görüş çok daralmasın */
- camera.fov=Math.min(82,Math.max(60,2*Math.atan(Math.tan(27*Math.PI/180)/camera.aspect)*180/Math.PI));camera.updateProjectionMatrix();invalidate()}
+ framed=null;if(ready)aim();invalidate()}
 function frame(now){raf=0;if(dead||lost||document.hidden)return;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;
  const more=update(dt);const t0=performance.now();draw();frameTimes.push(performance.now()-t0);if(frameTimes.length>240)frameTimes.shift();frames++;
  if(more)invalidate();else last=0}
-function draw(){aim();highlight();renderer.render(scene,camera);placeLabels()}
+function draw(){scene.background.copy(bgEye).lerp(bgBird,tr);aim();highlight();fades();if(people)people.avatar(walkPh,stride,lean);renderer.render(scene,camera);placeLabels();if(people&&people.after(labelsOn,!!openKey))nearLab.hidden=true}
 
 /* ---------- Çarpışma ve yol ---------- */
 const free=(x,z)=>x>=bounds.minX+RAD&&x<=bounds.maxX-RAD&&z>=bounds.minZ+RAD&&z<=bounds.maxZ-RAD&&!rects.some(r=>x>r.minX-RAD&&x<r.maxX+RAD&&z>r.minZ-RAD&&z<r.maxZ+RAD);
@@ -274,12 +1223,71 @@ function step(dx,dz){const n=Math.ceil(Math.hypot(dx,dz)/.05)||1;for(let k=0;k<n
 
 /* ---------- Hareket ---------- */
 const keys=new Set();let jx=0,jy=0;const anim=[];
-function update(dt){let more=false;
+function update(dt){let more=false;const x0=me.x,z0=me.z,face0=me.face;
  let f=(keys.has('up')?1:0)-(keys.has('down')?1:0)-jy,s=(keys.has('right')?1:0)-(keys.has('left')?1:0)+jx;
- if(f||s){path=null;const l=Math.max(1,Math.hypot(f,s)),v=SPEED*dt/l,sn=Math.sin(me.yaw),cs=Math.cos(me.yaw);step((-sn*f+cs*s)*v,(-cs*f-sn*s)*v);more=true}
- else if(path){let d=SPEED*dt;while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l<=d){me.x=p.x;me.z=p.z;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;d=0}}if(!path.length)path=null;else more=true}
+ /* yönler kameraya göre */
+ const ry=view==='bird'?bird.az:view==='follow'?fc.az:me.yaw;
+ const mag=Math.min(1,Math.hypot(f,s));brisk=view==='follow'&&mag>0&&(keys.has('fast')||Math.hypot(jx,jy)>.97);
+ if(f||s){path=null;const l=Math.hypot(f,s),sn=Math.sin(ry),cs=Math.cos(ry),ux=(-sn*f+cs*s)/l,uz=(-cs*f-sn*s)/l;more=true;
+  if(view==='follow'){/* önce o yöne döner, sonra yürür: yan yan kaymaz */
+   const want=Math.atan2(ux,uz);me.face=wrapA(me.face+wrapA(want-me.face)*Math.min(1,dt*11));
+   const v=SPEED*(brisk?1.6:1)*mag*dt*Math.max(0,Math.cos(wrapA(want-me.face)));step(Math.sin(me.face)*v,Math.cos(me.face)*v)}
+  else{const v=SPEED*(view==='bird'?1.25:1)*dt*mag;step(ux*v,uz*v)}}
+ else if(path){let d=SPEED*(view==='bird'?1.25:1)*dt;while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l<=d){me.x=p.x;me.z=p.z;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;d=0}}if(!path.length)path=null;else more=true}
+ const mx=me.x-x0,mz=me.z-z0,moved=Math.hypot(mx,mz);
+ if(view==='eye'){me.face=me.yaw+Math.PI;stride=0;lean=0}
+ else{if(moved>1e-4){if(!(view==='follow'&&(f||s))){const want=Math.atan2(mx,mz);me.face=wrapA(me.face+wrapA(want-me.face)*Math.min(1,dt*10))}
+    if(!reduce){walkPh+=moved*7;stride=Math.min(1,stride+dt*6)}
+    /* sürüklemiyorsa kamera kısa bir beklemeden sonra arkasına süzülür (kameraya doğru yürürken değil) */
+    if(view==='follow'&&!reduce&&!down&&!intro&&performance.now()-lastDrag>900&&(path||f>-.2)){fc.az=wrapA(fc.az+wrapA(me.face+Math.PI-fc.az)*Math.min(1,dt*(path||f>.2?2:.8)));more=true}}
+  else if(stride>0){stride=Math.max(0,stride-dt*6);more=more||stride>0}
+  const roll=view==='follow'&&stride>0&&!reduce?clamp(-wrapA(me.face-face0)/Math.max(dt,.001)*.025,-.09,.09):0;
+  lean+=(roll-lean)*Math.min(1,dt*8);if(Math.abs(lean)<.002&&!roll)lean=0;else more=true}
  for(let i=anim.length-1;i>=0;i--){if(anim[i](dt))more=true;else anim.splice(i,1)}
+ if(view==='follow'&&followStep(dt))more=true;
  return more}
+
+/* ---------- Arkadan takip kamerası ---------- */
+/* kamera hiçbir zaman bu kutunun (odanın içi) dışına çıkmaz */
+const ROOM={min:[.25,.25,-7.8],max:[7.2,2.74,-.15]};const talls=[];
+/* ışının kutuya girdiği uzaklık (yoksa sonsuz) */
+function hitBox(o,d,b,pad){let a=0,z=1e9;for(let i=0;i<3;i++){const lo=b.min[i]-pad,hi=b.max[i]+pad;if(Math.abs(d[i])<1e-6){if(o[i]<lo||o[i]>hi)return 1e9;continue}let t0=(lo-o[i])/d[i],t1=(hi-o[i])/d[i];if(t0>t1){const t=t0;t0=t1;t1=t}a=Math.max(a,t0);z=Math.min(z,t1);if(a>z)return 1e9}return a}
+/* 1.2 m'den yakında bakış yüze kayar: 0 = normal, 1 = yüz yüze */
+const yakin=()=>clamp((1.2-fc.dist)/.6,0,1);
+function pivot(){const o=[clamp(me.x,ROOM.min[0],ROOM.max[0]),floorY+fc.h+(1.35-fc.h)*yakin(),clamp(me.z,ROOM.min[2],ROOM.max[2])],r=[Math.cos(fc.az),0,-Math.sin(fc.az)];
+ let off=fc.off*Math.min(1,fc.dist/2.3,fc.d/2.3)*(1-yakin());/* yaklaşınca omuz payı da küçülür: dar ekranda Buse kadrajdan çıkmaz */for(let i=0;i<3;i+=2)if(Math.abs(r[i])>1e-6)off=Math.min(off,((r[i]>0?ROOM.max[i]:ROOM.min[i])-o[i])/r[i]);
+ for(const b of talls)off=Math.min(off,hitBox(o,r,b,.12)-.02);off=Math.max(0,off);return[o[0]+r[0]*off,o[1],o[2]+r[2]*off]}
+const dirOf=pe=>[Math.sin(fc.az)*Math.cos(pe),Math.sin(pe),Math.cos(fc.az)*Math.cos(pe)];
+function walls(o,d){let t=1e9;for(let i=0;i<3;i++)if(Math.abs(d[i])>1e-6)t=Math.min(t,((d[i]>0?ROOM.max[i]:ROOM.min[i])-o[i])/d[i]);return Math.max(0,t)}
+function allowed(o,pe){const d=dirOf(pe);let t=Math.min(fc.dist,walls(o,d));for(const b of talls)t=Math.min(t,hitBox(o,d,b,.12));return Math.max(.05,t)}
+/* duvara dayanınca önce yukarı kalkar, o da yetmezse yaklaşır */
+function followGoal(){const o=pivot(),need=Math.min(fc.dist,people&&people.talking?.95:1.45),/* konuşurken omuz üstünden yakın kalır: konuşan kadrajda olsun */base=fc.pitch*(1-.8*yakin());let pe=base,d=allowed(o,pe);
+ for(let p=base+.1;d<need&&p<1.16;p+=.1){const q=allowed(o,p);if(q>d+.02){d=q;pe=p}}return{pe,d}}
+function followSnap(){fc.d=fc.dist;fc.d=followGoal().d;const g=followGoal();fc.pe=g.pe;fc.d=g.d}
+function followStep(dt){let more=false;
+ if(stride>.1&&fc.dist<1.6&&!intro){fc.dist=Math.min(1.6,fc.dist+dt*1.4);more=true}/* yürüyünce geri açılır */
+ if(intro){more=true;if(people&&people.has('buse')){/* süre kare kare sayılır: yavaş ilk kare açılışı yutmasın */
+    const now=performance.now();intro.t+=intro.last?Math.min(100,now-intro.last):0;intro.last=now;const t=intro.t;
+    if(t>1500){const q=Math.min(1,(t-1500)/1400),k=q*q*(3-2*q),a=intro.a,b=intro.b;for(const n in b)fc[n]=a[n]+(b[n]-a[n])*k;if(q>=1)intro=null}}
+  else more=false}
+ const g=followGoal();if(reduce||intro){fc.pe=g.pe;fc.d=g.d;return more}
+ fc.pe+=(g.pe-fc.pe)*Math.min(1,dt*6);fc.d+=(g.d-fc.d)*Math.min(1,dt*(g.d<fc.d?16:4));
+ if(Math.abs(g.pe-fc.pe)<.004)fc.pe=g.pe;else more=true;if(Math.abs(g.d-fc.d)<.004)fc.d=g.d;else more=true;return more}
+function startIntro(){const a=me.face+.42,b={az:me.face+Math.PI,dist:2.3,pitch:.36,h:1.12,off:.42};while(b.az-a>Math.PI*1.5)b.az-=Math.PI*2;while(b.az<a)b.az+=Math.PI*2;
+ if(reduce){Object.assign(fc,b);followSnap();return}
+ /* biraz yukarıdan: başı tahtadaki adın altında kalır */
+ const s={az:a,dist:2.2,pitch:.46,h:1.2,off:0};Object.assign(fc,s);intro={t:0,last:0,a:s,b};followSnap();
+ setTimeout(()=>{if(intro&&!intro.last)skipIntro()},30000)}
+function skipIntro(){if(!intro)return;Object.assign(fc,intro.b);intro=null;followSnap();invalidate()}
+['pointerdown','keydown','wheel'].forEach(n=>addEventListener(n,skipIntro,{capture:true,passive:true}));
+
+/* kamerayla Buse arasına giren eşya ve öğrenciler saydamlaşır */
+const faders=[];
+function fades(){const c=camera.position,follow=view==='follow'||mix<1;
+ const h=[me.x,floorY+1.38,me.z],m=[me.x,floorY+.85,me.z],dh=Math.hypot(c.x-h[0],c.y-h[1],c.z-h[2]);
+ for(const f of faders){let o=1;if(view==='follow')for(const t of[h,m]){const d=[t[0]-c.x,t[1]-c.y,t[2]-c.z],l=Math.hypot(...d);if(hitBox([c.x,c.y,c.z],d.map(x=>x/l),f,0)<l-.1)o=.18}
+  if(o!==f.o){f.o=o;f.mats.forEach(mm=>{const tp=o<1||mm.userData.tp;if(mm.transparent!==tp){mm.transparent=tp;mm.needsUpdate=true}mm.opacity=mm.userData.op*o});f.meshes.forEach(x=>x.userData.faded=o<.5)}}
+ if(people)people.fade(follow&&view!=='eye'?{cam:c,pts:[h,m],intro:!!intro}:null,clamp((dh-(.62-.28*yakin()))/(.26-.12*yakin()),0,1))}
 
 /* ---------- Nesneler ---------- */
 const items={};/* key -> {nodes,box,mats,anchor} */
@@ -287,12 +1295,61 @@ const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true}
 const byName={};
 const keyOf=o=>{for(let p=o;p;p=p.parent){const k=p.userData&&p.userData.objKey;if(k)return k}return null};
 const ray=new T.Raycaster(),ndc=new T.Vector2();let targets=[];
-function aim(){camera.position.set(me.x,floorY+EYE,me.z);camera.rotation.set(me.pitch,me.yaw,0);camera.updateMatrixWorld()}
-function pick(x,y){aim();ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(targets,false)[0];return h?{key:keyOf(h.object),point:h.point,object:h.object}:null}
+/* göz: dik ekranda yatay görüş çok daralmasın */
+const eyeFov=()=>Math.min(82,Math.max(60,2*Math.atan(Math.tan(27*Math.PI/180)/camera.aspect)*180/Math.PI));
+/* kuşbakışı: sınıfın tamamı (öğretmen, tahta, sıralar) ekrana sığacak uzaklık */
+let framed=null;const fitCam=new T.PerspectiveCamera(),fv=new T.Vector3();
+function frameBird(){if(framed)return framed;const fov=camera.aspect<1?64:46,tilt=55*Math.PI/180;fitCam.fov=fov;fitCam.aspect=camera.aspect;fitCam.updateProjectionMatrix();fitCam.rotation.order='YXZ';
+ const pts=[];for(const x of[1.8,6.1])for(const z of[-7.7,-1.4])for(const y of[0,1.5])pts.push([x,y,z]);
+ let cz=-4.4,d=9;const look=()=>{fitCam.position.set(3.95,.5+d*Math.sin(tilt),cz+d*Math.cos(tilt));fitCam.rotation.set(-tilt,0,0);fitCam.updateMatrixWorld();let x=0,lo=9,hi=-9;for(const p of pts){fv.set(...p).project(fitCam);x=Math.max(x,Math.abs(fv.x));lo=Math.min(lo,fv.y);hi=Math.max(hi,fv.y)}return{x,lo,hi}};
+ for(let n=0;n<4;n++){let a=4,b=24;for(let i=0;i<24;i++){d=(a+b)/2;const q=look();if(q.x>.98||q.hi-q.lo>1.6)a=d;else b=d}d=b;const q=look();cz-=((q.hi+q.lo)/2+.05)*d*Math.tan(fov*Math.PI/360)/Math.sin(tilt)}
+ return framed={x:3.95,z:cz,d,fov}}
+const eyeCam={p:new T.Vector3(),q:new T.Quaternion()},birdCam={p:new T.Vector3(),q:new T.Quaternion()},rotCam=new T.PerspectiveCamera();rotCam.rotation.order='YXZ';
+/* takip görüşü: dik ekranda biraz geniş açı */
+const followFov=()=>camera.aspect<1?68:56;
+function pose(out){
+ if(view==='eye'){out.p.set(me.x,floorY+EYE,me.z);rotCam.rotation.set(me.pitch,me.yaw,0);out.q.copy(rotCam.quaternion);return eyeFov()}
+ if(view==='follow'){const o=pivot(),d=dirOf(fc.pe);let l=Math.min(fc.d,walls(o,d));for(const b of talls)l=Math.min(l,hitBox(o,d,b,.06));
+  out.p.set(o[0]+d[0]*l,o[1]+d[1]*l,o[2]+d[2]*l);rotCam.rotation.set(-fc.pe,fc.az,0);out.q.copy(rotCam.quaternion);return followFov()}
+ const f=frameBird(),d=f.d*bird.zoom,n=Math.max(0,Math.min(1,(1-bird.zoom)/.4));/* yakınlaştıkça Buse'yi izler */
+ const tx=f.x+(me.x-f.x)*n,tz=f.z+(me.z-f.z)*n-bird.shift,c=Math.cos(bird.tilt);
+ out.p.set(tx+d*c*Math.sin(bird.az),floorY+.5+d*Math.sin(bird.tilt),tz+d*c*Math.cos(bird.az));rotCam.rotation.set(-bird.tilt,bird.az,0);out.q.copy(rotCam.quaternion);return f.fov}
+let splitY=null;
+function split(dy){if(dy===splitY||dy!=null&&splitY!=null&&Math.abs(dy-splitY)<2)return;splitY=dy;aim();invalidate()}
+function aim(){let fov=pose(eyeCam);
+ const sx=splitY==null?0:Math.round(innerWidth*.23),sy=splitY==null?0:-Math.round(splitY),vo=camera.view&&camera.view.enabled?camera.view:null;
+ if(splitY==null){if(vo)camera.clearViewOffset()}else if(!vo||vo.offsetX!==sx||vo.offsetY!==sy||vo.fullWidth!==innerWidth||vo.fullHeight!==innerHeight)camera.setViewOffset(innerWidth,innerHeight,sx,sy,innerWidth,innerHeight);
+ if(mix<1){const k=mix*mix*(3-2*mix);birdCam.p.copy(from.p).lerp(eyeCam.p,k);birdCam.q.copy(from.q).slerp(eyeCam.q,k);eyeCam.p.copy(birdCam.p);eyeCam.q.copy(birdCam.q);fov=from.fov+(fov-from.fov)*k}
+ camera.position.copy(eyeCam.p);camera.quaternion.copy(eyeCam.q);if(camera.fov!==fov||!camera.userData.a||camera.userData.a!==camera.aspect){camera.fov=fov;camera.userData.a=camera.aspect;camera.updateProjectionMatrix()}camera.updateMatrixWorld()}
+
+/* kuşbakışında tavan ve ön duvar kesilir; lambalar ve flamalar gizlenir */
+const cuts=[],hidden=[];let cutOn=false;
+function prepCut(){const a=new T.Vector3();
+ for(const nm of['shell','trim']){const n=byName[nm];if(n)n.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,pos=g.attributes.position,ix=g.index,len=ix?ix.count:pos.count,keep=[];
+   for(let i=0;i<len;i+=3){const t=[0,1,2].map(j=>ix?ix.getX(i+j):i+j);let ceil=true,front=true;for(const v of t){a.fromBufferAttribute(pos,v).applyMatrix4(o.matrixWorld);if(a.y<floorY+3.05)ceil=false;if(a.z<-.12)front=false}if(!ceil&&!front)keep.push(...t)}
+   const cut=g.clone();cut.setIndex(keep);extra.push(cut);cuts.push({o,full:g,cut})})}
+ for(const nm of['lamp_1','lamp_2','lamp_3','lamp_4','bunting','outside']){const n=byName[nm];if(n&&n.visible)hidden.push(n)}}
+function setCut(){const on=view==='bird'||tr>0;if(on===cutOn)return;cutOn=on;cuts.forEach(c=>c.o.geometry=on?c.cut:c.full);hidden.forEach(o=>o.visible=!on)}
+function setView(v){if(!VIEWS.includes(v)||v===view)return;try{localStorage.setItem('ags_bakis',JSON.stringify(v))}catch(e){}
+ skipIntro();closePanel();closeTalk();path=null;keys.clear();aim();from.p.copy(camera.position);from.q.copy(camera.quaternion);from.fov=camera.fov;
+ if(view==='eye')me.face=me.yaw+Math.PI;
+ view=v;stride=0;lean=0;
+ if(v==='eye'){me.yaw=me.face-Math.PI;me.pitch=-.2}
+ if(v==='follow'){fc.az=me.face+Math.PI;fc.pitch=.36;followSnap()}
+ viewButton();const to=v==='bird'?1:0,t0=tr;setCut();
+ if(reduce){tr=to;mix=1;setCut()}else{mix=0;last=0;anim.push(dt=>{if(view!==v)return false;mix=Math.min(1,mix+dt/.8);tr=t0+(to-t0)*mix;if(mix>=1){setCut();return false}return true})}
+ invalidate()}
+const NAMES={follow:'Arkadan takip',eye:'Buse’nin gözünden',bird:'Kuşbakışı'};
+const ICONS={follow:'M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 20v-2a6 6 0 0 1 12 0v2',eye:'M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bird:'M4 5h16v14H4zM8 9h3v3H8zM13 9h3v3h-3zM8 14h3M13 14h3'};
+function viewButton(){const b=$('view'),NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+ s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[view]);s.appendChild(p);b.textContent='';b.appendChild(s);b.appendChild(el('span','',NAMES[view]));
+ b.setAttribute('aria-label','Görünüm: '+NAMES[view]+'. Değiştirmek için dokun (V)')}
+const nextView=()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]);
+function pick(x,y){aim();ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(targets,false).find(x=>shown(x.object)&&!x.object.userData.faded);return h?{key:keyOf(h.object),point:h.point,object:h.object}:null}
 let hover=null,near=null,litKey=null;
 function setLit(k){if(k===litKey)return;const tint=(key,on)=>{const it=items[key];if(it)it.mats.forEach(m=>{m.color.copy(m.userData.base);if(on)m.color.multiplyScalar(1.28)})};tint(litKey,false);tint(k,true);litKey=k}
 function highlight(){/* yakındaki ve bakılan nesne */
- near=null;let bd=1.7;for(const k in items){if(k==='desks')continue;const a=items[k].anchor,dx=a.x-me.x,dz=a.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(-Math.sin(me.yaw)*dx-Math.cos(me.yaw)*dz)/(d||1)>.55){bd=d;near=k}}
+ near=null;let bd=1.7;const fx=view==='follow'?Math.sin(me.face):-Math.sin(me.yaw),fz=view==='follow'?Math.cos(me.face):-Math.cos(me.yaw);for(const k in items){if(view==='bird')break;if(k==='desks')continue;const a=items[k].anchor,dx=a.x-me.x,dz=a.z-me.z,d=Math.hypot(dx,dz);if(d<bd&&(fx*dx+fz*dz)/(d||1)>.55){bd=d;near=k}}
  setLit(hover||near)}
 const v3=new T.Vector3();let labelsOn=false;const labs={};let nearLab;
 function project(p){v3.copy(p).project(camera);return{x:(v3.x+1)/2*innerWidth,y:(1-v3.y)/2*innerHeight,front:v3.z<1&&v3.z>-1}}
@@ -301,46 +1358,54 @@ function placeLabels(){const used=[];
   const w=L.offsetWidth,x=Math.max(4,Math.min(innerWidth-w-4,p.x-w/2));let y=Math.max(60,Math.min(innerHeight-120,p.y-44));
   for(let n=0;n<8;n++){const o=used.find(u=>x<u.x+u.w&&x+w>u.x&&Math.abs(y-u.y)<34);if(!o)break;y=o.y+35}
   used.push({x,y,w});L.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
- const k=!labelsOn&&!openKey?(hover||near):null;nearLab.hidden=!k;if(k){const p=project(items[k].anchor);if(!p.front){nearLab.hidden=true;return}nearLab.firstChild.textContent=OBJ[k].label;const w=nearLab.offsetWidth;nearLab.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x-w/2)))}px,${Math.round(Math.max(60,Math.min(innerHeight-120,p.y-44)))}px)`}}
+ const c=!labelsOn&&!openKey?(hover||near):null,k=items[c]?c:null;nearLab.hidden=!k;if(k){const p=project(items[k].anchor);if(!p.front){nearLab.hidden=true;return}nearLab.firstChild.textContent=OBJ[k].label;nearLab.dataset.near=k;nearLab.classList.toggle('tap',view==='follow');const w=nearLab.offsetWidth;nearLab.style.transform=`translate(${Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x-w/2)))}px,${Math.round(Math.max(60,Math.min(innerHeight-120,p.y-44)))}px)`}}
 
 /* ---------- Girdi ---------- */
 let down=null,pending=null;
-canvas.addEventListener('pointerdown',e=>{pending=null;if(document.activeElement&&$('keys').contains(document.activeElement))document.activeElement.blur();if(!ready||e.button>0||down)return;down={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
-canvas.addEventListener('pointermove',e=>{if(down&&e.pointerId===down.id){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;
+const zoomBy=k=>{if(view==='bird')bird.zoom=Math.max(.6,Math.min(1.25,bird.zoom*k));else if(view==='follow')fc.dist=clamp(fc.dist*k,.6,3.5);invalidate()};
+const pts=new Map();let pinch=0;
+const span=()=>{const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+canvas.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&view!=='eye'){pinch=span();if(down)down.moved=true}pending=null;if(document.activeElement&&$('keys').contains(document.activeElement))document.activeElement.blur();if(!ready||e.button>0||down)return;down={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
+canvas.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&view!=='eye'){const s=span();if(s>10&&pinch>10)zoomBy(pinch/s);lastDrag=performance.now();pinch=s;return}
+ if(down&&e.pointerId===down.id){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;
    if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)down.moved=true;
-   if(down.moved){canvas.classList.add('drag');/* parmak sahneyi sürükler */const k=camera.fov/innerHeight*Math.PI/180;me.yaw+=dx*k*1.15;me.pitch=Math.max(-.75,Math.min(.6,me.pitch+dy*k*1.15));invalidate()}}
+   if(down.moved){canvas.classList.add('drag');/* parmak sahneyi sürükler */const k=camera.fov/innerHeight*Math.PI/180;
+    if(view==='bird'){bird.az=Math.max(-.7,Math.min(.7,bird.az-dx*.005));bird.tilt=Math.max(.83,Math.min(1.2,bird.tilt+dy*.004))}
+    else if(view==='follow'){fc.az=wrapA(fc.az-dx*.007);fc.pitch=clamp(fc.pitch+dy*.005,-.05,.8);lastDrag=performance.now()}
+    else{me.yaw+=dx*k*1.15;me.pitch=Math.max(-.75,Math.min(.6,me.pitch+dy*k*1.15))}invalidate()}}
  else if(e.pointerType==='mouse'&&ready)hoverAt(e.clientX,e.clientY)});
-const up=e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;canvas.classList.remove('drag');
+const up=e=>{pts.delete(e.pointerId);if(!down||e.pointerId!==down.id)return;const d=down;down=null;canvas.classList.remove('drag');
  if(e.type==='pointerup'&&!d.moved&&performance.now()-d.t<600)pending={x:d.x,y:d.y}};
 /* dokunuş 'click' ile işlenir: pointerup'ta açılan panel aynı dokunuşun tıklamasını üstüne almasın */
 canvas.addEventListener('click',()=>{const t=pending;pending=null;if(t)tap(t.x,t.y)});
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
 let hoverT=0,hx=0,hy=0;
-function hoverAt(x,y){hx=x;hy=y;if(hoverT)return;hoverT=setTimeout(()=>{hoverT=0;if(down)return;const h=pick(hx,hy),k=h&&h.key&&items[h.key]?h.key:null;canvas.classList.toggle('over',!!k);if(k!==hover){hover=k;invalidate()}},90)}
+function hoverAt(x,y){hx=x;hy=y;if(hoverT)return;hoverT=setTimeout(()=>{hoverT=0;if(down)return;const h=pick(hx,hy),k=h&&h.key&&(items[h.key]||/^p:/.test(h.key))?h.key:null;canvas.classList.toggle('over',!!k);if(k!==hover){hover=k;invalidate()}},90)}
 function tap(x,y){const h=pick(x,y);if(h&&h.key&&items[h.key]){path=null;openPanel(h.key);return}
- closePanel();
+ if(h&&h.key&&/^p:/.test(h.key)){people.open(h.key.slice(2));return}
+ closePanel();closeTalk();
  /* yere dokunma: görünen noktaya, eşyaya gelirse yanına yürü */
  if(h){walkTo(h.point.x,h.point.z);return}
  const hitY=(floorY-ray.ray.origin.y)/ray.ray.direction.y;if(hitY>0)walkTo(ray.ray.origin.x+ray.ray.direction.x*hitY,ray.ray.origin.z+ray.ray.direction.z*hitY)}
-const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();return}if(e.ctrlKey||e.metaKey||e.altKey)return;const k=KEYS[e.code];if(!k||!ready)return;e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();invalidate()});
+const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'fast',ShiftRight:'fast'};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeTalk();return}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyV'){if(ready&&!e.repeat)nextView();return}const k=KEYS[e.code];if(!k||!ready)return;if(k==='fast'){keys.add(k);return}e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();closeTalk();invalidate()});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)keys.delete(k)});
-const still=()=>{keys.clear();jx=jy=0;down=null;joyId=null;knob.style.transform=''};
+const still=()=>{pts.clear();keys.clear();jx=jy=0;down=null;joyId=null;knob.style.transform=''};
 addEventListener('blur',()=>still());
 const joy=$('joy'),knob=joy.firstChild;let joyId=null;
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=34;if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=Math.abs(dx)<5?0:dx/m;jy=Math.abs(dy)<5?0:dy/m;invalidate()}
-joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;last=0;closePanel();try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
+joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;last=0;closePanel();closeTalk();try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>joy.addEventListener(n,()=>{joyId=null;jx=jy=0;knob.style.transform=''}));
 /* sayfa kaymasın, yakınlaşmasın */
 ['gesturestart','gesturechange','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#panel')||e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('wheel',e=>{if(e.ctrlKey||!e.target.closest('#panel'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#panel,#bubble,#reply')||e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{const ui=e.target.closest('#panel,#bubble,#reply,#keys');if(e.ctrlKey||!ui)e.preventDefault();if(!ui&&ready&&view!=='eye')zoomBy(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',resize);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){still();path=null;cancelAnimationFrame(raf);raf=0}else{last=0;clockSet();if(openKey==='teacher'||openKey==='desks')openPanel(openKey);invalidate()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){still();path=null;cancelAnimationFrame(raf);raf=0;if(people)people.sleep()}else{last=0;clockSet();if(openKey==='teacher'||openKey==='desks')openPanel(openKey);invalidate()}});
 let lostT=0;
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;lostT=setTimeout(()=>{if(lost)fail('grafik bağlamı kayboldu')},5000)});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;if(people)people.sleep();lostT=setTimeout(()=>{if(lost)fail('grafik bağlamı kayboldu')},5000)});
 canvas.addEventListener('webglcontextrestored',()=>{lost=false;clearTimeout(lostT);invalidate()});
 
 /* ---------- Saat ---------- */
@@ -380,18 +1445,19 @@ function setup(gltf,shellTex,col){
  buildGrid();
  /* dokunulabilir nesneler */
  const center=shellBox.getCenter(new T.Vector3());
- for(const key in OBJ){const def=OBJ[key];if(STAGE<def.min)continue;const nodes=def.nodes.map(n=>byName[n]).filter(n=>n&&shown(n));if(!nodes.length)continue;
+ for(const key in OBJ){const def=OBJ[key],nodes=def.nodes.map(n=>byName[n]).filter(n=>n&&shown(n));if(!nodes.length)continue;
   const box=new T.Box3(),mats=[];nodes.forEach(n=>{n.userData.objKey=key;box.expandByObject(n)});
   const seenM=new Map();nodes.forEach(n=>n.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){let m=seenM.get(o.material);if(!m){m=o.material.clone();seenM.set(o.material,m);mats.push(m)}o.material=m}}));
   const anchor=box.getCenter(new T.Vector3());anchor.y=key==='door'?floorY+1.6:key==='desks'?floorY+1:Math.min(box.max.y+.08,floorY+2.6);
   items[key]={nodes,box,mats,anchor}}
  /* kara tahta yazısı */
- const bs=byName.board_surface||byName.board;if(bs&&shown(bs)&&STAGE>=2)chalk(bs,center);
+ const bs=byName.board_surface||byName.board;if(bs&&shown(bs))chalk(bs,center);
  /* akşam: sıcak, biraz koyu renk çarpanı + tavan lambaları */
- const grade=evening?new T.Color().setRGB(.86,.74,.62,T.SRGBColorSpace):new T.Color(1,1,1);
+ const grade=evening?new T.Color().setRGB(.87,.83,.77,T.SRGBColorSpace):new T.Color(1,1,1);
  const all=new Set();scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>all.add(m))});
  all.forEach(m=>{if(!m.color)return;if(!m.userData.lamp)m.color.multiply(grade);m.userData=Object.assign({},m.userData,{base:m.color.clone()})});
- if(evening)lamps(shellBox);
+ if(evening){lamps(shellBox);/* yalnız dışarısı akşam karanlığında */
+  const out=byName.outside;if(out)out.traverse(o=>{if(!o.isMesh)return;const m=o.material.clone();m.color.multiply(new T.Color().setRGB(.34,.4,.6,T.SRGBColorSpace));m.userData={base:m.color.clone()};o.material=m;extra.push(m)})}
  targets=[];root.traverse(o=>{if(o.isMesh&&shown(o))targets.push(o)});
  /* saat */
  const clock=byName.clock;
@@ -404,17 +1470,42 @@ function setup(gltf,shellTex,col){
  if(items.globe&&!reduce){const g=byName.globe_ball||byName.globe,c=new T.Box3().setFromObject(g).getCenter(new T.Vector3());let left=0;
   const up=new T.Vector3(0,1,0).applyQuaternion(g.parent.getWorldQuaternion(new T.Quaternion()).invert()).normalize();const local=g.parent.worldToLocal(c.clone());
   OBJ.globe.tap=()=>{const idle=left<=0;left=Math.PI*2;if(idle){last=0;anim.push(dt=>{const a=Math.min(left,dt*4.2);left-=a;g.position.sub(local).applyAxisAngle(up,a).add(local);g.rotateOnAxis(up.clone().applyQuaternion(g.quaternion.clone().invert()),a);return left>0})}}}
- /* başlangıç konumu ve bakış */
- const st=col.start||{},p=xz(st.position||st.pos||st)||{x:(bounds.minX+bounds.maxX)/2,z:bounds.maxZ-.8};me.x=p.x;me.z=p.z;
- const look=st.look||st.lookAt||st.target,lp=xz(look);
- if(Number.isFinite(st.yaw))me.yaw=st.yaw;else if(lp){me.yaw=Math.atan2(-(lp.x-me.x),-(lp.z-me.z));if(Array.isArray(look)&&look.length===3)me.pitch=Math.atan2(look[1]-(floorY+EYE),Math.hypot(lp.x-me.x,lp.z-me.z))}
+ /* başlangıç: Buse tahtanın önünde, yüzü sınıfa dönük */
+ me.x=4.45;me.z=-6.35;if(view==='follow'){me.x=4.3;me.z=-5.75}me.yaw=Math.atan2(-(4.3-me.x),-(-3-me.z));me.pitch=-.27;me.face=wrapA(me.yaw+Math.PI);
  if(!free(me.x,me.z)){const c=nearestCell(me.x,me.z);if(c>=0){me.x=cx(c%grid.nx);me.z=cz((c/grid.nx)|0)}}
+ /* yüksek eşyalar: kamera önlerinde durur, arada kalırsa saydamlaşır */
+ for(const nm of['cupboard','bookshelf']){const n=byName[nm];if(!n||!shown(n))continue;const b=new T.Box3().setFromObject(n),box={min:b.min.toArray(),max:b.max.toArray()};talls.push(box);
+  const own=new Map(),meshes=[];n.traverse(o=>{if(!o.isMesh)return;meshes.push(o);let m=own.get(o.material);if(!m){m=nm==='cupboard'?o.material.clone():o.material;m.userData.op=m.opacity;m.userData.tp=m.transparent;own.set(o.material,m)}o.material=m});
+  faders.push({min:box.min,max:box.max,mats:[...own.values()],meshes,o:1})}
+ prepCut();setCut();
  /* etiketler ve klavye listesi */
  for(const key in items){const b=el('button','lab',null,{type:'button',tabindex:'-1','data-o':key});b.appendChild(el('span','',OBJ[key].label));b.hidden=true;b.onclick=()=>openPanel(key);$('labels').appendChild(b);labs[key]=b;
   const k=el('button','',OBJ[key].label,{type:'button','data-o':key});k.onclick=()=>openPanel(key);$('keys').appendChild(k)}
- nearLab=el('div','lab near');nearLab.appendChild(el('span',''));nearLab.hidden=true;$('labels').appendChild(nearLab);
- $('help').hidden=false;$('help').onclick=()=>{labelsOn=!labelsOn;$('help').setAttribute('aria-pressed',String(labelsOn));closePanel();invalidate()};
- joy.hidden=!coarse;$('load').hidden=true;ready=true;resize()}
+ nearLab=el('button','lab near',null,{type:'button',tabindex:'-1'});nearLab.onclick=()=>{const k=nearLab.dataset.near;if(k)openPanel(k)};nearLab.appendChild(el('span',''));nearLab.hidden=true;$('labels').appendChild(nearLab);
+ $('help').hidden=false;$('help').onclick=()=>{labelsOn=!labelsOn;$('help').setAttribute('aria-pressed',String(labelsOn));closePanel();closeTalk();invalidate()};
+ $('view').hidden=false;viewButton();$('view').onclick=nextView;
+ joy.hidden=!coarse;$('load').hidden=true;ready=true;fc.az=me.face+Math.PI;if(view==='follow')startIntro();resize();
+ /* kişiler oda göründükten sonra gelir */
+ people=People({T,scene,camera,me,reduce,grade,targets,rect,project,aim,closePanel,invalidate:()=>invalidate(),bird:()=>view==='bird',view:()=>view,face,split,splitY:()=>splitY,floor:()=>floorY,panel:()=>openKey,
+  shift:px=>{const d=frameBird().d*bird.zoom;bird.shift=Math.max(0,px/innerHeight*2*d*Math.tan(camera.fov*Math.PI/360)/Math.sin(bird.tilt));aim()},
+  dead:()=>dead,lost:()=>lost,eye:()=>floorY+EYE,stop:()=>{path=null;keys.clear()},block,turnTo});
+ closeTalk=()=>people.close();people.load()}
+
+/* kişilerin engelleri: tahta, kitaplık ya da kapı yolunu kesen engel eklenmez */
+function reach(){const{nx,nz,a}=grid,seen=new Uint8Array(nx*nz),s=nearestCell(me.x,me.z),q=[s];seen[s]=1;
+ while(q.length){const c=q.pop(),i=c%nx,j=(c/nx)|0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj,n=jj*nx+ii;if(ii>=0&&jj>=0&&ii<nx&&jj<nz&&a[n]&&!seen[n]){seen[n]=1;q.push(n)}}}return seen}
+function near3(){const seen=reach();return['board','shelf','door'].map(k=>{const t=items[k];if(!t)return 0;const c=nearestCell(t.anchor.x,t.anchor.z,seen);return c<0?1e9:Math.hypot(cx(c%grid.nx)-t.anchor.x,cz((c/grid.nx)|0)-t.anchor.z)})}
+function block(list){const base=near3();for(const r of list){rects.push(r);buildGrid();if(near3().some((d,i)=>d>base[i]+.35)){rects.pop();buildGrid()}}
+ path=null;if(!free(me.x,me.z)){const c=nearestCell(me.x,me.z);if(c>=0){me.x=cx(c%grid.nx);me.z=cz((c/grid.nx)|0)}}}
+/* yumuşak dönüş (hareket azaltılmışsa anında) */
+function turnTo(yaw,pitch){const d=Math.atan2(Math.sin(yaw-me.yaw),Math.cos(yaw-me.yaw)),y1=me.yaw+d;
+ if(reduce){me.yaw=y1;me.pitch=pitch;aim();return}
+ const y0=me.yaw,p0=me.pitch;let t=0;last=0;anim.push(dt=>{if(!people.talking||down&&down.moved)return false;t=Math.min(1,t+dt/.45);const e=t*t*(3-2*t);me.yaw=y0+(y1-y0)*e;me.pitch=p0+(pitch-p0)*e;return t<1});invalidate()}
+
+/* takipte: Buse konuşana döner, kamera omzunun üstünden onu gösterir */
+function face(P){const a=Math.atan2(P.hc.x-me.x,P.hc.z-me.z),d=wrapA(a+Math.PI+.22-fc.az),az1=fc.az+d,p0=fc.pitch;skipIntro();
+ me.face=a;if(reduce){fc.az=az1;followSnap();invalidate();return}
+ const az0=fc.az,f0=me.face;let t=0;last=0;anim.push(dt=>{if(!people.talking||view!=='follow'||down&&down.moved)return false;t=Math.min(1,t+dt/.6);const e=t*t*(3-2*t);fc.az=az0+(az1-az0)*e;fc.pitch=p0+(.34-p0)*e;return t<1});invalidate()}
 
 /* kutunun en ince ekseni = yüzey yönü (oda içine bakan) */
 function facing(box,center){const s=box.getSize(new T.Vector3()),c=box.getCenter(new T.Vector3());const a=s.x<s.z?'x':'z',n=new T.Vector3();n[a]=Math.sign(center[a]-c[a])||1;return n}
@@ -422,12 +1513,11 @@ function chalk(node,center){const box=new T.Box3().setFromObject(node),n=facing(
  const w=(n.x?s.z:s.x)*.9,h=s.y*.84,cv=document.createElement('canvas');cv.width=1024;cv.height=Math.round(1024*h/w);const g=cv.getContext('2d');const H=cv.height;
  const font=px=>`600 ${px}px Tebesir, "Comic Sans MS", cursive`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(246,244,236,.95)';
  const wrap=(text,px,max)=>{g.font=font(px);const out=[''];text.split(' ').forEach(wd=>{const t=out[out.length-1]?out[out.length-1]+' '+wd:wd;if(g.measureText(t).width>max&&out[out.length-1])out.push(wd);else out[out.length-1]=t});return out};
- let lines;
- if(STAGE>=PUAN.LAST)lines=[['Hoş geldiniz',H*.3],[(userName?userName+' ':'')+'Öğretmen',H*.26]];
- else{let px=H*.2,t;do{t=wrap(todayTopic(),px,900);px-=4}while(t.length*px*1.15>H*.62&&px>28);lines=[['Bugünün konusu',H*.13],...t.map(x=>[x,px])]}
- const tot=lines.reduce((a,l)=>a+l[1]*1.2,0);let y=(H-tot)/2;
- lines.forEach(([t,px],i)=>{g.font=font(px);const m=g.measureText(t).width;g.fillText(t,512,y+px*.6,960);
-  if(STAGE<PUAN.LAST&&i===0){g.fillRect(512-Math.min(m,960)/2,y+px*1.15,Math.min(m,960),3)}y+=px*1.2});
+ /* üstte karşılama, altında daha küçük: bugünün konusu */
+ let px=Math.round(H*.19),t;do{t=wrap(todayTopic(),px,940);px-=3}while(t.length>2&&px>30);px+=3;
+ const lines=[['Hoş geldiniz',H*.26],[(userName?userName+' ':'')+'Öğretmen',H*.26],...t.map(x=>[x,px])];
+ const gap=H*.04,tot=lines.reduce((a,l)=>a+l[1]*1.08,gap);const k=Math.min(1,H*.97/tot);let y=(H-tot*k)/2;
+ lines.forEach(([tx,p],i)=>{const q=p*k;if(i===2){y+=gap*k;g.fillRect(392,y-gap*k/2-2,240,3)}g.font=font(q);g.fillText(tx,512,y+q*.55,964);y+=q*1.08});
  const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const mesh=new T.Mesh(track(new T.PlaneGeometry(w,h)),track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false})));
  mesh.position.copy(c);const a=n.x?'x':'z';mesh.position[a]=(n[a]>0?box.max[a]:box.min[a])+n[a]*.012;mesh.rotation.y=Math.atan2(n.x,n.z);mesh.userData.objKey='board';mesh.name='chalk_canvas';scene.add(mesh)}
@@ -436,14 +1526,14 @@ function lamps(b){const cv=document.createElement('canvas');cv.width=64;cv.heigh
  const tex=track(new T.CanvasTexture(cv));tex.colorSpace=T.SRGBColorSpace;const geo=track(new T.PlaneGeometry(.75,1.7)),mat=track(new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));mat.userData.lamp=true;
  const w=b.max.x-b.min.x,d=b.max.z-b.min.z,named=[];scene.traverse(o=>{if(/^(ceiling_)?lamp/i.test(o.name))named.push(new T.Box3().setFromObject(o).getCenter(new T.Vector3()))});
  const spots=named.length?named:[[.3,.375],[.7,.375],[.3,.7],[.7,.7]].map(([u,v])=>new T.Vector3(b.min.x+w*u,0,b.max.z-d*v));
- spots.forEach(p=>{const m=new T.Mesh(geo,mat);m.rotation.x=Math.PI/2;m.position.set(p.x,Math.min(b.max.y,floorY+3.2)-.09,p.z);scene.add(m)})}
+ spots.forEach(p=>{const m=new T.Mesh(geo,mat);m.rotation.x=Math.PI/2;m.position.set(p.x,Math.min(b.max.y,floorY+3.2)-.09,p.z);scene.add(m);hidden.push(m)})}
 
 /* ---------- Kapanış ---------- */
-addEventListener('pagehide',e=>{still();if(e.persisted)return;dead=true;cancelAnimationFrame(raf);clearInterval(clockT);
+addEventListener('pagehide',e=>{still();if(people)people.sleep();if(e.persisted)return;dead=true;cancelAnimationFrame(raf);clearInterval(clockT);
  scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}});extra.forEach(x=>x.dispose&&x.dispose());renderer.dispose()});
 
 /* test ve ölçüm için */
-window.__oda={stage:STAGE,evening,get ready(){return ready},get pos(){return{...me}},set(p){Object.assign(me,p);path=null;invalidate()},free:(x,z)=>free(x,z),walkTo,get walking(){return!!path},
+window.__oda={stage:STAGE,evening,get view(){return view},get tr(){return tr},setView,get cam(){aim();return{p:camera.position.toArray(),fov:camera.fov,az:fc.az,d:fc.d,dist:fc.dist,pitch:fc.pitch,pe:fc.pe,intro:!!intro,mix,brisk,split:splitY}},skipIntro,orbit(o){skipIntro();Object.assign(fc,o);followSnap();lastDrag=performance.now();invalidate()},get bird(){return{...bird,cut:cutOn}},ask:()=>people.ask(),get people(){return people&&people.debug()},talk:id=>people.open(id),tips:()=>({PUPILS,BUSE_LINES,TIP_MAX,text:tipText,next:nextTip}),sorular:()=>({SORULAR,SORULAR_OZEL}),get ready(){return ready},get pos(){return{...me}},set(p){Object.assign(me,p);path=null;if(view==='follow'&&p.yaw!=null&&p.face==null){me.face=wrapA(p.yaw+Math.PI);fc.az=p.yaw}if(view==='follow'){skipIntro();followSnap()}invalidate()},free:(x,z)=>free(x,z),walkTo,get walking(){return!!path},
  get frames(){return frames},frameTimes,objects:()=>Object.keys(items),open:openPanel,get panel(){return openKey},screen:k=>(aim(),project(items[k].box.getCenter(new T.Vector3()))),project:(x,y,z)=>(aim(),project(new T.Vector3(x,y,z))),pick:(x,y)=>{const h=pick(x,y);return h&&{key:h.key,name:h.object.name}},
  visible:n=>!!byName[n]&&shown(byName[n]),node:n=>byName[n],info:()=>renderer.info,lose:()=>{const x=renderer.getContext().getExtension('WEBGL_lose_context');x&&x.loseContext();return x},rects:()=>rects,bounds:()=>bounds,
  bench(n){const a=[];const gl=renderer.getContext(),px=new Uint8Array(4);for(let i=0;i<n;i++){me.yaw+=.05;const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a.push(performance.now()-t)}me.yaw-=.05*n;draw();return a}};

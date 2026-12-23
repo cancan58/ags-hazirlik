@@ -817,14 +817,10 @@ mark.ex-miss,span.ex-miss{background:light-dark(#fbc9d1,#6b2230);color:var(--ink
 .snf-open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .snf-frame{display:block;position:relative;aspect-ratio:8/5;border-radius:10px;overflow:hidden;background:var(--soft)}
 .snf-img{display:block;width:100%;height:100%;object-fit:cover}
-.snf-frame>.snf-img{position:absolute;inset:0}
-.snf-img.snf-in{opacity:0;transition:opacity 1.2s ease}.snf-img.snf-in.snf-on{opacity:1}
 .snf-miss{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--mut);font-size:14px;text-align:center;padding:4px;box-sizing:border-box}
 .snf-txt{display:block;padding:10px 6px 2px}
-.snf-news{display:block;font:700 14px/1.4 var(--fb);color:var(--acc);margin-bottom:4px}.snf-news:empty{display:none}
 .snf-title{display:block;font:700 20px/1.3 var(--fh)}
-.snf-next{display:block;font-size:14px;line-height:1.45;color:var(--mut)}
-.snf-bar{display:block;height:5px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}.snf-bar i{display:block;height:100%;background:var(--acc)}
+.snf-line{display:block;font-size:14px;line-height:1.45;color:var(--mut)}
 .snf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px 0}
 .snf-enter{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-decoration:none;font-weight:600}
 .snf-card .snf-enter{padding:0 22px}
@@ -833,27 +829,11 @@ mark.ex-miss,span.ex-miss{background:light-dark(#fbc9d1,#6b2230);color:var(--ink
 .snf-sheet .snf-enter{display:flex;margin:12px 0 0}
 /* büyük görünüm */
 .dz-sheet.snf-sheet{width:min(920px,100%)}
-.snf-h{padding-right:44px}
-.snf-cap{margin:4px 0 12px;font-size:14px;color:var(--mut);line-height:1.45}
+.snf-h{padding-right:44px;margin-bottom:12px}
 .snf-pan{aspect-ratio:8/5;border-radius:12px;overflow:hidden;background:var(--soft)}
 .snf-hint{display:none;margin:6px 0 0;color:var(--mut)}
 @media(max-width:699px){.snf-pan{aspect-ratio:auto;height:min(52dvh,440px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}.snf-pan .snf-img{width:auto;max-width:none;height:100%;aspect-ratio:8/5}.snf-hint{display:block}}
-.snf-strip{display:flex;gap:8px;overflow-x:auto;padding:12px 3px 6px;overscroll-behavior-x:contain}
-.snf-th{flex:none;width:96px;padding:0;border:0;background:none;color:var(--mut);font:600 12px/1.25 var(--fb);cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center}
-.snf-th .snf-img{width:96px;height:60px;border-radius:8px;margin-bottom:4px}.snf-th .snf-miss span{font-size:0}
-.snf-th[aria-pressed=true]{color:var(--ink)}.snf-th[aria-pressed=true] .snf-img{outline:3px solid var(--acc);outline-offset:-3px}
-.snf-sub{margin:18px 0 6px;font-size:16px}
-.snf-locked,.snf-how{list-style:none;margin:0;padding:0}
-.snf-locked{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:20px}
-.snf-locked li,.snf-how li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
-.snf-locked li{color:var(--mut)}
-.snf-need{margin-left:auto;font-size:12px;white-space:nowrap}
-.snf-lock{position:relative;flex:none;width:12px;height:9px;margin-top:5px;border-radius:2px;background:currentColor}
-.snf-lock::before{content:"";position:absolute;left:2px;bottom:8px;width:4px;height:5px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
-.snf-how li{justify-content:space-between}.snf-how b{white-space:nowrap}
-.snf-total{margin:10px 0 0;color:var(--mut)}
 body.focus #snfBox{display:none!important}
-@media(prefers-reduced-motion:reduce){.snf-img.snf-in{transition:none}}
 </style>
 <style>
 /* ===== Kazı kazan: kâğıt bilet ===== */
@@ -1275,35 +1255,15 @@ input[type=number],input[type=date],input[type=text]{width:100%;padding:10px;bor
 
 <script>
 {
-/* ================= Sınıf puanı ve ortak hesaplar (index.html ve sinif.html bu dosyayı birlikte kullanır) ================= */
-/* get(anahtar, varsayılan): kayıtlı veriyi okuyan işlev. Burada hiçbir şey yazılmaz. */
+/* ================= Ortak hesap (index.html ve sinif.html bu dosyayı birlikte kullanır) ================= */
 const PUAN=(()=>{
-const TH=[0,30,90,180,320,500,720,980,1280,1620,2000,2450,2950,3500],LAST=TH.length-1;
-const PT={task:10,topic:15,ozet:10,deneme:60,focus:5};
-const DAYCAP=600; /* günlükte bir günde en fazla bu kadar dakika puana sayılır (yazım hatasına karşı) */
-function points(get){
- const obj=k=>{const o=get(k,{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
- const arr=k=>{const a=get(k,[]);return Array.isArray(a)?a:[]};
- const tasks=Object.values(obj('ags_todaylog')).reduce((s,l)=>s+(Array.isArray(l)?Math.min(3,l.length):0),0);
- const topics=Object.values(obj('ags_topics')).filter(Boolean).length;
- const ozet=Object.values(obj('ags_ozet_read')).filter(Boolean).length;
- /* deneme: netler tablosu + tabloda silinmiş olsa da bitmiş site denemeleri */
- const site=new Set(arr('ags_done').filter(x=>x!=='k').map(x=>'site'+x));let mixed=0,manual=0;
- new Set(arr('ags_denemeler').map(x=>String(x&&x.id))).forEach(id=>{if(id.startsWith('sitek'))mixed++;else if(id.startsWith('site'))site.add(id);else manual++});
- const deneme=site.size+Math.max(mixed,+get('ags_mixcount',0)||0)+manual;
- const mins=Object.values(obj('ags_diary')).reduce((s,e)=>s+Math.min(DAYCAP,Math.max(0,e&&+e.m||0)),0);
- return tasks*PT.task+topics*PT.topic+ozet*PT.ozet+deneme*PT.deneme+Math.floor(mins/25)*PT.focus}
-const stageOf=p=>{let s=0;while(s<LAST&&p>=TH[s+1])s++;return s};
-const clamp=n=>Math.min(LAST,Math.max(0,n|0));
-/* ulaşılmış aşama: hiç geri gitmez */
-const reached=get=>{const st=get('ags_sinif',null);return Math.max(stageOf(points(get)),clamp(st&&st.max))};
 /* aralıklı tekrar: bugün sırası gelen kartlar (yeni kartlar günde en fazla 20) */
 const NEWCAP=20;
 function queue(d,k,newUsed,valid){const rev=[],nw=[];
  Object.keys(d||{}).forEach(id=>{const c=d[id];if(!c||c.due>k)return;if(valid&&!valid(id,c))return;(c.r>0?rev:nw).push(id)});
  const by=(a,b)=>d[a].due<d[b].due?-1:d[a].due>d[b].due?1:d[a].box-d[b].box;rev.sort(by);nw.sort(by);
  return[...rev,...nw.slice(0,Math.max(0,NEWCAP-newUsed))]}
-return{TH,LAST,PT,NEWCAP,points,stageOf,clamp,reached,queue}
+return{NEWCAP,queue}
 })();
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4529,120 +4489,57 @@ function entry(cls){const c=today();const w=mk('div','card ex-entry '+(cls||''))
  const d2=document.getElementById('dzHome2');if(d2&&d2.parentNode){const h=mk('div','w ex-host');d2.parentNode.after(h);const e=entry('ex-home');if(e)h.appendChild(e)}}
 }
 
-/* ================= "Buse'nin sınıfı": çalıştıkça döşenen sınıf ================= */
+/* ================= "Buse'nin sınıfı": ana sayfadaki kart ================= */
 {
 const X=window.__sx=window.__sx||{};const mk=X.mk;
-const KEY='ags_sinif';
-/* [sıradaki satırında görünen ad, yeni aşama gelince yazılan cümle] */
-const STAGES=[
- ['Boş sınıf',''],
- ['Boyalı duvarlar','Sınıfının duvarları boyandı.'],
- ['Kara tahta','Sınıfına kara tahta geldi.'],
- ['Öğretmen masası','Sınıfına öğretmen masası geldi.'],
- ['İlk sıralar','Sınıfına ilk sıralar geldi.'],
- ['Bütün sıralar','Sınıfının bütün sıraları tamamlandı.'],
- ['Perdeler ve çiçekler','Sınıfına perdeler ve çiçekler geldi.'],
- ['Kitaplık','Sınıfına kitaplık geldi.'],
- ['Küre, saat ve bayrak','Sınıfına küre, saat ve bayrak geldi.'],
- ['Resim panosu','Sınıfına resim panosu geldi.'],
- ['Çantalar ve defterler','Sınıfına çantalar ve defterler geldi.'],
- ['Okuma köşesi','Sınıfına okuma köşesi geldi.'],
- ['Süsler','Sınıfın süslendi.'],
- ['Hoş geldiniz yazısı','']]; /* son aşamanın adı ve cümlesi aşağıda, kayıtlı ada göre yazılır */
-const TH=PUAN.TH,PT=PUAN.PT,LAST=PUAN.LAST;
-const get=(k,d)=>S.get(k,d),points=()=>PUAN.points(get),clamp=PUAN.clamp;
-/* aşama hiç geri gitmez: max saklanır, seen = ekranda en son gösterilen */
-function state(){const p=points(),now=PUAN.stageOf(p);let st=S.get(KEY,null);
- if(!st||typeof st!=='object'){st={max:now,seen:now};S.set(KEY,st)}
- else{const max=Math.max(clamp(st.max),now),seen=Math.min(clamp(st.seen),max);if(max!==st.max||seen!==st.seen){st={max,seen};S.set(KEY,st)}}
- return{p,max:st.max,seen:st.seen}}
-
 /* Türkçe tamlayan eki: Buse'nin, Ali'nin, Onur'un, Gül'ün, Can'ın */
 function genitive(name){const n=String(name||'').trim();const low=n.toLocaleLowerCase('tr');
  const v=low.match(/[aeıioöuüâîû]/g);if(!v||!/[a-zçğıöşüâîû]$/.test(low))return'';
  const l=v[v.length-1],s='aıâ'.includes(l)?'ın':'eiî'.includes(l)?'in':'ouû'.includes(l)?'un':'ün';
  return n+'’'+(/[aeıioöuüâîû]$/.test(low)?'n':'')+s}
 const userName=()=>{const u=S.get('ags_user',null);return String(u&&u.name||'').replace(/\s+/g,' ').trim().slice(0,30)};
-{const n=userName(),w=`Hoş geldiniz, ${n?n+' ':''}Öğretmen`;STAGES[LAST]=[w,'Sınıfın hazır. '+w+'.']}
 const title=()=>{const g=genitive(userName());return g?g+' sınıfı':'Senin sınıfın'};
 
-const file=(s,small)=>'sinif/'+String(s).padStart(2,'0')+(small?'-s':'')+'.webp';
-const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* yüklenemeyen görselin yerine aşama adı yazan sade kutu */
-function picture(s,opt){const o=opt||{};const im=mk('img','snf-img',null,{width:'1600',height:'1000',decoding:'async',alt:o.alt!=null?o.alt:'Sınıfın şu anki hâli: '+STAGES[s][0]});
- im.onerror=()=>{const d=mk('div','snf-img snf-miss',null,{role:'img','aria-label':STAGES[s][0]});d.appendChild(mk('span','',o.small?STAGES[s][0]:'Resim yüklenemedi · '+STAGES[s][0]));im.replaceWith(d)};
- if(o.sizes){im.setAttribute('sizes',o.sizes);im.setAttribute('srcset',`${file(s,true)} 800w, ${file(s)} 1600w`)}
- im.src=file(s,o.small||!!o.sizes);return im}
+/* sınıf hep bütünüyle açık: resim son hâli gösterir; yüklenemezse sade kutu */
+function picture(opt){const o=opt||{};const im=mk('img','snf-img',null,{width:'1600',height:'1000',decoding:'async',alt:'Sınıfın resmi'});
+ im.onerror=()=>{const d=mk('div','snf-img snf-miss',null,{role:'img','aria-label':'Sınıfın resmi'});d.appendChild(mk('span','','Resim yüklenemedi'));im.replaceWith(d)};
+ if(o.sizes){im.setAttribute('sizes',o.sizes);im.setAttribute('srcset','sinif/13-s.webp 800w, sinif/13.webp 1600w')}
+ im.src=o.sizes?'sinif/13-s.webp':'sinif/13.webp';return im}
 const SIZES='(max-width:720px) calc(100vw - 40px), 640px';
 
 /* gezilebilen sınıf ayrı sayfada ve yeni sekmede açılır (ana sayfayı yormaz) */
 const enter=()=>mk('a','btn ac snf-enter','Sınıfa gir',{href:'sinif.html',target:'_blank',rel:'noopener'});
 
 /* ---------- Ana sayfa kartı ---------- */
-let ui=null,shown=-1,msg='',inView=!window.IntersectionObserver;
+let ui=null;
 function build(){const host=document.getElementById('snfBox');if(!host)return null;
  const card=mk('div','card snf-card');
- const open=mk('button','snf-open',null,{type:'button'});const frame=mk('span','snf-frame');open.appendChild(frame);
- const txt=mk('span','snf-txt');const news=mk('span','snf-news','',{role:'status'});const h=mk('b','snf-title');const next=mk('span','snf-next');const bar=mk('span','snf-bar',null,{'aria-hidden':'true'});const fill=mk('i');bar.appendChild(fill);
- txt.appendChild(news);txt.appendChild(h);txt.appendChild(next);txt.appendChild(bar);open.appendChild(txt);card.appendChild(open);
+ const open=mk('button','snf-open',null,{type:'button'});const frame=mk('span','snf-frame');frame.appendChild(picture({sizes:SIZES}));open.appendChild(frame);
+ const txt=mk('span','snf-txt');const h=mk('b','snf-title');txt.appendChild(h);txt.appendChild(mk('span','snf-line','Öğrencilerin seni bekliyor.'));open.appendChild(txt);card.appendChild(open);
  const foot=mk('div','snf-foot');foot.appendChild(enter());const rw=mk('button','snf-link','Ödüllerim',{type:'button'});rw.onclick=()=>{if(X.kaziList)X.kaziList()};foot.appendChild(rw);card.appendChild(foot);
  open.onclick=()=>big();host.appendChild(card);
- if(window.IntersectionObserver)new IntersectionObserver(es=>{inView=es[es.length-1].isIntersecting;if(inView)reveal()},{threshold:.4}).observe(frame);
- return{card,open,frame,news,h,next,fill,rw}}
-const atHome=()=>{const h=location.hash.slice(1);return !document.hidden&&(h===''||h==='plan'||!tabs.includes(h))};
-function nextText(st){if(st.max>=LAST)return'Sınıfın tamamlandı.';return`Sıradaki: ${STAGES[st.max+1][0]} · ${Math.max(0,TH[st.max+1]-st.p)} puan kaldı`}
-function draw(){if(!ui&&!(ui=build()))return;if(!atHome())return;const st=state();
- ui.h.textContent=title();ui.next.textContent=nextText(st);
- const lo=TH[st.max],hi=TH[st.max+1];ui.fill.style.width=(st.max>=LAST?100:Math.max(0,Math.min(1,(st.p-lo)/(hi-lo)))*100)+'%';
- ui.open.setAttribute('aria-label',`${title()}. ${nextText(st)}. Büyük görünümü aç`);
- ui.news.textContent=msg;ui.rw.hidden=!(X.kaziAny&&X.kaziAny());
- if(shown<0){shown=st.seen;ui.frame.textContent='';ui.frame.appendChild(picture(shown,{sizes:SIZES}))}
- reveal()}
-/* yeni aşama: kart ekrandayken eskiden yeniye yumuşak geçiş */
-let swapping=false;
-function reveal(){if(!ui||shown<0||swapping||!inView||!atHome()||document.body.classList.contains('sxlock')||document.body.classList.contains('focus'))return;
- const st=state();if(st.max<=shown)return;
- const to=st.max;swapping=true;const nx=picture(to,{sizes:SIZES});
- const done=()=>{if(!swapping)return;swapping=false;shown=to;msg=STAGES[to][1];S.set(KEY,{max:Math.max(to,state().max),seen:to});
-  const img=ui.frame.lastChild;[...ui.frame.children].forEach(c=>{if(c!==img)c.remove()});img.classList.remove('snf-in','snf-on');draw()};
- if(reduce()){ui.frame.textContent='';ui.frame.appendChild(nx);done();return}
- nx.classList.add('snf-in');let started=false;
- const go=()=>{if(started)return;started=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{ui.frame.lastChild.classList.add('snf-on');setTimeout(done,1300)}))};
- nx.addEventListener('load',go);nx.addEventListener('error',()=>setTimeout(go,0));ui.frame.appendChild(nx);setTimeout(go,4000)}
+ return{open,h,rw}}
+function draw(){if(!ui&&!(ui=build()))return;ui.h.textContent=title();ui.open.setAttribute('aria-label',`${title()}. Büyük görünümü aç`);ui.rw.hidden=!(X.kaziAny&&X.kaziAny())}
 
 /* ---------- Büyük görünüm ---------- */
-function big(){if(!X.dzSheet)return;const st=state();const h=X.dzSheet(title());const p=h.panel;p.classList.add('snf-sheet');
- if(shown>=0&&st.max>shown&&!swapping){msg=STAGES[st.max][1];shown=st.max;S.set(KEY,{max:st.max,seen:st.max});ui.frame.textContent='';ui.frame.appendChild(picture(shown,{sizes:SIZES}));draw()}
- p.appendChild(mk('h2','snf-h',title()));const cap=mk('p','snf-cap','',{'aria-live':'polite'});p.appendChild(cap);
+function big(){if(!X.dzSheet)return;const h=X.dzSheet(title());const p=h.panel;p.classList.add('snf-sheet');
+ p.appendChild(mk('h2','snf-h',title()));
  const pan=mk('div','snf-pan',null,{tabindex:'0',role:'group','aria-label':'Sınıf resmi, yana kaydırılabilir'});p.appendChild(pan);
+ const im=picture();const mid=()=>{pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2};im.addEventListener('load',mid);pan.appendChild(im);requestAnimationFrame(mid);
  p.appendChild(mk('p','small snf-hint','Resmi yana kaydırarak sınıfın tamamına bak.'));
- p.appendChild(enter());
- const strip=mk('div','snf-strip',null,{role:'group','aria-label':'Gelinen aşamalar'});const btns=[];
- const show=s=>{pan.textContent='';const im=picture(s);const mid=()=>{pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2};im.addEventListener('load',mid);pan.appendChild(im);requestAnimationFrame(mid);
-  cap.textContent=s===st.max?(s>=LAST?'Sınıfın tamamlandı.':`Şu an: ${STAGES[s][0]}. ${nextText(st)}.`):`Geçmişten: ${STAGES[s][0]}`;
-  btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)))};
- if(st.max>0){for(let s=0;s<=st.max;s++){const b=mk('button','snf-th',null,{type:'button','aria-pressed':'false','aria-label':STAGES[s][0]});const im=picture(s,{small:true,alt:''});im.setAttribute('loading','lazy');b.appendChild(im);b.appendChild(mk('span','',STAGES[s][0]));b.onclick=()=>show(s);btns.push(b);strip.appendChild(b)}p.appendChild(strip)}
- if(st.max<LAST){p.appendChild(mk('h3','snf-sub','Sırada bekleyenler'));const ul=mk('ul','snf-locked');
-  for(let s=st.max+1;s<=LAST;s++){const li=mk('li');li.appendChild(mk('span','snf-lock',null,{'aria-hidden':'true'}));li.appendChild(mk('span','',STAGES[s][0]));li.appendChild(mk('span','snf-need',TH[s]+' puan'));li.setAttribute('aria-label',`${STAGES[s][0]}, kilitli, ${TH[s]} puanda açılır`);ul.appendChild(li)}p.appendChild(ul)}
- p.appendChild(mk('h3','snf-sub','Puan nasıl kazanılır?'));const how=mk('ul','snf-how');
- [['Günün görevlerinden birini bitirmek',PT.task],['Konular listesinde bir konuyu işaretlemek',PT.topic],['Bir konu özetini okumak',PT.ozet],['Bir denemeyi bitirmek',PT.deneme],['Her 25 dakikalık çalışma (günlükteki süre)',PT.focus]].forEach(([t,v])=>{const li=mk('li');li.appendChild(mk('span','',t));li.appendChild(mk('b','',v+' puan'));how.appendChild(li)});p.appendChild(how);
- p.appendChild(mk('p','small snf-total',`Toplam puanın: ${st.p}. Ulaştığın aşama geri gitmez.`));
- h.onclose=()=>draw();show(st.max);
- setTimeout(()=>{strip.scrollLeft=strip.scrollWidth},30)}
+ p.appendChild(enter())}
 
 let t=null;const later=()=>{clearTimeout(t);t=setTimeout(draw,80)};
-{const _s=S.set.bind(S);S.set=(k,v)=>{_s(k,v);if(/^ags_(todaylog|topics|ozet_read|denemeler|done|mixcount|diary|user|kazi)$/.test(k))later()}}
-addEventListener('hashchange',()=>{if(atHome())later();else msg=''});
+{const _s=S.set.bind(S);S.set=(k,v)=>{_s(k,v);if(k==='ags_user'||k==='ags_kazi')later()}}
+addEventListener('hashchange',later);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)later()});
 addEventListener('storage',later);
-/* açık bir pencere kapanınca bekleyen geçiş oynasın */
-new MutationObserver(()=>{if(!document.body.classList.contains('sxlock')&&!document.body.classList.contains('focus'))reveal()}).observe(document.body,{attributes:true,attributeFilter:['class']});
-X.sinif={points,state,genitive};
+X.sinif={genitive};
 
 /* ---------- Derin bağlantılar: #plan?odak=1 gibi (sinif.html buraya yönlendirir) ---------- */
 function deep(){const q=window.__deep;if(!q)return;window.__deep=null;
  setTimeout(()=>{const see=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({block:'start'})};
-  if(q.odak&&X.focusOpen)X.focusOpen();else if(q.tekrar&&X.srsStart)X.srsStart();else if(q.bolum==='rozet')see('rozet');else if(q.bolum==='gorev')see('todayBox')},250)}
+  if(q.odak&&X.focusOpen)X.focusOpen();else if(q.tekrar&&X.srsStart)X.srsStart();else if(q.defter){if(VIEW==='list'||VIEW==='defter'){VIEW='defter';DK=0;DSEC='';view();scrollTo(0,0)}}else if(q.bolum==='rozet')see('rozet');else if(q.bolum==='gorev')see('todayBox')},250)}
 addEventListener('hashchange',deep);deep();
 draw();
 }
