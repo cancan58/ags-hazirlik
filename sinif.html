@@ -321,7 +321,7 @@ body.gorev #joy,body.gorev #help,body.gorev #run,body.gorev #where,body.gorev #k
 <nav id="keys" aria-label="Sınıfta yapılabilecekler"></nav>
 <div id="labels"></div>
 <div id="joy" hidden aria-hidden="true"><i></i></div>
-<button id="run" class="pill" type="button" aria-pressed="false" hidden>Koş</button>
+<button id="run" class="pill" type="button" aria-pressed="false" hidden>Yürü</button>
 <button id="help" class="pill" type="button" aria-pressed="false" hidden>Neye dokunabilirim?</button>
 <section id="panel" role="dialog" aria-labelledby="pTitle" hidden>
  <button id="pClose" type="button" aria-label="Kapat">×</button>
@@ -1165,7 +1165,7 @@ function apply(R){for(const b of R.bones){const par=b.par?b.par.Wb:b.off;b.o.qua
   else if(b.st)b.o.position.copy(b.bp).multiplyScalar(b.st)}}
 
 /* ---------- İki kemikli bacak çözümü ---------- */
-const STRETCH=1.045,REACH=1.038;
+const STRETCH=1.03,REACH=1.028;
 const AK=Q(),dir=V(),mid=V(),knee=V(),qyaw=Q();
 /* hedef bilek yeri (karakter uzayı), ayak dönüşü yaw, ayak eğimi p (+ topuk havada) */
 function solve(leg,target,yaw,p){
@@ -1215,17 +1215,41 @@ function swingPose(R,i,f,s,height,run=0){const leg=R.legs[i];ankle(leg,f.to,f.to
  const end=f.to.pitch||0;const mid_=lerp(.05,.7,run);f.p=s<.45?lerp(f.p0,mid_,s/.45):lerp(mid_,end,(s-.45)/.55);
  f.plant.yaw=f.from.yaw+wrap(f.to.yaw-f.from.yaw)*k;return tgt}
 
+/* ---------- Bacak sınırları (gövde uzayı) ----------
+   Basan ayak dünyada sabittir; gövde hızla döner ya da yol kıvrılırsa o iz gövdenin yanında/gerisinde kalır ve bacak yana
+   gerilirdi. Az bir kayma, gerilmiş bacaktan çok daha az göze batar: ayak önce gövdeyle birlikte döner (pivot), sonra
+   kendi şeridinden dışarı 7 cm'den (keskin dönüşte 9), içeri 0,6 cm'den fazla çıkamaz. Düz yürüyüşte hiçbiri devreye girmez. */
+const OUT=.07,OUT_TURN=.09,IN=.006;
+/* gövde hızlı dönerken ayaklar (ve yarım adımın iki ucu) kısmen onunla döner; yavaş dönüşte yere basan ayak kıpırdamaz */
+function pivotFeet(g,root,dyaw,k,fits){const c=Math.cos(dyaw),s=Math.sin(dyaw),o=g.last;
+ const turnAt=(p,x,z,put)=>{const dx=x-o.x,dz=z-o.z;put(x+k*(dx*c+dz*s-dx),z+k*(dz*c-dx*s-dz))};
+ for(const f of g.feet){for(const p of[f.plant,f.from,f.to]){turnAt(p,p.x,p.z,(x,z)=>{if(p===f.plant&&!f.swing&&!fits(p,x,z))return;p.x=x;p.z=z});p.yaw+=k*dyaw}turnAt(f.A0,f.A0.x,f.A0.z,(x,z)=>{f.A0.x=x;f.A0.z=z})}}
+/* ayağın burnu: içe en çok paralel, dışa en çok ~22 derece */
+const footYaw=(l,yaw,root)=>root.yaw+l.side*clamp(wrap(yaw-root.yaw)*l.side,-.01,.39);
+/* bilek hedefi (gövde uzayı): şeridinde ve kalçanın önünde/arkasında erişilir yerde */
+function keepLane(l,p,out,fore){const d=(p.x-l.lane)*l.side,c=clamp(d,-IN,out);p.x+=(c-d)*l.side;if(fore)p.z=clamp(p.z,l.z-.68*(l.l1+l.l2),l.z+.48*(l.l1+l.l2))}
+
 /* ---------- Yürüyen/duran karakter ---------- */
 /* st: {root:{x,y,z,yaw}, speak, listen, look:{x,y,z}|null, child, calm, still(reduce)} */
 function stand(R,st,dt){
  const root=st.root,leg=R.legs,g=R.gait||gaitInit(R,root),by=R.by;R.t+=dt;const t=R.t,quiet=st.still||st.calm,kid=st.child?1:0;
  let mx=root.x-g.last.x,mz=root.z-g.last.z,moved=Math.hypot(mx,mz);const dyaw=wrap(root.yaw-g.last.yaw);
- if(dt>.6||moved>Math.min(.8,Math.max(.45,4*dt))||Math.abs(root.y-g.last.y)>.6){gaitInit(R,root);R.gait.last={...root};R.reset=true;return stand(R,st,0)}
- if(dt>0){const v=moved/dt;g.v=near(g.v,Math.min(v,3.2),v<g.v?14:9,dt);g.dy=near(g.dy,(root.y-g.last.y)/dt,6,dt);g.rate=near(g.rate,dyaw/dt,8,dt)}
- if(moved>1e-4)g.dirYaw=Math.atan2(mx,mz);
+ if(dt>.6||moved>.8||Math.abs(root.y-g.last.y)>.6){gaitInit(R,root);R.gait.last={...root};R.reset=true;return stand(R,st,0)}
+ /* ağdan gelen kısa donma durmak sayılmaz: adım ~0,3 sn yavaşlayarak sürer */
+ let step=moved;
+ /* basan iz kayarken basamak kenarından taşmaz: yeni yerin zemini aynı olmalı */
+ const fits=(p,x,z)=>Math.abs(E.ground(x,z,p.y)-p.y)<.03;
+ if(dt>0){if(g.v>.5&&moved<.3*g.v*dt&&(g.hold||0)<.3){g.hold=(g.hold||0)+dt;step=g.v*dt*Math.max(0,1-g.hold/.3)}else if(moved>=.3*g.v*dt)g.hold=0}
+ const gliding=step>moved;
+ /* hızlı dönüş: ayaklar gövdeyle birlikte pivot yapar */
+ if(dt>0){const k=clamp((Math.abs(dyaw)/dt-1)/3,0,.8);if(k)pivotFeet(g,root,dyaw,k,fits)}
+ if(dt>0){const v=step/dt;g.v=near(g.v,Math.min(v,3.2),v<g.v?14:9,dt);g.dy=near(g.dy,(root.y-g.last.y)/dt,6,dt);g.rate=near(g.rate,dyaw/dt,8,dt)}
+ /* gidiş yönü yumuşatılmış hızdan: ağ titremesi adımları sağa sola savurmaz */
+ if(dt>0&&!gliding){g.vx=near(g.vx||0,mx/dt,20,dt);g.vz=near(g.vz||0,mz/dt,20,dt)}
+ if(moved>1e-4&&Math.hypot(g.vx||0,g.vz||0)>.05)g.dirYaw=Math.atan2(g.vx,g.vz);
  g.last={...root};
  const vel=g.v;g.turn=Math.abs(g.rate)>(g.turn?.5:1.1)&&vel<.75&&Math.abs(g.dy)<.05;
- const walking=!g.turn&&(g.walk?vel>.12&&moved>1e-5:vel>.22&&moved>1e-4);
+ const walking=!g.turn&&(g.walk?vel>.12&&step>1e-5:vel>.22&&step>1e-4);
  const stairs=Math.abs(g.dy)>.08;
  /* koşu ayrı bir yürüyüş: eşiği aşınca ~0.3 sn'de karışır, adım evresi kesilmez */
  g.fast=g.fast?vel>(kid?1.4:1.5):vel>(kid?1.55:1.7);
@@ -1240,7 +1264,9 @@ function stand(R,st,dt){
   g.phi=(duty*.45+(front?.5:0))%1;g.feet.forEach(f=>f.dur=0);const f=g.feet[back];if(!f.swing)lift(R,back,f,0);f.start=(g.phi+(back?.5:0))%1;f.dur=0;
   if(g.feet[front].swing)land(g.feet[front])}
  g.walk=walking;g.w=near(g.w,walking?1:0,walking?7:5,dt);
- if(walking)g.phi=(g.phi+moved/L)%1;
+ if(walking)g.phi=(g.phi+step/L)%1;
+ /* adımın ineceği yön gövdeden çok sapmaz: dönerken ayak yana atılmaz */
+ const off_=wrap(g.dirYaw-root.yaw),stepYaw=root.yaw+clamp(off_,-.25,.25),stepK=Math.max(.2,Math.cos(off_));
  const phi=g.phi;
  /* ayaklar */
  const out=[null,null];
@@ -1255,10 +1281,10 @@ function stand(R,st,dt){
     f.s=Math.max(f.s,clamp(prog,0,1));
     /* öteki ayak çok geride kaldıysa bu adım çabuk biter, sıra ona geçer */
     if(f.rush){f.s=Math.min(1,f.s+dt*11);if(f.s>=1)f.rush=false}
-    if(f.s<.8){const tr=(1-f.s)*span*L/Math.max(vel,.3),ahead=vel*tr+duty*L*(stairs?.42:lerp(.37,.36,run));
-     home(R,l,root,ahead,g.dirYaw,f.to);tread(f.to,root,g.dirYaw);
+    if(f.s<.8){const tr=(1-f.s)*span*L/Math.max(vel,.3),ahead=(vel*tr+duty*L*(stairs?.42:lerp(.37,.36,run)))*stepK;
+     home(R,l,root,ahead,stepYaw,f.to);tread(f.to,root,stepYaw);
      /* inişte en çok bir basamak aşağıya basar */
-     for(let a=ahead-.08;f.to.y<root.y-.22&&a>-.1;a-=.08){home(R,l,root,a,g.dirYaw,f.to);tread(f.to,root,g.dirYaw)}
+     for(let a=ahead-.08;f.to.y<root.y-.22&&a>-.1;a-=.08){home(R,l,root,a,stepYaw,f.to);tread(f.to,root,stepYaw)}
      f.to.yaw=root.yaw+l.side*.087;f.to.pitch=stairs?0:lerp(-.26*Math.min(1,vel),-.06,run)}
     apart(l,f.to,f.to.yaw,leg[1-i],g.feet[1-i].swing?g.feet[1-i].to:g.feet[1-i].plant,(g.feet[1-i].swing?g.feet[1-i].to:g.feet[1-i].plant).yaw,root.yaw);
     out[i]=swingPose(R,i,f,f.s,stairs?.055:.022+kid*.012,run).clone();
@@ -1306,7 +1332,14 @@ function stand(R,st,dt){
  let y=root.y+hips.pb.y-.003+bob+(breath*.002)*(1-w)-Math.abs(shift)*.12;
  const sinY=Math.sin(root.yaw),cosY=Math.cos(root.yaw),sx=(.012*sw*w*amp*(1-run))+shift+R.push;
  /* ayak bilekleri (dünya → karakter) */
- const tg=[0,1].map(i=>{const f=g.feet[i];const wpt=out[i]||ankle(leg[i],f.plant,f.p,V());const dx=wpt.x-root.x,dz=wpt.z-root.z;return V(dx*cosY-dz*sinY,wpt.y-root.y,dx*sinY+dz*cosY)});
+ /* merdivenden yeni çıkıldıysa daha serbest: geride kalan basamak ayağı çekiştirilmez */
+ g.climb=stairs?.6:Math.max(0,(g.climb||0)-dt);
+ const level=!g.climb&&Math.abs(g.feet[0].plant.y-g.feet[1].plant.y)<.03,outMax=lerp(OUT,OUT_TURN,clamp((Math.abs(g.rate)-2)/3,0,1));
+ /* sınırı aşan basan ayak izi de birlikte kayar */
+ const hold=(i,p,x,z)=>{const f=g.feet[i];if(out[i])return;const dx=p.x-x,dz=p.z-z,wx=f.plant.x+dx*cosY+dz*sinY,wz=f.plant.z+dz*cosY-dx*sinY;
+  if(Math.hypot(dx,dz)<.2&&!fits(f.plant,wx,wz)){p.x=x;p.z=z;return}f.plant.x=wx;f.plant.z=wz;f.plant.y=E.ground(wx,wz,f.plant.y)};
+ const tg=[0,1].map(i=>{const f=g.feet[i];f.plant.yaw=footYaw(leg[i],f.plant.yaw,root);const wpt=out[i]||ankle(leg[i],f.plant,f.p,V());const dx=wpt.x-root.x,dz=wpt.z-root.z,p=V(dx*cosY-dz*sinY,wpt.y-root.y,dx*sinY+dz*cosY),x=p.x,z=p.z;
+  keepLane(leg[i],p,outMax,level);hold(i,p,x,z);return p});
  let limit=1e9;
  for(let i=0;i<2;i++){if(out[i]&&g.feet[i].s<.7&&!stairs)continue;/* havadaki ayak kalçayı aşağı çekmez */
   const l=leg[i],ho=v1.copy(l.a.pb).sub(hips.pb).applyQuaternion(hips.L),dx=tg[i].x-(hips.pb.x+sx+ho.x),dz=tg[i].z-(hips.pb.z+ho.z),len=(l.l1+l.l2)*REACH;
@@ -1315,15 +1348,19 @@ function stand(R,st,dt){
  if(walking)for(let i=0;i<2;i++){const l=leg[i],f=g.feet[i];if(f.swing||stairs&&tg[i].y>tg[1-i].y-.08||(f.plant.x-root.x)*Math.sin(g.dirYaw)+(f.plant.z-root.z)*Math.cos(g.dirYaw)>.06)continue;
   const ho=v1.copy(l.a.pb).sub(hips.pb).applyQuaternion(hips.L),len=(l.l1+l.l2)*REACH,reach=()=>{const dx=tg[i].x-(hips.pb.x+sx+ho.x),dz=tg[i].z-(hips.pb.z+ho.z);return tg[i].y+Math.sqrt(Math.max(.01,len*len-dx*dx-dz*dz))-ho.y};
   const pm=stairs?.85:lerp(1.2,1.3,run),st_=stairs?.17:.04,tol=stairs?.05:.002;
-  let lim=reach();for(let k=0;k<32&&lim<y-root.y-tol&&f.p<pm;k++){f.p=Math.min(pm,Math.max(0,f.p)+st_);const w=ankle(l,f.plant,f.p,v2),dx=w.x-root.x,dz=w.z-root.z;tg[i].set(dx*cosY-dz*sinY,w.y-root.y,dx*sinY+dz*cosY);lim=reach()}
+  let lim=reach();for(let k=0;k<32&&lim<y-root.y-tol&&f.p<pm;k++){f.p=Math.min(pm,Math.max(0,f.p)+st_);const w=ankle(l,f.plant,f.p,v2),dx=w.x-root.x,dz=w.z-root.z;tg[i].set(dx*cosY-dz*sinY,w.y-root.y,dx*sinY+dz*cosY);keepLane(l,tg[i],outMax,level);lim=reach()}
   /* yine de yetişmiyorsa bu ayak yerden kesilmeli: öteki basar basmaz (ya da hemen) kalkar */
   if(run<.3&&lim<y-root.y-(stairs?.14:.09)){const o=g.feet[1-i];if(o.swing)o.rush=true;else{lift(R,i,f,f.p);f.start=(phi+(i?.5:0))%1;out[i]=swingPose(R,i,f,0,.02).clone();continue}}
   limit=1e9;for(let j=0;j<2;j++){if(out[j]&&g.feet[j].s<.7&&!stairs)continue;const m=leg[j],o=v1.copy(m.a.pb).sub(hips.pb).applyQuaternion(hips.L),dx=tg[j].x-(hips.pb.x+sx+o.x),dz=tg[j].z-(hips.pb.z+o.z),n=(m.l1+m.l2)*REACH;limit=Math.min(limit,tg[j].y+Math.sqrt(Math.max(.01,n*n-dx*dx-dz*dz))-o.y)}}
  let want=Math.min(y-root.y,limit);R.dbg=[y-root.y,limit,tg.map((t,i)=>[+t.z.toFixed(3),+t.y.toFixed(3),+g.feet[i].p.toFixed(2),+!!out[i]])];
  g.hipY=g.hipY==null?want:want<g.hipY?near(g.hipY,want,30,dt):near(g.hipY,want,9,dt);
- g.hipY=Math.max(Math.min(g.hipY,limit),hips.pb.y-.3);
+ /* düz yerde kalça en çok ~6 cm alçalır */
+ g.hipY=Math.max(Math.min(g.hipY,limit),hips.pb.y-(level?.058:.3));
  R.hipOff.set(sx,g.hipY-hips.pb.y,0);
  pose(R);
+ /* yine de erişemiyorsa bacak gerilmez, ayak kalçaya doğru kayar */
+ if(level)for(let i=0;i<2;i++){const l=leg[i],t_=tg[i],a=v1.copy(l.a.pb).sub(hips.pb).applyQuaternion(hips.A).add(hips.p),len=(l.l1+l.l2)*REACH,dx=t_.x-a.x,dy=t_.y-a.y,dz=t_.z-a.z,h=Math.hypot(dx,dz),max=Math.sqrt(Math.max(.01,len*len-dy*dy));
+  if(h>max){const x=t_.x,z=t_.z,k=max/h;t_.x=a.x+dx*k;t_.z=a.z+dz*k;hold(i,t_,x,z)}}
  for(let i=0;i<2;i++){solve(leg[i],tg[i],wrap(g.feet[i].plant.yaw-root.yaw),g.feet[i].p)}
  shadows(R,true);
  for(let i=0;i<2;i++){const m=R.blob[i],f=g.feet[i],fy=(out[i]?E.ground(root.x+tg[i].x*cosY+tg[i].z*sinY,root.z-tg[i].x*sinY+tg[i].z*cosY,root.y):f.plant.y)-root.y,up=clamp((tg[i].y-fy-leg[i].h)/.14,0,1),a=wrap(f.plant.yaw-root.yaw);
@@ -1492,7 +1529,7 @@ function skirt_(R,dt,off,reset_){const S=R.skirt;if(!S)return 0;const hips=R.by.
  else if(dt>0){sh.copy(hw).sub(S.was).divideScalar(dt);if(sh.length()>3)sh.setLength(3);S.vel.lerp(sh,Math.min(1,dt*8));S.rate=near(S.rate,wrap(yaw-S.yaw)/dt,8,dt);S.was.copy(hw);S.yaw=yaw}
  /* kalçanın hızı, bağlama uzayında */
  iq.copy(nodeQ).multiply(hips.A).invert();sh.copy(S.vel).applyQuaternion(iq);
- const flare=Math.min(.035,S.rate*S.rate*.004);let n=0;if(!reset_&&!off){S.acc+=dt;n=Math.floor(S.acc/H);S.acc-=n*H;if(n>12){n=12;S.acc=0}}
+ const flare=Math.min(.012,S.rate*S.rate*.0012);let n=0;if(!reset_&&!off){S.acc+=dt;n=Math.floor(S.acc/H);S.acc-=n*H;if(n>12){n=12;S.acc=0}}
  let move=0;
  for(const c of S.ch){const tr=-(sh.x*c.n.x+sh.z*c.n.z)*.028,tt=-(sh.x*c.side.x+sh.z*c.side.z)*.022;
   for(let i=0;i<m;i++){const k=(i+1)/m,d=c.d[i],v=c.v[i],aim0=(tr*k*k+flare*k)*(1-.6*(R.run||0)),aim1=tt*k*k,w=15-4*k;
@@ -1672,7 +1709,7 @@ function move(a,dt){const me=E.me,p=a.path[0];if(!p)return;
  /* teneffüste dışarı koşarak çıkılır (sınıfta ve Buse'nin yanında yürünür) */
  const dash=a.dash&&!inClass(a.pos)&&!nearMe;
  let v=(dash?2.2:a.run>0?1.9:SPEED)*(1+.14*Math.sin(a.t*1.7+a.seat.x*9)+.07*Math.sin(a.t*4.1));
- if(a.follow)v=1.5;
+ if(a.follow)v=clamp(dist(me,a.pos)*1.25,1.3,2.9);
  /* kapıda sırayla: önde ve çok yakında biri varsa bekle (en çok birkaç saniye) */
  let block=false;for(const o of list)if(o!==a&&o.state!=='seat'&&Math.abs(o.pos.y-a.pos.y)<1){const d=dist(o.pos,a.pos);if(d<.45&&(o.pos.x-a.pos.x)*dx+(o.pos.z-a.pos.z)*dz>0&&(o.id<a.id||o.state!=='walk'))block=true}
  if(block&&a.wait<2.5){a.wait+=dt;a.v=0;return}if(!block)a.wait=0;
@@ -2306,13 +2343,20 @@ function march(o,d,max){let t=0;while(t<max){const n=Math.min(max,t+.05);if(!val
 /* ---------- Yol bulma (katlar ve merdiven dahil) ---------- */
 function clear(a,b){const n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.05)||1;let h=a.y;for(let k=1;k<=n;k++){h=height(a.x+(b.x-a.x)*k/n,a.z+(b.z-a.z)*k/n,h);if(h==null)return false}return Math.abs(h-b.y)<.2}
 function path(tx,tz,ty,from){salon.plan(!!from);try{return find(tx,tz,ty,from)}finally{salon.done()}}
-function find(tx,tz,ty,from){const o=from||me,start={x:o.x,z:o.z,y:o.y,p:null},seen=new Map(),q=[start];let best=start,bd=1e9;
- const score=n=>Math.hypot(n.x-tx,n.z-tz)+3*Math.abs(n.y-ty);
- const visit=(i,j,h)=>{const k=i+','+j;let l=seen.get(k);if(!l)seen.set(k,l=[]);if(l.some(x=>Math.abs(x-h)<.6))return false;l.push(h);return true};
- visit(0,0,o.y);
- for(let c=0;c<q.length&&c<60000;c++){const n=q[c],s=score(n);if(s<bd){bd=s;best=n}if(bd<.15)break;
-  const i=n.i||0,j=n.j||0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const x=o.x+(i+di)*CELL,z=o.z+(j+dj)*CELL,h=height(x,z,n.y);
-   if(h==null||(di&&dj&&(height(n.x+di*CELL,n.z,n.y)==null||height(n.x,n.z+dj*CELL,n.y)==null))||!visit(i+di,j+dj,h))continue;q.push({x,z,y:h,i:i+di,j:j+dj,p:n})}}
+/* A*: her hücre bir kez ölçülür (memo), hedefe doğru aranır; basılamayan hedef önce en yakın boş yere kaydırılır */
+function find(tx,tz,ty,from){let lim=Math.abs((from||me).y-ty)>1?180:90;const t0=performance.now(),o=from||me,memo=new Map(),seen=new Map();
+ const at=(i,j,y)=>{const k=((i+2048)*4096+j+2048)*64+Math.round(y*4)+32;let h=memo.get(k);if(h===undefined){h=height(o.x+i*CELL,o.z+j*CELL,y);memo.set(k,h)}return h};
+ if(height(tx,tz,ty)==null){let ok=null;for(let r=.15;r<=1.35&&!ok;r+=.15){let bd=1e9;for(let a=0;a<16;a++){const x=tx+Math.cos(a*Math.PI/8)*r,z=tz+Math.sin(a*Math.PI/8)*r;if(height(x,z,ty)==null)continue;const d=Math.hypot(x-o.x,z-o.z);if(d<bd){bd=d;ok=[x,z]}}}if(ok)[tx,tz]=ok;else lim=50}
+ /* başka kat: önce merdivene */
+ const R=data.ramps.filter(r=>r.ya!==r.yb),S=R.length?[R.reduce((a,r)=>a+(r.minX+r.maxX)/2,0)/R.length,Math.max(...R.map(r=>r.maxZ))]:null;
+ const est=(x,z,y)=>Math.abs(y-ty)>1&&S?Math.hypot(x-S[0],z-S[1])+Math.hypot(S[0]-tx,S[1]-tz)+Math.abs(y-ty)*2:Math.hypot(x-tx,z-tz)+Math.abs(y-ty);
+ const heap=[],push=n=>{let i=heap.push(n)-1;while(i){const p=i-1>>1;if(heap[p].f<=n.f)break;heap[i]=heap[p];i=p}heap[i]=n};
+ const pop=()=>{const t=heap[0],n=heap.pop();if(heap.length){let i=0;for(;;){let c=2*i+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=n.f)break;heap[i]=heap[c];i=c}heap[i]=n}return t};
+ const key=(i,j,y)=>((i+2048)*4096+j+2048)*16+Math.round((y+4)/1.2),start={x:o.x,z:o.z,y:o.y,i:0,j:0,g:0,p:null};start.f=est(o.x,o.z,o.y);let best=start,bd=1e9;push(start);seen.set(key(0,0,o.y),0);
+ for(let c=0;heap.length&&c<9000;c++){if(c>600&&!(c&63)&&performance.now()-t0>lim)break;const n=pop();if(n.g>seen.get(key(n.i,n.j,n.y))+1e-6)continue;const s=Math.hypot(n.x-tx,n.z-tz)+3*Math.abs(n.y-ty);if(s<bd){bd=s;best=n}if(bd<.15)break;
+  const{i,j}=n;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const h=at(i+di,j+dj,n.y);
+   if(h==null||(di&&dj&&(at(i+di,j,n.y)==null||at(i,j+dj,n.y)==null)))continue;const k=key(i+di,j+dj,h),g=n.g+(di&&dj?1.4142:1)*CELL,old=seen.get(k);if(old!==undefined&&old<=g+1e-6)continue;seen.set(k,g);
+   const x=o.x+(i+di)*CELL,z=o.z+(j+dj)*CELL;push({x,z,y:h,i:i+di,j:j+dj,g,f:g+est(x,z,h)*1.05,p:n})}}
  if(best===start)return null;const pts=[];for(let n=best;n.p;n=n.p)pts.unshift(n);
  const out=[];let cur=start,k=0;while(k<pts.length){let m=Math.min(pts.length-1,k+25);while(m>k&&!clear(cur,pts[m]))m--;out.push({x:pts[m].x,z:pts[m].z,y:pts[m].y});cur=pts[m];k=m+1}return out}
 
@@ -2432,7 +2476,7 @@ const temizKod=s=>{const c=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').
 function yeniKod(){let out='';const b=new Uint8Array(16),n=ODA_HARF.length,lim=256-256%n;while(out.length<6){crypto.getRandomValues(b);for(const x of b)if(x<lim&&out.length<6)out+=ODA_HARF[x%n]}return out}
 const yeniAnahtar=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 /* konum: [x cm, y cm, z cm, yüz (0.01 rad), hız cm/sn, kat, zaman (10 ms)] */
-const konumMu=(a,k)=>Array.isArray(a)&&a.length===k+7&&tamSayi(a[k],-20000,20000)&&tamSayi(a[k+1],-300,2000)&&tamSayi(a[k+2],-20000,20000)&&tamSayi(a[k+3],-315,629)&&tamSayi(a[k+4],0,500)&&tamSayi(a[k+5],-1,5)&&tamSayi(a[k+6],0,1e9);
+const konumMu=(a,k)=>Array.isArray(a)&&a.length===k+7&&tamSayi(a[k],-20000,20000)&&tamSayi(a[k+1],-600,2000)&&tamSayi(a[k+2],-20000,20000)&&tamSayi(a[k+3],-315,629)&&tamSayi(a[k+4],0,500)&&tamSayi(a[k+5],-1,5)&&tamSayi(a[k+6],0,1e9);
 
 /* cb: status(durum), error(tür,ek), welcome(), roster(olay,ad,id), state(id,dizi), msg(ileti,id), closed(neden), hostMsg(ileti,id), snapshot() */
 function Ag(cb){
@@ -3233,7 +3277,7 @@ let last=null,lastSent=0,px=0,pz=0,pt=0;
 function floorOf(y){const s=E.school(),d=s&&s.data();if(d){return d.floors.findIndex(f=>Math.abs(f.y-y)<.3)}return -1}
 function sendNow(){if(!net.inRoom||net.mode==='re'||!E.ready())return;const now=performance.now(),dt=(now-pt)/1000;
  const spd=pt&&dt>0&&dt<1?Math.min(500,Math.round(Math.hypot(me.x-px,me.z-pz)/dt*100)):0;px=me.x;pz=me.z;pt=now;
- const a=[clamp(Math.round(me.x*100),-20000,20000),clamp(Math.round(me.y*100),-300,2000),clamp(Math.round(me.z*100),-20000,20000),Math.round(wrapA(me.face)*100),spd<3?0:spd,clamp(floorOf(me.y),-1,5),Math.round(now/10)];
+ const a=[clamp(Math.round(me.x*100),-20000,20000),clamp(Math.round(me.y*100),-600,2000),clamp(Math.round(me.z*100),-20000,20000),Math.round(wrapA(me.face)*100),spd<3?0:spd,clamp(floorOf(me.y),-1,5),Math.round(now/10)];
  const key=a.slice(0,6).join();if(key===last&&now-lastSent<1000)return;last=key;lastSent=now;net.sendState(a)}
 
 /* ---------- Ötekiler: 130 ms geriden, ara değerle ---------- */
@@ -3627,7 +3671,7 @@ const bgEye=new T.Color(0x1c1712),camera=new T.PerspectiveCamera(65,1,.05,60);ca
 const hour=new Date().getHours(),evening=hour>=18||hour<6;
 const bgBird=new T.Color(evening?0x1d2a44:0x9dab97);
 /* gövdeyi yumuşak döndür: keskin dönüşte (60 dereceden büyük) daha yavaş, kısa adımlara zaman kalsın */
-const turn=(a,want,dt)=>{const d=Math.atan2(Math.sin(want-a),Math.cos(want-a)),max=Math.abs(d)>1.05?2.7:4.5;return a+Math.max(-max,Math.min(max,d*5.5))*dt};
+const turn=(a,want,dt)=>{const d=Math.atan2(Math.sin(want-a),Math.cos(want-a)),max=Math.abs(d)>1.05?7.5:8.5;return a+Math.max(-max,Math.min(max,d*11))*Math.min(dt,.09)};
 const EYE=1.5,RAD=.24,CELL=.15,SPEED=1.1,RUN=2.6;
 const me={x:0,z:0,y:0,yaw:0,pitch:-.06,face:0};
 /* bakış: 'follow' (arkadan takip, varsayılan), 'eye' (Buse'nin gözünden), 'bird' (kuşbakışı); tr kuşbakışı oranı (0..1) */
@@ -3636,7 +3680,7 @@ const VIEWS=['follow','eye','bird'];
 try{if(!localStorage.getItem('ags_bakis_v2')){localStorage.removeItem('ags_bakis');localStorage.setItem('ags_bakis_v2','1')}}catch(e){}
 /* boy: odada seçilen karakterin baş yüksekliği farkı (Buse: 0); göz, takip kamerası ve saydamlaşma buna göre */
 let tall=0;
-let view=get('ags_bakis','follow');if(!VIEWS.includes(view))view='follow';let tr=view==='bird'?1:0,walkPh=0,stride=0,lean=0,brisk=false,runOn=false,spd=0,dirX=0,dirZ=0,stairT=0;
+let view=get('ags_bakis','follow');if(!VIEWS.includes(view))view='follow';let tr=view==='bird'?1:0,walkPh=0,stride=0,lean=0,brisk=false,runOn=get('ags_kos',1)!==0,spd=0,dirX=0,dirZ=0,stairT=0;
 /* takip kamerası: az yönü, pitch yukarıdan bakış açısı, dist istenen uzaklık; d ve pe engellere göre olanı */
 const fc={az:Math.PI,pitch:.36,dist:2.3,d:2.3,pe:.36,h:1.12,off:.42};
 let intro=null,lastDrag=-1e9,mix=1;const from={p:new T.Vector3(),q:new T.Quaternion(),fov:60};
@@ -3692,20 +3736,20 @@ function update(dt){let more=false;const x0=me.x,z0=me.z,face0=me.face;
  let f=(keys.has('up')?1:0)-(keys.has('down')?1:0)-jy,s=(keys.has('right')?1:0)-(keys.has('left')?1:0)+jx;
  /* yönler kameraya göre */
  const ry=view==='bird'?bird.az:view==='follow'?fc.az:me.yaw;
- const mag=Math.min(1,Math.hypot(f,s));brisk=keys.has('fast')||runOn;
+ const mag=Math.min(1,Math.hypot(f,s));brisk=keys.has('fast')||runOn&&!keys.has('slow');
  /* hız yumuşak açılır (~0.35 sn) ve kapanır (~0.3 sn); merdivende yalnız hızlı yürüyüş */
  const top=brisk?(stairT>0?1.45:RUN):SPEED,ease_=v=>{spd=reduce?v:spd<v?Math.min(v,spd+top/.35*dt):Math.max(v,spd-Math.max(top,spd)/.3*dt)},y0=me.y;
  me.want=null;if(path&&path.length){const p=path[0];if(Math.hypot(p.x-me.x,p.z-me.z)>.15)me.want=Math.atan2(p.x-me.x,p.z-me.z)}
  if(f||s){path=null;const l=Math.hypot(f,s),sn=Math.sin(ry),cs=Math.cos(ry),ux=(-sn*f+cs*s)/l,uz=(-cs*f-sn*s)/l;more=true;ease_(top*mag);
   if(view==='follow'){/* önce o yöne döner, sonra yürür: yan yan kaymaz; keskin dönüşte yavaşlar */
    const want=me.want=Math.atan2(ux,uz);me.face=wrapA(turn(me.face,want,dt));
-   const v=spd*dt*Math.max(0,Math.cos(wrapA(want-me.face)))**2;dirX=Math.sin(me.face);dirZ=Math.cos(me.face);step(dirX*v,dirZ*v)}
+   const v=spd*dt*Math.max(.12,Math.cos(wrapA(want-me.face)));dirX=Math.sin(me.face);dirZ=Math.cos(me.face);step(dirX*v,dirZ*v)}
   else{dirX=ux;dirZ=uz;step(ux*spd*dt,uz*spd*dt)}}
  else if(path){let rem=0,c=me;for(const p of path){rem+=Math.hypot(p.x-c.x,p.z-c.z);c=p}ease_(Math.min(top,Math.sqrt(2*3.6*rem)+.12));
   /* yol arkada kaldıysa önce döner, sonra yürür */
   const q0=path[0],head=Math.atan2(q0.x-me.x,q0.z-me.z),off=view==='follow'&&Math.hypot(q0.x-me.x,q0.z-me.z)>.04?Math.abs(wrapA(head-me.face)):0;
   if(off){me.face=wrapA(turn(me.face,head,dt));more=true}
-  let d=spd*dt*(off>.5?Math.max(0,Math.cos(off))**2:1);while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l>1e-4){dirX=dx/l;dirZ=dz/l}if(l<=d){me.x=p.x;me.z=p.z;if(p.y!=null)me.y=p.y;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;if(school&&school.ready){const h=school.height(me.x,me.z,me.y);if(h!=null)me.y=h}d=0}}if(!path.length){path=null;spd=0;if(arrive){const a=arrive;arrive=null;a()}}else more=true}
+  let d=spd*dt*(off>.5?Math.max(0,Math.cos(off)):1);while(d>0&&path.length){const p=path[0],dx=p.x-me.x,dz=p.z-me.z,l=Math.hypot(dx,dz);if(l>1e-4){dirX=dx/l;dirZ=dz/l}if(l<=d){me.x=p.x;me.z=p.z;if(p.y!=null)me.y=p.y;d-=l;path.shift()}else{me.x+=dx/l*d;me.z+=dz/l*d;if(school&&school.ready){const h=school.height(me.x,me.z,me.y);if(h!=null)me.y=h}d=0}}if(!path.length){path=null;spd=0;if(arrive){const a=arrive;arrive=null;a()}}else more=true}
  else if(spd>0){/* bırakınca son adımı tamamlayıp durur */
   ease_(0);if(spd>0){step(dirX*spd*dt,dirZ*spd*dt);more=true}}
  stairT=Math.abs(me.y-y0)>.001?.4:Math.max(0,stairT-dt);
@@ -3714,7 +3758,7 @@ function update(dt){let more=false;const x0=me.x,z0=me.z,face0=me.face;
  else{if(moved>1e-4){if(!(view==='follow'&&(f||s||path))){me.face=wrapA(turn(me.face,Math.atan2(mx,mz),dt))}
     if(!reduce){walkPh+=moved*7;stride=Math.min(1,stride+dt*6)}
     /* sürüklemiyorsa kamera kısa bir beklemeden sonra arkasına süzülür (kameraya doğru yürürken değil) */
-    if(view==='follow'&&!reduce&&!down&&!intro&&performance.now()-lastDrag>900&&(path||f>-.2)){fc.az=wrapA(fc.az+wrapA(me.face+Math.PI-fc.az)*Math.min(1,dt*(path||f>.2?2:.8)));more=true}}
+    if(view==='follow'&&!reduce&&!down&&!intro&&performance.now()-lastDrag>900&&(path||f>-.2)){fc.az=wrapA(fc.az+wrapA(me.face+Math.PI-fc.az)*Math.min(1,dt*(path||f>.2?3:1.4)));more=true}}
   else if(stride>0){stride=Math.max(0,stride-dt*6);more=more||stride>0}
   const roll=view==='follow'&&stride>0&&!reduce?clamp(-wrapA(me.face-face0)/Math.max(dt,.001)*.025,-.09,.09):0;
   lean+=(roll-lean)*Math.min(1,dt*8);if(Math.abs(lean)<.002&&!roll)lean=0;else more=true}
@@ -3916,14 +3960,15 @@ function tap(x,y){const h=pick(x,y);
  /* yere dokunma: görünen noktaya, eşyaya gelirse yanına yürü */
  if(h){const g=school&&school.ready?school.height(h.point.x,h.point.z,h.point.y):null;walkTo(h.point.x,h.point.z,g??me.y);return}
  const hitY=(me.y-ray.ray.origin.y)/ray.ray.direction.y;if(hitY>0)walkTo(ray.ray.origin.x+ray.ray.direction.x*hitY,ray.ray.origin.z+ray.ray.direction.z*hitY,me.y)}
-const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'fast',ShiftRight:'fast'};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeTalk();if(gorev)gorev.close();if(oda)oda.esc();return}if(e.ctrlKey||e.metaKey||e.altKey)return;if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||document.body.classList.contains('ciz'))return;if(e.code==='KeyT'&&oda&&oda.inRoom){e.preventDefault();if(!e.repeat)oda.chat();return}if(e.code==='KeyV'){if(ready&&!e.repeat)nextView();return}const k=KEYS[e.code];if(!k||!ready)return;if(k==='fast'){keys.add(k);return}e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();closeTalk();invalidate()});
+const KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'slow',ShiftRight:'slow'};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeTalk();if(gorev)gorev.close();if(oda)oda.esc();return}if(e.ctrlKey||e.metaKey||e.altKey)return;if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||document.body.classList.contains('ciz'))return;if(e.code==='KeyT'&&oda&&oda.inRoom){e.preventDefault();if(!e.repeat)oda.chat();return}if(e.code==='KeyV'){if(ready&&!e.repeat)nextView();return}const k=KEYS[e.code];if(!k||!ready)return;if(k==='slow'){keys.add(k);return}e.preventDefault();if(!keys.size)last=0;keys.add(k);closePanel();closeTalk();invalidate()});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)keys.delete(k)});
 const still=()=>{pts.clear();keys.clear();spd=0;jx=jy=0;down=null;joyId=null;knob.style.transform=''};
 addEventListener('blur',()=>still());
 const joy=$('joy'),knob=joy.firstChild;let joyId=null;
-/* dokunmatikte koşu düğmesi: joystick itişi tek başına koşturmaz */
-$('run').addEventListener('click',()=>{runOn=!runOn;$('run').setAttribute('aria-pressed',runOn);$('run').textContent=runOn?'Yürü':'Koş';invalidate()});
+/* varsayılan koşu; düğme ya da Shift yavaş yürütür, seçim hatırlanır */
+const runUI=()=>{$('run').setAttribute('aria-pressed',!runOn);$('run').textContent=runOn?'Yürü':'Koş'};runUI();
+$('run').addEventListener('click',()=>{runOn=!runOn;try{localStorage.setItem('ags_kos',runOn?'1':'0')}catch(e){}runUI();invalidate()});
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=34;if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=Math.abs(dx)<5?0:dx/m;jy=Math.abs(dy)<5?0:dy/m;invalidate()}
 joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;last=0;closePanel();closeTalk();try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
