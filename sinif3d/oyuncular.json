@@ -1,0 +1,1366 @@
+{
+ "units": "m",
+ "up": "y",
+ "yawNote": "yaw about +y; 0 faces +z",
+ "rig": {
+  "bind": "all six are bound STANDING; every bone has identity rotation in bind: local axes = character axes (+x = character's left, +y up, +z forward)",
+  "boneNames": "GLTFLoader strips ':' from node names: bone.name is e.g. 'busehips'; the original 'buse:hips' is bone.userData.name",
+  "poses": "bound standing; 'stand' is the bind pose. sit/raise/rest do not exist here: rotations are local quaternions [x,y,z,w], positions local translations. raise/rest touch only the raising arm and lie on top of sit. Standing up: slerp/lerp sit->stand while moving the root node from seat.position to standSpot.position",
+  "chains": "bones[i] points to bones[i+1]; the last one points to 'tip' (offset in its local frame). parent is the bone the chain hangs from",
+  "capsules": "a,b are offsets from the bone's joint in its local frame",
+  "meshes": "<id>_body and <id>_head are SkinnedMesh (head has morphs blink, talk); <id>_shadow and props (pencil, paper) are not skinned"
+ },
+ "people": {
+  "oyuncu_1": {
+   "name": "Oyuncu 1",
+   "role": "player",
+   "height": 1.72,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "headCenter": [
+    0.0,
+    1.5246,
+    0.0
+   ],
+   "headBone": "oyuncu_1:head",
+   "neckBone": "oyuncu_1:neck",
+   "pose": "standing",
+   "seated": false,
+   "facing": {
+    "yaw": 0.0,
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": -0.283,
+    "maxX": 0.283,
+    "minZ": -0.204,
+    "maxZ": 0.226
+   },
+   "bubbleAnchor": [
+    0.0,
+    1.84,
+    0.0
+   ],
+   "triangles": 9189,
+   "bones": [
+    "oyuncu_1:hips",
+    "oyuncu_1:spine",
+    "oyuncu_1:chest",
+    "oyuncu_1:neck",
+    "oyuncu_1:head",
+    "oyuncu_1:shoulder_l",
+    "oyuncu_1:upperarm_l",
+    "oyuncu_1:forearm_l",
+    "oyuncu_1:hand_l",
+    "oyuncu_1:shoulder_r",
+    "oyuncu_1:upperarm_r",
+    "oyuncu_1:forearm_r",
+    "oyuncu_1:hand_r",
+    "oyuncu_1:thigh_l",
+    "oyuncu_1:shin_l",
+    "oyuncu_1:foot_l",
+    "oyuncu_1:toe_l",
+    "oyuncu_1:thigh_r",
+    "oyuncu_1:shin_r",
+    "oyuncu_1:foot_r",
+    "oyuncu_1:toe_r"
+   ],
+   "parents": {
+    "oyuncu_1:hips": null,
+    "oyuncu_1:spine": "oyuncu_1:hips",
+    "oyuncu_1:chest": "oyuncu_1:spine",
+    "oyuncu_1:neck": "oyuncu_1:chest",
+    "oyuncu_1:head": "oyuncu_1:neck",
+    "oyuncu_1:shoulder_l": "oyuncu_1:chest",
+    "oyuncu_1:upperarm_l": "oyuncu_1:shoulder_l",
+    "oyuncu_1:forearm_l": "oyuncu_1:upperarm_l",
+    "oyuncu_1:hand_l": "oyuncu_1:forearm_l",
+    "oyuncu_1:shoulder_r": "oyuncu_1:chest",
+    "oyuncu_1:upperarm_r": "oyuncu_1:shoulder_r",
+    "oyuncu_1:forearm_r": "oyuncu_1:upperarm_r",
+    "oyuncu_1:hand_r": "oyuncu_1:forearm_r",
+    "oyuncu_1:thigh_l": "oyuncu_1:hips",
+    "oyuncu_1:shin_l": "oyuncu_1:thigh_l",
+    "oyuncu_1:foot_l": "oyuncu_1:shin_l",
+    "oyuncu_1:toe_l": "oyuncu_1:foot_l",
+    "oyuncu_1:thigh_r": "oyuncu_1:hips",
+    "oyuncu_1:shin_r": "oyuncu_1:thigh_r",
+    "oyuncu_1:foot_r": "oyuncu_1:shin_r",
+    "oyuncu_1:toe_r": "oyuncu_1:foot_r"
+   },
+   "chains": [],
+   "capsules": [
+    {
+     "bone": "oyuncu_1:head",
+     "a": [
+      0.0,
+      0.1579,
+      0.0136
+     ],
+     "b": [
+      0.0,
+      0.1579,
+      0.0136
+     ],
+     "radius": 0.13806892394333145
+    },
+    {
+     "bone": "oyuncu_1:chest",
+     "a": [
+      -0.06,
+      0.04,
+      0.0
+     ],
+     "b": [
+      0.06,
+      0.04,
+      0.0
+     ],
+     "radius": 0.10751268667718433
+    },
+    {
+     "bone": "oyuncu_1:spine",
+     "a": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.1358,
+      -0.0023
+     ],
+     "radius": 0.11317124913387824
+    },
+    {
+     "bone": "oyuncu_1:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0011,
+      -0.381,
+      0.0
+     ],
+     "radius": 0.06563932449764938
+    },
+    {
+     "bone": "oyuncu_1:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0011,
+      -0.3723,
+      -0.0023
+     ],
+     "radius": 0.04526849965355129
+    },
+    {
+     "bone": "oyuncu_1:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0011,
+      -0.381,
+      0.0
+     ],
+     "radius": 0.06563932449764938
+    },
+    {
+     "bone": "oyuncu_1:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0011,
+      -0.3723,
+      -0.0023
+     ],
+     "radius": 0.04526849965355129
+    }
+   ],
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "armFree": "both",
+   "defaultPose": "stand",
+   "poses": {
+    "stand": {
+     "rotations": {
+      "oyuncu_1:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:neck": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_1:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "oyuncu_1:hips": [
+       0.0,
+       0.9004,
+       -0.0045
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hipHeight": 0.8325,
+   "thigh": 0.381,
+   "shin": 0.3723,
+   "ankleHeight": 0.0792,
+   "walkable": true,
+   "shadowNode": "oyuncu_1_shadow"
+  },
+  "oyuncu_2": {
+   "name": "Oyuncu 2",
+   "role": "player",
+   "height": 1.6,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "headCenter": [
+    0.0,
+    1.4072,
+    0.0
+   ],
+   "headBone": "oyuncu_2:head",
+   "neckBone": "oyuncu_2:neck",
+   "pose": "standing",
+   "seated": false,
+   "facing": {
+    "yaw": 0.0,
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": -0.261,
+    "maxX": 0.261,
+    "minZ": -0.188,
+    "maxZ": 0.208
+   },
+   "bubbleAnchor": [
+    0.0,
+    1.72,
+    0.0
+   ],
+   "triangles": 8370,
+   "bones": [
+    "oyuncu_2:hips",
+    "oyuncu_2:spine",
+    "oyuncu_2:chest",
+    "oyuncu_2:neck",
+    "oyuncu_2:head",
+    "oyuncu_2:shoulder_l",
+    "oyuncu_2:upperarm_l",
+    "oyuncu_2:forearm_l",
+    "oyuncu_2:hand_l",
+    "oyuncu_2:shoulder_r",
+    "oyuncu_2:upperarm_r",
+    "oyuncu_2:forearm_r",
+    "oyuncu_2:hand_r",
+    "oyuncu_2:thigh_l",
+    "oyuncu_2:shin_l",
+    "oyuncu_2:foot_l",
+    "oyuncu_2:toe_l",
+    "oyuncu_2:thigh_r",
+    "oyuncu_2:shin_r",
+    "oyuncu_2:foot_r",
+    "oyuncu_2:toe_r",
+    "oyuncu_2:hair_t1_0",
+    "oyuncu_2:hair_t2_0",
+    "oyuncu_2:hair_t3_0",
+    "oyuncu_2:hair_t4_0",
+    "oyuncu_2:hair_t5_0"
+   ],
+   "parents": {
+    "oyuncu_2:hips": null,
+    "oyuncu_2:spine": "oyuncu_2:hips",
+    "oyuncu_2:chest": "oyuncu_2:spine",
+    "oyuncu_2:neck": "oyuncu_2:chest",
+    "oyuncu_2:head": "oyuncu_2:neck",
+    "oyuncu_2:shoulder_l": "oyuncu_2:chest",
+    "oyuncu_2:upperarm_l": "oyuncu_2:shoulder_l",
+    "oyuncu_2:forearm_l": "oyuncu_2:upperarm_l",
+    "oyuncu_2:hand_l": "oyuncu_2:forearm_l",
+    "oyuncu_2:shoulder_r": "oyuncu_2:chest",
+    "oyuncu_2:upperarm_r": "oyuncu_2:shoulder_r",
+    "oyuncu_2:forearm_r": "oyuncu_2:upperarm_r",
+    "oyuncu_2:hand_r": "oyuncu_2:forearm_r",
+    "oyuncu_2:thigh_l": "oyuncu_2:hips",
+    "oyuncu_2:shin_l": "oyuncu_2:thigh_l",
+    "oyuncu_2:foot_l": "oyuncu_2:shin_l",
+    "oyuncu_2:toe_l": "oyuncu_2:foot_l",
+    "oyuncu_2:thigh_r": "oyuncu_2:hips",
+    "oyuncu_2:shin_r": "oyuncu_2:thigh_r",
+    "oyuncu_2:foot_r": "oyuncu_2:shin_r",
+    "oyuncu_2:toe_r": "oyuncu_2:foot_r",
+    "oyuncu_2:hair_t1_0": "oyuncu_2:head",
+    "oyuncu_2:hair_t2_0": "oyuncu_2:head",
+    "oyuncu_2:hair_t3_0": "oyuncu_2:head",
+    "oyuncu_2:hair_t4_0": "oyuncu_2:head",
+    "oyuncu_2:hair_t5_0": "oyuncu_2:head"
+   },
+   "chains": [
+    {
+     "name": "oyuncu_2:hair_t1",
+     "kind": "hair",
+     "parent": "oyuncu_2:head",
+     "bones": [
+      "oyuncu_2:hair_t1_0"
+     ],
+     "tip": [
+      0.005,
+      -0.0868,
+      -0.0015
+     ],
+     "lengths": [
+      0.0869
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "oyuncu_2:hair_t2",
+     "kind": "hair",
+     "parent": "oyuncu_2:head",
+     "bones": [
+      "oyuncu_2:hair_t2_0"
+     ],
+     "tip": [
+      0.0035,
+      -0.0867,
+      -0.005
+     ],
+     "lengths": [
+      0.0869
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "oyuncu_2:hair_t3",
+     "kind": "hair",
+     "parent": "oyuncu_2:head",
+     "bones": [
+      "oyuncu_2:hair_t3_0"
+     ],
+     "tip": [
+      0.0,
+      -0.0867,
+      -0.0065
+     ],
+     "lengths": [
+      0.0869
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "oyuncu_2:hair_t4",
+     "kind": "hair",
+     "parent": "oyuncu_2:head",
+     "bones": [
+      "oyuncu_2:hair_t4_0"
+     ],
+     "tip": [
+      -0.0035,
+      -0.0867,
+      -0.005
+     ],
+     "lengths": [
+      0.0869
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    },
+    {
+     "name": "oyuncu_2:hair_t5",
+     "kind": "hair",
+     "parent": "oyuncu_2:head",
+     "bones": [
+      "oyuncu_2:hair_t5_0"
+     ],
+     "tip": [
+      -0.005,
+      -0.0868,
+      -0.0015
+     ],
+     "lengths": [
+      0.0869
+     ],
+     "stiffness": 0.35,
+     "drag": 0.3,
+     "gravity": 0.4,
+     "radius": 0.014
+    }
+   ],
+   "capsules": [
+    {
+     "bone": "oyuncu_2:head",
+     "a": [
+      0.0,
+      0.1488,
+      0.0125
+     ],
+     "b": [
+      0.0,
+      0.1488,
+      0.0125
+     ],
+     "radius": 0.1271280282252965
+    },
+    {
+     "bone": "oyuncu_2:chest",
+     "a": [
+      -0.06,
+      0.04,
+      0.0
+     ],
+     "b": [
+      0.06,
+      0.04,
+      0.0
+     ],
+     "radius": 0.09899313673281286
+    },
+    {
+     "bone": "oyuncu_2:spine",
+     "a": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.125,
+      -0.0021
+     ],
+     "radius": 0.10420330182401355
+    },
+    {
+     "bone": "oyuncu_2:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.001,
+      -0.3509,
+      0.0
+     ],
+     "radius": 0.06043791505792786
+    },
+    {
+     "bone": "oyuncu_2:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.001,
+      -0.3428,
+      -0.0021
+     ],
+     "radius": 0.04168132072960542
+    },
+    {
+     "bone": "oyuncu_2:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.001,
+      -0.3509,
+      0.0
+     ],
+     "radius": 0.06043791505792786
+    },
+    {
+     "bone": "oyuncu_2:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.001,
+      -0.3428,
+      -0.0021
+     ],
+     "radius": 0.04168132072960542
+    }
+   ],
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "armFree": "both",
+   "defaultPose": "stand",
+   "poses": {
+    "stand": {
+     "rotations": {
+      "oyuncu_2:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:neck": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_2:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "oyuncu_2:hips": [
+       0.0,
+       0.8291,
+       -0.0042
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hipHeight": 0.7666,
+   "thigh": 0.3509,
+   "shin": 0.3428,
+   "ankleHeight": 0.0729,
+   "walkable": true,
+   "shadowNode": "oyuncu_2_shadow"
+  },
+  "oyuncu_3": {
+   "name": "Oyuncu 3",
+   "role": "player",
+   "height": 1.7,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "headCenter": [
+    0.0,
+    1.5058,
+    0.0
+   ],
+   "headBone": "oyuncu_3:head",
+   "neckBone": "oyuncu_3:neck",
+   "pose": "standing",
+   "seated": false,
+   "facing": {
+    "yaw": 0.0,
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": -0.279,
+    "maxX": 0.279,
+    "minZ": -0.201,
+    "maxZ": 0.224
+   },
+   "bubbleAnchor": [
+    0.0,
+    1.82,
+    0.0
+   ],
+   "triangles": 9845,
+   "bones": [
+    "oyuncu_3:hips",
+    "oyuncu_3:spine",
+    "oyuncu_3:chest",
+    "oyuncu_3:neck",
+    "oyuncu_3:head",
+    "oyuncu_3:shoulder_l",
+    "oyuncu_3:upperarm_l",
+    "oyuncu_3:forearm_l",
+    "oyuncu_3:hand_l",
+    "oyuncu_3:shoulder_r",
+    "oyuncu_3:upperarm_r",
+    "oyuncu_3:forearm_r",
+    "oyuncu_3:hand_r",
+    "oyuncu_3:thigh_l",
+    "oyuncu_3:shin_l",
+    "oyuncu_3:foot_l",
+    "oyuncu_3:toe_l",
+    "oyuncu_3:thigh_r",
+    "oyuncu_3:shin_r",
+    "oyuncu_3:foot_r",
+    "oyuncu_3:toe_r"
+   ],
+   "parents": {
+    "oyuncu_3:hips": null,
+    "oyuncu_3:spine": "oyuncu_3:hips",
+    "oyuncu_3:chest": "oyuncu_3:spine",
+    "oyuncu_3:neck": "oyuncu_3:chest",
+    "oyuncu_3:head": "oyuncu_3:neck",
+    "oyuncu_3:shoulder_l": "oyuncu_3:chest",
+    "oyuncu_3:upperarm_l": "oyuncu_3:shoulder_l",
+    "oyuncu_3:forearm_l": "oyuncu_3:upperarm_l",
+    "oyuncu_3:hand_l": "oyuncu_3:forearm_l",
+    "oyuncu_3:shoulder_r": "oyuncu_3:chest",
+    "oyuncu_3:upperarm_r": "oyuncu_3:shoulder_r",
+    "oyuncu_3:forearm_r": "oyuncu_3:upperarm_r",
+    "oyuncu_3:hand_r": "oyuncu_3:forearm_r",
+    "oyuncu_3:thigh_l": "oyuncu_3:hips",
+    "oyuncu_3:shin_l": "oyuncu_3:thigh_l",
+    "oyuncu_3:foot_l": "oyuncu_3:shin_l",
+    "oyuncu_3:toe_l": "oyuncu_3:foot_l",
+    "oyuncu_3:thigh_r": "oyuncu_3:hips",
+    "oyuncu_3:shin_r": "oyuncu_3:thigh_r",
+    "oyuncu_3:foot_r": "oyuncu_3:shin_r",
+    "oyuncu_3:toe_r": "oyuncu_3:foot_r"
+   },
+   "chains": [],
+   "capsules": [
+    {
+     "bone": "oyuncu_3:head",
+     "a": [
+      0.0,
+      0.156,
+      0.0134
+     ],
+     "b": [
+      0.0,
+      0.156,
+      0.0134
+     ],
+     "radius": 0.13636659835323497
+    },
+    {
+     "bone": "oyuncu_3:chest",
+     "a": [
+      -0.06,
+      0.04,
+      0.0
+     ],
+     "b": [
+      0.06,
+      0.04,
+      0.0
+     ],
+     "radius": 0.10618710527506003
+    },
+    {
+     "bone": "oyuncu_3:spine",
+     "a": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.1341,
+      -0.0022
+     ],
+     "radius": 0.11177590028953688
+    },
+    {
+     "bone": "oyuncu_3:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0011,
+      -0.3763,
+      0.0
+     ],
+     "radius": 0.06483002216793139
+    },
+    {
+     "bone": "oyuncu_3:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0011,
+      -0.3677,
+      -0.0022
+     ],
+     "radius": 0.04471036011581475
+    },
+    {
+     "bone": "oyuncu_3:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0011,
+      -0.3763,
+      0.0
+     ],
+     "radius": 0.06483002216793139
+    },
+    {
+     "bone": "oyuncu_3:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0011,
+      -0.3677,
+      -0.0022
+     ],
+     "radius": 0.04471036011581475
+    }
+   ],
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "armFree": "both",
+   "defaultPose": "stand",
+   "poses": {
+    "stand": {
+     "rotations": {
+      "oyuncu_3:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:neck": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "oyuncu_3:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "oyuncu_3:hips": [
+       0.0,
+       0.8893,
+       -0.0045
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hipHeight": 0.8223,
+   "thigh": 0.3763,
+   "shin": 0.3677,
+   "ankleHeight": 0.0782,
+   "walkable": true,
+   "shadowNode": "oyuncu_3_shadow"
+  },
+  "can": {
+   "name": "Can",
+   "role": "player",
+   "height": 1.83,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "headCenter": [
+    0.0,
+    1.6316,
+    0.0
+   ],
+   "headBone": "can:head",
+   "neckBone": "can:neck",
+   "pose": "standing",
+   "seated": false,
+   "facing": {
+    "yaw": 0.0,
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "maxHeadTurn": 0.6,
+   "collider": {
+    "minX": -0.304,
+    "maxX": 0.304,
+    "minZ": -0.219,
+    "maxZ": 0.243
+   },
+   "bubbleAnchor": [
+    0.0,
+    1.95,
+    0.0
+   ],
+   "triangles": 20398,
+   "bones": [
+    "can:hips",
+    "can:spine",
+    "can:chest",
+    "can:neck",
+    "can:head",
+    "can:shoulder_l",
+    "can:upperarm_l",
+    "can:forearm_l",
+    "can:hand_l",
+    "can:shoulder_r",
+    "can:upperarm_r",
+    "can:forearm_r",
+    "can:hand_r",
+    "can:thigh_l",
+    "can:shin_l",
+    "can:foot_l",
+    "can:toe_l",
+    "can:thigh_r",
+    "can:shin_r",
+    "can:foot_r",
+    "can:toe_r"
+   ],
+   "parents": {
+    "can:hips": null,
+    "can:spine": "can:hips",
+    "can:chest": "can:spine",
+    "can:neck": "can:chest",
+    "can:head": "can:neck",
+    "can:shoulder_l": "can:chest",
+    "can:upperarm_l": "can:shoulder_l",
+    "can:forearm_l": "can:upperarm_l",
+    "can:hand_l": "can:forearm_l",
+    "can:shoulder_r": "can:chest",
+    "can:upperarm_r": "can:shoulder_r",
+    "can:forearm_r": "can:upperarm_r",
+    "can:hand_r": "can:forearm_r",
+    "can:thigh_l": "can:hips",
+    "can:shin_l": "can:thigh_l",
+    "can:foot_l": "can:shin_l",
+    "can:toe_l": "can:foot_l",
+    "can:thigh_r": "can:hips",
+    "can:shin_r": "can:thigh_r",
+    "can:foot_r": "can:shin_r",
+    "can:toe_r": "can:foot_r"
+   },
+   "chains": [],
+   "capsules": [
+    {
+     "bone": "can:head",
+     "a": [
+      0.0,
+      0.1619,
+      0.0146
+     ],
+     "b": [
+      0.0,
+      0.1619,
+      0.0146
+     ],
+     "radius": 0.14846992164051132
+    },
+    {
+     "bone": "can:chest",
+     "a": [
+      -0.06,
+      0.04,
+      0.0
+     ],
+     "b": [
+      0.06,
+      0.04,
+      0.0
+     ],
+     "radius": 0.11561182422826702
+    },
+    {
+     "bone": "can:spine",
+     "a": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.146,
+      -0.0024
+     ],
+     "radius": 0.12169665708238633
+    },
+    {
+     "bone": "can:thigh_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0012,
+      -0.4098,
+      0.0
+     ],
+     "radius": 0.07058406110778408
+    },
+    {
+     "bone": "can:shin_l",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      -0.0012,
+      -0.4003,
+      -0.0024
+     ],
+     "radius": 0.04867866283295453
+    },
+    {
+     "bone": "can:thigh_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0012,
+      -0.4098,
+      0.0
+     ],
+     "radius": 0.07058406110778408
+    },
+    {
+     "bone": "can:shin_r",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0012,
+      -0.4003,
+      -0.0024
+     ],
+     "radius": 0.04867866283295453
+    }
+   ],
+   "origin": "floor between the feet; at rotation 0 the node faces +z",
+   "armFree": "both",
+   "defaultPose": "stand",
+   "poses": {
+    "stand": {
+     "rotations": {
+      "can:spine": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:chest": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:neck": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:head": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:thigh_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:thigh_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:shin_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:shin_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:foot_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:foot_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:upperarm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:upperarm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:forearm_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:forearm_r": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:hand_l": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "can:hand_r": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "positions": {
+      "can:hips": [
+       0.0,
+       0.9683,
+       -0.0049
+      ]
+     },
+     "shadowOffset": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hipHeight": 0.8953,
+   "thigh": 0.4098,
+   "shin": 0.4003,
+   "ankleHeight": 0.0852,
+   "walkable": true,
+   "shadowNode": "can_shadow"
+  }
+ }
+}

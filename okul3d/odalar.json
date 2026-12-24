@@ -1,0 +1,3043 @@
+{
+ "version": "8c5e-3337-f039-ded4-16c1",
+ "units": "m",
+ "coords": "three.js, y up; same origin as okul3d/okul.json (add the GLB to the scene without any transform)",
+ "conventions": {
+  "parts": "Each moving part is a named node whose origin is its pivot; its mesh hangs on a child '<name>_m' (screens tuval/ekran_1/ekran_2/skor carry the mesh themselves). size, boxCenter and axis are in the node's local three.js axes; position and rotationY are world values (the rest pose).",
+  "screens": "tuval, ekran_1, ekran_2, skor: flat quads with UV 0-1; give each its own MeshBasicMaterial map (CanvasTexture with flipY=false).",
+  "anchors": "Empty positions (no node in the GLB): clue areas, work stations, menu board, table tops.",
+  "safe": "kasa_1..kasa_4 run left to right as seen from the room; node.rotation.z = -d*PI/5 shows digit d (0 at rest)."
+ },
+ "integration": {
+  "show": "Show oda_<id> when the player is in it or its door kapi_<id> is open; add its walkable and colliders to floor 1.",
+  "hide": "While the camera is inside oda_201, hide the school's node 'disari_merdiven' (the stairwell's outdoor picture crosses the room's back right corner). Better: hide the root 'merdiven' and 'disari_merdiven' inside any room.",
+  "doors": "The corridor wall and door leaf kapi_<id> stay as they are (okul.json). The rooms bring their own casing on the inner side."
+ },
+ "rooms": [
+  {
+   "id": "201",
+   "name": "Müzik Odası",
+   "mood": "burgundy, cream and brass; small stage with red curtain",
+   "floor": 1,
+   "file": "oda_201.glb",
+   "root": "oda_201",
+   "footprint": {
+    "minX": 16.6,
+    "maxX": 23.7,
+    "minZ": -19.4,
+    "maxZ": -11.6,
+    "minY": 0.0,
+    "maxY": 3.2
+   },
+   "walkable": [
+    {
+     "minX": 16.73,
+     "maxX": 23.57,
+     "minZ": -19.27,
+     "maxZ": -11.7,
+     "name": "oda_201"
+    },
+    {
+     "minX": 19.87,
+     "maxX": 20.73,
+     "minZ": -11.72,
+     "maxZ": -11.18,
+     "name": "kapi201_gecisi",
+     "requiresOpenDoor": "201"
+    }
+   ],
+   "colliders": [
+    {
+     "minX": 16.6,
+     "maxX": 17.3,
+     "minZ": -16.73,
+     "maxZ": -15.17,
+     "name": "piyano",
+     "height": 1.25
+    },
+    {
+     "minX": 17.45,
+     "maxX": 17.8,
+     "minZ": -16.31,
+     "maxZ": -15.59,
+     "name": "piyano_taburesi",
+     "height": 0.5
+    },
+    {
+     "minX": 21.2,
+     "maxX": 23.1,
+     "minZ": -19.4,
+     "maxZ": -17.95,
+     "name": "davul",
+     "height": 1.4
+    },
+    {
+     "minX": 17.45,
+     "maxX": 19.05,
+     "minZ": -18.85,
+     "maxZ": -18.15,
+     "name": "gitar_keman",
+     "height": 1.3
+    },
+    {
+     "minX": 19.3,
+     "maxX": 21.0,
+     "minZ": -18.05,
+     "maxZ": -17.7,
+     "name": "mikrofonlar",
+     "height": 1.6
+    },
+    {
+     "minX": 22.95,
+     "maxX": 23.7,
+     "minZ": -15.15,
+     "maxZ": -14.05,
+     "name": "ksilofon",
+     "height": 0.85
+    },
+    {
+     "minX": 22.88,
+     "maxX": 23.4,
+     "minZ": -12.44,
+     "maxZ": -11.92,
+     "name": "saksi_on",
+     "height": 0.9
+    },
+    {
+     "minX": 19.91,
+     "maxX": 20.39,
+     "minZ": -16.71,
+     "maxZ": -16.23,
+     "name": "sandalye_1",
+     "height": 0.8
+    },
+    {
+     "minX": 19.13,
+     "maxX": 19.61,
+     "minZ": -16.143,
+     "maxZ": -15.663,
+     "name": "sandalye_2",
+     "height": 0.8
+    },
+    {
+     "minX": 19.428,
+     "maxX": 19.908,
+     "minZ": -15.227,
+     "maxZ": -14.747,
+     "name": "sandalye_3",
+     "height": 0.8
+    },
+    {
+     "minX": 20.392,
+     "maxX": 20.872,
+     "minZ": -15.227,
+     "maxZ": -14.747,
+     "name": "sandalye_4",
+     "height": 0.8
+    },
+    {
+     "minX": 20.69,
+     "maxX": 21.17,
+     "minZ": -16.143,
+     "maxZ": -15.663,
+     "name": "sandalye_5",
+     "height": 0.8
+    }
+   ],
+   "playArea": {
+    "minX": 18.2,
+    "maxX": 22.3,
+    "minZ": -17.2,
+    "maxZ": -12.8
+   },
+   "playerStarts": [
+    {
+     "position": [
+      18.8,
+      0.0,
+      -12.85
+     ],
+     "lookAt": [
+      20.15,
+      1.0,
+      -15.65
+     ]
+    },
+    {
+     "position": [
+      19.7,
+      0.0,
+      -12.8
+     ],
+     "lookAt": [
+      20.15,
+      1.0,
+      -15.65
+     ]
+    },
+    {
+     "position": [
+      20.65,
+      0.0,
+      -12.8
+     ],
+     "lookAt": [
+      20.15,
+      1.0,
+      -15.65
+     ]
+    },
+    {
+     "position": [
+      21.6,
+      0.0,
+      -12.85
+     ],
+     "lookAt": [
+      20.15,
+      1.0,
+      -15.65
+     ]
+    }
+   ],
+   "focus": [
+    20.15,
+    1.0,
+    -15.65
+   ],
+   "frontSpot": {
+    "position": [
+     22.15,
+     0.0,
+     -15.9
+    ],
+    "lookAt": [
+     22.15,
+     1.4,
+     -19.4
+    ]
+   },
+   "seats": [
+    {
+     "position": [
+      17.62,
+      0.5,
+      -15.95
+     ],
+     "lookAt": [
+      16.8,
+      1.0,
+      -15.95
+     ]
+    },
+    {
+     "position": [
+      20.15,
+      0.45,
+      -16.47
+     ],
+     "lookAt": [
+      20.15,
+      1.0,
+      -17.29
+     ]
+    },
+    {
+     "position": [
+      19.37,
+      0.45,
+      -15.903
+     ],
+     "lookAt": [
+      18.59,
+      1.0,
+      -16.157
+     ]
+    },
+    {
+     "position": [
+      19.668,
+      0.45,
+      -14.987
+     ],
+     "lookAt": [
+      19.186,
+      1.0,
+      -14.323
+     ]
+    },
+    {
+     "position": [
+      20.632,
+      0.45,
+      -14.987
+     ],
+     "lookAt": [
+      21.114,
+      1.0,
+      -14.323
+     ]
+    }
+   ],
+   "lamps": [
+    [
+     18.588,
+     3.12,
+     -13.94
+    ],
+    [
+     18.588,
+     3.12,
+     -16.904
+    ],
+    [
+     21.712,
+     3.12,
+     -13.94
+    ],
+    [
+     21.712,
+     3.12,
+     -16.904
+    ],
+    [
+     18.0,
+     2.9,
+     -16.3
+    ],
+    [
+     20.15,
+     2.9,
+     -16.3
+    ],
+    [
+     22.3,
+     2.9,
+     -16.3
+    ]
+   ],
+   "parts": [
+    {
+     "name": "karo_1",
+     "position": [
+      19.07,
+      0.0,
+      -13.2
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_2",
+     "position": [
+      19.79,
+      0.0,
+      -13.2
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_3",
+     "position": [
+      20.51,
+      0.0,
+      -13.2
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_4",
+     "position": [
+      21.23,
+      0.0,
+      -13.2
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_5",
+     "position": [
+      19.07,
+      0.0,
+      -13.92
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_6",
+     "position": [
+      19.79,
+      0.0,
+      -13.92
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_7",
+     "position": [
+      20.51,
+      0.0,
+      -13.92
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "karo_8",
+     "position": [
+      21.23,
+      0.0,
+      -13.92
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.64,
+      0.026,
+      0.64
+     ],
+     "boxCenter": [
+      0.0,
+      0.014,
+      -0.0
+     ],
+     "note": "floor pad; press = move -Y 0.012 or tint"
+    },
+    {
+     "name": "sandalye_1",
+     "position": [
+      20.15,
+      0,
+      -16.47
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.4,
+      0.762,
+      0.403
+     ],
+     "boxCenter": [
+      0.0,
+      0.38,
+      0.012
+     ],
+     "note": "musical-chairs chair; rotation.y = yaw given in 'yaw'"
+    },
+    {
+     "name": "sandalye_2",
+     "position": [
+      19.37,
+      0,
+      -15.903
+     ],
+     "rotationY": 1.25664,
+     "size": [
+      0.4,
+      0.762,
+      0.403
+     ],
+     "boxCenter": [
+      0.0,
+      0.38,
+      0.012
+     ],
+     "note": "musical-chairs chair; rotation.y = yaw given in 'yaw'"
+    },
+    {
+     "name": "sandalye_3",
+     "position": [
+      19.668,
+      0,
+      -14.987
+     ],
+     "rotationY": 2.51327,
+     "size": [
+      0.4,
+      0.762,
+      0.403
+     ],
+     "boxCenter": [
+      0.0,
+      0.38,
+      0.012
+     ],
+     "note": "musical-chairs chair; rotation.y = yaw given in 'yaw'"
+    },
+    {
+     "name": "sandalye_4",
+     "position": [
+      20.632,
+      0,
+      -14.987
+     ],
+     "rotationY": 3.76991,
+     "size": [
+      0.4,
+      0.762,
+      0.403
+     ],
+     "boxCenter": [
+      0.0,
+      0.38,
+      0.012
+     ],
+     "note": "musical-chairs chair; rotation.y = yaw given in 'yaw'"
+    },
+    {
+     "name": "sandalye_5",
+     "position": [
+      20.93,
+      0,
+      -15.903
+     ],
+     "rotationY": 5.02655,
+     "size": [
+      0.4,
+      0.762,
+      0.403
+     ],
+     "boxCenter": [
+      0.0,
+      0.38,
+      0.012
+     ],
+     "note": "musical-chairs chair; rotation.y = yaw given in 'yaw'"
+    }
+   ],
+   "anchors": [],
+   "triangles": 9780,
+   "drawCalls": 16
+  },
+  {
+   "id": "202",
+   "name": "Kaçış Odası",
+   "mood": "dim explorer's study: dark green, parchment, warm lamps",
+   "floor": 1,
+   "file": "oda_202.glb",
+   "root": "oda_202",
+   "footprint": {
+    "minX": 9.3,
+    "maxX": 16.4,
+    "minZ": -19.4,
+    "maxZ": -11.6,
+    "minY": 0.0,
+    "maxY": 3.2
+   },
+   "walkable": [
+    {
+     "minX": 9.43,
+     "maxX": 16.27,
+     "minZ": -19.27,
+     "maxZ": -11.7,
+     "name": "oda_202"
+    },
+    {
+     "minX": 12.77,
+     "maxX": 13.63,
+     "minZ": -11.72,
+     "maxZ": -11.18,
+     "name": "kapi202_gecisi",
+     "requiresOpenDoor": "202"
+    }
+   ],
+   "colliders": [
+    {
+     "minX": 9.3,
+     "maxX": 9.64,
+     "minZ": -14.8,
+     "maxZ": -13.6,
+     "name": "kitaplik_1",
+     "height": 2.4
+    },
+    {
+     "minX": 9.3,
+     "maxX": 9.64,
+     "minZ": -18.1,
+     "maxZ": -16.9,
+     "name": "kitaplik_2",
+     "height": 2.4
+    },
+    {
+     "minX": 9.3,
+     "maxX": 9.66,
+     "minZ": -16.45,
+     "maxZ": -15.25,
+     "name": "gizli_kitaplik",
+     "height": 2.4
+    },
+    {
+     "minX": 12.05,
+     "maxX": 13.65,
+     "minZ": -18.53,
+     "maxZ": -17.77,
+     "name": "calisma_masasi",
+     "height": 0.8
+    },
+    {
+     "minX": 12.61,
+     "maxX": 13.09,
+     "minZ": -19.01,
+     "maxZ": -18.55,
+     "name": "sandalye",
+     "height": 0.8
+    },
+    {
+     "minX": 14.85,
+     "maxX": 15.85,
+     "minZ": -17.6,
+     "maxZ": -17.0,
+     "name": "sandik",
+     "height": 0.65
+    },
+    {
+     "minX": 16.12,
+     "maxX": 16.4,
+     "minZ": -16.31,
+     "maxZ": -15.59,
+     "name": "kasa",
+     "height": 1.6
+    },
+    {
+     "minX": 16.0,
+     "maxX": 16.4,
+     "minZ": -14.31,
+     "maxZ": -13.69,
+     "name": "sarkacli_saat",
+     "height": 2.0
+    },
+    {
+     "minX": 10.35,
+     "maxX": 11.15,
+     "minZ": -18.95,
+     "maxZ": -18.0,
+     "name": "teleskop",
+     "height": 1.5
+    },
+    {
+     "minX": 9.97,
+     "maxX": 10.93,
+     "minZ": -13.33,
+     "maxZ": -12.37,
+     "name": "koltuk",
+     "height": 1.0
+    },
+    {
+     "minX": 9.5,
+     "maxX": 9.9,
+     "minZ": -12.22,
+     "maxZ": -11.82,
+     "name": "lambader",
+     "height": 1.6
+    },
+    {
+     "minX": 15.85,
+     "maxX": 16.35,
+     "minZ": -12.25,
+     "maxZ": -11.75,
+     "name": "saksi_on",
+     "height": 0.8
+    },
+    {
+     "minX": 14.68,
+     "maxX": 15.98,
+     "minZ": -12.9,
+     "maxZ": -11.75,
+     "name": "sandiklar",
+     "height": 1.0
+    },
+    {
+     "minX": 13.85,
+     "maxX": 14.25,
+     "minZ": -12.22,
+     "maxZ": -11.82,
+     "name": "sapkalik",
+     "height": 1.9
+    }
+   ],
+   "playArea": {
+    "minX": 10.3,
+    "maxX": 15.4,
+    "minZ": -17.2,
+    "maxZ": -13.5
+   },
+   "playerStarts": [
+    {
+     "position": [
+      12.3,
+      0.0,
+      -13.1
+     ],
+     "lookAt": [
+      12.85,
+      1.0,
+      -15.35
+     ]
+    },
+    {
+     "position": [
+      13.2,
+      0.0,
+      -13.15
+     ],
+     "lookAt": [
+      12.85,
+      1.0,
+      -15.35
+     ]
+    },
+    {
+     "position": [
+      14.05,
+      0.0,
+      -13.1
+     ],
+     "lookAt": [
+      12.85,
+      1.0,
+      -15.35
+     ]
+    },
+    {
+     "position": [
+      13.6,
+      0.0,
+      -13.8
+     ],
+     "lookAt": [
+      12.85,
+      1.0,
+      -15.35
+     ]
+    }
+   ],
+   "focus": [
+    12.85,
+    1.0,
+    -15.35
+   ],
+   "frontSpot": {
+    "position": [
+     12.85,
+     0.0,
+     -17.1
+    ],
+    "lookAt": [
+     12.85,
+     1.4,
+     -19.4
+    ]
+   },
+   "seats": [
+    {
+     "position": [
+      10.45,
+      0.5,
+      -12.85
+     ],
+     "lookAt": [
+      11.01,
+      1.0,
+      -13.68
+     ]
+    }
+   ],
+   "lamps": [
+    [
+     12.3,
+     1.18,
+     -18.25
+    ],
+    [
+     9.7,
+     1.47,
+     -12.02
+    ],
+    [
+     10.6,
+     2.44,
+     -16.0
+    ],
+    [
+     15.0,
+     2.44,
+     -15.2
+    ],
+    [
+     12.85,
+     2.44,
+     -13.2
+    ]
+   ],
+   "parts": [
+    {
+     "name": "gizli_kitaplik",
+     "position": [
+      9.34,
+      0.0,
+      -15.25
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.3,
+      2.4,
+      1.2
+     ],
+     "boxCenter": [
+      0.17,
+      1.2,
+      -0.6
+     ],
+     "note": "secret door: swing around pivot, rotation.y 0 -> -1.6 (opens into the room)",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "kapak_zemin",
+     "position": [
+      12.59,
+      0.012,
+      -15.35
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.82,
+      0.052,
+      0.84
+     ],
+     "boxCenter": [
+      0.41,
+      0.026,
+      -0.0
+     ],
+     "note": "trapdoor lid; hinge on its -X edge: rotation.z 0 -> +1.7",
+     "axis": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "hali",
+     "position": [
+      13.0,
+      0.046,
+      -15.35
+     ],
+     "rotationY": 0.0,
+     "size": [
+      2.39,
+      0.017,
+      1.7
+     ],
+     "boxCenter": [
+      0.0,
+      -0.004,
+      -0.0
+     ],
+     "note": "rug over the trapdoor: slide +X or -Z by 1.8 to reveal it"
+    },
+    {
+     "name": "sandik_kapak",
+     "position": [
+      15.35,
+      0.44,
+      -17.58
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.0,
+      0.243,
+      0.575
+     ],
+     "boxCenter": [
+      0.0,
+      0.076,
+      0.287
+     ],
+     "note": "chest lid; hinge at its back edge: rotation.x 0 -> -1.9",
+     "axis": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "kasa_1",
+     "position": [
+      16.215,
+      1.3,
+      -16.15
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.162,
+      0.17,
+      0.09
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "safe wheel, drum axis along local Z: rotation.z = -d*36 deg shows digit d",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "kasa_2",
+     "position": [
+      16.215,
+      1.3,
+      -16.038
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.162,
+      0.17,
+      0.09
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "safe wheel, drum axis along local Z: rotation.z = -d*36 deg shows digit d",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "kasa_3",
+     "position": [
+      16.215,
+      1.3,
+      -15.926
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.162,
+      0.17,
+      0.09
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "safe wheel, drum axis along local Z: rotation.z = -d*36 deg shows digit d",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "kasa_4",
+     "position": [
+      16.215,
+      1.3,
+      -15.814
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.162,
+      0.17,
+      0.09
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "safe wheel, drum axis along local Z: rotation.z = -d*36 deg shows digit d",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "akrep",
+     "position": [
+      16.016,
+      1.68,
+      -14.0
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.004,
+      0.14,
+      0.022
+     ],
+     "boxCenter": [
+      0.0,
+      0.04,
+      -0.0
+     ],
+     "note": "clock hand, points up at rotation.x = 0; clockwise as seen from the room = rotation.x increasing",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "yelkovan",
+     "position": [
+      16.01,
+      1.68,
+      -14.0
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.004,
+      0.2,
+      0.013
+     ],
+     "boxCenter": [
+      0.0,
+      0.07,
+      -0.0
+     ],
+     "note": "clock hand, points up at rotation.x = 0; clockwise as seen from the room = rotation.x increasing",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "name": "gizli_kapi",
+     "position": [
+      9.35,
+      1.0,
+      -15.85
+     ],
+     "rotationY": 0.0,
+     "note": "secret door behind the bookcase",
+     "size": [
+      0.04,
+      1.95,
+      0.9
+     ]
+    },
+    {
+     "name": "kasa",
+     "position": [
+      16.2,
+      1.3,
+      -15.95
+     ],
+     "rotationY": 0.0,
+     "note": "wall safe (4 wheels kasa_1..4, left to right)",
+     "size": [
+      0.1,
+      0.56,
+      0.72
+     ]
+    },
+    {
+     "name": "ipucu_1",
+     "position": [
+      14.15,
+      1.55,
+      -11.612
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.3,
+      0.22,
+      0.0
+     ],
+     "facing": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "ipucu_2",
+     "position": [
+      9.312,
+      1.6,
+      -13.2
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.5,
+      0.36,
+      0.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ipucu_3",
+     "position": [
+      9.312,
+      1.55,
+      -18.55
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.34,
+      0.44,
+      0.0
+     ],
+     "facing": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ipucu_4",
+     "position": [
+      16.388,
+      1.6,
+      -14.95
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.4,
+      0.3,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ipucu_5",
+     "position": [
+      12.85,
+      1.55,
+      -19.388
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.6,
+      0.42,
+      0.0
+     ],
+     "facing": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "ipucu_6",
+     "position": [
+      16.388,
+      1.62,
+      -17.05
+     ],
+     "rotationY": 0.0,
+     "note": "clue text area; faces 'facing'",
+     "size": [
+      0.34,
+      0.44,
+      0.0
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles": 12146,
+   "drawCalls": 13
+  },
+  {
+   "id": "203",
+   "name": "Oyun Salonu",
+   "mood": "navy with cyan / pink / yellow light stripes",
+   "floor": 1,
+   "file": "oda_203.glb",
+   "root": "oda_203",
+   "footprint": {
+    "minX": 1.7,
+    "maxX": 9.1,
+    "minZ": -19.4,
+    "maxZ": -11.6,
+    "minY": 0.0,
+    "maxY": 3.2
+   },
+   "walkable": [
+    {
+     "minX": 1.83,
+     "maxX": 8.97,
+     "minZ": -19.27,
+     "maxZ": -11.7,
+     "name": "oda_203"
+    },
+    {
+     "minX": 4.77,
+     "maxX": 5.63,
+     "minZ": -11.72,
+     "maxZ": -11.18,
+     "name": "kapi203_gecisi",
+     "requiresOpenDoor": "203"
+    }
+   ],
+   "colliders": [
+    {
+     "minX": 4.38,
+     "maxX": 7.12,
+     "minZ": -18.19,
+     "maxZ": -16.51,
+     "name": "masa_tenisi",
+     "height": 0.95
+    },
+    {
+     "minX": 2.55,
+     "maxX": 3.55,
+     "minZ": -15.08,
+     "maxZ": -13.22,
+     "name": "hava_hokeyi",
+     "height": 0.85
+    },
+    {
+     "minX": 7.1,
+     "maxX": 8.2,
+     "minZ": -14.75,
+     "maxZ": -13.35,
+     "name": "langirt",
+     "height": 0.95
+    },
+    {
+     "minX": 8.44,
+     "maxX": 9.1,
+     "minZ": -16.34,
+     "maxZ": -15.56,
+     "name": "atari_1",
+     "height": 1.85
+    },
+    {
+     "minX": 7.86,
+     "maxX": 8.24,
+     "minZ": -16.14,
+     "maxZ": -15.76,
+     "name": "tabure_1",
+     "height": 0.5
+    },
+    {
+     "minX": 8.44,
+     "maxX": 9.1,
+     "minZ": -17.29,
+     "maxZ": -16.51,
+     "name": "atari_2",
+     "height": 1.85
+    },
+    {
+     "minX": 7.86,
+     "maxX": 8.24,
+     "minZ": -17.09,
+     "maxZ": -16.71,
+     "name": "tabure_2",
+     "height": 0.5
+    },
+    {
+     "minX": 1.87,
+     "maxX": 2.73,
+     "minZ": -12.73,
+     "maxZ": -11.87,
+     "name": "puf_ee8a2a",
+     "height": 0.5
+    },
+    {
+     "minX": 1.92,
+     "maxX": 2.78,
+     "minZ": -19.18,
+     "maxZ": -18.32,
+     "name": "puf_d9408c",
+     "height": 0.5
+    },
+    {
+     "minX": 8.02,
+     "maxX": 8.88,
+     "minZ": -19.18,
+     "maxZ": -18.32,
+     "name": "puf_2bb3c8",
+     "height": 0.5
+    },
+    {
+     "minX": 7.5,
+     "maxX": 8.6,
+     "minZ": -11.98,
+     "maxZ": -11.6,
+     "name": "oyun_rafi",
+     "height": 0.95
+    }
+   ],
+   "playArea": {
+    "minX": 3.9,
+    "maxX": 6.8,
+    "minZ": -16.3,
+    "maxZ": -12.7
+   },
+   "playerStarts": [
+    {
+     "position": [
+      4.2,
+      0.0,
+      -12.95
+     ],
+     "lookAt": [
+      5.4,
+      1.0,
+      -15.2
+     ]
+    },
+    {
+     "position": [
+      5.05,
+      0.0,
+      -12.9
+     ],
+     "lookAt": [
+      5.4,
+      1.0,
+      -15.2
+     ]
+    },
+    {
+     "position": [
+      5.9,
+      0.0,
+      -12.95
+     ],
+     "lookAt": [
+      5.4,
+      1.0,
+      -15.2
+     ]
+    },
+    {
+     "position": [
+      5.0,
+      0.0,
+      -13.9
+     ],
+     "lookAt": [
+      5.4,
+      1.0,
+      -15.2
+     ]
+    }
+   ],
+   "focus": [
+    5.4,
+    1.0,
+    -15.2
+   ],
+   "frontSpot": {
+    "position": [
+     5.4,
+     0.0,
+     -16.2
+    ],
+    "lookAt": [
+     5.4,
+     1.4,
+     -19.4
+    ]
+   },
+   "seats": [
+    {
+     "position": [
+      8.05,
+      0.5,
+      -15.95
+     ],
+     "lookAt": [
+      8.8,
+      1.0,
+      -15.95
+     ]
+    },
+    {
+     "position": [
+      8.05,
+      0.5,
+      -16.9
+     ],
+     "lookAt": [
+      8.8,
+      1.0,
+      -16.9
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      0.34,
+      -12.3
+     ],
+     "lookAt": [
+      2.982,
+      1.0,
+      -13.032
+     ]
+    },
+    {
+     "position": [
+      2.35,
+      0.34,
+      -18.75
+     ],
+     "lookAt": [
+      2.948,
+      1.0,
+      -17.949
+     ]
+    },
+    {
+     "position": [
+      8.45,
+      0.34,
+      -18.75
+     ],
+     "lookAt": [
+      7.852,
+      1.0,
+      -17.949
+     ]
+    }
+   ],
+   "lamps": [
+    [
+     3.772,
+     3.12,
+     -13.94
+    ],
+    [
+     3.772,
+     3.12,
+     -16.904
+    ],
+    [
+     7.028,
+     3.12,
+     -13.94
+    ],
+    [
+     7.028,
+     3.12,
+     -16.904
+    ]
+   ],
+   "parts": [
+    {
+     "name": "raket_1",
+     "position": [
+      4.63,
+      0.772,
+      -17.05
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.176,
+      0.018,
+      0.238
+     ],
+     "boxCenter": [
+      -0.006,
+      0.0,
+      0.014
+     ],
+     "note": "table tennis bat lying flat",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "raket_2",
+     "position": [
+      6.87,
+      0.772,
+      -17.55
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.17,
+      0.018,
+      0.24
+     ],
+     "boxCenter": [
+      0.008,
+      0.0,
+      -0.015
+     ],
+     "note": "table tennis bat lying flat",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "top_masa",
+     "position": [
+      5.25,
+      0.782,
+      -17.55
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.038,
+      0.04,
+      0.038
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "table tennis ball; surface height y = 0.76"
+    },
+    {
+     "name": "tokmak_1",
+     "position": [
+      3.05,
+      0.769,
+      -13.57
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.12,
+      0.078,
+      0.117
+     ],
+     "boxCenter": [
+      0.0,
+      0.039,
+      -0.0
+     ],
+     "note": "air hockey mallet; slides in XZ on the table top (y=0.769)"
+    },
+    {
+     "name": "tokmak_2",
+     "position": [
+      3.05,
+      0.769,
+      -14.73
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.12,
+      0.078,
+      0.117
+     ],
+     "boxCenter": [
+      0.0,
+      0.039,
+      -0.0
+     ],
+     "note": "air hockey mallet; slides in XZ on the table top (y=0.769)"
+    },
+    {
+     "name": "disk",
+     "position": [
+      3.15,
+      0.77,
+      -14.05
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.07,
+      0.012,
+      0.068
+     ],
+     "boxCenter": [
+      0.0,
+      0.006,
+      -0.0
+     ],
+     "note": "air hockey puck"
+    },
+    {
+     "name": "cubuk_1",
+     "position": [
+      7.65,
+      0.82,
+      -13.508
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      0.1,
+      -0.019,
+      0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_2",
+     "position": [
+      7.65,
+      0.82,
+      -13.662
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      0.1,
+      -0.019,
+      0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_3",
+     "position": [
+      7.65,
+      0.82,
+      -13.817
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      -0.1,
+      -0.019,
+      -0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_4",
+     "position": [
+      7.65,
+      0.82,
+      -13.973
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      0.1,
+      -0.019,
+      0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_5",
+     "position": [
+      7.65,
+      0.82,
+      -14.127
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      -0.1,
+      -0.019,
+      -0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_6",
+     "position": [
+      7.65,
+      0.82,
+      -14.282
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      0.1,
+      -0.019,
+      0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_7",
+     "position": [
+      7.65,
+      0.82,
+      -14.438
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      -0.1,
+      -0.019,
+      -0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cubuk_8",
+     "position": [
+      7.65,
+      0.82,
+      -14.592
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.06,
+      0.132,
+      0.034
+     ],
+     "boxCenter": [
+      -0.1,
+      -0.019,
+      -0.001
+     ],
+     "note": "foosball rod: rotation.x to kick, move along local X to slide (+-0.06)",
+     "axis": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "top_langirt",
+     "position": [
+      7.73,
+      0.716,
+      -14.11
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.032,
+      0.034,
+      0.032
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "foosball ball"
+    },
+    {
+     "name": "ok_1",
+     "position": [
+      1.743,
+      1.45,
+      -16.68
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.116,
+      0.052,
+      0.05
+     ],
+     "boxCenter": [
+      0.052,
+      0.0,
+      -0.005
+     ],
+     "note": "magnetic dart, tip at pivot, body points +X (into the room)"
+    },
+    {
+     "name": "ok_2",
+     "position": [
+      1.743,
+      1.62,
+      -16.68
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.116,
+      0.052,
+      0.05
+     ],
+     "boxCenter": [
+      0.052,
+      0.0,
+      -0.005
+     ],
+     "note": "magnetic dart, tip at pivot, body points +X (into the room)"
+    },
+    {
+     "name": "ok_3",
+     "position": [
+      1.743,
+      1.79,
+      -16.68
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.116,
+      0.052,
+      0.05
+     ],
+     "boxCenter": [
+      0.052,
+      0.0,
+      -0.005
+     ],
+     "note": "magnetic dart, tip at pivot, body points +X (into the room)"
+    },
+    {
+     "name": "ekran_1",
+     "position": [
+      8.775,
+      1.23,
+      -15.95
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.0,
+      0.48,
+      0.6
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "arcade screen, UV 0-1, faces -X: the page draws on it",
+     "screen": true
+    },
+    {
+     "name": "ekran_2",
+     "position": [
+      8.775,
+      1.23,
+      -16.9
+     ],
+     "rotationY": 0.0,
+     "size": [
+      0.0,
+      0.48,
+      0.6
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "arcade screen, UV 0-1, faces -X: the page draws on it",
+     "screen": true
+    },
+    {
+     "name": "skor",
+     "position": [
+      5.4,
+      1.8,
+      -19.344
+     ],
+     "rotationY": 0.0,
+     "size": [
+      1.4,
+      0.75,
+      0.0
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "scoreboard surface, UV 0-1, faces +Z of the node: the page draws the scores",
+     "screen": true
+    }
+   ],
+   "anchors": [
+    {
+     "name": "hedef",
+     "position": [
+      1.745,
+      1.62,
+      -17.2
+     ],
+     "rotationY": 0.0,
+     "note": "dartboard centre, radius 0.3, faces +X",
+     "size": [
+      0.0,
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "triangles": 9752,
+   "drawCalls": 24
+  },
+  {
+   "id": "205",
+   "name": "Resim Atölyesi",
+   "mood": "bright white and mustard yellow, paint splashes",
+   "floor": 1,
+   "file": "oda_205.glb",
+   "root": "oda_205",
+   "footprint": {
+    "minX": 7.8,
+    "maxX": 15.4,
+    "minZ": -8.0,
+    "maxZ": -0.0,
+    "minY": 0.0,
+    "maxY": 3.2
+   },
+   "walkable": [
+    {
+     "minX": 7.93,
+     "maxX": 15.27,
+     "minZ": -7.9,
+     "maxZ": -0.13,
+     "name": "oda_205"
+    },
+    {
+     "minX": 14.06,
+     "maxX": 14.92,
+     "minZ": -8.42,
+     "maxZ": -7.88,
+     "name": "kapi205_gecisi",
+     "requiresOpenDoor": "205"
+    }
+   ],
+   "colliders": [
+    {
+     "minX": 10.05,
+     "maxX": 12.85,
+     "minZ": -1.46,
+     "maxZ": -0.0,
+     "name": "sahne_platform",
+     "height": 0.15
+    },
+    {
+     "minX": 12.76,
+     "maxX": 13.14,
+     "minZ": -3.64,
+     "maxZ": -3.26,
+     "name": "tabure_1",
+     "height": 0.48
+    },
+    {
+     "minX": 11.76,
+     "maxX": 12.14,
+     "minZ": -3.99,
+     "maxZ": -3.61,
+     "name": "tabure_2",
+     "height": 0.48
+    },
+    {
+     "minX": 10.66,
+     "maxX": 11.04,
+     "minZ": -3.99,
+     "maxZ": -3.61,
+     "name": "tabure_3",
+     "height": 0.48
+    },
+    {
+     "minX": 9.66,
+     "maxX": 10.04,
+     "minZ": -3.64,
+     "maxZ": -3.26,
+     "name": "tabure_4",
+     "height": 0.48
+    },
+    {
+     "minX": 13.14,
+     "maxX": 13.76,
+     "minZ": -1.08,
+     "maxZ": -0.62,
+     "name": "boya_sehpasi_1",
+     "height": 0.9
+    },
+    {
+     "minX": 9.14,
+     "maxX": 9.76,
+     "minZ": -1.08,
+     "maxZ": -0.62,
+     "name": "boya_sehpasi_5",
+     "height": 0.9
+    },
+    {
+     "minX": 14.6,
+     "maxX": 15.3,
+     "minZ": -4.2,
+     "maxZ": -2.0,
+     "name": "calisma_masasi",
+     "height": 0.8
+    },
+    {
+     "minX": 14.06,
+     "maxX": 14.44,
+     "minZ": -3.79,
+     "maxZ": -3.41,
+     "name": "tabure_masa_4.4",
+     "height": 0.48
+    },
+    {
+     "minX": 14.06,
+     "maxX": 14.44,
+     "minZ": -2.74,
+     "maxZ": -2.36,
+     "name": "tabure_masa_5.45",
+     "height": 0.48
+    },
+    {
+     "minX": 8.0,
+     "maxX": 9.1,
+     "minZ": -6.83,
+     "maxZ": -6.07,
+     "name": "kil_masasi",
+     "height": 0.75
+    },
+    {
+     "minX": 9.21,
+     "maxX": 9.59,
+     "minZ": -6.64,
+     "maxZ": -6.26,
+     "name": "tabure_kil",
+     "height": 0.48
+    },
+    {
+     "minX": 7.8,
+     "maxX": 8.43,
+     "minZ": -4.23,
+     "maxZ": -3.17,
+     "name": "lavabo",
+     "height": 0.9
+    },
+    {
+     "minX": 14.75,
+     "maxX": 15.3,
+     "minZ": -0.65,
+     "maxZ": -0.1,
+     "name": "saksi_1",
+     "height": 0.8
+    },
+    {
+     "minX": 7.9,
+     "maxX": 8.45,
+     "minZ": -0.65,
+     "maxZ": -0.1,
+     "name": "saksi_2",
+     "height": 0.8
+    }
+   ],
+   "playArea": {
+    "minX": 9.2,
+    "maxX": 13.8,
+    "minZ": -6.8,
+    "maxZ": -4.0
+   },
+   "playerStarts": [
+    {
+     "position": [
+      14.1,
+      0.0,
+      -6.4
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      13.2,
+      0.0,
+      -6.0
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      12.2,
+      0.0,
+      -6.0
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      11.2,
+      0.0,
+      -6.0
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "focus": [
+    11.45,
+    1.0,
+    -0.5
+   ],
+   "frontSpot": {
+    "position": [
+     11.45,
+     0.0,
+     -1.9
+    ],
+    "lookAt": [
+     11.45,
+     1.4,
+     -0.0
+    ]
+   },
+   "seats": [
+    {
+     "position": [
+      12.95,
+      0.46,
+      -3.45
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      11.95,
+      0.46,
+      -3.8
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      10.85,
+      0.46,
+      -3.8
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "position": [
+      9.85,
+      0.46,
+      -3.45
+     ],
+     "lookAt": [
+      11.45,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "lamps": [
+    [
+     13.272,
+     3.12,
+     -5.6
+    ],
+    [
+     13.272,
+     3.12,
+     -2.56
+    ],
+    [
+     9.928,
+     3.12,
+     -5.6
+    ],
+    [
+     9.928,
+     3.12,
+     -2.56
+    ]
+   ],
+   "parts": [
+    {
+     "name": "tuval",
+     "position": [
+      11.45,
+      1.62,
+      -0.512
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      2.0,
+      1.5,
+      0.0
+     ],
+     "boxCenter": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "note": "drawing canvas 4:3, UV 0-1 (u right, v up as seen by the players): the page draws on it",
+     "screen": true
+    }
+   ],
+   "anchors": [],
+   "triangles": 9848,
+   "drawCalls": 4
+  },
+  {
+   "id": "206",
+   "name": "Tatlı Kafesi",
+   "mood": "pink and mint pastels, cream",
+   "floor": 1,
+   "file": "oda_206.glb",
+   "root": "oda_206",
+   "footprint": {
+    "minX": 15.6,
+    "maxX": 22.9,
+    "minZ": -8.0,
+    "maxZ": -0.0,
+    "minY": 0.0,
+    "maxY": 3.2
+   },
+   "walkable": [
+    {
+     "minX": 15.73,
+     "maxX": 22.77,
+     "minZ": -7.9,
+     "maxZ": -0.13,
+     "name": "oda_206"
+    },
+    {
+     "minX": 20.57,
+     "maxX": 21.43,
+     "minZ": -8.42,
+     "maxZ": -7.88,
+     "name": "kapi206_gecisi",
+     "requiresOpenDoor": "206"
+    }
+   ],
+   "colliders": [
+    {
+     "minX": 17.6,
+     "maxX": 21.4,
+     "minZ": -2.8,
+     "maxZ": -2.1,
+     "name": "tezgah",
+     "height": 1.4
+    },
+    {
+     "minX": 17.5,
+     "maxX": 22.3,
+     "minZ": -0.75,
+     "maxZ": -0.0,
+     "name": "arka_tezgah",
+     "height": 0.95
+    },
+    {
+     "minX": 15.6,
+     "maxX": 16.22,
+     "minZ": -1.26,
+     "maxZ": -0.54,
+     "name": "firin",
+     "height": 1.2
+    },
+    {
+     "minX": 15.6,
+     "maxX": 16.26,
+     "minZ": -2.13,
+     "maxZ": -1.37,
+     "name": "buzdolabi",
+     "height": 1.85
+    },
+    {
+     "minX": 21.15,
+     "maxX": 21.95,
+     "minZ": -5.85,
+     "maxZ": -5.05,
+     "name": "masa_1",
+     "height": 0.75
+    },
+    {
+     "minX": 21.95,
+     "maxX": 22.39,
+     "minZ": -5.67,
+     "maxZ": -5.23,
+     "name": "sandalye_1_-1",
+     "height": 0.8
+    },
+    {
+     "minX": 20.71,
+     "maxX": 21.15,
+     "minZ": -5.67,
+     "maxZ": -5.23,
+     "name": "sandalye_1_1",
+     "height": 0.8
+    },
+    {
+     "minX": 16.95,
+     "maxX": 17.75,
+     "minZ": -6.0,
+     "maxZ": -5.2,
+     "name": "masa_2",
+     "height": 0.75
+    },
+    {
+     "minX": 17.75,
+     "maxX": 18.19,
+     "minZ": -5.82,
+     "maxZ": -5.38,
+     "name": "sandalye_2_-1",
+     "height": 0.8
+    },
+    {
+     "minX": 16.51,
+     "maxX": 16.95,
+     "minZ": -5.82,
+     "maxZ": -5.38,
+     "name": "sandalye_2_1",
+     "height": 0.8
+    },
+    {
+     "minX": 18.95,
+     "maxX": 19.75,
+     "minZ": -4.85,
+     "maxZ": -4.05,
+     "name": "masa_3",
+     "height": 0.75
+    },
+    {
+     "minX": 19.75,
+     "maxX": 20.19,
+     "minZ": -4.67,
+     "maxZ": -4.23,
+     "name": "sandalye_3_-1",
+     "height": 0.8
+    },
+    {
+     "minX": 18.51,
+     "maxX": 18.95,
+     "minZ": -4.67,
+     "maxZ": -4.23,
+     "name": "sandalye_3_1",
+     "height": 0.8
+    },
+    {
+     "minX": 22.3,
+     "maxX": 22.8,
+     "minZ": -7.8,
+     "maxZ": -7.3,
+     "name": "saksi",
+     "height": 0.9
+    }
+   ],
+   "playArea": {
+    "minX": 18.0,
+    "maxX": 20.8,
+    "minZ": -7.1,
+    "maxZ": -2.9
+   },
+   "playerStarts": [
+    {
+     "position": [
+      21.5,
+      0.0,
+      -6.65
+     ],
+     "lookAt": [
+      19.6,
+      1.0,
+      -2.45
+     ]
+    },
+    {
+     "position": [
+      20.55,
+      0.0,
+      -6.7
+     ],
+     "lookAt": [
+      19.6,
+      1.0,
+      -2.45
+     ]
+    },
+    {
+     "position": [
+      19.65,
+      0.0,
+      -6.65
+     ],
+     "lookAt": [
+      19.6,
+      1.0,
+      -2.45
+     ]
+    },
+    {
+     "position": [
+      18.7,
+      0.0,
+      -6.7
+     ],
+     "lookAt": [
+      19.6,
+      1.0,
+      -2.45
+     ]
+    }
+   ],
+   "focus": [
+    19.6,
+    1.0,
+    -2.45
+   ],
+   "frontSpot": {
+    "position": [
+     19.6,
+     0.0,
+     -3.3
+    ],
+    "lookAt": [
+     19.6,
+     1.4,
+     -0.0
+    ]
+   },
+   "seats": [
+    {
+     "position": [
+      22.17,
+      0.45,
+      -5.45
+     ],
+     "lookAt": [
+      21.55,
+      1.0,
+      -5.45
+     ]
+    },
+    {
+     "position": [
+      20.93,
+      0.45,
+      -5.45
+     ],
+     "lookAt": [
+      21.55,
+      1.0,
+      -5.45
+     ]
+    },
+    {
+     "position": [
+      17.97,
+      0.45,
+      -5.6
+     ],
+     "lookAt": [
+      17.35,
+      1.0,
+      -5.6
+     ]
+    },
+    {
+     "position": [
+      16.73,
+      0.45,
+      -5.6
+     ],
+     "lookAt": [
+      17.35,
+      1.0,
+      -5.6
+     ]
+    },
+    {
+     "position": [
+      19.97,
+      0.45,
+      -4.45
+     ],
+     "lookAt": [
+      19.35,
+      1.0,
+      -4.45
+     ]
+    }
+   ],
+   "lamps": [
+    [
+     20.856,
+     3.12,
+     -5.6
+    ],
+    [
+     20.856,
+     3.12,
+     -2.56
+    ],
+    [
+     17.644,
+     3.12,
+     -5.6
+    ],
+    [
+     17.644,
+     3.12,
+     -2.56
+    ],
+    [
+     20.7,
+     2.33,
+     -2.45
+    ],
+    [
+     18.5,
+     2.33,
+     -2.45
+    ]
+   ],
+   "parts": [
+    {
+     "name": "tatli_cupcake",
+     "position": [
+      21.1,
+      0.992,
+      -2.54
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.128,
+      0.17,
+      0.125
+     ],
+     "boxCenter": [
+      0.0,
+      0.085,
+      -0.0
+     ],
+     "note": "dessert: cupcake (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_pasta",
+     "position": [
+      20.807,
+      1.172,
+      -2.32
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.14,
+      0.121,
+      0.14
+     ],
+     "boxCenter": [
+      0.0,
+      0.06,
+      -0.02
+     ],
+     "note": "dessert: pasta dilimi (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_kurabiye",
+     "position": [
+      20.514,
+      0.992,
+      -2.54
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.159,
+      0.052,
+      0.129
+     ],
+     "boxCenter": [
+      0.003,
+      0.026,
+      -0.003
+     ],
+     "note": "dessert: kurabiye (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_donut",
+     "position": [
+      20.221,
+      1.172,
+      -2.32
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.167,
+      0.064,
+      0.163
+     ],
+     "boxCenter": [
+      0.0,
+      0.035,
+      -0.0
+     ],
+     "note": "dessert: donut (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_dondurma",
+     "position": [
+      19.929,
+      0.992,
+      -2.54
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.124,
+      0.174,
+      0.12
+     ],
+     "boxCenter": [
+      0.002,
+      0.087,
+      -0.0
+     ],
+     "note": "dessert: dondurma (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_sutlac",
+     "position": [
+      19.636,
+      1.172,
+      -2.32
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.144,
+      0.062,
+      0.14
+     ],
+     "boxCenter": [
+      0.0,
+      0.031,
+      -0.0
+     ],
+     "note": "dessert: sütlaç (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_baklava",
+     "position": [
+      19.343,
+      0.992,
+      -2.54
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.174,
+      0.034,
+      0.116
+     ],
+     "boxCenter": [
+      0.0,
+      0.017,
+      -0.004
+     ],
+     "note": "dessert: baklava (pivot = underside centre)"
+    },
+    {
+     "name": "tatli_cikolata",
+     "position": [
+      19.05,
+      1.172,
+      -2.32
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.134,
+      0.046,
+      0.125
+     ],
+     "boxCenter": [
+      0.001,
+      0.023,
+      -0.002
+     ],
+     "note": "dessert: çikolata tabağı (pivot = underside centre)"
+    },
+    {
+     "name": "mikser_cirpici",
+     "position": [
+      20.45,
+      1.21,
+      -0.49
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.091,
+      0.178,
+      0.077
+     ],
+     "boxCenter": [
+      0.0,
+      -0.089,
+      -0.0
+     ],
+     "note": "mixer whisk: spin around Y",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "firin_kapak",
+     "position": [
+      16.185,
+      0.56,
+      -0.9
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.076,
+      0.465,
+      0.6
+     ],
+     "boxCenter": [
+      -0.024,
+      0.232,
+      -0.0
+     ],
+     "note": "oven door; hinge at the bottom: rotation.z 0 -> +1.57",
+     "axis": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "dolap_kapak",
+     "position": [
+      16.2,
+      0.02,
+      -2.12
+     ],
+     "rotationY": 3.14159,
+     "size": [
+      0.119,
+      1.8,
+      0.74
+     ],
+     "boxCenter": [
+      -0.042,
+      0.9,
+      -0.37
+     ],
+     "note": "fridge door; hinge on one side: rotation.y 0 -> +1.7",
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "name": "vitrin",
+     "position": [
+      20.075,
+      1.18,
+      -2.45
+     ],
+     "rotationY": 3.14159,
+     "note": "glass display case on the counter",
+     "size": [
+      2.4499999999999997,
+      0.44,
+      0.5
+     ]
+    },
+    {
+     "name": "istasyon_1",
+     "position": [
+      21.55,
+      0.9,
+      -0.44
+     ],
+     "rotationY": 3.14159,
+     "note": "work station HAMUR",
+     "size": [
+      0.7,
+      0,
+      0.5
+     ]
+    },
+    {
+     "name": "istasyon_2",
+     "position": [
+      20.45,
+      0.9,
+      -0.44
+     ],
+     "rotationY": 3.14159,
+     "note": "work station MİKSER",
+     "size": [
+      0.7,
+      0,
+      0.5
+     ]
+    },
+    {
+     "name": "istasyon_3",
+     "position": [
+      18.95,
+      0.9,
+      -0.44
+     ],
+     "rotationY": 3.14159,
+     "note": "work station SÜSLEME",
+     "size": [
+      0.7,
+      0,
+      0.5
+     ]
+    },
+    {
+     "name": "istasyon_4",
+     "position": [
+      16.2,
+      0.9,
+      -0.9
+     ],
+     "rotationY": 3.14159,
+     "note": "work station FIRIN",
+     "size": [
+      0.7,
+      0,
+      0.5
+     ]
+    },
+    {
+     "name": "menu",
+     "position": [
+      22.866,
+      1.85,
+      -4.6
+     ],
+     "rotationY": 3.14159,
+     "note": "menu board surface 1.3 x 0.95 m, faces +X of the room frame; the page draws it",
+     "size": [
+      0.0,
+      0.95,
+      1.3
+     ],
+     "facing": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "musteri_masasi_1",
+     "position": [
+      21.55,
+      0.72,
+      -5.45
+     ],
+     "rotationY": 3.14159,
+     "note": "customer table top",
+     "size": [
+      0.8,
+      0,
+      0.8
+     ]
+    },
+    {
+     "name": "musteri_masasi_2",
+     "position": [
+      17.35,
+      0.72,
+      -5.6
+     ],
+     "rotationY": 3.14159,
+     "note": "customer table top",
+     "size": [
+      0.8,
+      0,
+      0.8
+     ]
+    },
+    {
+     "name": "musteri_masasi_3",
+     "position": [
+      19.35,
+      0.72,
+      -4.45
+     ],
+     "rotationY": 3.14159,
+     "note": "customer table top",
+     "size": [
+      0.8,
+      0,
+      0.8
+     ]
+    }
+   ],
+   "triangles": 14716,
+   "drawCalls": 15
+  }
+ ]
+}
